@@ -604,9 +604,9 @@
       <h2>👥 Multiplayer online</h2>
       <ul class="rules">
         <li><b>Como jogar:</b> no menu, toque em <b>Multiplayer online</b>. Um jogador <b>cria a sala</b> e recebe um <b>código de 6 letras</b> (dá pra copiar o convite e mandar no WhatsApp); o outro abre o jogo, toca em Multiplayer online e <b>entra com o código</b>. Sem conta e sem cadastro. Cada um joga com o <b>deck da própria aba Deck</b> e a <b>própria classe</b>; as regras em teste (dano marcado, cartas 1 e 2) valem as do <b>anfitrião</b> (quem criou a sala).</li>
-        <li><b>Como funciona por baixo:</b> o jogo continua <b>100% estático</b> — os dois navegadores conversam <b>direto via WebRTC</b> (biblioteca PeerJS; o broker público gratuito só apresenta um ao outro, a partida não passa por servidor). Quem está no turno transmite a mesa a cada ação e o outro lado espelha. <b>Mão, deck e armadilha virada nunca são enviados</b> — só as contagens; ativar armadilha e escolher quem volta pra mão são pedidos com resposta do defensor.</li>
+        <li><b>Como funciona por baixo:</b> o jogo continua <b>100% estático</b> — os dois navegadores conversam <b>via WebRTC</b> (biblioteca PeerJS; o broker público gratuito só apresenta um ao outro). Se a rede de um dos dois bloquear a ligação direta — comum no <b>4G/CGNAT</b> e em Wi-Fi fechado — a partida passa por um <b>relay TURN público gratuito</b> (OpenRelay, portas 80/443), com o tráfego criptografado. Quem entra <b>tenta automaticamente algumas vezes</b> antes de mostrar erro, e o anfitrião <b>mantém a sala aberta e se reconecta sozinho</b> se a ligação com o servidor de salas cair — mas precisa <b>deixar a tela do jogo aberta</b> até o outro entrar. Quem está no turno transmite a mesa a cada ação e o outro lado espelha. <b>Mão, deck e armadilha virada nunca são enviados</b> — só as contagens; ativar armadilha e escolher quem volta pra mão são pedidos com resposta do defensor.</li>
         <li><b>Publicar (GitHub + Vercel):</b> suba este <code>index.html</code> num repositório e importe na Vercel como site estático — <b>sem build, sem variáveis de ambiente, sem backend</b>. O multiplayer já funciona assim, de graça, inclusive só pelo celular.</li>
-        <li><b>Limites:</b> os dois precisam estar <b>online ao mesmo tempo</b> (se um sair ou cair, a partida encerra) e redes muito fechadas podem bloquear a conexão direta — nesse caso, tentem outro Wi-Fi/4G. Sem contas, ranking ou histórico: se um dia quiser isso, o caminho é trocar o transporte por um backend (ex.: Supabase) mantendo as mesmas regras.</li>
+        <li><b>Limites:</b> os dois precisam estar <b>online ao mesmo tempo</b> (se um sair ou cair, a partida encerra). Se não conectar, o erro diz o motivo: <b>sala não encontrada</b> = código errado ou anfitrião sem a sala aberta; <b>falha de rede/conexão não fechou</b> = a rede de um dos lados está bloqueando mesmo com relay — tentem trocar um dos lados de rede (Wi-Fi ⇄ 4G/5G). Sem contas, ranking ou histórico: se um dia quiser isso, o caminho é trocar o transporte por um backend (ex.: Supabase) mantendo as mesmas regras.</li>
       </ul>
     </div>
   </section>
@@ -641,7 +641,9 @@ var classPending=null; /* escolha em andamento: alvo do Arqueiro, tropa do Medic
 var MP={active:false,role:null,peer:null,conn:null,code:null,joinCode:"",
   myName:"",foeName:"",foeDeckTotal:34,foeClass:null,connected:false,started:false,
   seq:0,lastSeq:-1,req:0,applying:false,sendTimer:null,trapWait:null,fitWait:null,
-  suppressLogSync:false,deferRemoteFit:false,retries:0,connectTimer:null,leaving:false};
+  suppressLogSync:false,deferRemoteFit:false,retries:0,connectTimer:null,leaving:false,
+  gen:0,joinAttempt:0,joinFailedAttempt:0,joinFailKind:null,brokerTimer:null,
+  brokerTries:0,idTries:0,hostOpened:false,hostNote:null};
 /* leitura das cores: vermelho = o guerreiro (a vida dele), amarelo =
    a arma que ele usa, verde = o acampamento (elixir total) */
 var TYPES={green:{label:"Acampamento",icon:"⛺",color:"var(--green)"},
@@ -4363,8 +4365,10 @@ function aiMaybeSecondStrike(m,attackers,i){
    Estrutura escolhida pra ser gratis e funcionar so com o celular:
    o jogo continua 100% estatico (GitHub + Vercel, sem servidor, sem
    variavel de ambiente, sem conta) e os dois navegadores conversam
-   direto via WebRTC (PeerJS; o broker publico gratuito so apresenta
-   um ao outro). Quem cria a sala ganha um codigo de 6 letras; o
+   via WebRTC (PeerJS; o broker publico gratuito so apresenta um ao
+   outro e, se a rede bloquear a ligacao direta — 4G/CGNAT —, um
+   relay TURN publico gratuito carrega o trafego criptografado).
+   Quem cria a sala ganha um codigo de 6 letras; o
    convite e mandar o codigo pro outro jogador.
    Sincronizacao: quem esta no turno e o dono do estado e transmite a
    mesa apos cada acao; o outro lado espelha. Mao, deck e armadilha
@@ -4423,22 +4427,117 @@ function mpReadLobby(){
   if(codeEl) MP.joinCode=codeEl.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
 }
 function mpDeckValid(){ var t=totalCounts(); return t>=20&&t<=40; }
+/* STUN descobre o endereco publico; TURN e o relay de reserva pra
+   quando a rede bloqueia a ligacao direta (4G/CGNAT, Wi-Fi fechado):
+   sem TURN o WebRTC simplesmente nao fecha nesses casos. OpenRelay
+   (openrelay.metered.ca) e gratuito e publico, credenciais abertas;
+   portas 80/443 e TURN sobre TCP/TLS na 443 atravessam firewall que
+   so libera web. O relay do proprio PeerJS entra de reserva extra.
+   Trafego continua criptografado (DTLS) mesmo passando pelo relay. */
+function mpPeerOptions(){
+  var turn={username:"openrelayproject",credential:"openrelayproject"};
+  function t(url){ return {urls:url,username:turn.username,credential:turn.credential}; }
+  return {debug:0,config:{iceServers:[
+    {urls:"stun:stun.l.google.com:19302"},
+    {urls:"stun:stun1.l.google.com:19302"},
+    {urls:"stun:openrelay.metered.ca:80"},
+    t("turn:openrelay.metered.ca:80"),
+    t("turn:openrelay.metered.ca:443"),
+    t("turn:openrelay.metered.ca:3478"),
+    t("turn:openrelay.metered.ca:443?transport=tcp"),
+    t("turns:openrelay.metered.ca:443?transport=tcp"),
+    {urls:"turn:0.peerjs.com:3478",username:"peerjs",credential:"peerjsp"}
+  ]}};
+}
+var MP_JOIN_ATTEMPTS=4, MP_JOIN_TIMEOUT=11000;
+function mpHostWaitingStatus(note){
+  mpSetStatus('<div class="mp-code" aria-label="Código da sala">'+MP.code+'</div>'+
+    '<p class="mp-hint">Manda esse código pro outro jogador: ele abre o jogo, toca em '+
+    '<b>Multiplayer online</b> e entra com o código.</p>'+
+    '<button class="btn primary mp-copy" data-menu="mp-copy">📋 Copiar convite</button>'+
+    '<p class="mp-hint">'+(note||"⏳ Aguardando o outro jogador entrar…")+'</p>'+
+    '<p class="mp-hint">Deixa esta tela aberta até o outro entrar — se fechar ou trocar de app por muito tempo, a sala cai.</p>');
+}
+/* mata peer/conexao atuais sem mexer no estado da sala; zera as
+   referencias ANTES de destruir pra os eventos tardios (close/error
+   do peer velho) serem ignorados pelos guardas de identidade */
+function mpKillPeerQuiet(){
+  clearTimeout(MP.connectTimer); clearTimeout(MP.brokerTimer);
+  var conn=MP.conn,peer=MP.peer;
+  MP.conn=null; MP.peer=null; MP.connected=false;
+  if(conn){ try{ conn.close(); }catch(e){} }
+  if(peer){ try{ peer.destroy(); }catch(e){} }
+}
 function mpTeardownPeer(){
   MP.leaving=true;
-  clearTimeout(MP.connectTimer); clearTimeout(MP.sendTimer);
+  MP.gen++;
+  mpKillPeerQuiet();
+  clearTimeout(MP.sendTimer);
   if(MP.trapWait){ var tw=MP.trapWait; MP.trapWait=null; tw.resolve({activate:false}); }
   if(MP.fitWait){ var fw=MP.fitWait; MP.fitWait=null; fw.resolve(null); }
-  if(MP.conn){ try{ MP.conn.close(); }catch(e){} MP.conn=null; }
-  if(MP.peer){ try{ MP.peer.destroy(); }catch(e){} MP.peer=null; }
-  MP.connected=false;
   MP.leaving=false;
 }
 function leaveMp(toMenu){
   mpTeardownPeer();
   MP.active=false; MP.role=null; MP.code=null; MP.started=false; MP.foeName="";
+  MP.joinAttempt=0; MP.brokerTries=0; MP.hostOpened=false; MP.hostNote=null;
   renderMpBar();
   if(toMenu){ hideOverlay(); showTab("partida"); showMenu("main"); }
 }
+/* erro final no lobby: encerra a tentativa/sala e mostra o motivo;
+   o codigo digitado continua no campo pra tentar de novo */
+function mpFailLobby(html){
+  mpKillPeerQuiet();
+  MP.active=false; MP.role=null; MP.started=false;
+  mpSetStatus(html);
+}
+/* broker caiu (socket com o servidor de salas): a conexao direta ja
+   aberta nao depende dele, mas sem broker ninguem novo entra na sala.
+   Reconecta sozinho com espera crescente, mesmo codigo. */
+function mpScheduleBrokerReconnect(peer){
+  if(MP.leaving||MP.peer!==peer||!peer||peer.destroyed) return;
+  clearTimeout(MP.brokerTimer);
+  var delay=Math.min(1000*Math.pow(2,MP.brokerTries),10000);
+  MP.brokerTries++;
+  MP.brokerTimer=setTimeout(function(){
+    if(MP.leaving||MP.peer!==peer||peer.destroyed) return;
+    if(peer.disconnected){
+      try{ peer.reconnect(); }catch(e){}
+      /* se nao voltar, tenta de novo no proximo ciclo */
+      MP.brokerTimer=setTimeout(function(){
+        if(MP.peer===peer&&peer.disconnected&&!peer.destroyed)
+          mpScheduleBrokerReconnect(peer);
+      },6000);
+    }
+  },delay);
+}
+function mpOnBrokerDisconnected(peer){
+  if(MP.leaving||MP.peer!==peer||!MP.active) return;
+  if(MP.role==="guest"&&!MP.connected&&!MP.started){
+    mpJoinRetryOrFail("network"); return;
+  }
+  if(MP.role==="host"&&!MP.connected&&!MP.started)
+    mpHostWaitingStatus("🔄 A ligação com o servidor de salas caiu — reconectando sozinho, o código continua o mesmo.");
+  mpScheduleBrokerReconnect(peer);
+}
+/* voltar pra aba / rede voltou: reconecta na hora em vez de esperar
+   o proximo ciclo (celular suspende o socket em segundo plano) */
+function mpWakeBroker(){
+  if(!MP.active||MP.leaving||!MP.peer) return;
+  if(MP.role==="guest"&&!MP.connected) return; /* quem entra ja tem retry proprio */
+  var peer=MP.peer;
+  if(peer.disconnected&&!peer.destroyed){
+    MP.brokerTries=0;
+    clearTimeout(MP.brokerTimer);
+    try{ peer.reconnect(); }catch(e){}
+    if(MP.role==="host"&&!MP.connected&&!MP.started)
+      mpHostWaitingStatus("🔄 Reconectando a sala… o código continua o mesmo.");
+  }
+}
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden) mpWakeBroker();
+});
+window.addEventListener("online",mpWakeBroker);
 function mpCreateRoom(){
   MP.role="host";
   mpReadLobby();
@@ -4452,26 +4551,49 @@ function mpCreateRoom(){
   }
   mpTeardownPeer();
   MP.active=true; MP.role="host"; MP.code=mpGenCode();
-  MP.connected=false; MP.started=false; MP.retries=0; MP.foeName="";
+  MP.connected=false; MP.started=false; MP.retries=0; MP.idTries=0;
+  MP.brokerTries=0; MP.hostOpened=false; MP.hostNote=null; MP.foeName="";
   mpSetStatus("Criando sala…");
   mpHostListen();
 }
 function mpHostListen(){
-  var peer=new Peer(mpPeerId(MP.code),{debug:0});
+  mpKillPeerQuiet();
+  var peer=new Peer(mpPeerId(MP.code),mpPeerOptions());
   MP.peer=peer;
   peer.on("open",function(){
     if(MP.peer!==peer) return;
-    mpSetStatus('<div class="mp-code" aria-label="Código da sala">'+MP.code+'</div>'+
-      '<p class="mp-hint">Manda esse código pro outro jogador: ele abre o jogo, toca em '+
-      '<b>Multiplayer online</b> e entra com o código.</p>'+
-      '<button class="btn primary mp-copy" data-menu="mp-copy">📋 Copiar convite</button>'+
-      '<p class="mp-hint">⏳ Aguardando o outro jogador entrar…</p>');
+    MP.brokerTries=0; MP.hostOpened=true; MP.idTries=0;
+    if(!MP.connected&&!MP.started){
+      var note=MP.hostNote; MP.hostNote=null;
+      mpHostWaitingStatus(note);
+    }
   });
   peer.on("connection",function(conn){
-    if(MP.conn){ try{ conn.close(); }catch(e){} return; }
+    if(MP.peer!==peer) return;
+    if(MP.connected&&MP.conn&&MP.conn.open){
+      try{ conn.close(); }catch(e){} return; /* sala cheia */
+    }
+    /* conexao pendente antiga (tentativa anterior do convidado que
+       nao fechou) nao pode bloquear a nova: troca pela recem-chegada */
+    if(MP.conn&&MP.conn!==conn){
+      var old=MP.conn; MP.conn=null;
+      try{ old.close(); }catch(e){}
+    }
     mpWireConn(conn);
   });
-  peer.on("error",function(err){ mpPeerError(err,true); });
+  peer.on("disconnected",function(){ mpOnBrokerDisconnected(peer); });
+  peer.on("close",function(){
+    if(MP.leaving||MP.peer!==peer||!MP.active) return;
+    /* peer morreu sem ser a gente: reabre a sala com o mesmo codigo */
+    MP.peer=null; MP.connected=false;
+    if(MP.role==="host"&&!MP.started){
+      mpHostWaitingStatus("🔄 Reabrindo a sala com o mesmo código…");
+      MP.brokerTimer=setTimeout(function(){
+        if(MP.active&&MP.role==="host"&&!MP.connected) mpHostListen();
+      },2000);
+    }
+  });
+  peer.on("error",function(err){ mpPeerError(err,true,peer); });
 }
 function mpJoinRoom(){
   MP.role="guest";
@@ -4491,24 +4613,84 @@ function mpJoinRoom(){
   mpTeardownPeer();
   MP.active=true; MP.role="guest"; MP.code=MP.joinCode;
   MP.connected=false; MP.started=false; MP.foeName="";
-  mpSetStatus("Conectando na sala <b>"+esc(MP.code)+"</b>…");
-  var peer=new Peer({debug:0});
+  MP.joinAttempt=0; MP.joinFailedAttempt=0; MP.joinFailKind=null; MP.brokerTries=0;
+  mpJoinAttempt();
+}
+function mpJoinAttempt(){
+  MP.joinAttempt++;
+  var gen=MP.gen;
+  mpKillPeerQuiet();
+  mpSetStatus("Conectando na sala <b>"+esc(MP.code)+"</b>… (tentativa "+
+    MP.joinAttempt+" de "+MP_JOIN_ATTEMPTS+")");
+  var peer=new Peer(mpPeerOptions());
   MP.peer=peer;
+  /* prazo cobre broker + fechamento da conexao; renova ao abrir */
+  MP.connectTimer=setTimeout(function(){
+    if(MP.gen===gen&&!MP.connected) mpJoinRetryOrFail("timeout");
+  },MP_JOIN_TIMEOUT);
   peer.on("open",function(){
-    if(MP.peer!==peer) return;
+    if(MP.peer!==peer||MP.gen!==gen) return;
+    MP.brokerTries=0;
     mpWireConn(peer.connect(mpPeerId(MP.code),{reliable:true}));
     clearTimeout(MP.connectTimer);
     MP.connectTimer=setTimeout(function(){
-      if(!MP.connected)
-        mpSetStatus("⚠ Não conectou. Confira o código e se o anfitrião ainda está com a sala aberta. "+
-          "Redes muito fechadas podem bloquear a conexão direta — tentem outro Wi-Fi/4G.");
-    },15000);
+      if(MP.gen===gen&&!MP.connected) mpJoinRetryOrFail("timeout");
+    },MP_JOIN_TIMEOUT);
   });
-  peer.on("error",function(err){ mpPeerError(err,false); });
+  peer.on("disconnected",function(){ mpOnBrokerDisconnected(peer); });
+  peer.on("close",function(){
+    if(MP.leaving||MP.peer!==peer||!MP.active) return;
+    if(!MP.connected&&!MP.started) mpJoinRetryOrFail("network");
+  });
+  peer.on("error",function(err){ mpPeerError(err,false,peer); });
+}
+/* uma tentativa de entrar falhou: tenta de novo sozinho algumas
+   vezes (anfitriao pode estar reconectando; ICE pode fechar na
+   segunda) e so no fim mostra erro — distinguindo codigo/sala
+   inexistente de falha de rede */
+function mpJoinRetryOrFail(kind){
+  if(MP.leaving||!MP.active||MP.role!=="guest"||MP.connected||MP.started) return;
+  if(MP.joinFailedAttempt===MP.joinAttempt) return; /* erro+timeout da mesma tentativa */
+  MP.joinFailedAttempt=MP.joinAttempt;
+  MP.joinFailKind=kind;
+  clearTimeout(MP.connectTimer);
+  var code=MP.code;
+  if(MP.joinAttempt<MP_JOIN_ATTEMPTS){
+    var next=MP.joinAttempt+1,gen=MP.gen;
+    if(kind==="not-found")
+      mpSetStatus("⏳ Sala <b>"+esc(code)+"</b> ainda não respondeu — pode ser o anfitrião "+
+        "reconectando. Tentando de novo ("+next+" de "+MP_JOIN_ATTEMPTS+")… "+
+        "confere se ele está com a sala aberta e o código certo.");
+    else
+      mpSetStatus("⏳ A conexão não fechou — tentando de novo ("+next+" de "+
+        MP_JOIN_ATTEMPTS+"), também pelo relay de reserva…");
+    MP.connectTimer=setTimeout(function(){
+      if(MP.gen===gen&&MP.active&&MP.role==="guest"&&!MP.connected&&!MP.started)
+        mpJoinAttempt();
+    },kind==="not-found"?2500:1800);
+    return;
+  }
+  if(kind==="not-found")
+    mpFailLobby("⚠ <b>Sala "+esc(code)+" não encontrada</b> depois de "+MP_JOIN_ATTEMPTS+
+      " tentativas. Nenhum anfitrião está com essa sala aberta agora: confere o código "+
+      "letra por letra e pede pro anfitrião criar a sala de novo e deixar a tela do "+
+      "jogo aberta até você entrar.");
+  else if(kind==="timeout")
+    mpFailLobby("⚠ A sala <b>"+esc(code)+"</b> foi localizada, mas a <b>conexão entre os "+
+      "aparelhos não fechou</b> em "+MP_JOIN_ATTEMPTS+" tentativas, nem pelo relay. "+
+      "Costuma ser rede muito fechada: tentem trocar um dos lados de rede — sair do "+
+      "Wi-Fi pro 4G/5G ou vice-versa — e entrar de novo.");
+  else
+    mpFailLobby("⚠ <b>Falha de rede</b> ao conectar (não é o código): o servidor de salas "+
+      "não respondeu em "+MP_JOIN_ATTEMPTS+" tentativas. Confere a internet dos dois, "+
+      "troca de rede se der e tenta de novo.");
 }
 function mpWireConn(conn){
   MP.conn=conn;
+  var opened=false;
   conn.on("open",function(){
+    if(MP.conn!==conn){ try{ conn.close(); }catch(e){} return; }
+    opened=true;
     MP.connected=true;
     clearTimeout(MP.connectTimer);
     renderMpBar();
@@ -4517,30 +4699,78 @@ function mpWireConn(conn){
       mpSend({t:"hello",name:MP.myName,deckTotal:totalCounts(),cls:playerClass});
     }
   });
-  conn.on("data",mpOnMessage);
-  conn.on("close",mpOnDisconnect);
-  conn.on("error",mpOnDisconnect);
-}
-function mpPeerError(err,isHost){
-  var type=err&&err.type?err.type:"";
-  if(isHost&&type==="unavailable-id"&&MP.retries<3&&!MP.connected){
-    MP.retries++; MP.code=mpGenCode(); mpHostListen(); return;
+  conn.on("data",function(msg){
+    if(MP.conn===conn) mpOnMessage(msg);
+  });
+  function connGone(){
+    if(MP.conn!==conn) return;
+    if(!opened){
+      /* caiu antes de abrir: convidado tenta de novo; anfitriao
+         segue com a sala aberta esperando a proxima tentativa */
+      MP.conn=null;
+      if(MP.role==="guest"&&!MP.started) mpJoinRetryOrFail("network");
+      else if(MP.role==="host"&&!MP.started)
+        mpHostWaitingStatus("⏳ Uma tentativa de entrada não fechou — sala continua aberta, aguardando…");
+      return;
+    }
+    mpOnDisconnect(conn);
   }
-  if(type==="peer-unavailable"){
-    mpSetStatus("⚠ Sala não encontrada. Confira o código e se o anfitrião está com a sala aberta.");
+  conn.on("close",connGone);
+  conn.on("error",connGone);
+}
+function mpPeerError(err,isHost,peer){
+  if(MP.leaving) return;
+  if(peer&&MP.peer!==peer) return; /* erro de peer velho ja substituido */
+  var type=err&&err.type?err.type:"";
+  if(isHost&&type==="unavailable-id"){
+    if(!MP.hostOpened&&MP.retries<3){
+      /* codigo ainda nem foi mostrado: colidiu, gera outro */
+      MP.retries++; MP.code=mpGenCode(); mpHostListen(); return;
+    }
+    if(MP.hostOpened&&MP.idTries<4){
+      /* registro antigo ainda preso no broker: espera e reabre
+         com o MESMO codigo que ja foi mandado pro outro jogador */
+      MP.idTries++;
+      mpKillPeerQuiet();
+      mpHostWaitingStatus("🔄 Reabrindo a sala com o mesmo código…");
+      MP.brokerTimer=setTimeout(function(){
+        if(MP.active&&MP.role==="host"&&!MP.connected) mpHostListen();
+      },3000);
+      return;
+    }
+    if(MP.retries<3){
+      MP.retries++; MP.code=mpGenCode(); MP.hostOpened=false; MP.idTries=0;
+      MP.hostNote="⚠ O código mudou pra <b>"+MP.code+"</b> — manda esse novo pro outro jogador.";
+      mpHostListen(); return;
+    }
+    mpFailLobby("⚠ Não deu pra abrir a sala (código em uso). Toca em Criar sala de novo.");
     return;
+  }
+  if(!isHost&&type==="peer-unavailable"){
+    mpJoinRetryOrFail("not-found"); return;
   }
   if(type==="browser-incompatible"){
-    mpSetStatus("⚠ Este navegador não suporta a conexão direta (WebRTC). Tenta num navegador atualizado.");
+    mpFailLobby("⚠ Este navegador não suporta a conexão direta (WebRTC). Tenta num navegador atualizado.");
     return;
   }
-  if(!MP.connected&&MP.active)
-    mpSetStatus("⚠ Erro de conexão ("+esc(type||"rede")+"). Confira a internet e tenta de novo.");
+  if(type==="ssl-unavailable"||type==="invalid-id"||type==="invalid-key"){
+    mpFailLobby("⚠ Erro de configuração da conexão ("+esc(type)+"). Recarrega a página e tenta de novo.");
+    return;
+  }
+  /* network / server-error / socket-error / socket-closed / webrtc */
+  if(!isHost&&!MP.connected&&!MP.started){
+    mpJoinRetryOrFail("network"); return;
+  }
+  if(isHost&&!MP.connected&&!MP.started)
+    mpHostWaitingStatus("🔄 Falha de rede com o servidor de salas — reconectando sozinho, o código continua o mesmo.");
+  if(peer) mpScheduleBrokerReconnect(peer);
 }
-function mpOnDisconnect(){
+function mpOnDisconnect(conn){
   if(MP.leaving||!MP.active) return;
+  if(conn&&MP.conn!==conn) return; /* queda de conexao velha substituida */
   var wasStarted=MP.started;
   MP.connected=false;
+  MP.conn=null;
   if(MP.trapWait){ var tw=MP.trapWait; MP.trapWait=null; tw.resolve({activate:false}); }
   if(MP.fitWait){ var fw=MP.fitWait; MP.fitWait=null; fw.resolve(null); }
   renderMpBar();
@@ -4557,13 +4787,11 @@ function mpOnDisconnect(){
     return;
   }
   if(MP.role==="host"&&!MP.started){
-    MP.conn=null;
-    mpSetStatus('<div class="mp-code" aria-label="Código da sala">'+MP.code+'</div>'+
-      '<p class="mp-hint">O outro jogador caiu antes de começar. Sala aberta de novo:</p>'+
-      '<button class="btn primary mp-copy" data-menu="mp-copy">📋 Copiar convite</button>'+
-      '<p class="mp-hint">⏳ Aguardando o outro jogador entrar…</p>');
-  }else if(!MP.started){
-    mpSetStatus("⚠ A conexão caiu antes de começar. Tenta entrar de novo.");
+    mpHostWaitingStatus("O outro jogador caiu antes de começar. Sala aberta de novo — aguardando…");
+  }else if(MP.role==="guest"&&!MP.started){
+    /* abriu e caiu antes de comecar: entra no retry automatico;
+       se o anfitriao fechou a sala, vira "sala nao encontrada" */
+    mpJoinRetryOrFail("network");
   }
 }
 function mpCopyInvite(btn){
