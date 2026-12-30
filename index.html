@@ -471,19 +471,31 @@
     font-family:Fredoka,sans-serif;font-weight:600;font-size:20px;margin-bottom:10px;
     box-shadow:0 8px 20px rgba(0,0,0,.25)}
   .class-random:active{transform:scale(.98)}
-  .class-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:9px;width:100%}
-  @media (max-width:480px){ .class-grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))} }
-  .class-card{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;
-    padding:10px 11px 8px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;
-    font-weight:700;line-height:1.28}
-  .class-card:hover,.class-card:focus-visible{border-color:var(--gold);background:rgba(245,179,1,.14)}
-  .class-card:active{transform:scale(.98)}
-  .class-card .ci{font-size:26px;line-height:1.1}
-  .class-card .cn{font-family:Fredoka,sans-serif;font-weight:600;font-size:17px}
-  .class-card .cd{color:var(--muted);font-size:12.5px;font-weight:700;flex:1}
-  .class-card .cm{font-size:11.5px;font-weight:900;color:var(--felt)}
-  @media (prefers-color-scheme: dark){ .class-card .cm{color:#ffd34d} }
-  .class-card.none{border-style:dashed}
+  /* lista vertical rolavel (nada de cards lado a lado): uma classe
+     embaixo da outra, igual aos botoes do menu; linha limpa com
+     icone + nome e o (?) da explicacao no canto — escala pra 10+ */
+  .class-list{display:flex;flex-direction:column;gap:9px;width:100%;
+    max-height:min(54dvh,480px);overflow-y:auto;padding:2px;scrollbar-width:thin}
+  .class-row-wrap{position:relative;flex:none}
+  .class-row{width:100%;display:flex;align-items:center;gap:13px;text-align:left;
+    border:2.5px solid var(--line);background:transparent;color:var(--ink);border-radius:16px;
+    padding:11px 54px 11px 12px;cursor:pointer;transition:transform .15s ease}
+  .class-row:hover,.class-row:focus-visible{border-color:var(--gold);background:rgba(245,179,1,.13)}
+  .class-row:active{transform:scale(.98)}
+  .class-row .ci{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+    font-size:23px;line-height:1;background:rgba(0,0,0,.34);border:2.5px solid var(--gold)}
+  .class-row .cn{font-family:Fredoka,sans-serif;font-weight:600;font-size:21px;line-height:1.1}
+  .class-row.none{border-style:dashed}
+  .class-row.none .ci{background:transparent;border-style:dashed;border-color:var(--muted);
+    color:var(--muted);font-family:Fredoka,sans-serif;font-weight:700;font-size:20px}
+  .class-info-btn{position:absolute;top:50%;right:11px;transform:translateY(-50%);
+    width:34px;height:34px;border-radius:50%;border:2.5px solid var(--gold);
+    background:var(--panel);color:var(--ink);cursor:pointer;padding:0;
+    font-family:Fredoka,sans-serif;font-weight:700;font-size:18px;line-height:1;
+    display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.2);z-index:2}
+  .class-info-btn:active{transform:translateY(-50%) scale(.92)}
+  .class-info-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){ .class-row{transition:none} }
   .pick-ai-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
     margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
   .pick-ai-row .lab{font-weight:900}
@@ -494,6 +506,127 @@
   .pick-chosen .cn{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px}
   .pick-chosen .cd{color:var(--muted);font-size:13px;font-weight:700}
   .pick-waiting{font-weight:900;font-size:15.5px;line-height:1.45;margin:10px 0}
+  /* ---------- tela de modos (depois do Iniciar) ----------
+     4 cards grandes em progressao Clássico -> Herói -> Arcade ->
+     Loucura: cor esquenta, slots de classe 0/1/2/3. Card limpo:
+     so icone + nome + selo; a explicacao fica atras do botao (?).
+     Arcade/Loucura sao so design (selo em breve + apresentacao). */
+  .menu-panel.modes{width:min(520px,96vw)}
+  .mode-list{display:flex;flex-direction:column;gap:12px;position:relative;margin-top:4px}
+  .mode-list::before{content:"";position:absolute;left:26px;top:34px;bottom:34px;width:3px;
+    border-radius:3px;background:linear-gradient(180deg,#2e9e4f,#f5b301 38%,#f76707 68%,#c2255c)}
+  .mode-card-wrap{position:relative}
+  .mode-card{--acc:#2e9e4f;width:100%;display:flex;align-items:center;gap:9px;text-align:left;
+    border:3px solid var(--acc);border-radius:18px;padding:16px 52px 16px 12px;cursor:pointer;
+    color:var(--ink);position:relative;
+    background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 20%,var(--panel)),
+      color-mix(in srgb,var(--acc) 6%,var(--panel)) 62%);
+    box-shadow:0 8px 22px rgba(0,0,0,.18);transition:transform .15s ease}
+  .mode-card:active{transform:scale(.98)}
+  .mode-card:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
+  .mode-card.m-heroi{--acc:#e8a200}
+  .mode-card.m-arcade{--acc:#f76707}
+  .mode-card.m-loucura{--acc:#c2255c;
+    background:linear-gradient(120deg,color-mix(in srgb,#c2255c 24%,var(--panel)),
+      color-mix(in srgb,#862e9c 14%,var(--panel)) 65%)}
+  .mode-num{flex:none;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;
+    background:var(--acc);color:#fff;font-family:Fredoka,sans-serif;font-weight:700;font-size:15px;
+    border:2.5px solid var(--panel);box-shadow:0 3px 8px rgba(0,0,0,.3);position:relative;z-index:1}
+  .mode-slots{display:flex;gap:4px;flex:none}
+  .mode-slot{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:19px;
+    background:rgba(0,0,0,.34);border:2.5px solid var(--acc);line-height:1}
+  .mode-slot.empty{background:transparent;border-style:dashed;border-color:var(--muted);
+    color:var(--muted);font-family:Fredoka,sans-serif;font-weight:700;font-size:19px}
+  .mode-name{min-width:0;flex:1}
+  .mode-name .pre{display:block;font-size:10.5px;font-weight:900;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--acc);white-space:nowrap}
+  .mode-name .big{display:block;font-family:Fredoka,sans-serif;font-weight:700;
+    font-size:clamp(22px,6.1vw,30px);line-height:1.05;white-space:nowrap}
+  .mode-soon{position:absolute;left:16px;top:-11px;background:#1b1b1b;color:#ffd34d;
+    font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;
+    border-radius:999px;padding:3px 9px;transform:rotate(-3deg);
+    box-shadow:0 4px 10px rgba(0,0,0,.35)}
+  .mode-info-btn{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;
+    border:2.5px solid var(--acc,#888);background:var(--panel);color:var(--ink);cursor:pointer;
+    font-family:Fredoka,sans-serif;font-weight:700;font-size:18px;line-height:1;
+    display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.22);z-index:2;padding:0}
+  .mode-info-btn:active{transform:scale(.92)}
+  .mode-info-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .mode-card-wrap.m-classico{--acc:#2e9e4f}.mode-card-wrap.m-heroi{--acc:#e8a200}
+  .mode-card-wrap.m-arcade{--acc:#f76707}.mode-card-wrap.m-loucura{--acc:#c2255c}
+  /* explicacao do modo atras do (?) */
+  .mode-info-backdrop{position:fixed;inset:0;z-index:65;display:grid;place-items:center;
+    padding:18px 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:rgba(4,22,12,.62);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+  .mode-info-panel{--acc:#2e9e4f;background:var(--panel);color:var(--ink);border-radius:20px;
+    border-top:8px solid var(--acc);padding:20px 20px 16px;width:min(430px,95vw);
+    max-height:92dvh;overflow-y:auto;box-shadow:0 18px 44px rgba(0,0,0,.5);
+    animation:menuIn .35s cubic-bezier(.2,1.4,.4,1)}
+  .mode-info-panel.m-heroi{--acc:#e8a200}.mode-info-panel.m-arcade{--acc:#f76707}
+  .mode-info-panel.m-loucura{--acc:#c2255c}
+  .mode-info-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .mode-info-head .mode-slots .mode-slot{width:38px;height:38px;font-size:19px}
+  .mode-info-head h3{font-family:Fredoka,sans-serif;font-weight:700;font-size:26px;margin:0;line-height:1.1}
+  .mode-info-head .pre{display:block;font-size:11px;font-weight:900;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--acc)}
+  .mode-info-panel p{font-weight:700;line-height:1.5;margin:8px 0;color:var(--ink)}
+  .mode-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+  .mode-chip{border:2px solid var(--acc);color:var(--ink);border-radius:999px;
+    padding:3px 11px;font-size:12.5px;font-weight:900;
+    background:color-mix(in srgb,var(--acc) 13%,transparent)}
+  .mode-info-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+  .mode-info-actions .btn{padding:13px;font-size:16.5px}
+  /* apresentacao Arcade/Loucura: mock de como vai ficar na mesa */
+  .menu-panel.preview{width:min(520px,96vw)}
+  .preview-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .preview-head h2{margin:0}
+  .menu-panel.preview .pick-sub{margin-top:12px}
+  .preview-soon{background:#1b1b1b;color:#ffd34d;font-size:11px;font-weight:900;
+    letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:4px 11px;
+    transform:rotate(-3deg);white-space:nowrap;display:inline-block;vertical-align:middle}
+  .mock-lab{font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);margin:18px 0 8px}
+  .mock-head{background:linear-gradient(180deg,var(--felt),var(--felt2));border-radius:16px;
+    padding:13px 14px;display:flex;align-items:center;gap:9px;color:#fff;flex-wrap:wrap;
+    box-shadow:0 10px 24px rgba(10,40,22,.3)}
+  .mock-head .avatar{width:38px;height:38px}
+  .mock-head .who{font-family:Fredoka,sans-serif;font-size:18px}
+  .mock-head .mode-slot{width:40px;height:40px;border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(245,179,1,.4)}
+  .mock-head .plus{font-family:Fredoka,sans-serif;font-weight:700;font-size:19px;opacity:.9}
+  .mock-head .hp{margin-left:auto}
+  .mock-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .mock-elixir{border:2.5px solid var(--gold);background:rgba(0,0,0,.42);color:#fff;
+    border-radius:12px;padding:7px 13px;font-family:Fredoka,sans-serif;line-height:1.1;text-align:center}
+  .mock-elixir b{font-size:19px}.mock-elixir span{display:block;font-size:10px;font-weight:900;
+    font-family:Nunito,sans-serif;opacity:.88}
+  .mock-99{display:flex;align-items:flex-end}
+  .mock-99 .c9{width:47px;height:66px;border-radius:9px;border:3px solid #fff;color:#fff;
+    display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:29px;
+    box-shadow:0 8px 16px rgba(0,0,0,.35)}
+  .mock-99 .c9.red{background:var(--red);transform:rotate(-7deg)}
+  .mock-99 .c9.yellow{background:var(--yellow);color:#7a5800;transform:rotate(6deg);margin-left:-13px}
+  .mock-pick{display:flex;flex-direction:column;gap:8px}
+  .mock-pick-slot{display:flex;align-items:center;gap:12px;border:2.5px dashed var(--line);
+    border-radius:14px;padding:10px 14px;font-weight:900}
+  .mock-pick-slot.filled{border-style:solid;border-color:var(--gold);
+    background:rgba(245,179,1,.13)}
+  .mock-pick-slot .ci{flex:none;width:42px;height:42px;border-radius:12px;display:grid;
+    place-items:center;font-size:22px;line-height:1;background:rgba(0,0,0,.34);
+    border:2.5px solid var(--gold)}
+  .mock-pick-slot .cn{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
+  .mock-pick-slot .cs{margin-left:auto;color:var(--muted);font-size:11.5px;font-weight:900;
+    letter-spacing:.12em;text-transform:uppercase;text-align:right}
+  .mock-random{border:3px solid #fff3cf;border-radius:14px;padding:11px 16px;text-align:center;
+    background:linear-gradient(180deg,#ffd34d,var(--gold));color:#3a2a00;
+    font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;margin-top:9px;opacity:.92}
+  .mock-rules{margin:6px 0 0;padding:0;list-style:none}
+  .mock-rules li{font-weight:700;line-height:1.45;padding:7px 0 7px 26px;position:relative;
+    border-top:1px dashed var(--line)}
+  .mock-rules li::before{content:"▸";position:absolute;left:6px;color:var(--gold);font-weight:900}
+  .preview-play{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+  .preview-play .btn{width:100%;padding:13px 8px;font-size:16px}
+  @media (prefers-reduced-motion: reduce){ .mode-card{transition:none} }
   .menu-ai-class{border:0;background:transparent;color:#ffd34d;font-weight:900;font-size:14px;
     cursor:pointer;padding:2px 8px;text-shadow:0 2px 8px rgba(0,0,0,.65)}
   .menu-btn.mp{background:rgba(10,32,19,.78);color:#fff;border:2px solid var(--gold);font-size:21px;padding:14px 22px}
@@ -600,7 +733,7 @@
       <h2>Regras</h2>
       <ul class="rules">
         <li><span class="dot" style="background:var(--red)"></span> <b>Vermelho = o guerreiro</b> (a vida dele ♥) · <span class="dot" style="background:var(--yellow)"></span> <b>amarelo = a arma</b> que ele usa (⚔) · <span class="dot" style="background:var(--green)"></span> <b>verde = acampamento</b> (elixir total ⛺). Azul fora por enquanto. As cartas de efeito são <b>habilidades</b>: Bloqueio, Volta, +2 e a bola preta.</li>
-        <li>🎲 <b>Início da partida:</b> o jogo abre no <b>menu</b> (mesa desfocada atrás, <b>sem classes listadas</b>) e só começa ao tocar em <b>Iniciar jogo</b> — aí abre a <b>escolha de classe</b> (ou <b>🎲 Classe aleatória</b> / <b>Sem classe</b>) e, escolhida a classe, <b>os dados giram no centro da tela, um pra cada jogador</b>: <b>quem tirar o maior número é o primeiro jogador</b>. Empate, lança de novo até desempatar. O primeiro jogador <b>não compra no turno 1</b> (joga com a mão inicial de 6); quem joga em segundo compra as 2 cartas normalmente no primeiro turno dele.</li>
+        <li>🎲 <b>Início da partida:</b> o jogo abre no <b>menu</b> (mesa desfocada atrás, <b>sem classes listadas</b>) e só começa ao tocar em <b>Iniciar jogo</b> — aí abre a <b>tela de modos</b>, em lista vertical: <b>Clássico</b> (sem classe, entra direto), <b>Modo Herói</b> (1 classe por jogador, escolhida na tela seguinte, com <b>🎲 Classe aleatória</b>), <b>Multiclasses · Arcade</b> (2 classes juntas) e <b>Multiclasses · Loucura</b> (3 classes juntas) — esses dois últimos ainda <b>em breve</b>: por enquanto o card só mostra a apresentação do modo. Cada card mostra só ícone e nome; o <b>?</b> no canto abre a explicação. Escolhido o modo (e a classe, no Herói), <b>os dados giram no centro da tela, um pra cada jogador</b>: <b>quem tirar o maior número é o primeiro jogador</b>. Empate, lança de novo até desempatar. O primeiro jogador <b>não compra no turno 1</b> (joga com a mão inicial de 6); quem joga em segundo compra as 2 cartas normalmente no primeiro turno dele.</li>
         <li>🎲 <b>Dado 3D só em duas contagens</b>, pra não bagunçar o cenário: a <b>vida do jogador</b> e <b>quantos turnos a carta passiva ainda fica em campo</b>. <b>Minion e Repelir não têm dado</b> — a vida deles fica nos números da própria carta. Perdeu PV ou passou o turno, o dado <b>gira pra face de número inferior</b>. A passiva +2 entra com o dado no <b>2</b>, gira pra <b>1</b> no turno do oponente e sai no início do seu próximo turno; a <b>bola preta</b> na passiva entra com o dado no <b>6</b> e gira pra baixo a cada turno do dono.</li>
         <li><b>Acampamento = elixir total da mesa.</b> Máx. 3 em campo, até 3 por turno (toque no verde e baixa direto). A <b>soma dos acampamentos</b> é o teto: acampamentos 9+8 = ⛺17 de elixir. São passivos, ficam atrás separados dos minions e continuam quando algo morre. <b>Substituir só com os 3 em campo</b> (velho vai pro cemitério verde) e o total novo não pode ficar abaixo do elixir já usado. <b>Elixir total nunca fica negativo</b> (piso zero: a penalidade permanente do Recrutador não desconta de acampamento que já saiu). <b>Sem nenhum acampamento em campo, tudo volta pra mão do dono</b> — minions, guerreiros sem arma, Repelir e soldados recrutados — e ele <b>descarta até ficar com 6</b> no fim do turno dele.</li>
         <li><b>Minion</b> = guerreiro vermelho + arma amarela, e <b>custa ♥+⚔ do elixir total</b> enquanto estiver em campo (ex.: guerreiro 5 com arma 5 ocupa ⛺10). Quantos couberem no elixir livre. Nasce em <b>stand by</b>: já pode ser alvo e impede golpe direto, mas ataca só no próximo turno do dono. Quando morre, o elixir libera. <b>Dá pra convocar o guerreiro sozinho, sem arma, de propósito</b> — ele vira uma <b>barreira humana</b> em posição normal: <b>impede golpe direto</b> e ocupa só o ♥ dele no elixir, esperando uma arma. <b>Quando ganha arma nova, ataca no mesmo turno</b> (sem stand by — só fica em stand by se ele mesmo acabou de ser convocado sozinho naquele turno).</li>
@@ -617,7 +750,7 @@
         <li><b>Deck não reembaralha:</b> cemitério não volta pro deck. Se o <b>deck zerar</b>, o jogador <b>perde 1 ponto de vida a cada turno que encerrar</b> com o deck vazio — vale pra você e pra IA, até alguém cair ou fechar a partida antes de encerrar.</li>
         <li><b>Compra de 2 cartas por turno</b> (em teste), você e a IA, no início do turno de cada um — menos o <b>primeiro jogador no turno 1</b>, que abre com a mão inicial de 6 sem comprar (o dado decide quem é). Com o limite de 6 na mão, segurar carta demais força gasto ou descarte — e o deck acaba em metade do tempo, então a fadiga vira relógio mais cedo.</li>
         <li><b>Limite de 6 cartas na mão.</b> Comprou a sétima, um minion voltou pra mão ou <b>ficou sem acampamento e tudo voltou pra mão</b> (ex.: <b>Bloqueio verde</b> baniu o único acampamento), ninguém descarta na hora: o excesso se resolve <b>no fim do turno do dono da mão</b> — gastando as cartas em jogo ou <b>descartando pro cemitério até ficar com 6</b>. Não dá pra encerrar o turno com mais de 6. Vale pra você e pra IA.</li>
-        <li>🎖 <b>Classes (opcional):</b> elas <b>não ficam listadas no menu inicial</b> — a escolha só abre <b>depois do play</b>: contra a IA, ao tocar em <b>Iniciar jogo</b> (vale pra revanche e pra <b>Jogar com este deck</b>), numa <b>grade de classes</b> com ícone, nome e o efeito resumido, botão <b>🎲 Classe aleatória</b> e opção <b>Sem classe</b>; escolhida a classe, aí sim rolam os dados de abertura. Na mesma tela dá pra alternar a classe da IA entre <b>🎲 aleatória</b> e <b>✋ você escolhe</b> (aí você escolhe a dela logo em seguida, também com aleatória/sem classe). No <b>multiplayer</b>, a escolha só aparece <b>depois de criar a sala ou entrar nela</b>: cada um escolhe a própria classe (com botão aleatório) e a <b>partida só começa quando os dois escolheram</b> — quem já escolheu vê <b>“aguardando o outro escolher a classe”</b> e pode trocar enquanto espera. O ícone fica <b>ao lado do nome</b>: no seu turno, se a habilidade estiver pronta, ele <b>acende e você toca pra rolar o dado 3D</b> no centro da tela — <b>acertou o número, ativa; errou, nada acontece</b> e só tenta de novo no próximo turno (1 tentativa por turno). Em <b>cooldown</b>, o dado fica <b>sobre o ícone contando pra baixo</b> a cada turno seu: cooldown 2 volta 2 turnos depois, cooldown 3 volta 3 turnos depois.</li>
+        <li>🎖 <b>Classes (opcional):</b> elas <b>não ficam listadas no menu inicial</b> — a escolha só abre <b>depois do play</b>: contra a IA, no <b>Modo Herói</b> da tela que abre ao tocar em <b>Iniciar jogo</b> (vale pra revanche e pra <b>Jogar com este deck</b>; no <b>Clássico</b> ninguém tem classe), numa <b>lista vertical rolável</b> de classes — cada linha só com ícone e nome, o efeito fica atrás do <b>?</b> no canto —, com botão <b>🎲 Classe aleatória</b> e opção <b>Sem classe</b>; escolhida a classe, aí sim rolam os dados de abertura. Nos modos <b>Multiclasses</b> (em breve), o <b>Arcade</b> junta <b>2 classes simultâneas</b> por jogador (ex.: Arqueiro + Recrutador), podendo rolar o dado das 2 habilidades no mesmo turno, e a <b>Loucura</b> junta <b>3 classes</b>, com dado pras 3 no mesmo turno, <b>acampamento fixo em ⛺30</b> e <b>cartas 9/9 liberadas</b>. Na mesma tela dá pra alternar a classe da IA entre <b>🎲 aleatória</b> e <b>✋ você escolhe</b> (aí você escolhe a dela logo em seguida, também com aleatória/sem classe). No <b>multiplayer</b>, a escolha só aparece <b>depois de criar a sala ou entrar nela</b>: cada um escolhe a própria classe (com botão aleatório) e a <b>partida só começa quando os dois escolheram</b> — quem já escolheu vê <b>“aguardando o outro escolher a classe”</b> e pode trocar enquanto espera. O ícone fica <b>ao lado do nome</b>: no seu turno, se a habilidade estiver pronta, ele <b>acende e você toca pra rolar o dado 3D</b> no centro da tela — <b>acertou o número, ativa; errou, nada acontece</b> e só tenta de novo no próximo turno (1 tentativa por turno). Em <b>cooldown</b>, o dado fica <b>sobre o ícone contando pra baixo</b> a cada turno seu: cooldown 2 volta 2 turnos depois, cooldown 3 volta 3 turnos depois.</li>
         <li>🩺 <b>Médico</b> — 🎲 <b>5 ou 6</b>, cooldown <b>3</b>: revive uma <b>tropa completa do cemitério</b> (você escolhe o guerreiro ♥ e a arma ⚔ que voltam), <b>sem ocupar acampamento/elixir</b>. Entra em <b>stand by</b>, ataca nos <b>2 turnos seguintes</b> seus e depois <b>desfalece</b>, voltando ao cemitério (3 turnos no total, contados no selo dela).</li>
         <li>🏹 <b>Arqueiro</b> — 🎲 <b>5 ou 6</b>, cooldown <b>2</b>: <b>1 de dano direto no jogador inimigo</b> (tira 1 ponto, mesmo com defensores em campo) <b>ou 1 de dano numa tropa inimiga</b> (minion ou guerreiro sem arma; Repelir não é tropa).</li>
         <li>📯 <b>Recrutador</b> — <b>sem dado</b>, <b>1 vez por turno</b>, <b>só com acampamento em campo</b> (sem acampamento, não recruta): perde <b>permanentemente 1 ponto de espaço de acampamento</b> (elixir total −1 pelo resto da partida, <b>nunca abaixo de zero</b>) pra recrutar um <b>soldado ⚔1/♥1 em prontidão</b> — já pode atacar no mesmo turno e <b>não ocupa acampamento</b>. Só recruta se o elixir total continuar sustentando o campo. Se perder o <b>último acampamento</b>, o soldado recrutado <b>volta pra mão</b> (guerreiro ♥1 + arma ⚔1) junto com tudo que estiver em campo, e o dono descarta até ficar com 6 no fim do turno dele.</li>
@@ -628,7 +761,7 @@
     <div class="panel">
       <h2>👥 Multiplayer online</h2>
       <ul class="rules">
-        <li><b>Como jogar:</b> no menu, toque em <b>Multiplayer online</b>. Um jogador <b>cria a sala</b> e recebe um <b>código de 6 letras</b> (dá pra copiar o convite e mandar no WhatsApp); o outro abre o jogo, toca em Multiplayer online e <b>entra com o código</b>. Sem conta e sem cadastro. Cada um joga com o <b>deck da própria aba Deck</b>; a <b>classe cada um escolhe depois de criar/entrar na sala</b> (grade de classes, <b>🎲 Classe aleatória</b> ou <b>Sem classe</b>) e a <b>partida só começa quando os dois escolheram</b> — quem escolheu primeiro fica <b>aguardando o outro escolher a classe</b>, podendo trocar a sua enquanto espera. A escolha é <b>reenviada até o outro confirmar que recebeu</b> (ack + heartbeat, igual ao pedido de defesa), então rede oscilando não trava a largada. Na <b>revanche</b> online os dois escolhem a classe de novo. As regras em teste (dano marcado, cartas 1 e 2) valem as do <b>anfitrião</b> (quem criou a sala).</li>
+        <li><b>Como jogar:</b> no menu, toque em <b>Multiplayer online</b>. Um jogador <b>cria a sala</b> e recebe um <b>código de 6 letras</b> (dá pra copiar o convite e mandar no WhatsApp); o outro abre o jogo, toca em Multiplayer online e <b>entra com o código</b>. Sem conta e sem cadastro. Cada um joga com o <b>deck da própria aba Deck</b>; a <b>classe cada um escolhe depois de criar/entrar na sala</b> (lista vertical de classes com <b>?</b> de explicação, <b>🎲 Classe aleatória</b> ou <b>Sem classe</b>) e a <b>partida só começa quando os dois escolheram</b> — quem escolheu primeiro fica <b>aguardando o outro escolher a classe</b>, podendo trocar a sua enquanto espera. A escolha é <b>reenviada até o outro confirmar que recebeu</b> (ack + heartbeat, igual ao pedido de defesa), então rede oscilando não trava a largada. Na <b>revanche</b> online os dois escolhem a classe de novo. As regras em teste (dano marcado, cartas 1 e 2) valem as do <b>anfitrião</b> (quem criou a sala).</li>
         <li><b>Como funciona por baixo:</b> o jogo continua <b>100% estático</b> — os dois navegadores conversam <b>via WebRTC</b> (biblioteca PeerJS; o broker público gratuito só apresenta um ao outro). Se a rede de um dos dois bloquear a ligação direta — comum no <b>4G/CGNAT</b> e em Wi-Fi fechado — a partida passa por um <b>relay TURN público gratuito</b> (OpenRelay, portas 80/443), com o tráfego criptografado. Se os dois estão no <b>mesmo Wi-Fi</b> e não conecta — roteador com <b>isolamento de clientes</b> bloqueia a rota local entre os aparelhos — as <b>tentativas finais de quem entra já forçam só o relay</b> automaticamente, e o botão <b>📶 Mesmo Wi-Fi</b> na tela do multiplayer força isso desde o início, <b>nos dois celulares</b>: o tráfego sai pra internet e volta pelo relay, ignorando a rede local. Quem entra <b>tenta automaticamente algumas vezes</b> antes de mostrar erro, e o anfitrião <b>mantém a sala aberta e se reconecta sozinho</b> se a ligação com o servidor de salas cair — mas precisa <b>deixar a tela do jogo aberta</b> até o outro entrar. Quem está no turno transmite a <b>mesa completa a cada ação, com versão</b>, e o outro lado espelha e confirma; um <b>heartbeat</b> confere as versões dos dois lados e quem ficou pra trás recebe a mesa atual, então mão, campo e stand by batem nos dois aparelhos mesmo se a rede travar no meio. <b>Mão, deck e armadilha virada nunca são enviados</b> — só as contagens. Ativar armadilha e escolher quem volta pra mão são pedidos <b>reenviados até o defensor confirmar que viu</b>; sem resposta em <b>30 segundos</b>, o ataque resolve sem armadilha e os dois são avisados, em vez de congelar.</li>
         <li><b>Publicar (GitHub + Vercel):</b> suba este <code>index.html</code> num repositório e importe na Vercel como site estático — <b>sem build, sem variáveis de ambiente, sem backend</b>. O multiplayer já funciona assim, de graça, inclusive só pelo celular.</li>
         <li><b>Limites:</b> os dois precisam estar <b>online ao mesmo tempo</b> (se um sair ou cair, a partida encerra). Se não conectar, o erro diz o motivo: <b>sala não encontrada</b> = código errado ou anfitrião sem a sala aberta; <b>falha de rede/conexão não fechou</b> = a rede de um dos lados está bloqueando mesmo com relay — se estão no mesmo Wi-Fi, ativem o <b>📶 Mesmo Wi-Fi</b> nos dois celulares e tentem de novo; se ainda não fechar, troquem um dos lados de rede (Wi-Fi ⇄ 4G/5G). Sem contas, ranking ou histórico: se um dia quiser isso, o caminho é trocar o transporte por um backend (ex.: Supabase) mantendo as mesmas regras.</li>
@@ -665,6 +798,10 @@ var menuOpen=true, diceStageActive=false, diceSkip=false, menuView="main";
 var playerClass=null, playerClassRandom=false,
     aiClassMode="random", aiClassChoice=null;
 var classPick=null; /* tela de escolha solo: {step:"me"|"ai"} */
+/* modos de jogo (tela depois do Iniciar): classico e heroi jogaveis;
+   arcade/loucura por enquanto so design (apresentacao, sem partida).
+   modeScreen = null | "modes" | "arcade" | "loucura" (tela aberta) */
+var gameMode="heroi", modeScreen=null;
 var classPending=null; /* escolha em andamento: alvo do Arqueiro, tropa do Medico, soldado do Espadachim */
 /* multiplayer online: salas por codigo via WebRTC (PeerJS) */
 var MP={active:false,role:null,peer:null,conn:null,code:null,joinCode:"",
@@ -716,6 +853,7 @@ function randomClassId(){
   return CLASS_IDS[Math.floor(Math.random()*CLASS_IDS.length)];
 }
 function resolveAiClass(){
+  if(gameMode==="classico") return null; /* classico: sem classe dos dois lados */
   if(aiClassMode==="manual") return aiClassChoice;
   return randomClassId();
 }
@@ -1073,7 +1211,10 @@ function startMatch(){
       "</b> (deck "+G.me.deck.length+").");
   log("🃏 <b>"+G.ai.name+"</b> comprou a mão inicial de "+G.ai.hand.length+
       " cartas (deck "+G.ai.deck.length+").");
-  log("🎖 Classes (escolhidas depois do Iniciar): você "+
+  if(gameMode==="classico")
+    log("🃏 <b>Modo Clássico</b> — sem classe dos dois lados, só as cartas decidem.");
+  else
+    log("🎖 <b>Modo Herói</b> — classes (escolhidas depois do Iniciar): você "+
       (G.me.cls?CLASSES[G.me.cls.id].icon+" <b>"+CLASSES[G.me.cls.id].name+"</b>"+
         (playerClassRandom?" (aleatória)":""):"<b>sem classe</b>")+
       " × "+G.ai.name+" "+(G.ai.cls?CLASSES[G.ai.cls.id].icon+" <b>"+CLASSES[G.ai.cls.id].name+"</b>"+
@@ -1100,6 +1241,7 @@ function hideMenu(){
 }
 function showMenu(view){
   menuOpen=true; busy=true;
+  modeScreen=null; classPick=null;
   if(!G){
     /* mesa de vitrine atras do desfoque: mao inicial baixada, sem
        dado rolado e sem turno comecado */
@@ -1114,26 +1256,28 @@ function showMenu(view){
   }
   renderMenu(view||"main");
 }
-/* grade de classes (escala pra 10+): icone + nome + efeito curto +
-   dado/cooldown. act = data-menu de cada cartao; randomAct = botao
-   de classe aleatoria. Sem classe entra como cartao no fim. */
+/* lista vertical de classes (escala pra 10+, rolavel): linha limpa
+   com icone + nome e o (?) no canto — o efeito so aparece tocando
+   no (?). act = data-menu de cada linha; randomAct = botao de
+   classe aleatoria. Sem classe entra como linha no fim. */
 function classGridHTML(act,randomAct){
-  var cards=CLASS_IDS.map(function(id){
+  var rows=CLASS_IDS.map(function(id){
     var c=CLASSES[id];
-    return '<button class="class-card" data-menu="'+act+'" data-v="'+id+'">'+
+    return '<div class="class-row-wrap">'+
+      '<button class="class-row" data-menu="'+act+'" data-v="'+id+'">'+
       '<span class="ci" aria-hidden="true">'+c.icon+'</span>'+
-      '<span class="cn">'+c.name+'</span>'+
-      '<span class="cd">'+c.desc+'</span>'+
-      '<span class="cm">'+(c.need?"🎲 "+c.need:"sem dado")+
-      (c.cd?" · cooldown "+c.cd:" · 1×/turno")+'</span></button>';
+      '<span class="cn">'+c.name+'</span></button>'+
+      '<button class="class-info-btn" data-menu="class-info" data-v="'+id+
+      '" data-pick="'+act+'" aria-label="O que faz a classe '+c.name+'?">?</button></div>';
   }).join("");
-  cards+='<button class="class-card none" data-menu="'+act+'" data-v="none">'+
+  rows+='<div class="class-row-wrap">'+
+    '<button class="class-row none" data-menu="'+act+'" data-v="none">'+
     '<span class="ci" aria-hidden="true">∅</span>'+
-    '<span class="cn">Sem classe</span>'+
-    '<span class="cd">Jogar só com as cartas, sem habilidade de classe.</span>'+
-    '<span class="cm">opcional</span></button>';
+    '<span class="cn">Sem classe</span></button>'+
+    '<button class="class-info-btn" data-menu="class-info" data-v="none'+
+    '" data-pick="'+act+'" aria-label="O que é jogar sem classe?">?</button></div>';
   return '<button class="class-random" data-menu="'+randomAct+'">🎲 Classe aleatória</button>'+
-    '<div class="class-grid" role="group" aria-label="Classes">'+cards+'</div>';
+    '<div class="class-list" role="group" aria-label="Classes">'+rows+'</div>';
 }
 function classChosenHTML(id,random){
   if(!id) return '<div class="pick-chosen"><span class="ci" aria-hidden="true">∅</span>'+
@@ -1144,12 +1288,186 @@ function classChosenHTML(id,random){
     '<div><div class="cn">'+c.name+(random?" 🎲":"")+'</div>'+
     '<div class="cd">'+c.desc+'</div></div></div>';
 }
-/* ---- escolha de classe solo: abre DEPOIS do Iniciar/revanche/deck;
-   escolhida a sua (e a da IA, se manual), ai sim rolam os dados ---- */
+/* ---- tela de modos: abre DEPOIS do Iniciar/revanche/deck ----
+   4 opcoes em lista vertical (botoes largos empilhados, igual ao
+   menu), card limpo: icone + nome + (?) da explicacao no canto.
+   Classico e Heroi jogaveis; Arcade/Loucura so design por enquanto
+   (selo em breve + tela de apresentacao, sem iniciar partida). */
+var MODES={
+  classico:{pre:"",name:"Clássico",slots:[],soon:false,
+    info:["O jogo de sempre, <b>sem classe dos dois lados</b>: só as cartas decidem — guerreiro, arma, acampamento, armadilha e habilidades.",
+      "Toca no card e a partida já começa: os dados de abertura rolam em seguida."],
+    chips:["∅ sem classe","regras de sempre"]},
+  heroi:{pre:"Modo",name:"Herói",slots:["🏹"],soon:false,
+    info:["<b>Uma classe por jogador</b>, escolhida na tela seguinte (ou no botão 🎲 Classe aleatória).",
+      "O ícone da classe fica ao lado do nome: no seu turno, se estiver pronto, toca pra rolar o dado e tentar ativar a habilidade."],
+    chips:["🎖 1 classe","🎲 classe aleatória","dado no seu turno"]},
+  arcade:{pre:"Multiclasses",name:"Arcade",slots:["🏹","📯"],soon:true,
+    info:["<b>Duas classes ao mesmo tempo</b> por jogador — por exemplo 🏹 Arqueiro + 📯 Recrutador.",
+      "No seu turno dá pra <b>rolar o dado das 2 habilidades</b>, uma de cada classe, sem precisar escolher entre elas."],
+    chips:["🎖🎖 2 classes juntas","🎲 dado das 2 no mesmo turno"]},
+  loucura:{pre:"Multiclasses",name:"Loucura",slots:["🏹","📯","⚔️"],soon:true,
+    info:["<b>Três classes ao mesmo tempo</b> por jogador, com <b>dado pras 3 habilidades</b> no mesmo turno.",
+      "O <b>acampamento fica fixo em ⛺30</b> pros dois lados e as <b>cartas 9/9 são liberadas</b>: minion gigante pagando ♥9 + ⚔9."],
+    chips:["🎖🎖🎖 3 classes juntas","🎲 dado das 3 no mesmo turno","⛺ acampamento fixo em 30","cartas 9/9 liberadas"]}};
+var MODE_ORDER=["classico","heroi","arcade","loucura"];
+function modeSlotsHTML(slots){
+  if(!slots.length)
+    return '<span class="mode-slots"><span class="mode-slot empty" aria-hidden="true">∅</span></span>';
+  return '<span class="mode-slots">'+slots.map(function(s){
+    return '<span class="mode-slot" aria-hidden="true">'+s+'</span>';
+  }).join("")+'</span>';
+}
+function openModePick(){
+  if(MP.active) leaveMp(false);
+  hideOverlay(); showTab("partida");
+  menuOpen=true; busy=true;
+  classPick=null; modeScreen="modes";
+  renderModePick();
+}
+function renderModePick(){
+  menuView="modes"; modeScreen="modes";
+  var ov=document.getElementById("menu-overlay");
+  var cards=MODE_ORDER.map(function(id,i){
+    var m=MODES[id];
+    return '<div class="mode-card-wrap m-'+id+'">'+
+      '<button class="mode-card m-'+id+'" data-menu="mode-pick" data-v="'+id+'">'+
+      '<span class="mode-num" aria-hidden="true">'+(i+1)+'</span>'+
+      modeSlotsHTML(m.slots)+
+      '<span class="mode-name">'+(m.pre?'<span class="pre">'+m.pre+'</span>':"")+
+      '<span class="big">'+m.name+'</span></span>'+
+      (m.soon?'<span class="mode-soon">em breve</span>':"")+
+      '</button>'+
+      '<button class="mode-info-btn" data-menu="mode-info" data-v="'+id+
+      '" aria-label="Como funciona o modo '+(m.pre?m.pre+" ":"")+m.name+'?">?</button></div>';
+  }).join("");
+  ov.innerHTML='<div class="menu-overlay"><div class="menu-panel modes" role="dialog" '+
+    'aria-label="Escolha o modo de jogo">'+
+    '<h2>Escolha o modo</h2>'+
+    '<p class="pick-sub">Toca num modo pra jogar — o <b>?</b> de cada um explica como ele funciona.</p>'+
+    '<div class="mode-list">'+cards+'</div>'+
+    '<button class="btn outline menu-back" data-menu="mode-back">← Voltar ao menu</button>'+
+    '</div></div>';
+}
+/* apresentacao Arcade/Loucura (so design): como vai ficar na mesa,
+   exemplo de escolha e as regras do modo em linhas curtas */
+function renderModePreview(id){
+  menuView="preview"; modeScreen=id;
+  var m=MODES[id],ov=document.getElementById("menu-overlay");
+  var examples=id==="arcade"
+    ?[{icon:"🏹",name:"Arqueiro"},{icon:"📯",name:"Recrutador"}]
+    :[{icon:"🏹",name:"Arqueiro"},{icon:"📯",name:"Recrutador"},{icon:"⚔️",name:"Espadachim"}];
+  var rules=id==="arcade"
+    ?["<b>2 classes simultâneas</b> por jogador — ex.: 🏹 Arqueiro + 📯 Recrutador.",
+      "Os <b>2 ícones</b> ficam ao lado do nome, cada um com seu cooldown.",
+      "No seu turno, <b>rola o dado das 2 habilidades</b> — uma tentativa pra cada classe.",
+      "Acampamento, elixir e cartas: <b>regras de sempre</b>."]
+    :["<b>3 classes simultâneas</b> por jogador — ex.: 🏹 Arqueiro + 📯 Recrutador + ⚔️ Espadachim.",
+      "Os <b>3 ícones</b> ficam ao lado do nome, cada um com seu cooldown.",
+      "No seu turno, <b>rola o dado das 3 habilidades</b> — uma tentativa pra cada classe.",
+      "<b>Acampamento fixo em ⛺30</b> pros dois lados, do começo ao fim.",
+      "<b>Cartas 9/9 liberadas</b>: guerreiro ♥9 + arma ⚔9 num minion só."];
+  ov.innerHTML='<div class="menu-overlay"><div class="menu-panel preview" role="dialog" '+
+    'aria-label="Modo '+(m.pre?m.pre+" ":"")+m.name+' — em breve">'+
+    '<div class="preview-head"><h2>'+(m.pre?m.pre+" · ":"")+m.name+'</h2>'+
+    '<span class="preview-soon">em breve</span></div>'+
+    '<p class="pick-sub">Esse modo ainda está no forno — olha como ele vai ficar:</p>'+
+    '<p class="mock-lab">Na mesa</p>'+
+    '<div class="mock-head" aria-hidden="true"><span class="avatar">V</span>'+
+    '<span class="who">Você</span>'+
+    examples.map(function(c){
+      return '<span class="mode-slot">'+c.icon+'</span>';
+    }).join("")+
+    '<span class="hp">♥ 6/6</span></div>'+
+    (id==="loucura"
+      ?'<div class="mock-row" aria-hidden="true">'+
+       '<span class="mock-elixir"><b>⛺ 30</b><span>acampamento fixo</span></span>'+
+       '<span class="mock-99"><span class="c9 red">9</span><span class="c9 yellow">9</span></span>'+
+       '<span style="font-weight:900">minion 9/9 liberado</span></div>'
+      :"")+
+    '<p class="mock-lab">Na escolha</p>'+
+    '<div class="mock-pick" aria-hidden="true">'+
+    examples.map(function(c,i){
+      return '<div class="mock-pick-slot filled"><span class="ci">'+c.icon+'</span>'+
+        '<span class="cn">'+c.name+'</span>'+
+        '<span class="cs">classe '+(i+1)+' de '+examples.length+'</span></div>';
+    }).join("")+
+    '</div>'+
+    '<div class="mock-random" aria-hidden="true">🎲 Classes aleatórias</div>'+
+    '<p class="mock-lab">As regras do modo</p>'+
+    '<ul class="mock-rules">'+rules.map(function(r){ return "<li>"+r+"</li>"; }).join("")+'</ul>'+
+    '<div class="preview-play">'+
+    '<button class="btn primary" data-menu="mode-pick" data-v="classico">▶ Jogar Clássico</button>'+
+    '<button class="btn dark" data-menu="mode-pick" data-v="heroi">🎖 Jogar Herói</button>'+
+    '</div>'+
+    '<button class="btn outline menu-back" data-menu="preview-back">← Voltar aos modos</button>'+
+    '</div></div>';
+}
+/* explicacao atras do (?): modal por cima da tela atual */
+function showInfoModal(html){
+  closeInfoModal();
+  var d=document.createElement("div");
+  d.id="info-modal";
+  d.innerHTML=html;
+  document.getElementById("menu-overlay").appendChild(d);
+}
+function closeInfoModal(){
+  var d=document.getElementById("info-modal");
+  if(d) d.remove();
+}
+function showModeInfo(id){
+  var m=MODES[id]; if(!m) return;
+  showInfoModal('<div class="mode-info-backdrop" data-menu="info-close">'+
+    '<div class="mode-info-panel m-'+id+'" role="dialog" data-menu="noop" '+
+    'aria-label="Como funciona o modo '+(m.pre?m.pre+" ":"")+m.name+'">'+
+    '<div class="mode-info-head">'+modeSlotsHTML(m.slots)+
+    '<h3>'+(m.pre?'<span class="pre">'+m.pre+'</span>':"")+m.name+
+    (m.soon?' <span class="preview-soon">em breve</span>':"")+'</h3></div>'+
+    m.info.map(function(p){ return "<p>"+p+"</p>"; }).join("")+
+    '<div class="mode-chips">'+m.chips.map(function(c){
+      return '<span class="mode-chip">'+c+'</span>'; }).join("")+'</div>'+
+    '<div class="mode-info-actions">'+
+    (id==="classico"
+      ?'<button class="btn primary" data-menu="mode-pick" data-v="classico">▶ Jogar Clássico</button>'
+      :id==="heroi"
+      ?'<button class="btn primary" data-menu="mode-pick" data-v="heroi">🎖 Escolher minha classe</button>'
+      :'<button class="btn primary" data-menu="mode-pick" data-v="'+id+'">👀 Ver como vai ficar</button>')+
+    '<button class="btn outline" data-menu="info-close">Entendi</button>'+
+    '</div></div></div>');
+}
+function showClassInfo(id,pickAct){
+  var none=id==="none",c=none?null:CLASSES[id];
+  if(!none&&!c) return;
+  showInfoModal('<div class="mode-info-backdrop" data-menu="info-close">'+
+    '<div class="mode-info-panel m-heroi" role="dialog" data-menu="noop" '+
+    'aria-label="O que faz '+(none?"jogar sem classe":"a classe "+c.name)+'">'+
+    '<div class="mode-info-head"><span class="mode-slots">'+
+    '<span class="mode-slot'+(none?" empty":"")+'" aria-hidden="true">'+
+    (none?"∅":c.icon)+'</span></span>'+
+    '<h3>'+(none?"Sem classe":c.name)+'</h3></div>'+
+    '<p>'+(none?"Jogar só com as cartas, sem habilidade de classe — o modo Clássico, mas só do seu lado."
+      :c.desc)+'</p>'+
+    (none?"":'<div class="mode-chips">'+
+      '<span class="mode-chip">'+(c.need?"🎲 ativa no "+c.need:"sem dado — ativa direto")+'</span>'+
+      '<span class="mode-chip">'+(c.cd?"cooldown "+c.cd+" turnos":"1× por turno")+'</span></div>')+
+    '<div class="mode-info-actions">'+
+    '<button class="btn primary" data-menu="'+pickAct+'" data-v="'+id+'">'+
+    (none?"▶ Jogar sem classe":"🎖 Escolher "+c.name)+'</button>'+
+    '<button class="btn outline" data-menu="info-close">Voltar</button>'+
+    '</div></div></div>');
+}
+function startClassic(){
+  gameMode="classico"; modeScreen=null; classPick=null;
+  playerClass=null; playerClassRandom=false; aiClassChoice=null;
+  hideMenu(); startMatch();
+}
+/* ---- escolha de classe solo (modo Heroi): abre depois da tela de
+   modos; escolhida a sua (e a da IA, se manual), rolam os dados ---- */
 function openSoloClassPick(){
   if(MP.active) leaveMp(false);
   hideOverlay(); showTab("partida");
   menuOpen=true; busy=true;
+  modeScreen=null;
   classPick={step:"me"};
   renderSoloClassPick();
 }
@@ -1162,7 +1480,7 @@ function renderSoloClassPick(){
     '<p class="pick-sub">'+(aiStep
       ?"Você escolheu "+(playerClass?CLASSES[playerClass].icon+" <b>"+CLASSES[playerClass].name+"</b>":"<b>sem classe</b>")+
        ". Agora a classe da <b>"+aiModeName()+"</b> — ou toca em aleatória pra sortear."
-      :"Toca numa classe pra começar — os dados de abertura rolam logo em seguida.")+'</p>'+
+      :"Modo Herói: toca numa classe pra começar — o <b>?</b> explica cada uma, e os dados de abertura rolam logo em seguida.")+'</p>'+
     classGridHTML("pick-class","pick-random")+
     (aiStep?"":'<div class="pick-ai-row"><span class="lab">Classe da IA'+
       '<span class="sub">'+(aiClassMode==="random"
@@ -1172,7 +1490,7 @@ function renderSoloClassPick(){
       '<button data-menu="pick-ai-mode" data-v="manual" class="'+(aiClassMode==="manual"?"on":"")+'">✋ Eu escolho</button>'+
       '</div></div>')+
     '<button class="btn outline menu-back" data-menu="pick-back">← '+
-      (aiStep?"Voltar pra sua classe":"Voltar ao menu")+'</button>'+
+      (aiStep?"Voltar pra sua classe":"Voltar aos modos")+'</button>'+
     '</div></div>';
 }
 function soloClassChosen(id,random){
@@ -1204,12 +1522,12 @@ function renderMenu(view){
         }).join("")+
       '</div></div>'+
       '<div class="menu-row"><span class="lab">Classe da IA<span class="sub">'+
-        (aiClassMode==="random"?"sorteada a cada partida":"você escolhe depois do Iniciar, na tela de classes")+
+        (aiClassMode==="random"?"sorteada a cada partida (modo Herói)":"você escolhe depois do Iniciar, na tela de classes do modo Herói")+
         '</span></span><div class="seg">'+
         '<button data-menu="ai-class-mode" data-v="random" class="'+(aiClassMode==="random"?"on":"")+'">🎲 Aleatória</button>'+
         '<button data-menu="ai-class-mode" data-v="manual" class="'+(aiClassMode==="manual"?"on":"")+'">✋ Eu escolho</button>'+
       '</div></div>'+
-      '<div class="menu-row"><span class="lab">Sua classe<span class="sub">escolhida depois de tocar em Iniciar jogo — com botão de classe aleatória</span></span></div>'+
+      '<div class="menu-row"><span class="lab">Modo de jogo<span class="sub">escolhido depois de tocar em Iniciar jogo: Clássico (sem classe), Herói (1 classe, com botão aleatório) e Multiclasses Arcade/Loucura em breve</span></span></div>'+
       '<div class="menu-row"><span class="lab">Som<span class="sub">efeitos de cada ação</span></span>'+
         '<div class="seg"><button data-menu="sound" class="'+(soundOn?"on":"")+'">'+
         (soundOn?"🔊 Ligado":"🔇 Desligado")+'</button></div></div>'+
@@ -1252,7 +1570,7 @@ function renderMenu(view){
     '<button class="menu-btn mp" data-menu="mp">👥 Multiplayer online</button>'+
     '<button class="menu-btn options" data-menu="options">⚙ Opções</button>'+
     '<p class="menu-hint">'+(valid
-      ?"🎖 A classe você escolhe ao iniciar · 🎲 maior dado começa."
+      ?"🃏 O modo você escolhe ao iniciar · 🎲 maior dado começa."
       :"Deck com "+total+" cartas — ajuste pra 20–40 em Opções → Deck.")+'</p>'+
     '</div></div>';
 }
@@ -1261,8 +1579,20 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
   var act=b.dataset.menu;
   if(act==="start"){
     audioUnlocked=true; ensureAudio(); sfx("select");
-    openSoloClassPick(); /* classe so depois do play; dados depois dela */
+    openModePick(); /* modos so depois do play; classe/dados depois deles */
   }
+  else if(act==="mode-pick"){
+    sfx("select");
+    if(b.dataset.v==="classico") startClassic();
+    else if(b.dataset.v==="heroi"){ gameMode="heroi"; openSoloClassPick(); }
+    else renderModePreview(b.dataset.v); /* arcade/loucura: so apresentacao */
+  }
+  else if(act==="mode-info"){ sfx("tick"); showModeInfo(b.dataset.v); }
+  else if(act==="class-info"){ sfx("tick"); showClassInfo(b.dataset.v,b.dataset.pick); }
+  else if(act==="info-close"){ sfx("tick"); closeInfoModal(); }
+  else if(act==="noop"){ /* clique dentro do modal de explicacao */ }
+  else if(act==="mode-back"){ sfx("tick"); modeScreen=null; showMenu("main"); }
+  else if(act==="preview-back"){ sfx("tick"); renderModePick(); }
   else if(act==="options"){ sfx("tick"); renderMenu("options"); }
   else if(act==="back"){ sfx("tick"); renderMenu("main"); }
   else if(act==="pick-class"){
@@ -1280,7 +1610,7 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
   else if(act==="pick-back"){
     sfx("tick");
     if(classPick&&classPick.step==="ai"){ classPick={step:"me"}; renderSoloClassPick(); }
-    else{ classPick=null; showMenu("main"); }
+    else{ classPick=null; renderModePick(); }
   }
   else if(act==="ai-class-mode"){
     sfx("tick"); aiClassMode=b.dataset.v; renderMenu("options");
@@ -3949,9 +4279,11 @@ function showTab(name){
     document.getElementById("tab-"+t).classList.toggle("on",t===name);
   });
   /* jogo ainda nao iniciado: voltar pra mesa mostra o menu de novo
-     (ou a tela de escolha de classe / sala, se estava nela) */
+     (ou a tela de modos / escolha de classe / sala, se estava nela) */
   if(name==="partida"&&menuOpen){
     if(classPick) renderSoloClassPick();
+    else if(modeScreen==="modes") renderModePick();
+    else if(modeScreen) renderModePreview(modeScreen);
     else if(MP.active&&MP.classPhase) renderMpRoomPanel();
     else renderMenu("main");
   }
@@ -3987,7 +4319,7 @@ document.getElementById("steppers").addEventListener("click",function(e){
 });
 document.getElementById("start-from-deck").addEventListener("click",function(){
   audioUnlocked=true; ensureAudio(); sfx("select");
-  openSoloClassPick();
+  openModePick();
 });
 function segWire(id,fn){
   document.getElementById(id).addEventListener("click",function(e){
@@ -4025,7 +4357,7 @@ document.body.addEventListener("click",function(e){
   if(menuOpen||diceStageActive) return;
   if(act==="rematch"){
     if(MP.active){ mpRematch(); return; }
-    openSoloClassPick(); return;
+    openModePick(); return;
   }
   if(act==="goto-menu"){
     hideOverlay();
