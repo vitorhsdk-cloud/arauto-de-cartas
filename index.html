@@ -462,15 +462,38 @@
   /* ---------- classes + multiplayer ---------- */
   .menu-main{max-height:94dvh;overflow-y:auto;padding:4px 2px}
   .menu-panel{max-height:94dvh;overflow-y:auto}
-  .class-row{display:flex;gap:8px;justify-content:center;width:100%}
-  .class-btn{flex:1;border:2px solid rgba(255,255,255,.55);background:rgba(10,32,19,.66);color:#fff;
-    border-radius:14px;padding:8px 2px 6px;cursor:pointer;font-weight:900;font-size:11.5px;line-height:1.25}
-  .class-btn .ci{display:block;font-size:25px;line-height:1.15}
-  .class-btn.on{border-color:var(--gold);background:rgba(245,179,1,.28);box-shadow:0 0 0 2px rgba(245,179,1,.6)}
-  .class-row.small .class-btn{padding:5px 1px 4px;font-size:10.5px}
-  .class-row.small .class-btn .ci{font-size:19px}
-  .menu-panel .class-btn{border-color:var(--line);background:transparent;color:var(--ink)}
-  .menu-panel .class-btn.on{border-color:var(--gold);background:rgba(245,179,1,.18)}
+  /* escolha de classe DEPOIS do play (Iniciar / sala criada ou
+     entrada): grade que escala pra 10+ classes sem apertar o menu */
+  .menu-panel.pick{width:min(560px,96vw)}
+  .pick-sub{color:var(--muted);font-weight:700;font-size:14px;line-height:1.45;margin:-6px 0 14px}
+  .class-random{width:100%;border:3px solid #fff3cf;border-radius:14px;padding:12px 18px;cursor:pointer;
+    background:linear-gradient(180deg,#ffd34d,var(--gold));color:#3a2a00;
+    font-family:Fredoka,sans-serif;font-weight:600;font-size:20px;margin-bottom:10px;
+    box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .class-random:active{transform:scale(.98)}
+  .class-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:9px;width:100%}
+  @media (max-width:480px){ .class-grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))} }
+  .class-card{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;
+    padding:10px 11px 8px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;
+    font-weight:700;line-height:1.28}
+  .class-card:hover,.class-card:focus-visible{border-color:var(--gold);background:rgba(245,179,1,.14)}
+  .class-card:active{transform:scale(.98)}
+  .class-card .ci{font-size:26px;line-height:1.1}
+  .class-card .cn{font-family:Fredoka,sans-serif;font-weight:600;font-size:17px}
+  .class-card .cd{color:var(--muted);font-size:12.5px;font-weight:700;flex:1}
+  .class-card .cm{font-size:11.5px;font-weight:900;color:var(--felt)}
+  @media (prefers-color-scheme: dark){ .class-card .cm{color:#ffd34d} }
+  .class-card.none{border-style:dashed}
+  .pick-ai-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+  .pick-ai-row .lab{font-weight:900}
+  .pick-ai-row .sub{display:block;color:var(--muted);font-size:12.5px;font-weight:700}
+  .pick-chosen{display:flex;align-items:center;gap:12px;border:2px solid var(--gold);
+    background:rgba(245,179,1,.14);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+  .pick-chosen .ci{font-size:34px;line-height:1}
+  .pick-chosen .cn{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px}
+  .pick-chosen .cd{color:var(--muted);font-size:13px;font-weight:700}
+  .pick-waiting{font-weight:900;font-size:15.5px;line-height:1.45;margin:10px 0}
   .menu-ai-class{border:0;background:transparent;color:#ffd34d;font-weight:900;font-size:14px;
     cursor:pointer;padding:2px 8px;text-shadow:0 2px 8px rgba(0,0,0,.65)}
   .menu-btn.mp{background:rgba(10,32,19,.78);color:#fff;border:2px solid var(--gold);font-size:21px;padding:14px 22px}
@@ -577,7 +600,7 @@
       <h2>Regras</h2>
       <ul class="rules">
         <li><span class="dot" style="background:var(--red)"></span> <b>Vermelho = o guerreiro</b> (a vida dele ♥) · <span class="dot" style="background:var(--yellow)"></span> <b>amarelo = a arma</b> que ele usa (⚔) · <span class="dot" style="background:var(--green)"></span> <b>verde = acampamento</b> (elixir total ⛺). Azul fora por enquanto. As cartas de efeito são <b>habilidades</b>: Bloqueio, Volta, +2 e a bola preta.</li>
-        <li>🎲 <b>Início da partida:</b> o jogo abre no <b>menu</b> (mesa desfocada atrás) e só começa ao tocar em <b>Iniciar jogo</b> — aí <b>os dados giram no centro da tela, um pra cada jogador</b>, e <b>quem tirar o maior número é o primeiro jogador</b>. Empate, lança de novo até desempatar. O primeiro jogador <b>não compra no turno 1</b> (joga com a mão inicial de 6); quem joga em segundo compra as 2 cartas normalmente no primeiro turno dele.</li>
+        <li>🎲 <b>Início da partida:</b> o jogo abre no <b>menu</b> (mesa desfocada atrás, <b>sem classes listadas</b>) e só começa ao tocar em <b>Iniciar jogo</b> — aí abre a <b>escolha de classe</b> (ou <b>🎲 Classe aleatória</b> / <b>Sem classe</b>) e, escolhida a classe, <b>os dados giram no centro da tela, um pra cada jogador</b>: <b>quem tirar o maior número é o primeiro jogador</b>. Empate, lança de novo até desempatar. O primeiro jogador <b>não compra no turno 1</b> (joga com a mão inicial de 6); quem joga em segundo compra as 2 cartas normalmente no primeiro turno dele.</li>
         <li>🎲 <b>Dado 3D só em duas contagens</b>, pra não bagunçar o cenário: a <b>vida do jogador</b> e <b>quantos turnos a carta passiva ainda fica em campo</b>. <b>Minion e Repelir não têm dado</b> — a vida deles fica nos números da própria carta. Perdeu PV ou passou o turno, o dado <b>gira pra face de número inferior</b>. A passiva +2 entra com o dado no <b>2</b>, gira pra <b>1</b> no turno do oponente e sai no início do seu próximo turno; a <b>bola preta</b> na passiva entra com o dado no <b>6</b> e gira pra baixo a cada turno do dono.</li>
         <li><b>Acampamento = elixir total da mesa.</b> Máx. 3 em campo, até 3 por turno (toque no verde e baixa direto). A <b>soma dos acampamentos</b> é o teto: acampamentos 9+8 = ⛺17 de elixir. São passivos, ficam atrás separados dos minions e continuam quando algo morre. <b>Substituir só com os 3 em campo</b> (velho vai pro cemitério verde) e o total novo não pode ficar abaixo do elixir já usado. <b>Elixir total nunca fica negativo</b> (piso zero: a penalidade permanente do Recrutador não desconta de acampamento que já saiu). <b>Sem nenhum acampamento em campo, tudo volta pra mão do dono</b> — minions, guerreiros sem arma, Repelir e soldados recrutados — e ele <b>descarta até ficar com 6</b> no fim do turno dele.</li>
         <li><b>Minion</b> = guerreiro vermelho + arma amarela, e <b>custa ♥+⚔ do elixir total</b> enquanto estiver em campo (ex.: guerreiro 5 com arma 5 ocupa ⛺10). Quantos couberem no elixir livre. Nasce em <b>stand by</b>: já pode ser alvo e impede golpe direto, mas ataca só no próximo turno do dono. Quando morre, o elixir libera. <b>Dá pra convocar o guerreiro sozinho, sem arma, de propósito</b> — ele vira uma <b>barreira humana</b> em posição normal: <b>impede golpe direto</b> e ocupa só o ♥ dele no elixir, esperando uma arma. <b>Quando ganha arma nova, ataca no mesmo turno</b> (sem stand by — só fica em stand by se ele mesmo acabou de ser convocado sozinho naquele turno).</li>
@@ -594,7 +617,7 @@
         <li><b>Deck não reembaralha:</b> cemitério não volta pro deck. Se o <b>deck zerar</b>, o jogador <b>perde 1 ponto de vida a cada turno que encerrar</b> com o deck vazio — vale pra você e pra IA, até alguém cair ou fechar a partida antes de encerrar.</li>
         <li><b>Compra de 2 cartas por turno</b> (em teste), você e a IA, no início do turno de cada um — menos o <b>primeiro jogador no turno 1</b>, que abre com a mão inicial de 6 sem comprar (o dado decide quem é). Com o limite de 6 na mão, segurar carta demais força gasto ou descarte — e o deck acaba em metade do tempo, então a fadiga vira relógio mais cedo.</li>
         <li><b>Limite de 6 cartas na mão.</b> Comprou a sétima, um minion voltou pra mão ou <b>ficou sem acampamento e tudo voltou pra mão</b> (ex.: <b>Bloqueio verde</b> baniu o único acampamento), ninguém descarta na hora: o excesso se resolve <b>no fim do turno do dono da mão</b> — gastando as cartas em jogo ou <b>descartando pro cemitério até ficar com 6</b>. Não dá pra encerrar o turno com mais de 6. Vale pra você e pra IA.</li>
-        <li>🎖 <b>Classes (opcional):</b> escolha no <b>menu inicial</b> tocando no ícone — a escolha fica salva pras próximas partidas; <b>Sem classe</b> fica nas <b>Opções</b>. Contra a IA, o botãozinho embaixo das classes alterna entre <b>classe da IA aleatória</b> e <b>você escolher a classe da IA</b>. No <b>multiplayer</b>, cada jogador escolhe a própria classe antes da partida. O ícone fica <b>ao lado do nome</b>: no seu turno, se a habilidade estiver pronta, ele <b>acende e você toca pra rolar o dado 3D</b> no centro da tela — <b>acertou o número, ativa; errou, nada acontece</b> e só tenta de novo no próximo turno (1 tentativa por turno). Em <b>cooldown</b>, o dado fica <b>sobre o ícone contando pra baixo</b> a cada turno seu: cooldown 2 volta 2 turnos depois, cooldown 3 volta 3 turnos depois.</li>
+        <li>🎖 <b>Classes (opcional):</b> elas <b>não ficam listadas no menu inicial</b> — a escolha só abre <b>depois do play</b>: contra a IA, ao tocar em <b>Iniciar jogo</b> (vale pra revanche e pra <b>Jogar com este deck</b>), numa <b>grade de classes</b> com ícone, nome e o efeito resumido, botão <b>🎲 Classe aleatória</b> e opção <b>Sem classe</b>; escolhida a classe, aí sim rolam os dados de abertura. Na mesma tela dá pra alternar a classe da IA entre <b>🎲 aleatória</b> e <b>✋ você escolhe</b> (aí você escolhe a dela logo em seguida, também com aleatória/sem classe). No <b>multiplayer</b>, a escolha só aparece <b>depois de criar a sala ou entrar nela</b>: cada um escolhe a própria classe (com botão aleatório) e a <b>partida só começa quando os dois escolheram</b> — quem já escolheu vê <b>“aguardando o outro escolher a classe”</b> e pode trocar enquanto espera. O ícone fica <b>ao lado do nome</b>: no seu turno, se a habilidade estiver pronta, ele <b>acende e você toca pra rolar o dado 3D</b> no centro da tela — <b>acertou o número, ativa; errou, nada acontece</b> e só tenta de novo no próximo turno (1 tentativa por turno). Em <b>cooldown</b>, o dado fica <b>sobre o ícone contando pra baixo</b> a cada turno seu: cooldown 2 volta 2 turnos depois, cooldown 3 volta 3 turnos depois.</li>
         <li>🩺 <b>Médico</b> — 🎲 <b>5 ou 6</b>, cooldown <b>3</b>: revive uma <b>tropa completa do cemitério</b> (você escolhe o guerreiro ♥ e a arma ⚔ que voltam), <b>sem ocupar acampamento/elixir</b>. Entra em <b>stand by</b>, ataca nos <b>2 turnos seguintes</b> seus e depois <b>desfalece</b>, voltando ao cemitério (3 turnos no total, contados no selo dela).</li>
         <li>🏹 <b>Arqueiro</b> — 🎲 <b>5 ou 6</b>, cooldown <b>2</b>: <b>1 de dano direto no jogador inimigo</b> (tira 1 ponto, mesmo com defensores em campo) <b>ou 1 de dano numa tropa inimiga</b> (minion ou guerreiro sem arma; Repelir não é tropa).</li>
         <li>📯 <b>Recrutador</b> — <b>sem dado</b>, <b>1 vez por turno</b>, <b>só com acampamento em campo</b> (sem acampamento, não recruta): perde <b>permanentemente 1 ponto de espaço de acampamento</b> (elixir total −1 pelo resto da partida, <b>nunca abaixo de zero</b>) pra recrutar um <b>soldado ⚔1/♥1 em prontidão</b> — já pode atacar no mesmo turno e <b>não ocupa acampamento</b>. Só recruta se o elixir total continuar sustentando o campo. Se perder o <b>último acampamento</b>, o soldado recrutado <b>volta pra mão</b> (guerreiro ♥1 + arma ⚔1) junto com tudo que estiver em campo, e o dono descarta até ficar com 6 no fim do turno dele.</li>
@@ -605,7 +628,7 @@
     <div class="panel">
       <h2>👥 Multiplayer online</h2>
       <ul class="rules">
-        <li><b>Como jogar:</b> no menu, toque em <b>Multiplayer online</b>. Um jogador <b>cria a sala</b> e recebe um <b>código de 6 letras</b> (dá pra copiar o convite e mandar no WhatsApp); o outro abre o jogo, toca em Multiplayer online e <b>entra com o código</b>. Sem conta e sem cadastro. Cada um joga com o <b>deck da própria aba Deck</b> e a <b>própria classe</b>; as regras em teste (dano marcado, cartas 1 e 2) valem as do <b>anfitrião</b> (quem criou a sala).</li>
+        <li><b>Como jogar:</b> no menu, toque em <b>Multiplayer online</b>. Um jogador <b>cria a sala</b> e recebe um <b>código de 6 letras</b> (dá pra copiar o convite e mandar no WhatsApp); o outro abre o jogo, toca em Multiplayer online e <b>entra com o código</b>. Sem conta e sem cadastro. Cada um joga com o <b>deck da própria aba Deck</b>; a <b>classe cada um escolhe depois de criar/entrar na sala</b> (grade de classes, <b>🎲 Classe aleatória</b> ou <b>Sem classe</b>) e a <b>partida só começa quando os dois escolheram</b> — quem escolheu primeiro fica <b>aguardando o outro escolher a classe</b>, podendo trocar a sua enquanto espera. A escolha é <b>reenviada até o outro confirmar que recebeu</b> (ack + heartbeat, igual ao pedido de defesa), então rede oscilando não trava a largada. Na <b>revanche</b> online os dois escolhem a classe de novo. As regras em teste (dano marcado, cartas 1 e 2) valem as do <b>anfitrião</b> (quem criou a sala).</li>
         <li><b>Como funciona por baixo:</b> o jogo continua <b>100% estático</b> — os dois navegadores conversam <b>via WebRTC</b> (biblioteca PeerJS; o broker público gratuito só apresenta um ao outro). Se a rede de um dos dois bloquear a ligação direta — comum no <b>4G/CGNAT</b> e em Wi-Fi fechado — a partida passa por um <b>relay TURN público gratuito</b> (OpenRelay, portas 80/443), com o tráfego criptografado. Se os dois estão no <b>mesmo Wi-Fi</b> e não conecta — roteador com <b>isolamento de clientes</b> bloqueia a rota local entre os aparelhos — as <b>tentativas finais de quem entra já forçam só o relay</b> automaticamente, e o botão <b>📶 Mesmo Wi-Fi</b> na tela do multiplayer força isso desde o início, <b>nos dois celulares</b>: o tráfego sai pra internet e volta pelo relay, ignorando a rede local. Quem entra <b>tenta automaticamente algumas vezes</b> antes de mostrar erro, e o anfitrião <b>mantém a sala aberta e se reconecta sozinho</b> se a ligação com o servidor de salas cair — mas precisa <b>deixar a tela do jogo aberta</b> até o outro entrar. Quem está no turno transmite a <b>mesa completa a cada ação, com versão</b>, e o outro lado espelha e confirma; um <b>heartbeat</b> confere as versões dos dois lados e quem ficou pra trás recebe a mesa atual, então mão, campo e stand by batem nos dois aparelhos mesmo se a rede travar no meio. <b>Mão, deck e armadilha virada nunca são enviados</b> — só as contagens. Ativar armadilha e escolher quem volta pra mão são pedidos <b>reenviados até o defensor confirmar que viu</b>; sem resposta em <b>30 segundos</b>, o ataque resolve sem armadilha e os dois são avisados, em vez de congelar.</li>
         <li><b>Publicar (GitHub + Vercel):</b> suba este <code>index.html</code> num repositório e importe na Vercel como site estático — <b>sem build, sem variáveis de ambiente, sem backend</b>. O multiplayer já funciona assim, de graça, inclusive só pelo celular.</li>
         <li><b>Limites:</b> os dois precisam estar <b>online ao mesmo tempo</b> (se um sair ou cair, a partida encerra). Se não conectar, o erro diz o motivo: <b>sala não encontrada</b> = código errado ou anfitrião sem a sala aberta; <b>falha de rede/conexão não fechou</b> = a rede de um dos lados está bloqueando mesmo com relay — se estão no mesmo Wi-Fi, ativem o <b>📶 Mesmo Wi-Fi</b> nos dois celulares e tentem de novo; se ainda não fechar, troquem um dos lados de rede (Wi-Fi ⇄ 4G/5G). Sem contas, ranking ou histórico: se um dia quiser isso, o caminho é trocar o transporte por um backend (ex.: Supabase) mantendo as mesmas regras.</li>
@@ -634,14 +657,24 @@ var pendingBlock=null, pendingFit=null, busy=false, matchSeq=0, logHistory=[], d
 /* menu inicial: o jogo NAO comeca ao abrir o artefato — a mesa fica
    desfocada atras do menu ate tocar em Iniciar jogo */
 var menuOpen=true, diceStageActive=false, diceSkip=false, menuView="main";
-/* classes: escolha salva na sessao (vale pras proximas partidas e
-   revanches); Sem classe nas Opcoes. Contra a IA, a classe dela e
-   aleatoria ou escolhida pelo jogador (botaozinho no menu). */
-var playerClass="swordsman", aiClassMode="random", aiClassChoice="archer";
+/* classes: NADA listado antes do play. Contra a IA, a escolha abre
+   ao tocar em Iniciar (revanche/deck idem) e so depois rolam os
+   dados; no multiplayer, so depois de criar/entrar na sala, e a
+   partida comeca quando os dois escolheram. Botao de classe
+   aleatoria e opcao Sem classe nas duas telas. */
+var playerClass=null, playerClassRandom=false,
+    aiClassMode="random", aiClassChoice=null;
+var classPick=null; /* tela de escolha solo: {step:"me"|"ai"} */
 var classPending=null; /* escolha em andamento: alvo do Arqueiro, tropa do Medico, soldado do Espadachim */
 /* multiplayer online: salas por codigo via WebRTC (PeerJS) */
 var MP={active:false,role:null,peer:null,conn:null,code:null,joinCode:"",
   myName:"",foeName:"",foeDeckTotal:34,foeClass:null,connected:false,started:false,
+  /* escolha de classe pos-sala: ready separa "ainda nao escolheu" de
+     "escolheu Sem classe" (cls null); pickId/ack + reenvio ate o
+     outro confirmar, igual ao pedido de defesa */
+  classPhase:false,myClassReady:false,foeClassReady:false,myClassRandom:false,
+  classPickId:0,classAckedId:0,foeClassPickId:0,classResendTimer:null,
+  helloReceived:false,setupSent:false,
   seq:0,lastSeq:-1,ackSeq:-1,pendingState:null,lastPassId:null,appliedPassId:null,
   req:0,applying:false,sendTimer:null,sendScheduledAt:0,trapWait:null,fitWait:null,
   hbTimer:null,lastHeardAt:0,staleWarned:false,lastTrapAnswer:null,lastFitAnswer:null,
@@ -663,10 +696,14 @@ var SPECIALS={skip:{name:"Bloqueio",sym:"⊘"},reverse:{name:"Volta",sym:"⇄"},
 /* as quatro classes: dado pra ativar (Recrutador nao rola) e cooldown
    em turnos do dono (dado sobre o icone contando pra baixo) */
 var CLASSES={
-  medic:{icon:"🩺",name:"Médico",need:"5 ou 6",cd:3},
-  archer:{icon:"🏹",name:"Arqueiro",need:"5 ou 6",cd:2},
-  recruiter:{icon:"📯",name:"Recrutador",need:null,cd:0},
-  swordsman:{icon:"⚔️",name:"Espadachim",need:"4, 5 ou 6",cd:2}};
+  medic:{icon:"🩺",name:"Médico",need:"5 ou 6",cd:3,
+    desc:"Revive uma tropa completa do cemitério por 3 turnos, sem ocupar elixir."},
+  archer:{icon:"🏹",name:"Arqueiro",need:"5 ou 6",cd:2,
+    desc:"1 de dano direto no jogador inimigo ou numa tropa dele."},
+  recruiter:{icon:"📯",name:"Recrutador",need:null,cd:0,
+    desc:"Recruta um soldado ⚔1/♥1 em prontidão; perde 1 de elixir total pra sempre."},
+  swordsman:{icon:"⚔️",name:"Espadachim",need:"4, 5 ou 6",cd:2,
+    desc:"Escolha um soldado seu pra atacar duas vezes no turno."}};
 var CLASS_IDS=["medic","archer","recruiter","swordsman"];
 function classSuccess(id,roll){
   if(id==="medic") return roll>=5;
@@ -675,10 +712,14 @@ function classSuccess(id,roll){
   return true;
 }
 function newClassState(id){ return id&&CLASSES[id]?{id:id,cooldown:0,attempted:false}:null; }
-function resolveAiClass(){
-  if(aiClassMode==="manual") return aiClassChoice;
+function randomClassId(){
   return CLASS_IDS[Math.floor(Math.random()*CLASS_IDS.length)];
 }
+function resolveAiClass(){
+  if(aiClassMode==="manual") return aiClassChoice;
+  return randomClassId();
+}
+function validClassId(id){ return id&&CLASSES[id]?id:null; }
 /* tres modos de IA: novato = simples (convoca sempre que da);
    medio = esperta (defende, segura carta, criterio); agressiva =
    a media pressionando (convoca cedo, ataca na troca razoavel,
@@ -1032,7 +1073,9 @@ function startMatch(){
       "</b> (deck "+G.me.deck.length+").");
   log("🃏 <b>"+G.ai.name+"</b> comprou a mão inicial de "+G.ai.hand.length+
       " cartas (deck "+G.ai.deck.length+").");
-  log("🎖 Classes: você "+(G.me.cls?CLASSES[G.me.cls.id].icon+" <b>"+CLASSES[G.me.cls.id].name+"</b>":"<b>sem classe</b>")+
+  log("🎖 Classes (escolhidas depois do Iniciar): você "+
+      (G.me.cls?CLASSES[G.me.cls.id].icon+" <b>"+CLASSES[G.me.cls.id].name+"</b>"+
+        (playerClassRandom?" (aleatória)":""):"<b>sem classe</b>")+
       " × "+G.ai.name+" "+(G.ai.cls?CLASSES[G.ai.cls.id].icon+" <b>"+CLASSES[G.ai.cls.id].name+"</b>"+
       (aiClassMode==="random"?" (aleatória)":""):"<b>sem classe</b>")+
       ". Ícone ao lado do nome: no seu turno, pronto = toca e rola o dado; em cooldown, o dado conta pra baixo.");
@@ -1065,24 +1108,86 @@ function showMenu(view){
        turn:1,phase:"menu",over:false,started:false,attackedThisTurn:false,
        dice:null,showDice:false,myTurnStarted:false,skipAiDraw:false};
     openingHand(G.me); openingHand(G.ai);
-    G.me.cls=newClassState(playerClass);
-    G.ai.cls=newClassState(aiClassMode==="manual"?aiClassChoice:"swordsman");
+    /* vitrine sem classe: nada de classe listada antes do play */
+    G.me.cls=null; G.ai.cls=null;
     render();
   }
   renderMenu(view||"main");
 }
-function classRowHTML(act,selected,small,allowNone){
-  var btns=CLASS_IDS.map(function(id){
+/* grade de classes (escala pra 10+): icone + nome + efeito curto +
+   dado/cooldown. act = data-menu de cada cartao; randomAct = botao
+   de classe aleatoria. Sem classe entra como cartao no fim. */
+function classGridHTML(act,randomAct){
+  var cards=CLASS_IDS.map(function(id){
     var c=CLASSES[id];
-    return '<button class="class-btn'+(selected===id?" on":"")+'" data-menu="'+act+'" data-v="'+id+
-      '" title="'+c.name+(c.need?" · 🎲 "+c.need:" · sem dado")+
-      (c.cd?" · cooldown "+c.cd:" · 1×/turno")+'" aria-pressed="'+(selected===id)+'">'+
-      '<span class="ci">'+c.icon+'</span>'+c.name+'</button>';
+    return '<button class="class-card" data-menu="'+act+'" data-v="'+id+'">'+
+      '<span class="ci" aria-hidden="true">'+c.icon+'</span>'+
+      '<span class="cn">'+c.name+'</span>'+
+      '<span class="cd">'+c.desc+'</span>'+
+      '<span class="cm">'+(c.need?"🎲 "+c.need:"sem dado")+
+      (c.cd?" · cooldown "+c.cd:" · 1×/turno")+'</span></button>';
   }).join("");
-  if(allowNone)
-    btns='<button class="class-btn'+(!selected?" on":"")+'" data-menu="'+act+'" data-v="none">'+
-      '<span class="ci">∅</span>Sem classe</button>'+btns;
-  return '<div class="class-row'+(small?" small":"")+'" role="group">'+btns+'</div>';
+  cards+='<button class="class-card none" data-menu="'+act+'" data-v="none">'+
+    '<span class="ci" aria-hidden="true">∅</span>'+
+    '<span class="cn">Sem classe</span>'+
+    '<span class="cd">Jogar só com as cartas, sem habilidade de classe.</span>'+
+    '<span class="cm">opcional</span></button>';
+  return '<button class="class-random" data-menu="'+randomAct+'">🎲 Classe aleatória</button>'+
+    '<div class="class-grid" role="group" aria-label="Classes">'+cards+'</div>';
+}
+function classChosenHTML(id,random){
+  if(!id) return '<div class="pick-chosen"><span class="ci" aria-hidden="true">∅</span>'+
+    '<div><div class="cn">Sem classe</div>'+
+    '<div class="cd">Você joga só com as cartas.</div></div></div>';
+  var c=CLASSES[id];
+  return '<div class="pick-chosen"><span class="ci" aria-hidden="true">'+c.icon+'</span>'+
+    '<div><div class="cn">'+c.name+(random?" 🎲":"")+'</div>'+
+    '<div class="cd">'+c.desc+'</div></div></div>';
+}
+/* ---- escolha de classe solo: abre DEPOIS do Iniciar/revanche/deck;
+   escolhida a sua (e a da IA, se manual), ai sim rolam os dados ---- */
+function openSoloClassPick(){
+  if(MP.active) leaveMp(false);
+  hideOverlay(); showTab("partida");
+  menuOpen=true; busy=true;
+  classPick={step:"me"};
+  renderSoloClassPick();
+}
+function renderSoloClassPick(){
+  menuView="pick";
+  var ov=document.getElementById("menu-overlay"),aiStep=classPick&&classPick.step==="ai";
+  ov.innerHTML='<div class="menu-overlay"><div class="menu-panel pick" role="dialog" '+
+    'aria-label="'+(aiStep?"Escolha a classe da IA":"Escolha sua classe")+'">'+
+    '<h2>'+(aiStep?"Classe da IA":"Escolha sua classe")+'</h2>'+
+    '<p class="pick-sub">'+(aiStep
+      ?"Você escolheu "+(playerClass?CLASSES[playerClass].icon+" <b>"+CLASSES[playerClass].name+"</b>":"<b>sem classe</b>")+
+       ". Agora a classe da <b>"+aiModeName()+"</b> — ou toca em aleatória pra sortear."
+      :"Toca numa classe pra começar — os dados de abertura rolam logo em seguida.")+'</p>'+
+    classGridHTML("pick-class","pick-random")+
+    (aiStep?"":'<div class="pick-ai-row"><span class="lab">Classe da IA'+
+      '<span class="sub">'+(aiClassMode==="random"
+        ?"sorteada a cada partida":"você escolhe na próxima tela")+'</span></span>'+
+      '<div class="seg">'+
+      '<button data-menu="pick-ai-mode" data-v="random" class="'+(aiClassMode==="random"?"on":"")+'">🎲 Aleatória</button>'+
+      '<button data-menu="pick-ai-mode" data-v="manual" class="'+(aiClassMode==="manual"?"on":"")+'">✋ Eu escolho</button>'+
+      '</div></div>')+
+    '<button class="btn outline menu-back" data-menu="pick-back">← '+
+      (aiStep?"Voltar pra sua classe":"Voltar ao menu")+'</button>'+
+    '</div></div>';
+}
+function soloClassChosen(id,random){
+  if(classPick&&classPick.step==="ai"){
+    aiClassChoice=id;
+    classPick=null; hideMenu(); startMatch();
+    return;
+  }
+  playerClass=id; playerClassRandom=!!random;
+  if(aiClassMode==="manual"){
+    classPick={step:"ai"};
+    renderSoloClassPick();
+  }else{
+    classPick=null; hideMenu(); startMatch();
+  }
 }
 function renderMenu(view){
   menuView=view;
@@ -1098,17 +1203,13 @@ function renderMenu(view){
             AI_MODES[m].icon+" "+AI_MODES[m].label+"</button>";
         }).join("")+
       '</div></div>'+
-      '<div class="menu-row" style="display:block"><span class="lab">Sua classe<span class="sub">ícone ao lado do nome · toca no seu turno pra rolar o dado</span></span>'+
-        '<div style="margin-top:9px">'+classRowHTML("class",playerClass,true,true)+'</div></div>'+
       '<div class="menu-row"><span class="lab">Classe da IA<span class="sub">'+
-        (aiClassMode==="random"?"sorteada a cada partida":"você escolhe abaixo")+
+        (aiClassMode==="random"?"sorteada a cada partida":"você escolhe depois do Iniciar, na tela de classes")+
         '</span></span><div class="seg">'+
         '<button data-menu="ai-class-mode" data-v="random" class="'+(aiClassMode==="random"?"on":"")+'">🎲 Aleatória</button>'+
         '<button data-menu="ai-class-mode" data-v="manual" class="'+(aiClassMode==="manual"?"on":"")+'">✋ Eu escolho</button>'+
       '</div></div>'+
-      (aiClassMode==="manual"
-        ?'<div class="menu-row" style="display:block"><span class="lab">Classe da IA</span>'+
-          '<div style="margin-top:9px">'+classRowHTML("ai-class",aiClassChoice,true,true)+'</div></div>':'')+
+      '<div class="menu-row"><span class="lab">Sua classe<span class="sub">escolhida depois de tocar em Iniciar jogo — com botão de classe aleatória</span></span></div>'+
       '<div class="menu-row"><span class="lab">Som<span class="sub">efeitos de cada ação</span></span>'+
         '<div class="seg"><button data-menu="sound" class="'+(soundOn?"on":"")+'">'+
         (soundOn?"🔊 Ligado":"🔇 Desligado")+'</button></div></div>'+
@@ -1124,7 +1225,8 @@ function renderMenu(view){
     ov.innerHTML='<div class="menu-overlay"><div class="menu-panel" role="dialog" aria-label="Multiplayer online">'+
       '<h2>👥 Multiplayer online</h2>'+
       '<p class="mp-hint">Um cria a sala e manda o <b>código de 6 letras</b>; o outro entra com o código. '+
-      'Cada um com o próprio deck e a própria classe '+(playerClass?CLASSES[playerClass].icon+" <b>"+CLASSES[playerClass].name+"</b>":"(sem classe)")+'.</p>'+
+      'Cada um com o próprio deck — a <b>classe cada um escolhe depois de criar/entrar na sala</b>, '+
+      'e a partida começa quando os dois escolheram.</p>'+
       '<label class="mp-lab" for="mp-name">Seu nome</label>'+
       '<input class="mp-input" id="mp-name" maxlength="16" placeholder="Ex.: Vitor" value="'+esc(MP.myName)+'" autocomplete="off">'+
       '<button class="btn primary mp-copy" data-menu="mp-create">🏠 Criar sala</button>'+
@@ -1146,15 +1248,11 @@ function renderMenu(view){
     '<div class="menu-fan" aria-hidden="true"><span class="mf-red">♥</span>'+
     '<span class="mf-yellow">⚔</span><span class="mf-green">⛺</span></div>'+
     '<h1 class="menu-title">Arauto<span>de Cartas</span></h1>'+
-    classRowHTML("class",playerClass,false,false)+
-    '<button class="menu-ai-class" data-menu="ai-class-toggle">IA: '+
-      (aiClassMode==="random"?"🎲 classe aleatória":"✋ eu escolho a classe da IA")+' ⇄</button>'+
-    (aiClassMode==="manual"?classRowHTML("ai-class",aiClassChoice,true,true):"")+
     '<button class="menu-btn start" data-menu="start" '+(valid?"":"disabled")+'>▶ Iniciar jogo</button>'+
     '<button class="menu-btn mp" data-menu="mp">👥 Multiplayer online</button>'+
     '<button class="menu-btn options" data-menu="options">⚙ Opções</button>'+
     '<p class="menu-hint">'+(valid
-      ?"🎲 Maior dado começa · contra a IA ou online com código de sala."
+      ?"🎖 A classe você escolhe ao iniciar · 🎲 maior dado começa."
       :"Deck com "+total+" cartas — ajuste pra 20–40 em Opções → Deck.")+'</p>'+
     '</div></div>';
 }
@@ -1163,34 +1261,46 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
   var act=b.dataset.menu;
   if(act==="start"){
     audioUnlocked=true; ensureAudio(); sfx("select");
-    hideMenu(); showTab("partida"); startMatch();
+    openSoloClassPick(); /* classe so depois do play; dados depois dela */
   }
   else if(act==="options"){ sfx("tick"); renderMenu("options"); }
   else if(act==="back"){ sfx("tick"); renderMenu("main"); }
-  else if(act==="class"){
+  else if(act==="pick-class"){
     sfx("select");
-    playerClass=b.dataset.v==="none"?null:b.dataset.v;
-    if(G&&menuOpen){ G.me.cls=newClassState(playerClass); render(); }
-    renderMenu(menuView);
+    soloClassChosen(b.dataset.v==="none"?null:validClassId(b.dataset.v),false);
   }
-  else if(act==="ai-class"){
-    sfx("select");
-    aiClassChoice=b.dataset.v==="none"?null:b.dataset.v;
-    renderMenu(menuView);
+  else if(act==="pick-random"){
+    sfx("dice");
+    if(classPick&&classPick.step==="ai") aiClassMode="random";
+    soloClassChosen(randomClassId(),true);
   }
-  else if(act==="ai-class-toggle"){
+  else if(act==="pick-ai-mode"){
+    sfx("tick"); aiClassMode=b.dataset.v; renderSoloClassPick();
+  }
+  else if(act==="pick-back"){
     sfx("tick");
-    aiClassMode=aiClassMode==="random"?"manual":"random";
-    renderMenu("main");
+    if(classPick&&classPick.step==="ai"){ classPick={step:"me"}; renderSoloClassPick(); }
+    else{ classPick=null; showMenu("main"); }
   }
   else if(act==="ai-class-mode"){
     sfx("tick"); aiClassMode=b.dataset.v; renderMenu("options");
   }
+  else if(act==="mp-pick-class"){
+    sfx("select");
+    mpChooseClass(b.dataset.v==="none"?null:validClassId(b.dataset.v),false);
+  }
+  else if(act==="mp-pick-random"){
+    sfx("dice");
+    mpChooseClass(randomClassId(),true);
+  }
+  else if(act==="mp-pick-change"){
+    sfx("tick"); mpUnchooseClass();
+  }
   else if(act==="mp"){ sfx("tick"); renderMenu("mp"); }
   else if(act==="mp-back"){
     sfx("tick");
-    if(MP.active&&!MP.started) leaveMp(false);
-    renderMenu("main");
+    if(MP.active) leaveMp(false);
+    showMenu("main");
   }
   else if(act==="mp-create"){ audioUnlocked=true; ensureAudio(); sfx("select"); mpCreateRoom(); }
   else if(act==="mp-join"){ audioUnlocked=true; ensureAudio(); sfx("select"); mpJoinRoom(); }
@@ -3838,8 +3948,13 @@ function showTab(name){
     document.getElementById("view-"+t).classList.toggle("hidden",t!==name);
     document.getElementById("tab-"+t).classList.toggle("on",t===name);
   });
-  /* jogo ainda nao iniciado: voltar pra mesa mostra o menu de novo */
-  if(name==="partida"&&menuOpen) renderMenu("main");
+  /* jogo ainda nao iniciado: voltar pra mesa mostra o menu de novo
+     (ou a tela de escolha de classe / sala, se estava nela) */
+  if(name==="partida"&&menuOpen){
+    if(classPick) renderSoloClassPick();
+    else if(MP.active&&MP.classPhase) renderMpRoomPanel();
+    else renderMenu("main");
+  }
 }
 document.querySelectorAll(".tabs button").forEach(function(b){
   b.addEventListener("click",function(){ sfx("tick"); showTab(b.dataset.tab); });
@@ -3871,7 +3986,8 @@ document.getElementById("steppers").addEventListener("click",function(e){
   regenPlayerDeck(); renderDeck();
 });
 document.getElementById("start-from-deck").addEventListener("click",function(){
-  hideOverlay(); hideMenu(); showTab("partida"); startMatch();
+  audioUnlocked=true; ensureAudio(); sfx("select");
+  openSoloClassPick();
 });
 function segWire(id,fn){
   document.getElementById(id).addEventListener("click",function(e){
@@ -3909,7 +4025,7 @@ document.body.addEventListener("click",function(e){
   if(menuOpen||diceStageActive) return;
   if(act==="rematch"){
     if(MP.active){ mpRematch(); return; }
-    hideOverlay(); hideMenu(); showTab("partida"); startMatch(); return;
+    openSoloClassPick(); return;
   }
   if(act==="goto-menu"){
     hideOverlay();
@@ -4450,12 +4566,35 @@ function mpHeartbeat(){
   mpSend({t:"hb",matchId:G?G.mpMatchId:null,seq:MP.seq,lastSeq:MP.lastSeq,
     trapAsk:MP.trapWait?MP.trapWait.msg:null,
     fitAsk:MP.fitWait?MP.fitWait.msg:null,
+    /* escolha de classe pendente + ack da do outro viajam junto:
+       se um class-pick/ack se perder, o heartbeat destrava */
+    classPick:(MP.classPhase&&MP.classPickId>0&&MP.classAckedId<MP.classPickId)
+      ?mpClassPickMsg():null,
+    classAckId:MP.foeClassPickId||null,
+    lobby:(MP.classPhase||!MP.started)
+      ?{name:MP.myName,deckTotal:totalCounts()}:null,
     pendingBlockId:pendingBlock&&pendingBlock.askId?pendingBlock.askId:null});
+  /* setup da partida reenviado ate o convidado confirmar: sem isso,
+     um setup perdido deixava um lado esperando pra sempre */
+  if(MP.role==="host"&&MP.setupMsg&&!MP.setupAcked) mpSend(MP.setupMsg);
   if(MP.started&&G&&!G.over&&MP.pendingState&&MP.ackSeq<MP.pendingState.seq&&
      now-MP.pendingState.at>1600)
     mpResendState();
 }
 function mpOnHeartbeat(msg){
+  if(msg.classPick) mpOnClassPick(msg.classPick);
+  if(msg.classAckId) mpOnClassAck({pickId:msg.classAckId});
+  if(msg.lobby&&(MP.classPhase||!MP.started)){
+    if(MP.role==="host"){
+      MP.foeName=mpCleanName(msg.lobby.name,"Jogador 2");
+      MP.foeDeckTotal=msg.lobby.deckTotal||34;
+      MP.helloReceived=true;
+    }else if(!MP.foeName){
+      MP.foeName=mpCleanName(msg.lobby.name,"Jogador 1");
+      MP.foeDeckTotal=msg.lobby.deckTotal||34;
+    }
+    mpMaybeStartMatch();
+  }
   if(msg.matchId&&G&&msg.matchId!==G.mpMatchId) return;
   /* meu contador de versao reiniciou (pagina recarregada): pula pra
      frente do que o outro ja aplicou, senao ele rejeita tudo */
@@ -4475,6 +4614,156 @@ function mpResendState(){
 function mpSetStatus(html){
   var el=document.getElementById("mp-status-box");
   if(el) el.innerHTML=html;
+  renderMpBar();
+}
+/* ---- escolha de classe pos-sala ----
+   So aparece depois de criar a sala (anfitriao, enquanto espera) ou
+   entrar nela (convidado, ao conectar). Cada um escolhe a sua (com
+   aleatoria/sem classe); a partida so comeca quando os DOIS
+   escolheram. A escolha viaja com pickId e e reenviada (timer +
+   heartbeat) ate o outro confirmar com ack — rede oscilando nao
+   trava a largada. A classe do outro nao e mostrada ate a partida
+   comecar (sem counterpick). */
+function mpClearClassResend(){
+  if(MP.classResendTimer) clearInterval(MP.classResendTimer);
+  MP.classResendTimer=null;
+}
+function mpResetClassPhase(){
+  mpClearClassResend();
+  MP.myClassReady=false; MP.foeClassReady=false;
+  MP.myClassRandom=false; MP.foeClassRandom=false;
+  /* ids do outro lado zeram a cada sala/revanche (o meu pickId segue
+     crescendo): senao escolha nova com id menor seria ignorada */
+  MP.foeClassPickId=0; MP.classAckedId=0;
+  MP.foeClass=null; MP.setupSent=false; MP.setupMsg=null; MP.setupAcked=false;
+}
+function mpEnterClassPhase(note){
+  if(MP.classPhase){ renderMpRoomPanel(note); return false; }
+  MP.classPhase=true;
+  mpResetClassPhase();
+  renderMpRoomPanel(note);
+  return true;
+}
+function mpClassPickMsg(){
+  return {t:"class-pick",pickId:MP.classPickId,ready:MP.myClassReady,
+    cls:MP.myClassReady?playerClass:null,random:MP.myClassRandom,
+    name:MP.myName,deckTotal:totalCounts()};
+}
+function mpSendClassPick(){
+  if(!MP.connected) return;
+  mpSend(mpClassPickMsg());
+  mpClearClassResend();
+  if(MP.classAckedId<MP.classPickId){
+    MP.classResendTimer=setInterval(function(){
+      if(!MP.active||!MP.connected||!MP.classPhase||
+         MP.classAckedId>=MP.classPickId){ mpClearClassResend(); return; }
+      mpSend(mpClassPickMsg());
+    },MP_ASK_RESEND_MS);
+  }
+}
+function mpChooseClass(id,random){
+  if(!MP.active||!MP.classPhase) return;
+  playerClass=id; MP.myClassRandom=!!random; MP.myClassReady=true;
+  MP.classPickId++;
+  mpSendClassPick();
+  renderMpRoomPanel();
+  mpMaybeStartMatch();
+}
+function mpUnchooseClass(){
+  if(!MP.active||!MP.classPhase||!MP.myClassReady) return;
+  MP.myClassReady=false; MP.myClassRandom=false;
+  MP.classPickId++; /* avisa que voltou a escolher: o outro espera */
+  mpSendClassPick();
+  renderMpRoomPanel();
+}
+function mpOnClassPick(msg){
+  if(!msg||typeof msg.pickId!=="number") return;
+  if(MP.role==="host"&&msg.name){
+    MP.foeName=mpCleanName(msg.name,"Jogador 2");
+    MP.foeDeckTotal=msg.deckTotal||34;
+    MP.helloReceived=true;
+  }
+  if(msg.pickId>=MP.foeClassPickId){
+    MP.foeClassPickId=msg.pickId;
+    MP.foeClassReady=!!msg.ready;
+    MP.foeClass=msg.ready?validClassId(msg.cls):null;
+    MP.foeClassRandom=!!msg.random;
+  }
+  mpSend({t:"class-ack",pickId:msg.pickId});
+  if(MP.classPhase) renderMpRoomPanel();
+  mpMaybeStartMatch();
+}
+function mpOnClassAck(msg){
+  if(!msg||typeof msg.pickId!=="number") return;
+  if(msg.pickId>MP.classAckedId) MP.classAckedId=msg.pickId;
+  if(MP.classAckedId>=MP.classPickId) mpClearClassResend();
+  mpMaybeStartMatch();
+}
+function mpMaybeStartMatch(){
+  if(MP.role!=="host"||!MP.active||!MP.connected||!MP.classPhase) return;
+  /* exige o ack da minha escolha: qualquer "trocar classe" que o
+     convidado mandou antes de confirmar a minha chega antes do ack
+     (canal ordenado) e segura a largada. Ack perdido volta pelo
+     heartbeat, entao nao trava. */
+  if(!MP.helloReceived||!MP.myClassReady||!MP.foeClassReady||MP.setupSent) return;
+  if(MP.classAckedId<MP.classPickId) return;
+  MP.setupSent=true;
+  MP.classPhase=false;
+  mpClearClassResend();
+  mpHostStartMatch();
+}
+function renderMpRoomPanel(note){
+  if(!MP.active) return;
+  menuOpen=true; busy=true; menuView="mp-room";
+  var rematch=MP.started&&MP.classPhase;
+  var foeLabel=MP.foeName?esc(MP.foeName):"o outro jogador";
+  var html='<div class="menu-overlay"><div class="menu-panel pick" role="dialog" '+
+    'aria-label="'+(rematch?"Revanche online — escolha sua classe":"Sala online — escolha sua classe")+'">'+
+    '<h2>'+(rematch?"↺ Revanche online":"👥 Sala "+esc(MP.code||""))+'</h2>';
+  if(MP.role==="host"&&!MP.connected&&!rematch){
+    html+='<div class="mp-code" aria-label="Código da sala">'+esc(MP.code||"")+'</div>'+
+      '<p class="mp-hint">Manda esse código pro outro jogador: ele abre o jogo, toca em '+
+      '<b>Multiplayer online</b> e entra com o código. Enquanto espera, já escolhe sua classe.</p>'+
+      '<button class="btn primary mp-copy" data-menu="mp-copy">📋 Copiar convite</button>'+
+      '<button type="button" class="btn outline mp-copy mp-relay'+(MP.relayOnly?" on":"")+
+      '" data-menu="mp-relay" aria-pressed="'+(MP.relayOnly?"true":"false")+'">'+
+      (MP.relayOnly?"📶 Mesmo Wi-Fi: ligado ✓":"📶 Mesmo Wi-Fi: desligado")+'</button>'+
+      (MP.relayOnly?'<p class="mp-hint">📶 <b>Modo Mesmo Wi-Fi ligado</b> (só pelo relay) — '+
+        'pede pro outro jogador ativar também antes de entrar.</p>':"")+
+      '<p class="mp-hint">Deixa esta tela aberta até o outro entrar — se fechar ou trocar de app por muito tempo, a sala cai.</p>';
+  }else if(MP.connected){
+    html+='<p class="pick-sub">✅ Conectado com <b>'+foeLabel+'</b> · sala <b>'+esc(MP.code||"")+
+      '</b>. A partida começa quando os dois escolherem a classe.</p>';
+  }else{
+    html+='<p class="pick-sub">🔄 Reconectando na sala <b>'+esc(MP.code||"")+'</b>… '+
+      'sua escolha fica guardada e é enviada ao reconectar.</p>';
+  }
+  if(note) html+='<p class="pick-waiting">'+note+'</p>';
+  if(!MP.myClassReady){
+    html+='<h2 style="font-size:23px;margin-top:6px">Escolha sua classe</h2>'+
+      classGridHTML("mp-pick-class","mp-pick-random");
+  }else{
+    html+=classChosenHTML(playerClass,MP.myClassRandom);
+    if(MP.myClassReady&&MP.foeClassReady&&MP.connected)
+      html+='<p class="pick-waiting">✅ Os dois escolheram a classe — começando a partida…</p>';
+    else if(!MP.connected&&MP.role==="host"&&!rematch)
+      html+='<p class="pick-waiting">⏳ Aguardando o outro jogador entrar na sala… '+
+        'depois ele escolhe a classe dele e a partida começa.</p>';
+    else if(!MP.connected)
+      html+='<p class="pick-waiting">⏳ Aguardando reconectar pra confirmar sua classe…</p>';
+    else
+      html+='<p class="pick-waiting">⏳ Aguardando <b>'+foeLabel+'</b> escolher a classe…</p>';
+    if(!(MP.foeClassReady&&MP.connected))
+      html+='<button class="btn outline mp-copy" data-menu="mp-pick-change">⇄ Trocar classe</button>';
+  }
+  if(MP.connected&&MP.foeName)
+    html+='<p class="mp-hint">'+(MP.foeClassReady
+      ?"🎖 <b>"+foeLabel+"</b> já escolheu a classe dele (revela quando a partida começar)."
+      :"🎖 <b>"+foeLabel+"</b> ainda está escolhendo a classe…")+'</p>';
+  html+='<div class="mp-status" id="mp-status-box" aria-live="polite"></div>'+
+    '<button class="btn outline menu-back" data-menu="mp-back">← Sair da sala</button>'+
+    '</div></div>';
+  document.getElementById("menu-overlay").innerHTML=html;
   renderMpBar();
 }
 function renderMpBar(){
@@ -4568,14 +4857,9 @@ function mpPeerOptions(forceRelay){
 }
 var MP_JOIN_ATTEMPTS=4, MP_JOIN_TIMEOUT=11000;
 function mpHostWaitingStatus(note){
-  mpSetStatus('<div class="mp-code" aria-label="Código da sala">'+MP.code+'</div>'+
-    '<p class="mp-hint">Manda esse código pro outro jogador: ele abre o jogo, toca em '+
-    '<b>Multiplayer online</b> e entra com o código.</p>'+
-    '<button class="btn primary mp-copy" data-menu="mp-copy">📋 Copiar convite</button>'+
-    (MP.relayOnly?'<p class="mp-hint">📶 <b>Modo Mesmo Wi-Fi ligado</b> (só pelo relay) — '+
-      'pede pro outro jogador ativar também antes de entrar.</p>':"")+
-    '<p class="mp-hint">'+(note||"⏳ Aguardando o outro jogador entrar…")+'</p>'+
-    '<p class="mp-hint">Deixa esta tela aberta até o outro entrar — se fechar ou trocar de app por muito tempo, a sala cai.</p>');
+  /* sala criada: painel da sala com codigo + escolha de classe */
+  if(MP.classPhase) renderMpRoomPanel(note);
+  else mpSetStatus(note||"⏳ Aguardando o outro jogador entrar…");
 }
 /* mata peer/conexao atuais sem mexer no estado da sala; zera as
    referencias ANTES de destruir pra os eventos tardios (close/error
@@ -4600,6 +4884,7 @@ function mpTeardownPeer(){
 function leaveMp(toMenu){
   mpTeardownPeer();
   MP.active=false; MP.role=null; MP.code=null; MP.started=false; MP.foeName="";
+  MP.classPhase=false; MP.helloReceived=false; mpResetClassPhase();
   MP.joinAttempt=0; MP.brokerTries=0; MP.hostOpened=false; MP.hostNote=null;
   renderMpBar();
   if(toMenu){ hideOverlay(); showTab("partida"); showMenu("main"); }
@@ -4609,6 +4894,10 @@ function leaveMp(toMenu){
 function mpFailLobby(html){
   mpKillPeerQuiet();
   MP.active=false; MP.role=null; MP.started=false;
+  MP.classPhase=false; MP.helloReceived=false; mpResetClassPhase();
+  /* se estava no painel da sala, volta pro painel do multiplayer
+     com o erro e os campos pra tentar de novo */
+  if(menuView==="mp-room") renderMenu("mp");
   mpSetStatus(html);
 }
 /* broker caiu (socket com o servidor de salas): a conexao direta ja
@@ -4661,6 +4950,7 @@ document.addEventListener("visibilitychange",function(){
     mpHeartbeat();
     if(MP.trapWait&&!MP.trapWait.acked) mpSend(MP.trapWait.msg);
     if(MP.fitWait&&!MP.fitWait.acked) mpSend(MP.fitWait.msg);
+    if(MP.classPhase&&MP.classAckedId<MP.classPickId) mpSend(mpClassPickMsg());
   }
 });
 window.addEventListener("online",mpWakeBroker);
@@ -4679,7 +4969,9 @@ function mpCreateRoom(){
   MP.active=true; MP.role="host"; MP.code=mpGenCode();
   MP.connected=false; MP.started=false; MP.retries=0; MP.idTries=0;
   MP.brokerTries=0; MP.hostOpened=false; MP.hostNote=null; MP.foeName="";
-  mpSetStatus("Criando sala…");
+  MP.classPhase=false; MP.helloReceived=false;
+  /* sala criada: libera a escolha de classe ja enquanto espera */
+  mpEnterClassPhase("⏳ Criando a sala…");
   mpHostListen();
 }
 function mpHostListen(){
@@ -4739,6 +5031,7 @@ function mpJoinRoom(){
   mpTeardownPeer();
   MP.active=true; MP.role="guest"; MP.code=MP.joinCode;
   MP.connected=false; MP.started=false; MP.foeName="";
+  MP.classPhase=false; MP.helloReceived=false; mpResetClassPhase();
   MP.joinAttempt=0; MP.joinFailedAttempt=0; MP.joinFailKind=null; MP.brokerTries=0;
   mpJoinAttempt();
 }
@@ -4751,8 +5044,10 @@ function mpJoinAttempt(){
      e nao adianta repetir igual — forcar TURN faz o trafego sair pra
      internet e voltar, mesmo sem o anfitriao ativar o modo manual */
   var relayOnly=MP.relayOnly||MP.joinAttempt>=MP_JOIN_ATTEMPTS-1;
-  mpSetStatus("Conectando na sala <b>"+esc(MP.code)+"</b>… (tentativa "+
-    MP.joinAttempt+" de "+MP_JOIN_ATTEMPTS+(relayOnly?" · 📶 só pelo relay":"")+")");
+  var connecting="Conectando na sala <b>"+esc(MP.code)+"</b>… (tentativa "+
+    MP.joinAttempt+" de "+MP_JOIN_ATTEMPTS+(relayOnly?" · 📶 só pelo relay":"")+")";
+  if(MP.classPhase) renderMpRoomPanel(connecting);
+  else mpSetStatus(connecting);
   var peer=new Peer(mpPeerOptions(relayOnly));
   MP.peer=peer;
   /* prazo cobre broker + fechamento da conexao; renova ao abrir */
@@ -4788,15 +5083,18 @@ function mpJoinRetryOrFail(kind){
   var code=MP.code;
   if(MP.joinAttempt<MP_JOIN_ATTEMPTS){
     var next=MP.joinAttempt+1,gen=MP.gen;
-    if(kind==="not-found")
-      mpSetStatus("⏳ Sala <b>"+esc(code)+"</b> ainda não respondeu — pode ser o anfitrião "+
+    var retryNote=(kind==="not-found")
+      ?"⏳ Sala <b>"+esc(code)+"</b> ainda não respondeu — pode ser o anfitrião "+
         "reconectando. Tentando de novo ("+next+" de "+MP_JOIN_ATTEMPTS+")… "+
-        "confere se ele está com a sala aberta e o código certo.");
-    else
-      mpSetStatus("⏳ A conexão não fechou — tentando de novo ("+next+" de "+
+        "confere se ele está com a sala aberta e o código certo."
+      :"⏳ A conexão não fechou — tentando de novo ("+next+" de "+
         MP_JOIN_ATTEMPTS+"), "+((MP.relayOnly||next>=MP_JOIN_ATTEMPTS-1)
           ?"agora <b>só pelo relay 📶</b>, ignorando a rede local…"
-          :"também pelo relay de reserva…"));
+          :"também pelo relay de reserva…");
+    /* ja tinha entrado e escolhido classe: painel da sala mostra a
+       reconexao sem perder a escolha */
+    if(MP.classPhase) renderMpRoomPanel(retryNote);
+    else mpSetStatus(retryNote);
     MP.connectTimer=setTimeout(function(){
       if(MP.gen===gen&&MP.active&&MP.role==="guest"&&!MP.connected&&!MP.started)
         mpJoinAttempt();
@@ -4830,8 +5128,13 @@ function mpWireConn(conn){
     mpStartHeartbeat();
     renderMpBar();
     if(MP.role==="guest"){
-      mpSetStatus("✅ Conectado! Aguardando o anfitrião começar…");
-      mpSend({t:"hello",name:MP.myName,deckTotal:totalCounts(),cls:playerClass});
+      /* entrou na sala: so agora libera a escolha de classe */
+      if(!MP.started||MP.classPhase) mpEnterClassPhase();
+      mpSend({t:"hello",name:MP.myName,deckTotal:totalCounts()});
+      if(MP.classPickId>0) mpSendClassPick(); /* escolha ja feita (reconexao) */
+    }else if(MP.classPhase){
+      renderMpRoomPanel();
+      if(MP.classPickId>0) mpSendClassPick();
     }
   });
   conn.on("data",function(msg){
@@ -4910,7 +5213,9 @@ function mpOnDisconnect(conn){
   mpResolveTrapWait({activate:false});
   mpResolveFitWait(null);
   renderMpBar();
-  if(wasStarted&&G&&!G.over){
+  if(wasStarted&&G&&(!G.over||MP.classPhase)){
+    /* caiu na partida ou escolhendo classe pra revanche */
+    MP.classPhase=false; mpClearClassResend(); hideMenu();
     busy=false;
     log("🔌 <b>"+esc(MP.foeName)+"</b> desconectou — a partida online encerrou.","turn","");
     fxToast("🔌 "+MP.foeName+" desconectou");
@@ -4923,6 +5228,9 @@ function mpOnDisconnect(conn){
     return;
   }
   if(MP.role==="host"&&!MP.started){
+    /* mantem a classe ja escolhida pelo anfitriao; o proximo que
+       entrar escolhe a dele e ai a partida comeca */
+    MP.foeName=""; MP.foeClassReady=false; MP.foeClass=null; MP.helloReceived=false;
     mpHostWaitingStatus("O outro jogador caiu antes de começar. Sala aberta de novo — aguardando…");
   }else if(MP.role==="guest"&&!MP.started){
     /* abriu e caiu antes de comecar: entra no retry automatico;
@@ -4958,17 +5266,36 @@ function mpOnMessage(msg){
   if(msg.t==="hello"&&MP.role==="host"){
     MP.foeName=mpCleanName(msg.name,"Jogador 2");
     MP.foeDeckTotal=msg.deckTotal||34;
-    MP.foeClass=msg.cls||null;
+    MP.helloReceived=true;
     renderMpBar();
-    mpHostStartMatch();
-  }else if(msg.t==="setup"&&MP.role==="guest"){
+    /* nao comeca ainda: os dois escolhem a classe na sala primeiro */
+    mpSend({t:"lobby",hostName:MP.myName,hostDeckTotal:totalCounts(),
+      hostClassReady:MP.myClassReady});
+    if(MP.classPickId>0) mpSendClassPick();
+    if(MP.classPhase) renderMpRoomPanel();
+    mpMaybeStartMatch();
+  }else if(msg.t==="lobby"&&MP.role==="guest"){
     MP.foeName=mpCleanName(msg.hostName,"Jogador 1");
     MP.foeDeckTotal=msg.hostDeckTotal||34;
-    MP.foeClass=msg.hostClass||null;
+    if(msg.hostClassReady&&!MP.foeClassReady) MP.foeClassReady=true;
+    renderMpBar();
+    if(MP.classPhase) renderMpRoomPanel();
+  }else if(msg.t==="class-pick") mpOnClassPick(msg);
+  else if(msg.t==="class-ack") mpOnClassAck(msg);
+  else if(msg.t==="setup"&&MP.role==="guest"){
+    mpSend({t:"setup-ack",matchId:msg.matchId});
+    if(msg.matchId&&msg.matchId===MP.lastSetupMatchId) return; /* reenvio */
+    MP.lastSetupMatchId=msg.matchId;
+    MP.foeName=mpCleanName(msg.hostName,"Jogador 1");
+    MP.foeDeckTotal=msg.hostDeckTotal||34;
+    MP.foeClass=validClassId(msg.hostClass);
+    MP.foeClassRandom=!!msg.hostClassRandom;
     settings.regen=msg.settings.regen;
     settings.low=msg.settings.low;
     regenPlayerDeck(); renderDeck(); mpSyncSettingsUI();
     mpSetupMatch(msg.dice,msg.matchId);
+  }else if(msg.t==="setup-ack"&&MP.role==="host"){
+    if(MP.setupMsg&&msg.matchId===MP.setupMsg.matchId) MP.setupAcked=true;
   }else if(msg.t==="state") mpApplyState(msg);
   else if(msg.t==="state-ack"){
     if(typeof msg.seq==="number") MP.ackSeq=Math.max(MP.ackSeq,msg.seq);
@@ -4996,7 +5323,12 @@ function mpOnMessage(msg){
     if(MP.fitWait&&MP.fitWait.id===msg.id) MP.fitWait.acked=true;
   }else if(msg.t==="fit-answer"){
     if(MP.fitWait&&MP.fitWait.id===msg.id) mpResolveFitWait(msg.picks||[]);
-  }else if(msg.t==="rematch-ask"&&MP.role==="host") mpHostStartMatch();
+  }else if(msg.t==="rematch-ask"&&MP.role==="host"){
+    /* revanche: os dois escolhem a classe de novo antes de comecar */
+    hideOverlay(); mpEnterClassPhase();
+  }else if(msg.t==="rematch-pick"&&MP.role==="guest"){
+    hideOverlay(); mpEnterClassPhase();
+  }
 }
 function mpHostStartMatch(){
   var matchId="m"+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
@@ -5006,9 +5338,12 @@ function mpHostStartMatch(){
     me:g,ai:h,first:g>h?"me":"ai"};
   var hostDice={attempts:attempts.map(function(a){return {me:a.host,ai:a.guest};}),
     me:h,ai:g,first:h>g?"me":"ai"};
-  mpSend({t:"setup",matchId:matchId,dice:guestDice,hostName:MP.myName,
+  MP.setupMsg={t:"setup",matchId:matchId,dice:guestDice,hostName:MP.myName,
     hostDeckTotal:totalCounts(),hostClass:playerClass,
-    settings:{regen:settings.regen,low:settings.low}});
+    hostClassRandom:MP.myClassRandom,
+    settings:{regen:settings.regen,low:settings.low}};
+  MP.setupAcked=false;
+  mpSend(MP.setupMsg); /* heartbeat reenvia ate o setup-ack */
   mpSetupMatch(hostDice,matchId);
 }
 function mpPlaceholderSide(name,deckTotal,clsId){
@@ -5021,6 +5356,7 @@ function mpPlaceholderSide(name,deckTotal,clsId){
     repels:[],monsters:[],partials:[],cls:newClassState(clsId),campPenalty:0};
 }
 function mpSetupMatch(dice,matchId){
+  MP.classPhase=false; mpClearClassResend();
   hideMenu(); hideOverlay(); showTab("partida");
   mpResolveTrapWait({activate:false});
   mpResolveFitWait(null);
@@ -5044,10 +5380,13 @@ function mpSetupMatch(dice,matchId){
   if(pendingFit){ var rf=pendingFit.resolve; pendingFit=null; if(rf) rf(); }
   document.getElementById("log").innerHTML=""; logHistory=[];
   log("👥 Partida online contra <b>"+esc(MP.foeName)+"</b> — sala <b>"+MP.code+"</b>. "+
-      "Cada um com o deck da própria aba Deck (o seu: "+totalCounts()+" cartas) e a própria classe: você "+
-      (playerClass?CLASSES[playerClass].icon+" <b>"+CLASSES[playerClass].name+"</b>":"<b>sem classe</b>")+" × "+
+      "Cada um com o deck da própria aba Deck (o seu: "+totalCounts()+" cartas) e a própria classe, "+
+      "escolhida depois de entrar na sala: você "+
+      (playerClass?CLASSES[playerClass].icon+" <b>"+CLASSES[playerClass].name+"</b>"+
+        (MP.myClassRandom?" (aleatória)":""):"<b>sem classe</b>")+" × "+
       esc(MP.foeName)+" "+(MP.foeClass&&CLASSES[MP.foeClass]
-        ?CLASSES[MP.foeClass].icon+" <b>"+CLASSES[MP.foeClass].name+"</b>":"<b>sem classe</b>")+
+        ?CLASSES[MP.foeClass].icon+" <b>"+CLASSES[MP.foeClass].name+"</b>"+
+          (MP.foeClassRandom?" (aleatória)":""):"<b>sem classe</b>")+
       ". 🎲 Maior dado começa; primeiro jogador não compra no turno 1. <b>Sem acampamento, tudo volta pra mão</b> (minions, sem arma, Repelir e recrutados) e descarta até 6 no fim do turno do dono; <b>elixir nunca negativo</b> e <b>Recrutador só com acampamento em campo</b>.","turn");
   dice.attempts.forEach(function(a,i){
     log("🎲 Dado"+(dice.attempts.length>1?" ("+(i+1)+"º lançamento)":"")+": você tirou <b>"+
@@ -5076,13 +5415,13 @@ function mpSetupMatch(dice,matchId){
 }
 function mpRematch(){
   hideOverlay();
-  if(MP.role==="host") mpHostStartMatch();
-  else{
-    mpSend({t:"rematch-ask"});
-    fxToast("↺ Revanche pedida pra "+MP.foeName);
-    log("↺ Você pediu <b>revanche</b> pra <b>"+esc(MP.foeName)+"</b>.",null,"");
-    render();
-  }
+  if(MP.classPhase){ renderMpRoomPanel(); return; }
+  /* revanche online: os dois escolhem a classe de novo; a partida
+     so comeca quando os dois escolheram */
+  mpEnterClassPhase();
+  mpSend({t:MP.role==="host"?"rematch-pick":"rematch-ask"});
+  log("↺ Revanche: escolha sua classe — a partida começa quando "+
+      "<b>"+esc(MP.foeName)+"</b> também escolher.",null,"");
 }
 /* estado que viaja: lado de quem envia com mao/deck/armadilha
    escondidos (so contagens); lado de quem recebe como quem envia o
