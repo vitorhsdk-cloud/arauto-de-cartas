@@ -604,7 +604,7 @@
       <h2>👥 Multiplayer online</h2>
       <ul class="rules">
         <li><b>Como jogar:</b> no menu, toque em <b>Multiplayer online</b>. Um jogador <b>cria a sala</b> e recebe um <b>código de 6 letras</b> (dá pra copiar o convite e mandar no WhatsApp); o outro abre o jogo, toca em Multiplayer online e <b>entra com o código</b>. Sem conta e sem cadastro. Cada um joga com o <b>deck da própria aba Deck</b> e a <b>própria classe</b>; as regras em teste (dano marcado, cartas 1 e 2) valem as do <b>anfitrião</b> (quem criou a sala).</li>
-        <li><b>Como funciona por baixo:</b> o jogo continua <b>100% estático</b> — os dois navegadores conversam <b>via WebRTC</b> (biblioteca PeerJS; o broker público gratuito só apresenta um ao outro). Se a rede de um dos dois bloquear a ligação direta — comum no <b>4G/CGNAT</b> e em Wi-Fi fechado — a partida passa por um <b>relay TURN público gratuito</b> (OpenRelay, portas 80/443), com o tráfego criptografado. Quem entra <b>tenta automaticamente algumas vezes</b> antes de mostrar erro, e o anfitrião <b>mantém a sala aberta e se reconecta sozinho</b> se a ligação com o servidor de salas cair — mas precisa <b>deixar a tela do jogo aberta</b> até o outro entrar. Quem está no turno transmite a mesa a cada ação e o outro lado espelha. <b>Mão, deck e armadilha virada nunca são enviados</b> — só as contagens; ativar armadilha e escolher quem volta pra mão são pedidos com resposta do defensor.</li>
+        <li><b>Como funciona por baixo:</b> o jogo continua <b>100% estático</b> — os dois navegadores conversam <b>via WebRTC</b> (biblioteca PeerJS; o broker público gratuito só apresenta um ao outro). Se a rede de um dos dois bloquear a ligação direta — comum no <b>4G/CGNAT</b> e em Wi-Fi fechado — a partida passa por um <b>relay TURN público gratuito</b> (OpenRelay, portas 80/443), com o tráfego criptografado. Quem entra <b>tenta automaticamente algumas vezes</b> antes de mostrar erro, e o anfitrião <b>mantém a sala aberta e se reconecta sozinho</b> se a ligação com o servidor de salas cair — mas precisa <b>deixar a tela do jogo aberta</b> até o outro entrar. Quem está no turno transmite a <b>mesa completa a cada ação, com versão</b>, e o outro lado espelha e confirma; um <b>heartbeat</b> confere as versões dos dois lados e quem ficou pra trás recebe a mesa atual, então mão, campo e stand by batem nos dois aparelhos mesmo se a rede travar no meio. <b>Mão, deck e armadilha virada nunca são enviados</b> — só as contagens. Ativar armadilha e escolher quem volta pra mão são pedidos <b>reenviados até o defensor confirmar que viu</b>; sem resposta em <b>30 segundos</b>, o ataque resolve sem armadilha e os dois são avisados, em vez de congelar.</li>
         <li><b>Publicar (GitHub + Vercel):</b> suba este <code>index.html</code> num repositório e importe na Vercel como site estático — <b>sem build, sem variáveis de ambiente, sem backend</b>. O multiplayer já funciona assim, de graça, inclusive só pelo celular.</li>
         <li><b>Limites:</b> os dois precisam estar <b>online ao mesmo tempo</b> (se um sair ou cair, a partida encerra). Se não conectar, o erro diz o motivo: <b>sala não encontrada</b> = código errado ou anfitrião sem a sala aberta; <b>falha de rede/conexão não fechou</b> = a rede de um dos lados está bloqueando mesmo com relay — tentem trocar um dos lados de rede (Wi-Fi ⇄ 4G/5G). Sem contas, ranking ou histórico: se um dia quiser isso, o caminho é trocar o transporte por um backend (ex.: Supabase) mantendo as mesmas regras.</li>
       </ul>
@@ -640,10 +640,16 @@ var classPending=null; /* escolha em andamento: alvo do Arqueiro, tropa do Medic
 /* multiplayer online: salas por codigo via WebRTC (PeerJS) */
 var MP={active:false,role:null,peer:null,conn:null,code:null,joinCode:"",
   myName:"",foeName:"",foeDeckTotal:34,foeClass:null,connected:false,started:false,
-  seq:0,lastSeq:-1,req:0,applying:false,sendTimer:null,trapWait:null,fitWait:null,
+  seq:0,lastSeq:-1,ackSeq:-1,pendingState:null,lastPassId:null,appliedPassId:null,
+  req:0,applying:false,sendTimer:null,sendScheduledAt:0,trapWait:null,fitWait:null,
+  hbTimer:null,lastHeardAt:0,staleWarned:false,lastTrapAnswer:null,lastFitAnswer:null,
   suppressLogSync:false,deferRemoteFit:false,retries:0,connectTimer:null,leaving:false,
   gen:0,joinAttempt:0,joinFailedAttempt:0,joinFailKind:null,brokerTimer:null,
   brokerTries:0,idTries:0,hostOpened:false,hostNote:null};
+/* anti-congelamento online: heartbeat com versao do estado, pedido de
+   defesa reenviado ate o defensor confirmar que viu (ack) e timeout
+   de 30s pra ataque nunca travar esperando resposta que nao vem */
+var MP_HB_MS=2000, MP_ASK_RESEND_MS=2000, MP_ASK_TIMEOUT_MS=30000, MP_STALE_MS=12000;
 /* leitura das cores: vermelho = o guerreiro (a vida dele), amarelo =
    a arma que ele usa, verde = o acampamento (elixir total) */
 var TYPES={green:{label:"Acampamento",icon:"⛺",color:"var(--green)"},
@@ -1296,7 +1302,7 @@ function log(html,cls,pub){
   var li=document.createElement("li"); if(cls) li.className=cls; li.innerHTML=html;
   ul.prepend(li);
   logHistory.push({id:(MP.active?MP.role:"solo")+":"+(++logSeqCounter),html:html,cls:cls||"",
-    text:li.textContent.trim(),pub:pub,local:true,sent:MP.suppressLogSync?true:false});
+    text:li.textContent.trim(),pub:pub,local:true,never:MP.suppressLogSync?true:false});
   while(ul.children.length>60) ul.removeChild(ul.lastChild);
 }
 /* log vindo do oponente e texto nao confiavel: escapa tudo e so
@@ -2265,7 +2271,7 @@ async function playerAttack(m,chosen){
         var revealed=mpSanitizeCard(ans.trap);
         if(revealed.special==="skip"||revealed.special==="reverse") trapCard=revealed;
       }
-      else log("🪤 <b>"+esc(foeName())+"</b> guardou a armadilha.");
+      else if(!(ans&&ans.timeout)) log("🪤 <b>"+esc(foeName())+"</b> guardou a armadilha.");
     }else if(aiShouldActivateTrap(m)) trapCard=G.ai.trap;
     else log(G.ai.trap.special==="reverse"&&G.ai.repels.length
       ?"⇄ A IA guardou o <b>Volta amarelo</b>: golpe no Repelir não gasta Volta."
@@ -3547,15 +3553,19 @@ function bannerHTML(){
   if(G.over) return '<div class="banner">Fim de jogo.<div class="acts"><button class="btn primary" data-act="rematch">Jogar de novo</button></div></div>';
   if(pendingBlock){
     var atk=findMonster(G.ai,pendingBlock.monsterId),a=atk?atk.monster:null;
+    /* snapshot do pedido: o aviso aparece completo mesmo se a mesa
+       espelhada ainda nao tem o atacante (dessincronia) */
+    var atkAtk=a?effAtk(a):(pendingBlock.atkValue||0);
     var trapBtn="";
-    if(G.me.trap&&a){
+    if(G.me.trap){
       /* golpe no Repelir nao oferece o Volta: o Repelir ja e a defesa */
       if(!(pendingBlock.repelId&&G.me.trap.special==="reverse"))
         trapBtn=G.me.trap.special==="reverse"
-          ?'<button class="btn primary" data-act="activate-trap">⇄ Volta: reflete '+effAtk(a)+'</button>'
+          ?'<button class="btn primary" data-act="activate-trap">⇄ Volta: reflete '+atkAtk+'</button>'
           :'<button class="btn primary" data-act="activate-trap">🪤 Ativar '+esc(cardName(G.me.trap))+'</button>';
     }
-    var atkTxt='⚔ '+esc(foeName())+' atacou com '+(a?a.face+" ("+effAtk(a)+")":"");
+    var atkTxt='⚔ '+esc(foeName())+' atacou com '+
+      (a?a.face:esc(pendingBlock.atkFace||"um minion"))+(atkAtk?" ("+atkAtk+")":"");
     if(pendingBlock.repelId)
       return '<div class="banner">'+atkTxt+' → seu <b>Repelir</b>.'+
         '<div class="acts">'+trapBtn+'<button class="btn danger" data-act="no-block">Repelir intercepta</button></div></div>';
@@ -4371,11 +4381,17 @@ function aiMaybeSecondStrike(m,attackers,i){
    Quem cria a sala ganha um codigo de 6 letras; o
    convite e mandar o codigo pro outro jogador.
    Sincronizacao: quem esta no turno e o dono do estado e transmite a
-   mesa apos cada acao; o outro lado espelha. Mao, deck e armadilha
-   virada nunca viajam (so contagens) e cada cliente preserva as
-   proprias cartas escondidas ao espelhar. Decisoes do defensor
-   (ativar armadilha, escolher quem volta pra mao) sao pedidos com
-   resposta. Limites: os dois online ao mesmo tempo; rede muito
+   mesa completa apos cada acao, com numero de versao; o outro lado
+   espelha se a versao for mais nova e confirma (ack). Heartbeat a
+   cada poucos segundos carrega as versoes dos dois lados: quem ficou
+   pra tras pede a mesa atual e quem nao recebeu ack reenvia — rede
+   de celular que trava sem fechar a conexao nao congela a partida.
+   Mao, deck e armadilha virada nunca viajam (so contagens) e cada
+   cliente preserva as proprias cartas escondidas ao espelhar.
+   Decisoes do defensor (ativar armadilha, escolher quem volta pra
+   mao) sao pedidos reenviados ate o defensor confirmar que viu o
+   aviso (ack); sem resposta em 30s, o ataque resolve sem armadilha
+   e os dois lados sao avisados. Limites: os dois online ao mesmo tempo; rede muito
    fechada pode bloquear o WebRTC; sem contas/ranking. Pra isso, o
    caminho futuro e trocar o transporte por um backend (Supabase)
    mantendo o mesmo protocolo de mensagens e as mesmas regras. */
@@ -4391,6 +4407,62 @@ function mpGenCode(){
 function mpPeerId(code){ return "arauto-cartas-"+code.toLowerCase(); }
 function mpSend(obj){
   if(MP.conn&&MP.connected){ try{ MP.conn.send(obj); }catch(e){} }
+}
+function mpResolveTrapWait(ans){
+  var w=MP.trapWait; if(!w) return false;
+  MP.trapWait=null; clearInterval(w.resendTimer); clearTimeout(w.timer);
+  w.resolve(ans); return true;
+}
+function mpResolveFitWait(picks){
+  var w=MP.fitWait; if(!w) return false;
+  MP.fitWait=null; clearInterval(w.resendTimer); clearTimeout(w.timer);
+  w.resolve(picks); return true;
+}
+/* heartbeat: prova de vida + versoes. Se o outro lado esta atras
+   (seq dele maior que a ultima que apliquei), peco a mesa atual; se
+   meu ultimo estado nao foi confirmado, reenvio. Pedido de defesa/
+   escolha pendente viaja junto como reserva do reenvio direto. */
+function mpStartHeartbeat(){
+  mpStopHeartbeat();
+  MP.lastHeardAt=Date.now(); MP.staleWarned=false;
+  MP.hbTimer=setInterval(mpHeartbeat,MP_HB_MS);
+}
+function mpStopHeartbeat(){
+  if(MP.hbTimer) clearInterval(MP.hbTimer);
+  MP.hbTimer=null;
+}
+function mpHeartbeat(){
+  if(!MP.active||!MP.connected) return;
+  var now=Date.now();
+  if(MP.started&&G&&!G.over&&MP.lastHeardAt&&now-MP.lastHeardAt>MP_STALE_MS&&!MP.staleWarned){
+    MP.staleWarned=true;
+    log("📡 Conexão instável — tentando ressincronizar com <b>"+esc(MP.foeName)+"</b>…",null,"");
+    fxToast("📡 Ressincronizando…");
+  }
+  mpSend({t:"hb",matchId:G?G.mpMatchId:null,seq:MP.seq,lastSeq:MP.lastSeq,
+    trapAsk:MP.trapWait?MP.trapWait.msg:null,
+    fitAsk:MP.fitWait?MP.fitWait.msg:null,
+    pendingBlockId:pendingBlock&&pendingBlock.askId?pendingBlock.askId:null});
+  if(MP.started&&G&&!G.over&&MP.pendingState&&MP.ackSeq<MP.pendingState.seq&&
+     now-MP.pendingState.at>1600)
+    mpResendState();
+}
+function mpOnHeartbeat(msg){
+  if(msg.matchId&&G&&msg.matchId!==G.mpMatchId) return;
+  /* meu contador de versao reiniciou (pagina recarregada): pula pra
+     frente do que o outro ja aplicou, senao ele rejeita tudo */
+  if(typeof msg.lastSeq==="number"&&msg.lastSeq>MP.seq) MP.seq=msg.lastSeq;
+  if(MP.started&&G&&typeof msg.seq==="number"&&msg.seq>MP.lastSeq)
+    mpSend({t:"state-request",matchId:G.mpMatchId,lastSeq:MP.lastSeq});
+  if(msg.trapAsk) mpOnTrapAsk(msg.trapAsk);
+  if(msg.fitAsk) mpOnFitAsk(msg.fitAsk);
+  if(msg.pendingBlockId&&MP.trapWait&&MP.trapWait.id===msg.pendingBlockId)
+    MP.trapWait.acked=true;
+}
+function mpResendState(){
+  if(MP.pendingState&&MP.ackSeq<MP.pendingState.seq)
+    mpBroadcast(MP.pendingState.turnPassed,true,{passId:MP.pendingState.passId});
+  else mpBroadcast(false,true);
 }
 function mpSetStatus(html){
   var el=document.getElementById("mp-status-box");
@@ -4463,6 +4535,7 @@ function mpHostWaitingStatus(note){
    do peer velho) serem ignorados pelos guardas de identidade */
 function mpKillPeerQuiet(){
   clearTimeout(MP.connectTimer); clearTimeout(MP.brokerTimer);
+  mpStopHeartbeat();
   var conn=MP.conn,peer=MP.peer;
   MP.conn=null; MP.peer=null; MP.connected=false;
   if(conn){ try{ conn.close(); }catch(e){} }
@@ -4472,9 +4545,9 @@ function mpTeardownPeer(){
   MP.leaving=true;
   MP.gen++;
   mpKillPeerQuiet();
-  clearTimeout(MP.sendTimer);
-  if(MP.trapWait){ var tw=MP.trapWait; MP.trapWait=null; tw.resolve({activate:false}); }
-  if(MP.fitWait){ var fw=MP.fitWait; MP.fitWait=null; fw.resolve(null); }
+  clearTimeout(MP.sendTimer); MP.sendScheduledAt=0;
+  mpResolveTrapWait({activate:false});
+  mpResolveFitWait(null);
   MP.leaving=false;
 }
 function leaveMp(toMenu){
@@ -4535,7 +4608,13 @@ function mpWakeBroker(){
   }
 }
 document.addEventListener("visibilitychange",function(){
-  if(!document.hidden) mpWakeBroker();
+  if(document.hidden) return;
+  mpWakeBroker();
+  if(MP.active&&MP.connected){
+    mpHeartbeat();
+    if(MP.trapWait&&!MP.trapWait.acked) mpSend(MP.trapWait.msg);
+    if(MP.fitWait&&!MP.fitWait.acked) mpSend(MP.fitWait.msg);
+  }
 });
 window.addEventListener("online",mpWakeBroker);
 function mpCreateRoom(){
@@ -4693,6 +4772,7 @@ function mpWireConn(conn){
     opened=true;
     MP.connected=true;
     clearTimeout(MP.connectTimer);
+    mpStartHeartbeat();
     renderMpBar();
     if(MP.role==="guest"){
       mpSetStatus("✅ Conectado! Aguardando o anfitrião começar…");
@@ -4771,8 +4851,9 @@ function mpOnDisconnect(conn){
   var wasStarted=MP.started;
   MP.connected=false;
   MP.conn=null;
-  if(MP.trapWait){ var tw=MP.trapWait; MP.trapWait=null; tw.resolve({activate:false}); }
-  if(MP.fitWait){ var fw=MP.fitWait; MP.fitWait=null; fw.resolve(null); }
+  mpStopHeartbeat();
+  mpResolveTrapWait({activate:false});
+  mpResolveFitWait(null);
   renderMpBar();
   if(wasStarted&&G&&!G.over){
     busy=false;
@@ -4810,6 +4891,14 @@ function mpCopyInvite(btn){
 }
 function mpOnMessage(msg){
   if(!msg||!msg.t) return;
+  MP.lastHeardAt=Date.now();
+  if(MP.staleWarned){
+    MP.staleWarned=false;
+    if(MP.started&&G&&!G.over){
+      log("✅ Ressincronizado com <b>"+esc(MP.foeName)+"</b>.",null,"");
+      fxToast("✅ Ressincronizado");
+    }
+  }
   if(msg.t==="hello"&&MP.role==="host"){
     MP.foeName=mpCleanName(msg.name,"Jogador 2");
     MP.foeDeckTotal=msg.deckTotal||34;
@@ -4825,16 +4914,32 @@ function mpOnMessage(msg){
     regenPlayerDeck(); renderDeck(); mpSyncSettingsUI();
     mpSetupMatch(msg.dice,msg.matchId);
   }else if(msg.t==="state") mpApplyState(msg);
+  else if(msg.t==="state-ack"){
+    if(typeof msg.seq==="number") MP.ackSeq=Math.max(MP.ackSeq,msg.seq);
+  }else if(msg.t==="state-request"){
+    if(MP.started&&G&&(!msg.matchId||msg.matchId===G.mpMatchId)&&
+       (!MP.pendingState||Date.now()-MP.pendingState.at>700))
+      mpResendState();
+  }else if(msg.t==="hb") mpOnHeartbeat(msg);
   else if(msg.t==="trap-ask") mpOnTrapAsk(msg);
-  else if(msg.t==="trap-answer"){
-    if(MP.trapWait&&MP.trapWait.id===msg.id){
-      var tw=MP.trapWait; MP.trapWait=null; tw.resolve(msg);
+  else if(msg.t==="trap-ack"){
+    if(MP.trapWait&&MP.trapWait.id===msg.id) MP.trapWait.acked=true;
+  }else if(msg.t==="trap-answer"){
+    if(MP.trapWait&&MP.trapWait.id===msg.id) mpResolveTrapWait(msg);
+  }else if(msg.t==="trap-timeout"){
+    /* atacante resolveu sem armadilha: limpa o aviso daqui tambem */
+    if(pendingBlock&&pendingBlock.askId===msg.id){
+      var pb=pendingBlock; pendingBlock=null; clearFx();
+      pb.resolve(null);
+      log("⏳ Tempo de defesa esgotado (30s) — o ataque resolveu <b>sem armadilha</b>.",null,"");
+      fxToast("⏳ Defesa: tempo esgotado");
+      render();
     }
   }else if(msg.t==="fit-ask") mpOnFitAsk(msg);
-  else if(msg.t==="fit-answer"){
-    if(MP.fitWait&&MP.fitWait.id===msg.id){
-      var fw=MP.fitWait; MP.fitWait=null; fw.resolve(msg.picks||[]);
-    }
+  else if(msg.t==="fit-ack"){
+    if(MP.fitWait&&MP.fitWait.id===msg.id) MP.fitWait.acked=true;
+  }else if(msg.t==="fit-answer"){
+    if(MP.fitWait&&MP.fitWait.id===msg.id) mpResolveFitWait(msg.picks||[]);
   }else if(msg.t==="rematch-ask"&&MP.role==="host") mpHostStartMatch();
 }
 function mpHostStartMatch(){
@@ -4861,8 +4966,12 @@ function mpPlaceholderSide(name,deckTotal,clsId){
 }
 function mpSetupMatch(dice,matchId){
   hideMenu(); hideOverlay(); showTab("partida");
-  if(MP.trapWait){ var tw=MP.trapWait; MP.trapWait=null; tw.resolve({activate:false}); }
-  if(MP.fitWait){ var fw=MP.fitWait; MP.fitWait=null; fw.resolve(null); }
+  mpResolveTrapWait({activate:false});
+  mpResolveFitWait(null);
+  MP.seq=0; MP.lastSeq=-1; MP.ackSeq=-1; MP.pendingState=null;
+  MP.lastPassId=null; MP.appliedPassId=null;
+  MP.lastTrapAnswer=null; MP.lastFitAnswer=null;
+  MP.staleWarned=false; MP.lastHeardAt=Date.now();
   MP.suppressLogSync=true;
   G={id:++matchSeq,mpMatchId:matchId,
      me:newSide(playerDeckCards.map(cloneCard),MP.myName),
@@ -4944,23 +5053,43 @@ function publicLogHtml(e){
     .replace(/\bseu\b/g,"de "+n).replace(/\bsua\b/g,"de "+n);
 }
 function mpScheduleBroadcast(){
+  /* debounce com prazo maximo: render atras de render nao adia o
+     envio pra sempre (era um caminho pra mesa dessincronizar) */
+  var now=Date.now();
+  if(MP.sendTimer&&now-MP.sendScheduledAt<300) return;
   clearTimeout(MP.sendTimer);
-  MP.sendTimer=setTimeout(function(){ mpBroadcast(false); },70);
+  MP.sendScheduledAt=now;
+  MP.sendTimer=setTimeout(function(){
+    MP.sendTimer=null; MP.sendScheduledAt=0; mpBroadcast(false);
+  },70);
 }
-function mpBroadcast(turnPassed,force){
+function mpBroadcast(turnPassed,force,opts){
   if(!MP.active||!MP.connected||!G||!G.mpMatchId||MP.applying) return;
   if(!force&&!turnPassed&&G.phase==="ai") return; /* so o dono do turno transmite */
-  clearTimeout(MP.sendTimer);
+  clearTimeout(MP.sendTimer); MP.sendTimer=null; MP.sendScheduledAt=0;
+  /* passId identifica ESTE passe de turno: reenvio do mesmo passe
+     nao faz o outro comprar de novo; passe perdido se recupera pelo
+     lastPassId que viaja em todo estado */
+  var passId=null;
+  if(turnPassed)
+    passId=(opts&&opts.passId)||("p"+(++MP.req)+"-"+Date.now().toString(36));
+  if(passId) MP.lastPassId=passId;
+  /* ultimas linhas publicas em todo estado: se um envio se perdeu, o
+     reenvio carrega o registro junto (o outro deduplica pelo id) */
   var logs=[];
   logHistory.forEach(function(e){
-    if(e.local&&!e.sent){
-      e.sent=true;
+    if(e.local&&!e.never&&e.pub!==""){
       var pub=publicLogHtml(e);
       if(pub) logs.push({id:e.id,html:pub,cls:e.cls});
     }
   });
-  mpSend({t:"state",seq:++MP.seq,matchId:G.mpMatchId,turnPassed:!!turnPassed,
+  logs=logs.slice(-14);
+  var seq=++MP.seq;
+  MP.pendingState={seq:seq,turnPassed:!!turnPassed,passId:passId,at:Date.now()};
+  mpSend({t:"state",seq:seq,matchId:G.mpMatchId,turnPassed:!!turnPassed,
+    passId:passId,lastPassId:MP.lastPassId,
     owner:turnPassed?"you":(G.phase==="ai"?"you":"me"),
+    turnOwner:G.phase==="ai"?"you":"me",
     logs:logs,
     g:{turn:G.turn,over:G.over,started:G.started,attackedThisTurn:G.attackedThisTurn,
        sender:mpSidePayload(G.me,true),
@@ -5034,112 +5163,226 @@ function mpSanitizeSide(side,isFoe){
 }
 function mpApplyState(msg){
   if(!G||!msg.g||msg.matchId!==G.mpMatchId) return;
-  if(msg.seq<=MP.lastSeq) return;
+  if(msg.seq<=MP.lastSeq){
+    /* versao velha/duplicada: nao aplica, mas confirma pra o outro
+       parar de reenviar */
+    mpSend({t:"state-ack",matchId:msg.matchId,seq:MP.lastSeq});
+    return;
+  }
   MP.lastSeq=msg.seq;
   MP.applying=true;
-  var myHand=G.me.hand,myDeck=G.me.deck,myTrap=G.me.trap;
+  var myHand=G.me.hand,myDeck=G.me.deck,myTrap=G.me.trap,mySide=G.me;
   G.ai=mpSanitizeSide(msg.g.sender,true);
   var mine=mpSanitizeSide(msg.g.receiver,false);
   /* preserva o que so eu conheco: minha mao, meu deck, minha armadilha */
   mine.hand=myHand;
   mine.deck=myDeck;
   mine.trap=mine.trap?(myTrap||mine.trap):null;
+  if(pendingFit&&pendingFit.remote){
+    /* escolha de quem volta pra mao em andamento: meu campo local
+       manda ate eu responder, senao o reenvio desfaz minha escolha */
+    mine.monsters=mySide.monsters; mine.partials=mySide.partials;
+    mine.repels=mySide.repels; mine.terrains=mySide.terrains;
+    mine.campPenalty=mySide.campPenalty;
+  }
   G.me=mine;
   G.turn=mpNum(msg.g.turn,G.turn);
   G.over=!!msg.g.over;
   G.started=!!msg.g.started;
   G.attackedThisTurn=!!msg.g.attackedThisTurn;
   G.showDice=false;
-  if(msg.owner!=="you"||msg.turnPassed){
+  var turnOwner=msg.turnOwner||(msg.owner==="you"?"you":"me");
+  if(turnOwner==="me"||msg.turnPassed){
     sel={red:null,yellow:null}; targeting=null; attackSel=null;
   }
   appendRemoteLogs(msg.logs);
   MP.applying=false;
+  mpSend({t:"state-ack",matchId:msg.matchId,seq:msg.seq});
   if(G.over){
     busy=false; render(); checkWin();
     return;
   }
+  var passId=msg.passId||msg.lastPassId||null;
   if(msg.turnPassed){
+    if(passId&&passId===MP.appliedPassId){ render(); return; } /* reenvio do mesmo passe */
+    if(passId) MP.appliedPassId=passId;
     busy=false;
     startMyTurn(); /* compra, expira passiva, tick de classe/revive */
-  }else if(msg.owner==="you"){
-    render(); /* troca inicial: meu turno continua */
+  }else if(turnOwner==="you"){
+    if(G.phase==="ai"&&MP.started&&passId&&passId!==MP.appliedPassId&&
+       !pendingBlock&&!pendingFit){
+      /* o passe se perdeu no caminho e a mesa atual diz que o turno
+         e meu: comeco agora em vez de esperar pra sempre */
+      MP.appliedPassId=passId;
+      busy=false;
+      startMyTurn();
+      return;
+    }
+    if(passId&&G.phase!=="ai") MP.appliedPassId=passId;
+    render(); /* troca inicial ou reenvio: meu turno continua */
   }else{
     G.phase="ai";
     if(!pendingBlock&&!pendingFit) busy=false;
     render();
   }
 }
-/* defesa online: atacante pergunta, defensor decide na tela dele */
+/* defesa online: atacante pergunta, defensor decide na tela dele.
+   O pedido e reenviado a cada 2s ate o defensor confirmar que o
+   aviso apareceu (trap-ack); sem resposta em 30s o ataque resolve
+   sem armadilha e os dois lados sao avisados — nunca congela. */
 function mpAskTrap(m,chosen){
   return new Promise(function(resolve){
-    var id="t"+(++MP.req);
-    MP.trapWait={id:id,resolve:resolve};
-    fxToast("🪤 Aguardando a defesa de "+MP.foeName+"…");
-    mpSend({t:"trap-ask",id:id,attackerId:m.id,
+    var id="t"+(++MP.req)+"-"+Date.now().toString(36);
+    var msg={t:"trap-ask",id:id,matchId:G.mpMatchId,attackerId:m.id,
+      attackerFace:m.face,attackerAtk:effAtk(m),
       repelId:chosen&&chosen.repel?chosen.repel.id:null,
       targetId:chosen&&chosen.warrior?chosen.warrior.id:null,
-      targetPartial:!!(chosen&&chosen.warrior&&chosen.warrior.isPartial)});
-    setTimeout(function(){
+      targetPartial:!!(chosen&&chosen.warrior&&chosen.warrior.isPartial)};
+    MP.trapWait={id:id,resolve:resolve,msg:msg,acked:false,resendTimer:null,timer:null};
+    fxToast("🪤 Aguardando a defesa de "+MP.foeName+"…");
+    mpBroadcast(false,true); /* mesa atual antes do pedido: campo e mao batem */
+    mpSend(msg);
+    MP.trapWait.resendTimer=setInterval(function(){
+      if(MP.trapWait&&MP.trapWait.id===id&&!MP.trapWait.acked) mpSend(msg);
+    },MP_ASK_RESEND_MS);
+    MP.trapWait.timer=setTimeout(function(){
       if(MP.trapWait&&MP.trapWait.id===id){
-        MP.trapWait=null;
-        log("⏳ <b>"+esc(MP.foeName)+"</b> não respondeu a tempo — armadilha guardada.");
-        resolve({activate:false});
+        mpSend({t:"trap-timeout",id:id,matchId:G?G.mpMatchId:null});
+        log("⏳ <b>"+esc(MP.foeName)+"</b> não respondeu em 30s — o ataque resolve <b>sem armadilha</b>.",null,"");
+        fxToast("⏳ Sem resposta: sem armadilha");
+        mpResolveTrapWait({activate:false,timeout:true});
       }
-    },90000);
+    },MP_ASK_TIMEOUT_MS);
   });
 }
 function mpOnTrapAsk(msg){
-  if(!G||!G.me.trap){ mpSend({t:"trap-answer",id:msg.id,activate:false}); return; }
-  /* Volta nao gasta em golpe no Repelir: nem oferece */
-  if(msg.repelId&&G.me.trap.special==="reverse"){
-    mpSend({t:"trap-answer",id:msg.id,activate:false});
+  if(!msg||!msg.id) return;
+  /* partida errada ou mesa ainda nao pronta: sem ack, o atacante
+     reenvia e o aviso aparece quando der */
+  if(msg.matchId&&(!G||msg.matchId!==G.mpMatchId)) return;
+  if(!G) return;
+  function ack(){ mpSend({t:"trap-ack",id:msg.id,matchId:msg.matchId}); }
+  function answer(ansMsg){
+    MP.lastTrapAnswer={id:msg.id,msg:ansMsg};
+    ack(); mpSend(ansMsg);
+  }
+  /* reenvio do mesmo pedido: ja respondi ou o aviso ja esta na tela */
+  if(MP.lastTrapAnswer&&MP.lastTrapAnswer.id===msg.id){
+    ack(); mpSend(MP.lastTrapAnswer.msg); return;
+  }
+  if(pendingBlock&&pendingBlock.askId===msg.id){ ack(); return; }
+  if(!G.me.trap){
+    answer({t:"trap-answer",id:msg.id,matchId:msg.matchId,activate:false});
     return;
   }
+  /* Volta nao gasta em golpe no Repelir: nem oferece */
+  if(msg.repelId&&G.me.trap.special==="reverse"){
+    answer({t:"trap-answer",id:msg.id,matchId:msg.matchId,activate:false});
+    return;
+  }
+  if(pendingBlock&&pendingBlock.askId){
+    var old=pendingBlock; pendingBlock=null; old.resolve(null);
+  }
   sfx("think");
-  pendingBlock={monsterId:msg.attackerId,repelId:msg.repelId||null,
+  fxToast("🛡 Sua defesa: ativar ou guardar (30s)");
+  var timer=setTimeout(function(){
+    if(pendingBlock&&pendingBlock.askId===msg.id){
+      var r=pendingBlock.resolve; pendingBlock=null; clearFx();
+      log("⏳ Tempo de defesa esgotado (30s) — armadilha guardada, ataque resolve sem ela.",null,"");
+      fxToast("⏳ Defesa: tempo esgotado");
+      r(null);
+    }
+  },MP_ASK_TIMEOUT_MS);
+  pendingBlock={askId:msg.id,monsterId:msg.attackerId,
+    /* snapshot vem do oponente: so aceita face conhecida e numero */
+    atkFace:FACES.indexOf(msg.attackerFace)>=0?msg.attackerFace:"👹",
+    atkValue:mpNum(msg.attackerAtk,0),
+    repelId:msg.repelId||null,
     targetId:msg.targetId||null,targetPartial:!!msg.targetPartial,
     resolve:function(ans){
+      clearTimeout(timer);
       if(ans&&ans.trap&&G.me.trap){
         var card=G.me.trap;
         G.me.trap=null;
-        mpSend({t:"trap-answer",id:msg.id,activate:true,trap:card});
-      }else mpSend({t:"trap-answer",id:msg.id,activate:false});
+        answer({t:"trap-answer",id:msg.id,matchId:msg.matchId,activate:true,trap:card});
+      }else answer({t:"trap-answer",id:msg.id,matchId:msg.matchId,activate:false});
       render();
     }};
+  ack(); /* aviso na tela: atacante para de reenviar */
   clearFx(); render();
 }
 /* sacrificio da bola preta online: quem escolhe quem volta pra mao
    e o dono, na tela dele */
 function mpAskFit(){
   return new Promise(function(resolve){
-    var id="f"+(++MP.req);
-    MP.fitWait={id:id,resolve:resolve};
-    mpSend({t:"fit-ask",id:id});
-    setTimeout(function(){
-      if(MP.fitWait&&MP.fitWait.id===id){ MP.fitWait=null; resolve(null); }
-    },90000);
+    var id="f"+(++MP.req)+"-"+Date.now().toString(36);
+    var msg={t:"fit-ask",id:id,matchId:G.mpMatchId};
+    MP.fitWait={id:id,resolve:resolve,msg:msg,acked:false,resendTimer:null,timer:null};
+    mpSend(msg);
+    MP.fitWait.resendTimer=setInterval(function(){
+      if(MP.fitWait&&MP.fitWait.id===id&&!MP.fitWait.acked) mpSend(msg);
+    },MP_ASK_RESEND_MS);
+    MP.fitWait.timer=setTimeout(function(){
+      if(MP.fitWait&&MP.fitWait.id===id){
+        log("⏳ <b>"+esc(MP.foeName)+"</b> não escolheu em 30s — quem volta pra mão foi escolhido automaticamente.",null,"");
+        fxToast("⏳ Escolha automática");
+        mpResolveFitWait(null);
+      }
+    },MP_ASK_TIMEOUT_MS);
   });
 }
 function mpOnFitAsk(msg){
-  if(!G||usedElixir(G.me)<=totalElixir(G.me)){
-    mpSend({t:"fit-answer",id:msg.id,picks:[]});
-    return;
+  if(!msg||!msg.id) return;
+  if(msg.matchId&&(!G||msg.matchId!==G.mpMatchId)) return;
+  if(!G) return;
+  function ack(){ mpSend({t:"fit-ack",id:msg.id,matchId:msg.matchId}); }
+  function answer(picks){
+    var ansMsg={t:"fit-answer",id:msg.id,matchId:msg.matchId,picks:picks};
+    MP.lastFitAnswer={id:msg.id,msg:ansMsg};
+    ack(); mpSend(ansMsg);
   }
+  if(MP.lastFitAnswer&&MP.lastFitAnswer.id===msg.id){
+    ack(); mpSend(MP.lastFitAnswer.msg); return;
+  }
+  if(pendingFit&&pendingFit.askId===msg.id){ ack(); return; }
+  if(usedElixir(G.me)<=totalElixir(G.me)){ answer([]); return; }
   var cands=fitCandidates(G.me);
   if(cands.length<=1){
     var picks=cands.map(function(c){ return {kind:c.kind,id:c.id}; });
     picks.forEach(function(pick){ applyFitReturn(G.me,pick); });
     render();
-    mpSend({t:"fit-answer",id:msg.id,picks:picks});
+    answer(picks);
     return;
   }
   var picksArr=[];
-  pendingFit={side:G.me,remote:true,picks:picksArr,resolve:function(){
-    mpSend({t:"fit-answer",id:msg.id,picks:picksArr});
+  var timer=setTimeout(function(){
+    if(pendingFit&&pendingFit.askId===msg.id){
+      /* sem escolha em 30s: volta o menor que resolve, igual a IA */
+      while(usedElixir(G.me)>totalElixir(G.me)){
+        var cs=fitCandidates(G.me);
+        if(!cs.length) break;
+        var overflow=usedElixir(G.me)-totalElixir(G.me);
+        var pick=cs.filter(function(c){return c.cost>=overflow;})
+                   .sort(function(a,b){return a.cost-b.cost;})[0]
+              || cs.sort(function(a,b){return b.cost-a.cost;})[0];
+        picksArr.push({kind:pick.kind,id:pick.id});
+        applyFitReturn(G.me,pick);
+      }
+      var pf=pendingFit; pendingFit=null;
+      handLimitNote(G.me);
+      log("⏳ Tempo esgotado (30s) — quem volta pra mão foi escolhido automaticamente.",null,"");
+      fxToast("⏳ Escolha automática");
+      render();
+      if(pf.resolve) pf.resolve();
+    }
+  },MP_ASK_TIMEOUT_MS);
+  pendingFit={side:G.me,remote:true,askId:msg.id,picks:picksArr,resolve:function(){
+    clearTimeout(timer);
+    answer(picksArr);
   }};
   log("⛺ Elixir <b>"+usedElixir(G.me)+"/"+totalElixir(G.me)+
       "</b>: <b>você escolhe</b> quem volta pra sua mão até caber (bônus de quem voltar são removidos).",null,"");
+  ack();
   render();
 }
 async function mpSacrificeWild(){
