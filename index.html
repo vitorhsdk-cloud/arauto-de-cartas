@@ -37,7 +37,8 @@
   .ai-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 10px}
   .ai-bar .ai-lab{font-family:Fredoka,sans-serif;font-weight:600;font-size:16px}
   .ai-bar .seg{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px}
-  .ai-bar .seg button{border:0;background:transparent;color:var(--muted);font-weight:900;border-radius:999px;padding:6px 14px;cursor:pointer}
+  .ai-bar .seg button{border:0;background:transparent;color:var(--muted);font-weight:900;border-radius:999px;padding:6px 11px;cursor:pointer;white-space:nowrap}
+  @media (max-width:480px){ .ai-bar .seg button{padding:6px 8px;font-size:13.5px} }
   .ai-bar .seg button.on{background:var(--felt);color:#fff}
   .ai-note{color:var(--muted);font-size:13px;font-weight:700}
   .sound-btn{margin-left:auto;border:1px solid var(--line);background:var(--panel);color:var(--ink);
@@ -410,6 +411,8 @@
   .menu-row .sub{display:block;color:var(--muted);font-size:12.5px;font-weight:700;margin-top:1px}
   .menu-panel .seg{flex:none}
   .menu-panel .seg button{padding:8px 11px}
+  .menu-panel .seg.ai-mode-seg{display:flex;width:100%}
+  .menu-panel .seg.ai-mode-seg button{flex:1;padding:8px 4px;font-size:14px;white-space:nowrap}
   .menu-links{display:flex;gap:9px;margin-top:16px}
   .menu-links .btn{flex:1;padding:12px 10px;font-size:16px}
   .menu-back{width:100%;margin-top:10px;padding:13px;font-size:17px}
@@ -519,11 +522,12 @@
       <span class="ai-lab" id="ai-lab">IA</span>
       <span class="ai-note hidden" id="mp-bar-status"></span>
       <button type="button" class="sound-btn hidden" id="mp-leave" title="Sair da sala online">Sair da sala</button>
-      <div class="seg" id="seg-ai">
-        <button data-v="classic">Atual</button>
-        <button data-v="smart" class="on">Esperta</button>
+      <div class="seg" id="seg-ai" role="group" aria-label="Modo da IA">
+        <button data-v="novice">🌱 Novato</button>
+        <button data-v="medium" class="on">🧠 Médio</button>
+        <button data-v="aggressive">🔥 Agressiva</button>
       </div>
-      <span class="ai-note" id="ai-note"></span>
+      <span class="ai-note" id="ai-note">🧠 defende bem, segura carta e usa Repelir/armadilha com critério</span>
       <button type="button" class="sound-btn" id="sound-toggle" aria-pressed="true" title="Efeitos sonoros">🔊 Som</button>
     </div>
     <div class="table-wrap" id="table-wrap">
@@ -590,10 +594,10 @@
         <li><b>Limite de 6 cartas na mão.</b> Comprou a sétima ou um minion voltou pra mão (ex.: <b>Bloqueio verde</b> baniu o acampamento e o que sobrou não sustentou o campo), ninguém descarta na hora: o excesso se resolve <b>no fim do turno do dono da mão</b> — gastando as cartas em jogo ou <b>descartando pro cemitério até ficar com 6</b>. Não dá pra encerrar o turno com mais de 6. Vale pra você e pra IA.</li>
         <li>🎖 <b>Classes (opcional):</b> escolha no <b>menu inicial</b> tocando no ícone — a escolha fica salva pras próximas partidas; <b>Sem classe</b> fica nas <b>Opções</b>. Contra a IA, o botãozinho embaixo das classes alterna entre <b>classe da IA aleatória</b> e <b>você escolher a classe da IA</b>. No <b>multiplayer</b>, cada jogador escolhe a própria classe antes da partida. O ícone fica <b>ao lado do nome</b>: no seu turno, se a habilidade estiver pronta, ele <b>acende e você toca pra rolar o dado 3D</b> no centro da tela — <b>acertou o número, ativa; errou, nada acontece</b> e só tenta de novo no próximo turno (1 tentativa por turno). Em <b>cooldown</b>, o dado fica <b>sobre o ícone contando pra baixo</b> a cada turno seu: cooldown 2 volta 2 turnos depois, cooldown 3 volta 3 turnos depois.</li>
         <li>🩺 <b>Médico</b> — 🎲 <b>5 ou 6</b>, cooldown <b>3</b>: revive uma <b>tropa completa do cemitério</b> (você escolhe o guerreiro ♥ e a arma ⚔ que voltam), <b>sem ocupar acampamento/elixir</b>. Entra em <b>stand by</b>, ataca nos <b>2 turnos seguintes</b> seus e depois <b>desfalece</b>, voltando ao cemitério (3 turnos no total, contados no selo dela).</li>
-        <li>🏹 <b>Arqueiro</b> — 🎲 <b>só 6</b>, cooldown <b>2</b>: <b>1 de dano direto no jogador inimigo</b> (tira 1 ponto, mesmo com defensores em campo) <b>ou 1 de dano numa tropa inimiga</b> (minion ou guerreiro sem arma; Repelir não é tropa).</li>
+        <li>🏹 <b>Arqueiro</b> — 🎲 <b>5 ou 6</b>, cooldown <b>2</b>: <b>1 de dano direto no jogador inimigo</b> (tira 1 ponto, mesmo com defensores em campo) <b>ou 1 de dano numa tropa inimiga</b> (minion ou guerreiro sem arma; Repelir não é tropa).</li>
         <li>📯 <b>Recrutador</b> — <b>sem dado</b>, <b>1 vez por turno</b>: perde <b>permanentemente 1 ponto de espaço de acampamento</b> (elixir total −1 pelo resto da partida) pra recrutar um <b>soldado ⚔1/♥1 em prontidão</b> — já pode atacar no mesmo turno e <b>não ocupa acampamento</b>. Só recruta se o elixir total continuar sustentando o campo.</li>
         <li>⚔️ <b>Espadachim</b> — 🎲 <b>4, 5 ou 6</b>, cooldown <b>2</b>: escolha um <b>soldado seu em campo</b> pra <b>atacar duas vezes no turno</b>, escolhendo o alvo de cada golpe. <b>Primeiro golpe não matou?</b> Pode bater <b>no mesmo de novo</b>. <b>Matou?</b> Segundo golpe <b>em outro guerreiro</b> — ou <b>direto no jogador</b>, se era o único defensor. Vale também depois que ele já atacou: a habilidade devolve o segundo golpe. Se a armadilha cancelar o primeiro golpe, o segundo ainda acontece (se o soldado sobreviver).</li>
-        <li><b>IA Atual</b> convoca sempre que dá. <b>IA Esperta</b> segura guerreiro que morreria, tanqueia ponto pra juntar carta, baixa 2 corpos de uma vez e usa Repelir pra matar atacante. Troca no seletor acima da mesa, vale na hora.</li>
+        <li><b>Três modos de IA</b> (seletor acima da mesa e nas <b>Opções</b>, troca vale na hora, padrão <b>Médio</b>): 🌱 <b>Novato</b> convoca sempre que dá, sem segurar carta. 🧠 <b>Médio</b> defende bem: segura guerreiro que morreria, tanqueia ponto pra juntar carta, baixa 2 corpos de uma vez e usa Repelir e armadilha com critério. 🔥 <b>Agressiva</b> parte da Média mas pressiona: convoca cedo mesmo sem defesa perfeita, ataca sempre que a troca for razoável em vez de segurar com medo do Repelir, prioriza matar o defensor que abre caminho pro golpe direto, usa +2 ofensivo e a classe de forma ativa.</li>
       </ul>
     </div>
     <div class="panel">
@@ -620,7 +624,7 @@ var uid=1;
 function nid(){ return (MP.active?(MP.role==="host"?1000000:2000000):0)+(uid++); }
 /* drawPerTurn em teste: 2 cartas por turno (era 1 — mao desencontrada
    nao se recuperava, minion precisa de 2 cartas combinando) */
-var settings={regen:"hybrid",low:false,hp:6,maxTerr:3,maxTerrainPerTurn:3,ai:"smart",maxHand:6,drawPerTurn:2,maxRepels:2};
+var settings={regen:"hybrid",low:false,hp:6,maxTerr:3,maxTerrainPerTurn:3,ai:"medium",maxHand:6,drawPerTurn:2,maxRepels:2};
 var deckCfg={preset:"eq",style:"eq",counts:{green:5,red:7,yellow:7,special:15}};
 var playerDeckCards=[], G=null;
 var sel={red:null,yellow:null}, targeting=null, attackSel=null;
@@ -650,13 +654,13 @@ var SPECIALS={skip:{name:"Bloqueio",sym:"⊘"},reverse:{name:"Volta",sym:"⇄"},
    em turnos do dono (dado sobre o icone contando pra baixo) */
 var CLASSES={
   medic:{icon:"🩺",name:"Médico",need:"5 ou 6",cd:3},
-  archer:{icon:"🏹",name:"Arqueiro",need:"6",cd:2},
+  archer:{icon:"🏹",name:"Arqueiro",need:"5 ou 6",cd:2},
   recruiter:{icon:"📯",name:"Recrutador",need:null,cd:0},
   swordsman:{icon:"⚔️",name:"Espadachim",need:"4, 5 ou 6",cd:2}};
 var CLASS_IDS=["medic","archer","recruiter","swordsman"];
 function classSuccess(id,roll){
   if(id==="medic") return roll>=5;
-  if(id==="archer") return roll===6;
+  if(id==="archer") return roll>=5;
   if(id==="swordsman") return roll>=4;
   return true;
 }
@@ -665,6 +669,24 @@ function resolveAiClass(){
   if(aiClassMode==="manual") return aiClassChoice;
   return CLASS_IDS[Math.floor(Math.random()*CLASS_IDS.length)];
 }
+/* tres modos de IA: novato = simples (convoca sempre que da);
+   medio = esperta (defende, segura carta, criterio); agressiva =
+   a media pressionando (convoca cedo, ataca na troca razoavel,
+   +2 ofensivo e classe ativa). Padrao: medio. */
+var AI_MODES={
+  novice:{label:"Novato",name:"IA novata",icon:"🌱",
+    desc:"convoca sempre que dá, sem segurar carta"},
+  medium:{label:"Médio",name:"IA média",icon:"🧠",
+    desc:"defende bem, segura carta e usa Repelir/armadilha com critério"},
+  aggressive:{label:"Agressiva",name:"IA agressiva",icon:"🔥",
+    desc:"convoca cedo, ataca sem medo do Repelir e pressiona o golpe direto"}};
+function aiMode(){ return AI_MODES[settings.ai]?settings.ai:"medium"; }
+function aiModeName(){ return AI_MODES[aiMode()].name; }
+function aiNovice(){ return aiMode()==="novice"; }
+function aiAggressive(){ return aiMode()==="aggressive"; }
+/* medio e agressiva compartilham o cerebro esperto; a agressiva
+   muda os pesos e os limiares (ver aiPointValue/aiSmartEvaluate) */
+function aiSmart(){ return !aiNovice(); }
 var COLOR_NAME={red:"vermelho",yellow:"amarelo",green:"verde"};
 var FACES=["👹","👺","🐲","🦖","🐙","🦂","🐺","🦁","🐗","🦄","👾","🤖"];
 function isTrap(c){ return c.type==="special"&&(c.special==="skip"||c.special==="reverse"); }
@@ -972,7 +994,7 @@ function startMatch(){
   hideMenu();
   var dice=rollFirstPlayer();
   G={id:++matchSeq,me:newSide(playerDeckCards.map(cloneCard),"Você"),
-     ai:newSide(buildDeck(deckCfg.counts,deckCfg.style),settings.ai==="smart"?"IA esperta":"IA"),
+     ai:newSide(buildDeck(deckCfg.counts,deckCfg.style),aiModeName()),
      turn:1,phase:dice.first==="ai"?"ai":"main",over:false,started:false,attackedThisTurn:false,
      dice:dice,showDice:true,myTurnStarted:dice.first==="me",skipAiDraw:dice.first==="ai"};
   openingHand(G.me); openingHand(G.ai);
@@ -984,7 +1006,7 @@ function startMatch(){
   if(pendingBlock){ var r=pendingBlock.resolve; pendingBlock=null; r(null); }
   if(pendingFit){ var rf=pendingFit.resolve; pendingFit=null; if(rf) rf(); }
   document.getElementById("log").innerHTML=""; logHistory=[];
-  log("Partida nova contra a <b>"+(settings.ai==="smart"?"IA esperta":"IA atual")+"</b> — 🎲 <b>dado decide quem começa: maior número é o primeiro jogador</b> (empate, lança de novo). Decks espelhados: mesma receita dos dois lados ("+totalCounts()+" cartas), só o embaralhamento muda. Vermelho é o <b>guerreiro</b> ♥, amarelo é a <b>arma</b> ⚔, verde é o <b>acampamento</b> ⛺ (elixir total): minion custa ♥+⚔ e Repelir custa o ♥ dele (<b>máx. 2 Repelir em campo por lado</b>). Na preparação: baixe acampamentos (até 3), convoque, arme a armadilha e use +2/bola preta antes de atacar. <b>Quem ataca escolhe em qual guerreiro inimigo bater</b> (com Repelir em campo, o golpe é obrigado nele). <b>Bloqueio e Volta não ativam da mão — só na armadilha</b>, respondendo a um ataque: <b>verde</b> bane o maior acampamento do atacante (automático; se o restante não sustentar o campo, <b>o dono escolhe quem volta pra mão</b>, bônus removidos), <b>amarelo</b> bane a arma e o guerreiro fica em posição normal, de prontidão — <b>impede golpe direto</b>, ocupa só a vida no elixir e com arma nova <b>ataca no mesmo turno</b>. <b>Volta amarelo reflete tudo</b>: o defensor não toma nada e o dano inteiro volta no atacante. <b>Dá pra convocar guerreiro sozinho, sem arma</b> (barreira humana). <b>+2 direto não conta no elixir</b> e +2 verde empilha sem limite. <b>Excedente some</b>: matar o alvo sobrando dano não vira golpe direto, <b>vermelho</b> mata o minion por completo (guerreiro + arma pro cemitério). <b>Compra de 2 cartas por turno</b> (em teste), pros dois lados — <b>o primeiro jogador não compra no turno 1</b>. <b>Deck não reembaralha</b>: zerou, perde 1 ♥ a cada turno encerrado. <b>Limite de 6 cartas na mão</b>: excesso se gasta ou descarta no fim do seu turno. <b>+2 continua passiva e direto</b>: no slot 🌟 ao lado da armadilha vira passiva pra todos os minions (ou +2 de elixir se verde) por 2 turnos, ou direto permanente num minion/acampamento. <b>Bola preta colorida ● ×1 por deck</b> (também passiva ou direto): no slot passivo dá <b>+1 em tudo</b> (⚔/♥/⛺) por <b>6 turnos do dono</b> (dado 6→1) e <b>ninguém remove</b> — só o oponente sacrificando a bola preta dele da mão pra derrubar a sua; direto num minion é <b>permanente ⚔+1/♥+1</b>. <b>Habilidades em dobro:</b> duas cópias de cada um dos sete tipos nos dois decks — <b>incluindo Bloqueio verde ×2</b> — mais a bola preta. 🎲 <b>Dado 3D só na vida do jogador e na duração da passiva</b> (minion/Repelir sem dado, pra não bagunçar): perdeu PV ou passou o turno, o dado gira pro número menor.","turn");
+  log("Partida nova contra a <b>"+aiModeName()+"</b> ("+AI_MODES[aiMode()].desc+") — 🎲 <b>dado decide quem começa: maior número é o primeiro jogador</b> (empate, lança de novo). Decks espelhados: mesma receita dos dois lados ("+totalCounts()+" cartas), só o embaralhamento muda. Vermelho é o <b>guerreiro</b> ♥, amarelo é a <b>arma</b> ⚔, verde é o <b>acampamento</b> ⛺ (elixir total): minion custa ♥+⚔ e Repelir custa o ♥ dele (<b>máx. 2 Repelir em campo por lado</b>). Na preparação: baixe acampamentos (até 3), convoque, arme a armadilha e use +2/bola preta antes de atacar. <b>Quem ataca escolhe em qual guerreiro inimigo bater</b> (com Repelir em campo, o golpe é obrigado nele). <b>Bloqueio e Volta não ativam da mão — só na armadilha</b>, respondendo a um ataque: <b>verde</b> bane o maior acampamento do atacante (automático; se o restante não sustentar o campo, <b>o dono escolhe quem volta pra mão</b>, bônus removidos), <b>amarelo</b> bane a arma e o guerreiro fica em posição normal, de prontidão — <b>impede golpe direto</b>, ocupa só a vida no elixir e com arma nova <b>ataca no mesmo turno</b>. <b>Volta amarelo reflete tudo</b>: o defensor não toma nada e o dano inteiro volta no atacante. <b>Dá pra convocar guerreiro sozinho, sem arma</b> (barreira humana). <b>+2 direto não conta no elixir</b> e +2 verde empilha sem limite. <b>Excedente some</b>: matar o alvo sobrando dano não vira golpe direto, <b>vermelho</b> mata o minion por completo (guerreiro + arma pro cemitério). <b>Compra de 2 cartas por turno</b> (em teste), pros dois lados — <b>o primeiro jogador não compra no turno 1</b>. <b>Deck não reembaralha</b>: zerou, perde 1 ♥ a cada turno encerrado. <b>Limite de 6 cartas na mão</b>: excesso se gasta ou descarta no fim do seu turno. <b>+2 continua passiva e direto</b>: no slot 🌟 ao lado da armadilha vira passiva pra todos os minions (ou +2 de elixir se verde) por 2 turnos, ou direto permanente num minion/acampamento. <b>Bola preta colorida ● ×1 por deck</b> (também passiva ou direto): no slot passivo dá <b>+1 em tudo</b> (⚔/♥/⛺) por <b>6 turnos do dono</b> (dado 6→1) e <b>ninguém remove</b> — só o oponente sacrificando a bola preta dele da mão pra derrubar a sua; direto num minion é <b>permanente ⚔+1/♥+1</b>. <b>Habilidades em dobro:</b> duas cópias de cada um dos sete tipos nos dois decks — <b>incluindo Bloqueio verde ×2</b> — mais a bola preta. 🎲 <b>Dado 3D só na vida do jogador e na duração da passiva</b> (minion/Repelir sem dado, pra não bagunçar): perdeu PV ou passou o turno, o dado gira pro número menor.","turn");
   dice.attempts.forEach(function(a,i){
     log("🎲 Dado"+(dice.attempts.length>1?" ("+(i+1)+"º lançamento)":"")+": você tirou <b>"+
         DIE_FACES[a.me-1]+" "+a.me+"</b> × <b>"+G.ai.name+"</b> tirou <b>"+
@@ -1026,7 +1048,7 @@ function showMenu(view){
     /* mesa de vitrine atras do desfoque: mao inicial baixada, sem
        dado rolado e sem turno comecado */
     G={id:++matchSeq,me:newSide(playerDeckCards.map(cloneCard),"Você"),
-       ai:newSide(buildDeck(deckCfg.counts,deckCfg.style),settings.ai==="smart"?"IA esperta":"IA"),
+       ai:newSide(buildDeck(deckCfg.counts,deckCfg.style),aiModeName()),
        turn:1,phase:"menu",over:false,started:false,attackedThisTurn:false,
        dice:null,showDice:false,myTurnStarted:false,skipAiDraw:false};
     openingHand(G.me); openingHand(G.ai);
@@ -1055,11 +1077,13 @@ function renderMenu(view){
   if(view==="options"){
     ov.innerHTML='<div class="menu-overlay"><div class="menu-panel" role="dialog" aria-label="Opções">'+
       '<h2>Opções</h2>'+
-      '<div class="menu-row"><span class="lab">IA<span class="sub">'+
-        (settings.ai==="smart"?"segura carta, tanqueia ponto e usa Repelir":"convoca sempre que dá, como antes")+
-        '</span></span><div class="seg">'+
-        '<button data-menu="ai" data-v="classic" class="'+(settings.ai==="classic"?"on":"")+'">Atual</button>'+
-        '<button data-menu="ai" data-v="smart" class="'+(settings.ai==="smart"?"on":"")+'">Esperta</button>'+
+      '<div class="menu-row" style="display:block"><span class="lab">Modo da IA<span class="sub">'+
+        AI_MODES[aiMode()].icon+" "+AI_MODES[aiMode()].desc+" · troca vale na hora"+
+        '</span></span><div class="seg ai-mode-seg" style="margin-top:9px">'+
+        ["novice","medium","aggressive"].map(function(m){
+          return '<button data-menu="ai" data-v="'+m+'" class="'+(aiMode()===m?"on":"")+'">'+
+            AI_MODES[m].icon+" "+AI_MODES[m].label+"</button>";
+        }).join("")+
       '</div></div>'+
       '<div class="menu-row" style="display:block"><span class="lab">Sua classe<span class="sub">ícone ao lado do nome · toca no seu turno pra rolar o dado</span></span>'+
         '<div style="margin-top:9px">'+classRowHTML("class",playerClass,true,true)+'</div></div>'+
@@ -1293,7 +1317,7 @@ function logText(){
   var head="Registro da partida — Arauto de Cartas";
   if(G&&MP.active) head+=" (online, sala "+MP.code+", turno "+G.turn+
     ", ♥ "+MP.myName+" "+Math.max(0,G.me.hp)+"/6 × "+MP.foeName+" "+Math.max(0,G.ai.hp)+"/6)";
-  else if(G) head+=" (IA "+(settings.ai==="smart"?"esperta":"atual")+", turno "+G.turn+
+  else if(G) head+=" ("+aiModeName()+", turno "+G.turn+
     ", ♥ você "+Math.max(0,G.me.hp)+"/6 × IA "+Math.max(0,G.ai.hp)+"/6)";
   return head+"\n"+logHistory.map(function(e){return e.text;}).join("\n");
 }
@@ -2290,7 +2314,7 @@ function aiShouldActivateTrap(attacker){
        com a vida apertada ou quando o reflexo mata o atacante */
     if(atk>=effLife(attacker)-attacker.dmg) return true;
     if(!hasDefender(G.ai)) return G.ai.hp<=2||atk>=5;
-    return atk>=3;
+    return atk>=(aiAggressive()?2:3);
   }
   if(aiSmart()) return aiSmartShouldActivateTrap(attacker);
   /* letal so com campo vazio e 1 ponto: o golpe direto tira 1 */
@@ -2311,8 +2335,8 @@ function aiGreenTrapGood(attacker){
 }
 /* quem ataca escolhe o alvo — vale pra IA tambem: ela bate no
    guerreiro seu que ela quer, nao no que voce sacrificaria.
-   Esperta: mata o alvo mais perigoso que o golpe alcanca; se nao
-   mata ninguem, lasca o atacante mais forte. Atual: mata o mais
+   Media: mata o alvo mais perigoso que o golpe alcanca; se nao
+   mata ninguem, lasca o atacante mais forte. Novata: mata o mais
    facil, senao lasca o mais forte. */
 function aiChooseTarget(attacker){
   var atk=effAtk(attacker);
@@ -2324,10 +2348,26 @@ function aiChooseTarget(attacker){
   if(!cands.length) return null;
   var killable=cands.filter(function(c){return c.life<=atk;});
   if(killable.length){
-    killable.sort(aiSmart()
-      ?function(a,b){return b.atk-a.atk||b.cards-a.cards||a.life-b.life;}
-      :function(a,b){return a.life-b.life||b.atk-a.atk;});
+    if(aiAggressive()&&cands.length>1){
+      /* matar o defensor que abre caminho: o mais fraco dos que
+         morrem, pra sobrar ataque pros outros e pro direto */
+      killable.sort(function(a,b){return a.life-b.life||b.atk-a.atk;});
+    }else{
+      killable.sort(aiSmart()
+        ?function(a,b){return b.atk-a.atk||b.cards-a.cards||a.life-b.life;}
+        :function(a,b){return a.life-b.life||b.atk-a.atk;});
+    }
     return killable[0].obj;
+  }
+  if(aiAggressive()){
+    var readyCount=monsters(G.ai).filter(function(m){
+      return m.ready&&!m.attacked; }).length;
+    /* da pra limpar o campo com os ataques do turno: foco no mais
+       perto de cair, em vez de lascar o mais forte e nao abrir nada */
+    if(cands.length<=readyCount){
+      cands.sort(function(a,b){return a.life-b.life||b.atk-a.atk;});
+      return cands[0].obj;
+    }
   }
   cands.sort(function(a,b){return b.atk-a.atk||a.life-b.life;});
   return cands[0].obj;
@@ -2343,20 +2383,28 @@ function aiChooseRepel(attacker){
   if(hidden.length) return hidden[Math.floor(Math.random()*hidden.length)];
   return null;
 }
-/* ================= IA esperta =================
-   A atual convoca sempre que da: um corpo condenado por vez na frente do
+/* ================= IA media/agressiva (cerebro esperto) =================
+   A novata convoca sempre que da: um corpo condenado por vez na frente do
    atacante estabelecido, 2 cartas pra evitar 1 ponto, e Repelir so com
-   vermelho sobrando. A esperta simula o proximo turno de ataque do jogador
+   vermelho sobrando. A media simula o proximo turno de ataque do jogador
    contra cada plano de descida (segurar / 1 corpo / 2 corpos / Repelir /
    corpo+Repelir / completar parcial / upgrade) e escolhe pelo custo em
    cartas x pontos: tanqueia golpe direto pra juntar mao, baixa 2 corpos
    pra um sobreviver, e usa Repelir de 1 carta pra matar atacante.
    So usa informacao publica: mesa do jogador e a propria mao. */
-function aiSmart(){ return settings.ai==="smart"; }
 /* quanto vale 1 ponto de vida em cartas: barato com vida cheia, caro no fim */
 function aiPointValue(){
   var hp=G.ai.hp;
   if(hp<=1) return 100;
+  /* agressiva tanqueia ponto mais barato: prefere corpo em campo
+     pressionando a guardar carta com a vida cheia */
+  if(aiAggressive()){
+    if(hp===2) return 2.6;
+    if(hp===3) return 1.7;
+    if(hp===4) return 1.25;
+    if(hp===5) return 1.0;
+    return 0.85;
+  }
   if(hp===2) return 3.8;
   if(hp===3) return 2.4;
   if(hp===4) return 1.7;
@@ -2543,11 +2591,19 @@ function aiSmartUpgradeAttackBonus(plan){
   var foeLives=monsters(G.me).map(function(m){return effLife(m)-m.dmg;})
     .concat(G.me.repels.map(function(r){return repelRemaining(r);}));
   (plan.upgrades||[]).forEach(function(u){
-    if(u.stat!=="yellow"||u.source.type!=="existing") return;
+    if(u.stat!=="yellow") return;
+    if(u.source.type==="deploy"){
+      /* agressiva arma o corpo que acabou de baixar */
+      if(aiAggressive()) bonus+=0.35;
+      return;
+    }
+    if(u.source.type!=="existing") return;
     var f=findMonster(G.ai,u.source.id);
     if(!f||!f.monster.ready||f.monster.attacked) return;
     var oldAtk=effAtk(f.monster), newAtk=oldAtk+upValue(u.card);
-    if(foeLives.some(function(life){return oldAtk<life&&life<=newAtk;})) bonus+=0.7;
+    if(foeLives.some(function(life){return oldAtk<life&&life<=newAtk;}))
+      bonus+=aiAggressive()?1.2:0.7;
+    else if(aiAggressive()&&foeLives.length) bonus+=0.45;
   });
   return bonus;
 }
@@ -2605,9 +2661,25 @@ function aiSmartEvaluate(plan,threats){
     ambush=Math.min(ambush,0.9);
   }
   var handLeft=G.ai.hand.length-cardsUsed;
+  var pressure=0;
+  if(aiAggressive()){
+    /* convoca cedo mesmo sem defesa perfeita: corpo com ataque em
+       campo e ameaca pro proximo turno; repelir sozinho e so defesa */
+    plan.deploys.forEach(function(d){
+      if(d.kind==="minion") pressure+=0.55+d.atk*0.16;
+      else if(d.kind==="complete") pressure+=0.65+d.atk*0.16;
+      else if(d.kind==="solo") pressure+=0.3;
+      else if(d.kind==="repel") pressure-=0.3;
+    });
+    if(!plan.deploys.length&&aiBestCombo()) pressure-=0.7; /* segurar, nao */
+    /* campo do jogador vazio ou fino: corpo novo vira golpe direto */
+    var foeDefs=monsters(G.me).length+G.me.partials.length+G.me.repels.length;
+    if(foeDefs<=1&&plan.deploys.some(function(d){return d.kind!=="repel";}))
+      pressure+=0.5;
+  }
   plan.score=outcome.score+Math.min(handLeft,settings.maxHand)*0.3-
     Math.max(0,handLeft-settings.maxHand)*0.5-
-    elixirUsed*0.02+partialsLeft*0.8+aiSmartUpgradeAttackBonus(plan)+ambush;
+    elixirUsed*0.02+partialsLeft*0.8+aiSmartUpgradeAttackBonus(plan)+ambush+pressure;
   return plan;
 }
 /* upgrade so entra se cruzar limiar: parede que passa a sobreviver,
@@ -2639,7 +2711,7 @@ function aiSmartEnhance(plan,threats){
         });
       });
     });
-    if(improved&&improved.score>best.score+0.08) best=improved;
+    if(improved&&improved.score>best.score+(aiAggressive()?0.01:0.08)) best=improved;
     else break;
   }
   return best;
@@ -2657,8 +2729,10 @@ function aiSmartChoosePlan(){
   var best=enhanced[0];
   var holdBest=enhanced.filter(function(p){return p.deploys.length===0;})
     .sort(byScore)[0]||hold;
-  /* margem: descida marginal nao vale a carta */
-  if(best.deploys.length&&holdBest&&best.score<holdBest.score+0.15) best=holdBest;
+  /* margem: na media, descida marginal nao vale a carta; na
+     agressiva, so segura se guardar for claramente melhor */
+  if(best.deploys.length&&holdBest&&
+     best.score<holdBest.score+(aiAggressive()?-0.35:0.15)) best=holdBest;
   best.threats=threats;
   return best;
 }
@@ -2672,24 +2746,26 @@ function aiSmartReason(plan){
       var hasDefense=!!aiBestCombo()||(!repelFull(G.ai)&&G.ai.hand.some(function(c){
         return c.type==="red"&&canAfford(G.ai,c.value); }));
       return hasDefense
-        ?"🧠 IA esperta segurou as cartas: guerreiro morreria pro ⚔"+maxThreat+" — tanqueia e junta mão."
-        :"🧠 IA esperta sem defesa na mão/elixir pro ⚔"+maxThreat+".";
+        ?(aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+" segurou as cartas: guerreiro morreria pro ⚔"+maxThreat+" — tanqueia e junta mão."
+        :(aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+" sem defesa na mão/elixir pro ⚔"+maxThreat+".";
     }
-    return "🧠 IA esperta guardou as cartas.";
+    return (aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+" guardou as cartas.";
   }
   if(repels.length&&maxThreat&&repels[0].life>maxThreat)
-    return "🧠 IA esperta: Repelir ♥"+repels[0].life+" pro seu ⚔"+maxThreat+".";
+    return (aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+": Repelir ♥"+repels[0].life+" pro seu ⚔"+maxThreat+".";
   if(repels.length>=2&&!bodies.length)
-    return "🧠 IA esperta baixou "+repels.length+" Repelir pra segurar os golpes.";
+    return (aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+" baixou "+repels.length+" Repelir pra segurar os golpes.";
   if(bodies.length>=2)
-    return "🧠 IA esperta baixou "+bodies.length+" corpos de uma vez.";
+    return (aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+" baixou "+bodies.length+" corpos de uma vez.";
   if(repels.length&&bodies.length)
-    return "🧠 IA esperta baixou corpo + Repelir.";
+    return (aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+" baixou corpo + Repelir.";
   if(repels.length)
-    return "🧠 IA esperta usou Repelir de 1 carta pra segurar o golpe.";
+    return (aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+" usou Repelir de 1 carta pra segurar o golpe.";
   if(maxThreat&&bodies[0].life<=maxThreat)
-    return "🧠 IA esperta baixou defensor pra não perder ponto (♥"+G.ai.hp+"/6).";
-  return "🧠 IA esperta convocou corpo que aguenta seu turno.";
+    return (aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+" baixou defensor pra não perder ponto (♥"+G.ai.hp+"/6).";
+  if(aiAggressive()&&!maxThreat)
+    return "🔥 "+G.ai.name+" convocou cedo pra pressionar.";
+  return (aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+" convocou corpo que aguenta seu turno.";
 }
 async function aiSmartDeploy(mid){
   /* +2 verde vira elixir antes de planejar */
@@ -2700,8 +2776,8 @@ async function aiSmartDeploy(mid){
     var gt=G.ai.terrains.slice().sort(function(a,b){return capacity(b)-capacity(a);})[0];
     removeFromHand(G.ai,gc.id); gt.upCards.push(gc);
     sfx("upgrade");
-    log("IA esperta: <b>+2 verde</b>, elixir total dela agora "+totalElixir(G.ai)+".");
-    render(); popFx("t-"+gt.id); fxToast("IA esperta: +2 verde (elixir "+totalElixir(G.ai)+")");
+    log(G.ai.name+": <b>+2 verde</b>, elixir total dela agora "+totalElixir(G.ai)+".");
+    render(); popFx("t-"+gt.id); fxToast(G.ai.name+": +2 verde (elixir "+totalElixir(G.ai)+")");
     await sleep(700); if(G.id!==mid) return false;
   }
   /* bola preta: slot livre ja entrou na passiva de 6 turnos em
@@ -2710,7 +2786,7 @@ async function aiSmartDeploy(mid){
   log(aiSmartReason(plan));
   if(!plan.deploys.length&&plan.threats.length){
     sfx("think");
-    render(); fxToast("🧠 IA guardou");
+    render(); fxToast((aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+" guardou");
     await sleep(750); if(G.id!==mid) return false;
   }
   var created={};
@@ -2719,19 +2795,19 @@ async function aiSmartDeploy(mid){
     if(d.kind==="repel"){
       obj=setRepel(G.ai,d.red);
       render(); if(obj) popFx("r-"+obj.id);
-      fxToast("🛡 IA esperta: Repelir virado ("+G.ai.repels.length+"/"+settings.maxRepels+")");
+      fxToast("🛡 "+G.ai.name+": Repelir virado ("+G.ai.repels.length+"/"+settings.maxRepels+")");
     }else if(d.kind==="solo"){
       obj=summonSolo(G.ai,d.red);
       render(); if(obj) popFx("p-"+obj.id);
-      fxToast("IA esperta convocou guerreiro sem arma "+obj.face+" ♥"+d.life);
+      fxToast(G.ai.name+" convocou guerreiro sem arma "+obj.face+" ♥"+d.life);
     }else if(d.kind==="complete"){
       obj=completeMonster(G.ai,d.card,d.partial);
       render(); if(obj) popFx("m-"+obj.id);
-      fxToast("IA esperta completou "+obj.face+" ⚔"+effAtk(obj)+"/♥"+effLife(obj));
+      fxToast(G.ai.name+" completou "+obj.face+" ⚔"+effAtk(obj)+"/♥"+effLife(obj));
     }else{
       obj=summon(G.ai,d.red,d.yellow);
       render(); popFx("m-"+obj.id);
-      fxToast("IA esperta convocou "+obj.face+" ⚔"+effAtk(obj)+"/♥"+effLife(obj));
+      fxToast(G.ai.name+" convocou "+obj.face+" ⚔"+effAtk(obj)+"/♥"+effLife(obj));
     }
     created[i]=obj;
     await sleep(800); if(G.id!==mid) return false;
@@ -2746,14 +2822,14 @@ async function aiSmartDeploy(mid){
     sfx("upgrade");
     if(u.stat==="yellow") target.atkUpCards.push(u.card);
     else target.lifeUpCards.push(u.card);
-    log("IA esperta: <b>"+esc(cardName(u.card))+"</b> em "+target.face+
+    log(G.ai.name+": <b>"+esc(cardName(u.card))+"</b> em "+target.face+
         " → ⚔"+effAtk(target)+"/♥"+effLife(target)+".");
-    render(); popFx("m-"+target.id); fxToast("IA esperta usou "+cardName(u.card));
+    render(); popFx("m-"+target.id); fxToast(G.ai.name+" usou "+cardName(u.card));
     await sleep(700); if(G.id!==mid) return false;
   }
   return true;
 }
-/* armadilha esperta: nao gasta onde o Repelir ja mata, nao morde isca fraca */
+/* armadilha da media/agressiva: nao gasta onde o Repelir ja mata, nao morde isca fraca */
 function aiSmartShouldActivateTrap(attacker){
   var trap=G.ai.trap; if(!trap) return false;
   var atk=effAtk(attacker);
@@ -2765,18 +2841,20 @@ function aiSmartShouldActivateTrap(attacker){
       return repelRemaining(r); }));
     /* Repelir ja resolve esse golpe: nao gasta a armadilha junto */
     if(bestLife>=atk) return false;
-    if(strongerAhead) return false;
-    if(trap.color==="red") return atk>=4; /* mata e salva o Repelir */
-    if(trap.color==="yellow") return atk>=5;
+    if(strongerAhead&&!aiAggressive()) return false;
+    if(trap.color==="red") return atk>=(aiAggressive()?3:4); /* mata e salva o Repelir */
+    if(trap.color==="yellow") return atk>=(aiAggressive()?4:5);
     return aiGreenTrapGood(attacker);
   }
-  if(strongerAhead&&atk<=4) return false;
+  if(strongerAhead&&atk<=(aiAggressive()?2:4)) return false;
   if(trap.color==="red")
     /* mata o minion por completo: vale em atacante caro ou com a
-       vida apertada; atacante barato com vida cheia, guarda */
-    return monsterCost(attacker)>=7||G.ai.hp<=3||(hasDefender(G.ai)&&atk>=4);
+       vida apertada; atacante barato com vida cheia, guarda.
+       A agressiva nao espera o alvo perfeito. */
+    return monsterCost(attacker)>=(aiAggressive()?6:7)||G.ai.hp<=3||
+      (hasDefender(G.ai)&&atk>=(aiAggressive()?3:4));
   if(trap.color==="yellow")
-    return atk>=4||(!hasDefender(G.ai)&&G.ai.hp<=2);
+    return atk>=(aiAggressive()?3:4)||(!hasDefender(G.ai)&&G.ai.hp<=2);
   return atk>=3&&aiGreenTrapGood(attacker);
 }
 /* ataque no Repelir: revelado nao repele mais — derruba se o dano alcanca
@@ -2789,7 +2867,16 @@ function aiSmartChooseRepel(attacker){
     .sort(function(a,b){return repelRemaining(a)-repelRemaining(b);});
   if(revealed.length) return revealed[0];
   var hidden=G.me.repels.filter(function(r){return !r.revealed;});
-  if(hidden.length&&atk>=5) return hidden[0];
+  if(!hidden.length) return null;
+  if(aiAggressive()){
+    /* nao segura com medo do Repelir: encara com ataque razoavel,
+       e com 2+ atacantes o mais fraco sonda o virado primeiro */
+    var readyCount=monsters(G.ai).filter(function(m){
+      return m.ready&&!m.attacked; }).length;
+    if(atk>=4||readyCount>=2||G.me.hp<=2) return hidden[0];
+    return null;
+  }
+  if(atk>=5) return hidden[0];
   return null;
 }
 /* janela de resposta do jogador ao ataque da IA: o alvo ja foi
@@ -2881,8 +2968,9 @@ async function aiMaybePassive(mid){
         G.me.repels.some(function(r){
           var life=repelRemaining(r); return atk<life&&life<=atk+2; });
     });
-    if(crossing||(ready.length>=2&&!G.me.trap))
-      options.push({card:yellow,score:ready.length*2+(crossing?2:0)});
+    if(crossing||(ready.length>=2&&!G.me.trap)||aiAggressive())
+      options.push({card:yellow,score:ready.length*2+(crossing?2:0)+
+        (aiAggressive()?1.5:0)});
   }
   if(red&&minions.length){
     var saves=minions.some(function(m){
@@ -2920,7 +3008,7 @@ async function aiTurn(){
   G.ai.partials.forEach(function(part){ part.fresh=false; });
   tickClass(G.ai);
   tickRevived(G.ai);
-  log("— Turno da IA —","turn");
+  log("— Turno da "+G.ai.name+" —","turn");
   expirePassive(G.ai);
   if(G.skipAiDraw){
     /* tirou o maior dado: primeiro jogador nao compra no turno 1 */
@@ -2933,7 +3021,7 @@ async function aiTurn(){
     if(aiDrew.length) sfx("draw");
   }
   if(G.ai.deck.length===0)
-    log("🂠 Deck da IA vazio: ao encerrar o turno, <b>−1 ♥</b> pra ela.");
+    log("🂠 Deck da "+G.ai.name+" vazio: ao encerrar o turno, <b>−1 ♥</b> pra ela.");
   render();
   await sleep(600); if(G.id!==mid) return;
 
@@ -2944,7 +3032,7 @@ async function aiTurn(){
     var t={id:nid(),value:g.value,card:g,upCards:[]};
     G.ai.terrains.push(t); G.ai.terrainsPlayedThisTurn++;
     sfx("terrain");
-    log("⛺ IA baixou acampamento <b>"+g.value+"</b> ("+G.ai.terrains.length+"/3). Elixir total dela: <b>"+totalElixir(G.ai)+"</b>.");
+    log("⛺ "+G.ai.name+" baixou acampamento <b>"+g.value+"</b> ("+G.ai.terrains.length+"/3). Elixir total dela: <b>"+totalElixir(G.ai)+"</b>.");
     render(); popFx("t-"+t.id); fxToast("⛺ IA: acampamento "+g.value+" (elixir "+totalElixir(G.ai)+")");
     await sleep(750); if(G.id!==mid) return;
   }
@@ -2993,12 +3081,13 @@ async function aiTurn(){
     var traps=G.ai.hand.filter(isTrap).sort(function(a,b){
       return aiTrapArmScore(b)-aiTrapArmScore(a);
     });
-    /* esperta guarda Volta sem ameaca em campo: nao trava o slot da armadilha */
+    /* media/agressiva guarda Volta sem ameaca em campo: nao trava o slot da armadilha */
     if(traps.length&&!(aiSmart()&&!monsters(G.me).length&&traps[0].special!=="skip")){
       setTrap(G.ai,traps[0]); render(); fxToast("🪤 IA armou armadilha");
       await sleep(700); if(G.id!==mid) return; }
   }
-  if(!aiSmart()){ await aiUpgrades(mid); if(G.id!==mid) return; }
+  if(aiNovice()){ await aiUpgrades(mid); if(G.id!==mid) return; }
+  if(aiAggressive()){ await aiAggressiveUpgrades(mid); if(G.id!==mid) return; }
   await aiUseClass(mid); if(G.id!==mid) return;
   clearFx();
   if(checkWin()){ busy=false; render(); return; }
@@ -3007,8 +3096,11 @@ async function aiTurn(){
   if(aiSmart()){
     if(G.me.repels.length){
       attackers.sort(function(a,b){return effAtk(a)-effAtk(b);});
-    }else if(G.me.trap&&attackers.length>1){
-      /* isca fraca primeiro pra armadilha, depois o forte */
+    }else if(G.me.trap&&attackers.length>1&&
+             !(aiAggressive()&&(G.me.hp<=2||
+               monsters(G.me).length+G.me.partials.length<=attackers.length))){
+      /* isca fraca primeiro pra armadilha, depois o forte;
+         agressiva com caminho pro direto vai forte primeiro */
       attackers.sort(function(a,b){return effAtk(a)-effAtk(b);});
       var weakest=attackers.shift();
       attackers.sort(function(a,b){return effAtk(b)-effAtk(a);});
@@ -3027,8 +3119,10 @@ async function aiTurn(){
       repelTarget=aiChooseRepel(m);
       if(!repelTarget){
         log(aiSmart()
-          ?"🧠 IA esperta segurou "+m.face+" ⚔"+effAtk(m)+": não vale bater no seu Repelir."
-          :"IA segurou "+m.face+" ⚔"+effAtk(m)+": só morreria no seu Repelir virado.");
+          ?(aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+" segurou "+m.face+" ⚔"+effAtk(m)+
+            (aiAggressive()?": ataque fraco demais pro Repelir virado."
+                           :": não vale bater no seu Repelir.")
+          :"IA novata segurou "+m.face+" ⚔"+effAtk(m)+": só morreria no seu Repelir virado.");
         continue;
       }
     }
@@ -3036,7 +3130,7 @@ async function aiTurn(){
        guerreiro seu bater — voce nao escolhe quem apanha */
     var chosenTarget=repelTarget?null:aiChooseTarget(m);
     sfx("attack");
-    log("IA atacou com "+m.face+" ⚔"+effAtk(m)+
+    log(G.ai.name+" atacou com "+m.face+" ⚔"+effAtk(m)+
         (repelTarget?" — no seu Repelir."
          :chosenTarget?" — alvo: seu <b>"+chosenTarget.face+"</b>"+
            (chosenTarget.isPartial?" (guerreiro sem arma)":"")+".":"."));
@@ -3103,6 +3197,27 @@ async function aiTurn(){
   tickPassive(G.ai); /* dado da passiva dela gira pra baixo */
   if(!G.over) startMyTurn(); else render();
 }
+/* agressiva: +2 amarelo que o plano nao usou vai direto no atacante
+   mais forte (pronto primeiro) em vez de esperar o limiar perfeito */
+async function aiAggressiveUpgrades(mid){
+  var yellows=G.ai.hand.filter(function(c){
+    return c.type==="special"&&c.special==="plus2"&&c.color==="yellow"; });
+  for(var i=0;i<yellows.length;i++){
+    var ms=monsters(G.ai).slice().sort(function(a,b){
+      return ((b.ready&&!b.attacked)-(a.ready&&!a.attacked))||
+        effAtk(b)-effAtk(a); });
+    if(!ms.length) return;
+    var target=ms[0], c=yellows[i];
+    removeFromHand(G.ai,c.id);
+    target.atkUpCards.push(c);
+    sfx("upgrade");
+    log("🔥 <b>"+G.ai.name+"</b>: <b>+2 amarelo</b> em "+target.face+
+        " → ⚔"+effAtk(target)+"/♥"+effLife(target)+" — pressão.");
+    render(); popFx("m-"+target.id);
+    fxToast("🔥 "+G.ai.name+" usou +2 amarelo");
+    await sleep(700); if(G.id!==mid) return;
+  }
+}
 async function aiUpgrades(mid){
   var hand=G.ai.hand.slice();
   for(var i=0;i<hand.length;i++){
@@ -3121,7 +3236,7 @@ function aiApplyUpgrade(c){
     var t=G.ai.terrains.slice().sort(function(a,b){return capacity(b)-capacity(a);})[0];
     removeFromHand(G.ai,c.id); t.upCards.push(c);
     sfx("upgrade");
-    log("IA: <b>+2 verde</b>, elixir total dela agora "+totalElixir(G.ai)+".");
+    log(G.ai.name+": <b>+2 verde</b>, elixir total dela agora "+totalElixir(G.ai)+".");
     var combo; while((combo=aiBestCombo())!==null) aiSummonStep(combo);
     return true;
   }
@@ -3130,9 +3245,9 @@ function aiApplyUpgrade(c){
   removeFromHand(G.ai,c.id);
   sfx("upgrade");
   if(c.color==="yellow"){ target.atkUpCards.push(c);
-    log("IA: <b>+2 amarelo</b> em "+target.face+", agora ⚔"+effAtk(target)+".");
+    log(G.ai.name+": <b>+2 amarelo</b> em "+target.face+", agora ⚔"+effAtk(target)+".");
   }else{ target.lifeUpCards.push(c);
-    log("IA: <b>+2 vermelho</b> em "+target.face+", agora ♥"+effLife(target)+"."); }
+    log(G.ai.name+": <b>+2 vermelho</b> em "+target.face+", agora ♥"+effLife(target)+"."); }
   return true;
 }
 function aiApplyWild(c){
@@ -3711,12 +3826,13 @@ segWire("seg-low",function(v){
 });
 segWire("seg-ai",function(v){
   if(MP.active) return;
-  settings.ai=v;
-  document.getElementById("ai-note").textContent="";
+  settings.ai=AI_MODES[v]?v:"medium";
+  document.getElementById("ai-note").textContent=
+    AI_MODES[aiMode()].icon+" "+AI_MODES[aiMode()].desc;
   if(G){
-    G.ai.name=v==="smart"?"IA esperta":"IA";
+    G.ai.name=aiModeName();
     if(!menuOpen)
-      log("IA trocou pra <b>"+(v==="smart"?"esperta":"atual")+"</b> — vale já no próximo turno dela.","turn");
+      log("IA trocou pra <b>"+aiModeName()+"</b> — vale já no próximo turno dela.","turn");
     render();
   }
 });
@@ -4141,8 +4257,10 @@ async function aiUseClass(mid){
   if(!cls||cls.cooldown>0||cls.attempted||G.over) return true;
   if(classPrereq(G.ai)) return true;
   var def=CLASSES[cls.id];
-  if(cls.id==="recruiter"&&!(G.ai.monsters.length===0||freeElixir(G.ai)>=3||G.ai.hp<=2))
-    return true; /* nao cava o proprio elixir sem necessidade */
+  if(cls.id==="recruiter"&&!aiAggressive()&&
+     !(G.ai.monsters.length===0||freeElixir(G.ai)>=3||G.ai.hp<=2))
+    return true; /* media/novata nao cava o proprio elixir sem necessidade;
+                    agressiva recruta sempre que da: soldado pronto pressiona */
   cls.attempted=true;
   if(cls.id==="recruiter"){
     var rm=recruitSoldier(G.ai);
@@ -4165,6 +4283,10 @@ async function aiUseClass(mid){
     var killable=monsters(G.me).filter(function(m){return effLife(m)-m.dmg<=1;})
       .sort(function(a,b){return effAtk(b)-effAtk(a);})[0]
       ||G.me.partials.filter(function(part){return partialRemaining(G.me,part)<=1;})[0];
+    /* agressiva com o jogador apertado vai direto no ponto, a menos
+       que a flecha mate o unico defensor e abra o golpe direto */
+    var soleDefender=killable&&monsters(G.me).length+G.me.partials.length===1;
+    if(aiAggressive()&&G.me.hp<=2&&!soleDefender) killable=null;
     archerHit(G.ai,G.me,killable||null);
     render();
   }else if(cls.id==="swordsman"){
