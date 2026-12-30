@@ -257,7 +257,7 @@
   .card.dim{opacity:.45}
   .card{transition:transform .18s ease,margin .2s ease}
 
-  /* ---------- aura de raridade (so estetica) ----------
+  /* ---------- aura de raridade (lendario tambem e imune a armadilha) ----------
      Pelo valor ATUAL exibido na carta, ja com buff: 7 = raro (dourado),
      8 = epico (azul diamante), 9+ = lendario (roxo forte pulsando).
      Carta 6 com +2 vira 8 e ganha aura epica; outro +2, lendaria.
@@ -768,15 +768,15 @@
       <h2>Regras</h2>
       <ul class="rules">
         <li><span class="dot" style="background:var(--red)"></span> <b>Vermelho = o guerreiro</b> (a vida dele ♥) · <span class="dot" style="background:var(--yellow)"></span> <b>amarelo = a arma</b> que ele usa (⚔) · <span class="dot" style="background:var(--green)"></span> <b>verde = acampamento</b> (elixir total ⛺). Azul fora por enquanto. As cartas de efeito são <b>habilidades</b>: Bloqueio, Volta, +2 e a bola preta.</li>
-        <li>✨ <b>Aura de raridade (só estética):</b> carta de valor <b>7</b> é <b>Rara</b> (aura <b>dourada</b>), <b>8</b> é <b>Épica</b> (aura <b>azul diamante</b>) e <b>9 ou mais</b> é <b>Lendária</b> (aura <b>roxa forte pulsando</b>). Vale pelo <b>valor atual, já com buff</b> — guerreiro, arma e acampamento, na mão e no campo: um <b>6 com +2 vira 8 e ganha aura épica</b>, outro +2 e vira <b>lendário</b>; bola preta e passiva contam enquanto durarem. Dá pra <b>fabricar carta rara durante a partida</b> empilhando buff. <b>Exceção: Repelir virado não brilha</b> (entregaria o valor) — a aura dele só aparece depois de revelado. No baralho, guerreiro/arma vão até 6 e acampamento 8/9 só aparece no <b>Pesado</b> (ou personalizado com muitos verdes).</li>
+        <li>✨ <b>Aura de raridade:</b> carta de valor <b>7</b> é <b>Rara</b> (aura <b>dourada</b>), <b>8</b> é <b>Épica</b> (aura <b>azul diamante</b>) e <b>9 ou mais</b> é <b>Lendária</b> (aura <b>roxa forte pulsando</b>). Vale pelo <b>valor atual, já com buff</b> — guerreiro, arma e acampamento, na mão e no campo: um <b>6 com +2 vira 8 e ganha aura épica</b>, outro +2 e vira <b>lendário</b>; bola preta e passiva contam enquanto durarem. Dá pra <b>fabricar carta rara durante a partida</b> empilhando buff. <b>Exceção: Repelir virado não brilha</b> (entregaria o valor) — a aura dele só aparece depois de revelado. No baralho, guerreiro/arma vão até 6 e acampamento 8/9 só aparece no <b>Pesado</b> (ou personalizado com muitos verdes). 👑 <b>Lendário é imune a armadilha:</b> minion com <b>arma ⚔9+ ou guerreiro ♥9+</b> (valor atual, já com buff) <b>não dispara nem pode ser alvo de Bloqueio/Volta</b> — o defensor nem recebe a opção de ativar, o ataque resolve direto e a armadilha fica armada, com aviso no registro. <b>Acampamento lendário ⛺9+ também não pode ser banido</b>: o Bloqueio verde bane o <b>maior acampamento não-lendário</b> do atacante; se ele só tiver acampamento lendário, a armadilha <b>não ativa</b> contra esse ataque. Vale pros dois lados, contra a IA e no multiplayer.</li>
         <li>🎲 <b>Início da partida:</b> o jogo abre no <b>menu</b> (mesa desfocada atrás, <b>sem classes listadas</b>) e só começa ao tocar em <b>Iniciar jogo</b> — aí abre a <b>tela de modos</b>, em lista vertical: <b>Clássico</b> (sem classe, entra direto), <b>Modo Herói</b> (1 classe por jogador, escolhida na tela seguinte, com <b>🎲 Classe aleatória</b>), <b>Multiclasses · Arcade</b> (2 classes juntas) e <b>Multiclasses · Loucura</b> (3 classes juntas) — esses dois últimos ainda <b>em breve</b>: por enquanto o card só mostra a apresentação do modo. Cada card mostra só ícone e nome; o <b>?</b> no canto abre a explicação. No <b>multiplayer</b>, quem cria a sala escolhe o modo na mesma lista (Clássico/Herói jogáveis, Arcade/Loucura em breve, sem criar sala ainda) e quem entra vê o modo da sala ao entrar; o convite copiado cita o modo e a <b>revanche mantém o modo da sala</b>. Escolhido o modo (e a classe, no Herói), <b>os dados giram no centro da tela, um pra cada jogador</b>: <b>quem tirar o maior número é o primeiro jogador</b>. Empate, lança de novo até desempatar. O primeiro jogador <b>não compra no turno 1</b> (joga com a mão inicial de 6); <b>quem joga em segundo compra 3 cartas no turno 1 dele</b> (compensação pela vantagem do primeiro jogador) e 2 nos turnos seguintes.</li>
         <li>🎲 <b>Dado 3D só em duas contagens</b>, pra não bagunçar o cenário: a <b>vida do jogador</b> e <b>quantos turnos a carta passiva ainda fica em campo</b>. <b>Minion e Repelir não têm dado</b> — a vida deles fica nos números da própria carta. Perdeu PV ou passou o turno, o dado <b>gira pra face de número inferior</b>. A passiva +2 entra com o dado no <b>2</b>, gira pra <b>1</b> no turno do oponente e sai no início do seu próximo turno; a <b>bola preta</b> na passiva entra com o dado no <b>6</b> e gira pra baixo a cada turno do dono.</li>
         <li><b>Acampamento = elixir total da mesa.</b> Máx. 3 em campo, até 3 por turno (toque no verde e baixa direto). A <b>soma dos acampamentos</b> é o teto: acampamentos 9+8 = ⛺17 de elixir. São passivos, ficam atrás separados dos minions e continuam quando algo morre. <b>Substituir só com os 3 em campo</b> (velho vai pro cemitério verde) e o total novo não pode ficar abaixo do elixir já usado. O elixir total é a soma dos acampamentos <b>como estão em campo</b>: carta <b>drenada pelo Recrutador</b> vale o número menor que ela mostra (7 vira 6, depois 5…), e <b>substituir por carta nova entra com o valor cheio dela</b>. <b>Sem nenhum acampamento em campo, tudo volta pra mão do dono</b> — minions, guerreiros sem arma, Repelir e soldados recrutados — e ele <b>descarta até ficar com 6</b> no fim do turno dele.</li>
         <li><b>Minion</b> = guerreiro vermelho + arma amarela, e <b>custa ♥+⚔ do elixir total</b> enquanto estiver em campo (ex.: guerreiro 5 com arma 5 ocupa ⛺10). Quantos couberem no elixir livre, até o <b>limite de campo: máximo 5 corpos por lado no total</b>, contando <b>tudo</b> — minion com arma, guerreiro sem arma, Repelir e soldado recrutado (revivido também). O contador <b>⚔ campo X/5</b> fica ao lado do nome dos dois lados. Com <b>5 em campo não convoca, não recruta, não arma Repelir nem revive</b> até abrir vaga (completar um guerreiro sem arma com arma nova não aumenta a contagem e continua permitido). Vale pra você, pra IA e no multiplayer. Nasce em <b>stand by</b>: já pode ser alvo e impede golpe direto, mas ataca só no próximo turno do dono. Quando morre, o elixir libera. <b>Dá pra convocar o guerreiro sozinho, sem arma, de propósito</b> — ele vira uma <b>barreira humana</b> em posição normal: <b>impede golpe direto</b> e ocupa só o ♥ dele no elixir, esperando uma arma. <b>Quando ganha arma nova, ataca no mesmo turno</b> (sem stand by — só fica em stand by se ele mesmo acabou de ser convocado sozinho naquele turno).</li>
         <li><b>Repelir</b> = vermelho sozinho, virado na horizontal na fileira dos minions. <b>No máximo 2 Repelir em campo por jogador</b> — com os 2 armados, vermelho novo só convoca minion ou espera um cair. E <b>cada um ocupa o ♥ dele no elixir</b> enquanto estiver em campo (Repelir ♥6 ocupa ⛺6): sem elixir livre, não arma Repelir nem convoca outro minion. O inimigo é obrigado a atacar um Repelir primeiro. Ele <b>repele só no golpe que o revela</b>: ♥ maior que o ⚔, só o atacante morre e o Repelir não perde nada de vida; ♥ igual ao ⚔, os dois morrem; ♥ menor, a defesa cai. <b>Depois de revelado, não repele mais — vira só uma carta de defesa</b> (a etiqueta muda pra 🛡 Defesa): o dano dos golpes seguintes <b>subtrai do ♥ dele</b> e <b>não devolve nada no atacante</b>, que sai intacto; se o dano zerar o ♥, a defesa cai e o atacante continua em campo.</li>
         <li><b>Preparação antes de atacar:</b> na fase de preparação do seu turno você baixa acampamento, convoca minion, arma a armadilha e usa <b>+2 / bola preta</b> (passiva ou direto). <b>Bloqueio e Volta não ativam da mão</b> — habilidade de resposta só existe armada no slot da armadilha. Entrou na fase de ataque sem atacar ainda, dá pra voltar pra preparação.</li>
-        <li><b>Bloqueio ⊘: só como armadilha</b> (só 1 armada atrás), nunca direto da mão. Quando o oponente ataca e você ativa, o <b>ataque é cancelado</b> (o atacante gasta o ataque do turno) e o efeito é pela cor: <b>verde</b> bane o <b>maior acampamento do atacante</b> (automático) — se sobrar acampamento mas ele não sustentar o elixir em campo, <b>o dono escolhe quem volta pra mão dele</b> até caber (bônus +2/bola preta de quem voltar são removidos); <b>se era o único acampamento, sem acampamento tudo volta pra mão automaticamente</b> — minions, guerreiros sem arma, Repelir e soldados recrutados 1/1 (como guerreiro ♥1 + arma ⚔1) — e o dono <b>descarta até ficar com 6</b> no fim do turno dele; <b>amarelo</b> bane <b>a arma</b> do atacante — o <b>guerreiro fica em campo em posição normal, de prontidão</b>: impede golpe direto, ocupa só a vida dele no elixir e, com arma nova, <b>ataca no mesmo turno</b>; <b>vermelho</b> mata o <b>minion por completo</b> — o guerreiro é a carta vermelha, então ele e a arma vão juntos pro cemitério.</li>
-        <li><b>Volta ⇄: só existe o amarelo, e só como armadilha</b> (só 1 armadilha virada atrás). Quando ativa, o dano é <b>totalmente refletido</b>: quem ia receber o golpe <b>não toma nada</b> (nem o alvo, nem golpe direto) e o valor inteiro <b>volta no atacante</b>, subtraindo a vida dele. A armadilha é descartada. <b>Volta não ativa quando o golpe vai no Repelir</b>: o Repelir já é a defesa desse golpe (e no primeiro golpe nem perde vida), então nada de gastar duas defesas contra um atacante só — o Volta fica guardado pro golpe em minion ou direto.</li>
+        <li><b>Bloqueio ⊘: só como armadilha</b> (só 1 armada atrás), nunca direto da mão. Quando o oponente ataca e você ativa, o <b>ataque é cancelado</b> (o atacante gasta o ataque do turno) e o efeito é pela cor: <b>verde</b> bane o <b>maior acampamento não-lendário do atacante</b> (automático; <b>acampamento lendário ⛺9+ é imune</b> — se o atacante só tiver acampamento lendário, o Bloqueio verde <b>não ativa</b> contra esse ataque) — se sobrar acampamento mas ele não sustentar o elixir em campo, <b>o dono escolhe quem volta pra mão dele</b> até caber (bônus +2/bola preta de quem voltar são removidos); <b>se era o único acampamento, sem acampamento tudo volta pra mão automaticamente</b> — minions, guerreiros sem arma, Repelir e soldados recrutados 1/1 (como guerreiro ♥1 + arma ⚔1) — e o dono <b>descarta até ficar com 6</b> no fim do turno dele; <b>amarelo</b> bane <b>a arma</b> do atacante — o <b>guerreiro fica em campo em posição normal, de prontidão</b>: impede golpe direto, ocupa só a vida dele no elixir e, com arma nova, <b>ataca no mesmo turno</b>; <b>vermelho</b> mata o <b>minion por completo</b> — o guerreiro é a carta vermelha, então ele e a arma vão juntos pro cemitério. <b>Contra atacante lendário (⚔9+ ou ♥9+), nenhum Bloqueio ativa</b> — lendário é imune a armadilha.</li>
+        <li><b>Volta ⇄: só existe o amarelo, e só como armadilha</b> (só 1 armadilha virada atrás). Quando ativa, o dano é <b>totalmente refletido</b>: quem ia receber o golpe <b>não toma nada</b> (nem o alvo, nem golpe direto) e o valor inteiro <b>volta no atacante</b>, subtraindo a vida dele. A armadilha é descartada. <b>Volta não ativa quando o golpe vai no Repelir</b>: o Repelir já é a defesa desse golpe (e no primeiro golpe nem perde vida), então nada de gastar duas defesas contra um atacante só — o Volta fica guardado pro golpe em minion ou direto. <b>Contra atacante lendário (⚔9+ ou ♥9+), o Volta também não ativa</b> — lendário é imune a armadilha.</li>
         <li><b>+2 continua passiva e direto</b> na preparação: <b>direto</b> num minion/acampamento (permanente) ou no <b>slot de habilidade passiva 🌟</b>, ao lado da armadilha (só 1 por lado). <b>O bônus do +2 direto não conta no elixir</b>: guerreiro ♥4 com +2 vermelho vira ♥6 ocupando só ⛺4 (vale igual pra bola preta direta). <b>+2 verde empilhando no acampamento não tem limite</b>.</li>
         <li><b>Habilidade passiva:</b> o +2 no slot vale pra <b>todos os seus minions</b> — amarelo ⚔+2, vermelho ♥+2 — ou, se for <b>verde, elixir total ⛺+2</b>. Dura <b>2 turnos</b>: o seu e o do oponente. No <b>início do seu próximo turno</b> a carta é descartada e o efeito desfaz (minion machucado pode cair sem o ♥ extra; elixir extra já gasto devolve pra mão o que não couber). Repelir não recebe o bônus. Habilidades em dobro, <b>duas cópias de cada tipo</b>: <b>+2 amarelo, Bloqueio vermelho, +2 verde, Volta amarelo, Bloqueio amarelo, +2 vermelho e Bloqueio verde</b> — sem trocar nenhum.</li>
         <li><b>Bola preta colorida ●: só 1 por deck</b> (uma das 15 habilidades dos presets, dos dois lados) — o jogo é baseado no <b>6</b>: 6 vidas, 6 cartas na mão, dado até 6. Como o +2, ela é <b>passiva ou direto</b>: no <b>slot de habilidade passiva</b>, aumenta <b>1 de status em tudo</b>: todos os seus minions <b>⚔+1 e ♥+1</b> e o <b>elixir total ⛺+1</b> (Repelir não recebe), por <b>6 turnos do dono</b>: o dado de duração entra no <b>6</b>, gira pra baixo ao fim de cada turno de quem colocou (6→5→4→3→2→1) e ela sai no início do <b>7º turno do dono</b>, desfazendo o efeito. <b>Ninguém consegue remover ela antes</b> — a única exceção: se o oponente tiver uma <b>bola preta na mão, ele pode sacrificar a dele pra derrubar a do inimigo</b> (as duas vão pro cemitério). Do contrário, não tem outra forma de tirar. <b>Direto num minion, é permanente</b> e sobe os dois status de uma vez: <b>⚔+1 e ♥+1</b> (direto num acampamento, ⛺+1 permanente). Ao sair da passiva, minion machucado pode cair sem o ♥ extra e o que não couber no elixir volta pra mão — <b>o dono escolhe quem volta</b>.</li>
@@ -1239,7 +1239,7 @@ function startMatch(){
   if(pendingBlock){ var r=pendingBlock.resolve; pendingBlock=null; r(null); }
   if(pendingFit){ var rf=pendingFit.resolve; pendingFit=null; if(rf) rf(); }
   document.getElementById("log").innerHTML=""; logHistory=[];
-  log("Partida nova contra a <b>"+aiModeName()+"</b> ("+AI_MODES[aiMode()].desc+") — 🎲 <b>dado decide quem começa: maior número é o primeiro jogador</b> (empate, lança de novo). Decks espelhados: mesma receita dos dois lados ("+totalCounts()+" cartas), só o embaralhamento muda. Vermelho é o <b>guerreiro</b> ♥, amarelo é a <b>arma</b> ⚔, verde é o <b>acampamento</b> ⛺ (elixir total): minion custa ♥+⚔ e Repelir custa o ♥ dele (<b>máx. 2 Repelir em campo por lado</b>). Na preparação: baixe acampamentos (até 3), convoque, arme a armadilha e use +2/bola preta antes de atacar. <b>Quem ataca escolhe em qual guerreiro inimigo bater</b> (com Repelir em campo, o golpe é obrigado nele). <b>Bloqueio e Volta não ativam da mão — só na armadilha</b>, respondendo a um ataque: <b>verde</b> bane o maior acampamento do atacante (automático; se sobrar acampamento mas não sustentar o campo, <b>o dono escolhe quem volta pra mão</b>, bônus removidos; <b>sem acampamento, tudo volta pra mão</b> — minions, guerreiros sem arma, Repelir e soldados recrutados — e o dono descarta até 6 no fim do turno dele), <b>amarelo</b> bane a arma e o guerreiro fica em posição normal, de prontidão — <b>impede golpe direto</b>, ocupa só a vida no elixir e com arma nova <b>ataca no mesmo turno</b>. <b>Volta amarelo reflete tudo</b>: o defensor não toma nada e o dano inteiro volta no atacante. <b>Dá pra convocar guerreiro sozinho, sem arma</b> (barreira humana). <b>+2 direto não conta no elixir</b> e +2 verde empilha sem limite. <b>Excedente some</b>: matar o alvo sobrando dano não vira golpe direto, <b>vermelho</b> mata o minion por completo (guerreiro + arma pro cemitério). <b>Limite de campo: máximo 5 corpos por lado no total</b> (minion, guerreiro sem arma, Repelir e recrutado contam; contador <b>⚔ campo X/5</b> ao lado do nome) — com 5 em campo não convoca, não recruta, não arma Repelir nem revive. <b>Compra de 2 cartas por turno</b> (em teste), pros dois lados — <b>o primeiro jogador não compra no turno 1</b> e <b>quem joga em segundo compra 3 no turno 1 dele</b>. <b>Deck não reembaralha</b>: zerou, perde 1 ♥ a cada turno encerrado — a <b>contagem do deck dos dois lados (🂠 deck N)</b> fica visível na mesa pra antecipar a fadiga. <b>Limite de 6 cartas na mão</b>: excesso se gasta ou descarta no fim do seu turno. <b>+2 continua passiva e direto</b>: no slot 🌟 ao lado da armadilha vira passiva pra todos os minions (ou +2 de elixir se verde) por 2 turnos, ou direto permanente num minion/acampamento. <b>Bola preta colorida ● ×1 por deck</b> (também passiva ou direto): no slot passivo dá <b>+1 em tudo</b> (⚔/♥/⛺) por <b>6 turnos do dono</b> (dado 6→1) e <b>ninguém remove</b> — só o oponente sacrificando a bola preta dele da mão pra derrubar a sua; direto num minion é <b>permanente ⚔+1/♥+1</b>. <b>Habilidades em dobro:</b> duas cópias de cada um dos sete tipos nos dois decks — <b>incluindo Bloqueio verde ×2</b> — mais a bola preta. <b>Recrutador só recruta com acampamento em campo</b> e vaga no campo, <b>diminuindo 1 ponto de uma carta de acampamento</b> (7,7,7 → 7,7,6 → 7,7,5; elixir total é a soma das cartas como estão). <b>Médico revive só a última tropa que caiu em campo</b>, <b>em prontidão por 3 turnos</b> (histórico não zera: caiu de novo, revive de novo; sem par caído, não ativa). ✨ <b>Aura de raridade pelo valor atual com buff</b>: <b>7 raro</b> dourado, <b>8 épico</b> azul diamante, <b>9+ lendário</b> roxo pulsando — 6 com +2 vira épico na hora (Repelir virado não brilha, só revelado). 🎲 <b>Dado 3D só na vida do jogador e na duração da passiva</b> (minion/Repelir sem dado, pra não bagunçar): perdeu PV ou passou o turno, o dado gira pro número menor.","turn");
+  log("Partida nova contra a <b>"+aiModeName()+"</b> ("+AI_MODES[aiMode()].desc+") — 🎲 <b>dado decide quem começa: maior número é o primeiro jogador</b> (empate, lança de novo). Decks espelhados: mesma receita dos dois lados ("+totalCounts()+" cartas), só o embaralhamento muda. Vermelho é o <b>guerreiro</b> ♥, amarelo é a <b>arma</b> ⚔, verde é o <b>acampamento</b> ⛺ (elixir total): minion custa ♥+⚔ e Repelir custa o ♥ dele (<b>máx. 2 Repelir em campo por lado</b>). Na preparação: baixe acampamentos (até 3), convoque, arme a armadilha e use +2/bola preta antes de atacar. <b>Quem ataca escolhe em qual guerreiro inimigo bater</b> (com Repelir em campo, o golpe é obrigado nele). <b>Bloqueio e Volta não ativam da mão — só na armadilha</b>, respondendo a um ataque: <b>verde</b> bane o maior acampamento não-lendário do atacante (automático; se sobrar acampamento mas não sustentar o campo, <b>o dono escolhe quem volta pra mão</b>, bônus removidos; <b>sem acampamento, tudo volta pra mão</b> — minions, guerreiros sem arma, Repelir e soldados recrutados — e o dono descarta até 6 no fim do turno dele), <b>amarelo</b> bane a arma e o guerreiro fica em posição normal, de prontidão — <b>impede golpe direto</b>, ocupa só a vida no elixir e com arma nova <b>ataca no mesmo turno</b>. <b>Volta amarelo reflete tudo</b>: o defensor não toma nada e o dano inteiro volta no atacante. <b>Dá pra convocar guerreiro sozinho, sem arma</b> (barreira humana). <b>+2 direto não conta no elixir</b> e +2 verde empilha sem limite. <b>Excedente some</b>: matar o alvo sobrando dano não vira golpe direto, <b>vermelho</b> mata o minion por completo (guerreiro + arma pro cemitério). <b>Limite de campo: máximo 5 corpos por lado no total</b> (minion, guerreiro sem arma, Repelir e recrutado contam; contador <b>⚔ campo X/5</b> ao lado do nome) — com 5 em campo não convoca, não recruta, não arma Repelir nem revive. <b>Compra de 2 cartas por turno</b> (em teste), pros dois lados — <b>o primeiro jogador não compra no turno 1</b> e <b>quem joga em segundo compra 3 no turno 1 dele</b>. <b>Deck não reembaralha</b>: zerou, perde 1 ♥ a cada turno encerrado — a <b>contagem do deck dos dois lados (🂠 deck N)</b> fica visível na mesa pra antecipar a fadiga. <b>Limite de 6 cartas na mão</b>: excesso se gasta ou descarta no fim do seu turno. <b>+2 continua passiva e direto</b>: no slot 🌟 ao lado da armadilha vira passiva pra todos os minions (ou +2 de elixir se verde) por 2 turnos, ou direto permanente num minion/acampamento. <b>Bola preta colorida ● ×1 por deck</b> (também passiva ou direto): no slot passivo dá <b>+1 em tudo</b> (⚔/♥/⛺) por <b>6 turnos do dono</b> (dado 6→1) e <b>ninguém remove</b> — só o oponente sacrificando a bola preta dele da mão pra derrubar a sua; direto num minion é <b>permanente ⚔+1/♥+1</b>. <b>Habilidades em dobro:</b> duas cópias de cada um dos sete tipos nos dois decks — <b>incluindo Bloqueio verde ×2</b> — mais a bola preta. <b>Recrutador só recruta com acampamento em campo</b> e vaga no campo, <b>diminuindo 1 ponto de uma carta de acampamento</b> (7,7,7 → 7,7,6 → 7,7,5; elixir total é a soma das cartas como estão). <b>Médico revive só a última tropa que caiu em campo</b>, <b>em prontidão por 3 turnos</b> (histórico não zera: caiu de novo, revive de novo; sem par caído, não ativa). ✨ <b>Aura de raridade pelo valor atual com buff</b>: <b>7 raro</b> dourado, <b>8 épico</b> azul diamante, <b>9+ lendário</b> roxo pulsando — 6 com +2 vira épico na hora (Repelir virado não brilha, só revelado). 👑 <b>Lendário é imune a armadilha</b>: atacante com <b>⚔9+ ou ♥9+</b> não dispara Bloqueio/Volta (defensor nem recebe a opção, ataque resolve direto), e <b>acampamento ⛺9+ não é banido</b> pelo Bloqueio verde — ele bane o maior não-lendário; só tendo lendário, nem ativa. 🎲 <b>Dado 3D só na vida do jogador e na duração da passiva</b> (minion/Repelir sem dado, pra não bagunçar): perdeu PV ou passou o turno, o dado gira pro número menor.","turn");
   dice.attempts.forEach(function(a,i){
     log("🎲 Dado"+(dice.attempts.length>1?" ("+(i+1)+"º lançamento)":"")+": você tirou <b>"+
         DIE_FACES[a.me-1]+" "+a.me+"</b> × <b>"+G.ai.name+"</b> tirou <b>"+
@@ -1886,8 +1886,9 @@ function capacity(t){ return t.value+upSum(t.upCards)-(t.drained||0); }
 /* aura de raridade: segue o valor ATUAL exibido, ja com buff (+2 direto,
    bola preta, passiva enquanto durar) — 7 raro dourado, 8 epico azul
    diamante, 9+ lendario roxo pulsando. Da pra FABRICAR carta rara na
-   partida: 6 com +2 vira 8 epica, outro +2 vira 10 lendaria. So
-   estetica, nenhuma regra muda. Repelir virado NUNCA chama isto. */
+   partida: 6 com +2 vira 8 epica, outro +2 vira 10 lendaria.
+   Lendario nao e so estetica: e IMUNE A ARMADILHA (abaixo).
+   Repelir virado NUNCA chama isto. */
 function rarityClass(v){
   if(!(v>=7)) return "";
   return v>=9?" aura-lendario":v===8?" aura-epico":" aura-raro";
@@ -1895,6 +1896,44 @@ function rarityClass(v){
 function rarityName(v){
   if(!(v>=7)) return "";
   return v>=9?"Lendário":v===8?"Épico":"Raro";
+}
+/* LENDARIO IMUNE A ARMADILHA: valor 9+ ATUAL, ja com buff (mesmo
+   criterio da aura roxa) — minion com arma ⚔9+ OU guerreiro ♥9+
+   nao dispara nem pode ser alvo de Bloqueio/Volta: o defensor nem
+   recebe o prompt e o ataque resolve direto, com a armadilha
+   guardada e aviso no registro. Acampamento lendario ⛺9+ tambem
+   nao pode ser banido: o Bloqueio verde bane o maior acampamento
+   NAO-lendario do atacante; se ele so tiver acampamento lendario,
+   a armadilha nao ativa contra esse ataque. Vale pros dois lados,
+   contra a IA e no multiplayer. */
+function isLegendaryMonster(m){
+  return !!m&&(effAtk(m)>=9||effLife(m)>=9);
+}
+function isLegendaryTerrain(t){ return !!t&&capacity(t)>=9; }
+/* alvo do Bloqueio verde: maior acampamento nao-lendario (ou null) */
+function greenTrapTarget(side){
+  var cands=side.terrains.filter(function(t){return !isLegendaryTerrain(t);});
+  if(!cands.length) return null;
+  return cands.sort(function(a,b){return capacity(b)-capacity(a);})[0];
+}
+/* a armadilha armada do defensor pode responder a este ataque?
+   Nao, se o atacante e lendario, nem se e Bloqueio verde e o
+   atacante so tem acampamento lendario pra banir. */
+function trapCanAnswer(defSide,atkSide,m){
+  if(!defSide||!defSide.trap||!m) return false;
+  if(isLegendaryMonster(m)) return false;
+  if(defSide.trap.special==="skip"&&defSide.trap.color==="green"&&
+     atkSide.terrains.length&&!greenTrapTarget(atkSide)) return false;
+  return true;
+}
+function logLegendaryImmune(m,pub){
+  log("👑 "+m.face+" ⚔"+effAtk(m)+"/♥"+effLife(m)+
+      " é <b>lendário</b> — <b>lendário imune a armadilha</b>: Bloqueio/Volta não ativa contra ele e a armadilha fica guardada.",
+      null,pub);
+}
+function logLegendaryCampImmune(){
+  /* privado (pub ""): so o dono da armadilha verde sabe a cor dela */
+  log("👑 <b>Acampamento lendário imune a armadilha</b>: o Bloqueio verde não tem acampamento não-lendário pra banir — não ativa contra esse ataque e fica armado.",null,"");
 }
 /* habilidade passiva no slot ao lado da armadilha:
    - +2: aura de uma cor (amarelo ⚔ / vermelho ♥ / verde elixir ⛺) por
@@ -2142,7 +2181,9 @@ function resolveRepel(atkSide,defSide,m,repel,wasHidden){
    armada no slot da armadilha, e so dispara quando o oponente ataca.
    (+2 e bola preta sao a excecao: continuam passiva ou direto.)
    Efeito do Bloqueio por cor, sempre sobre o atacante:
-   - verde: bane o MAIOR acampamento do atacante (automatico); se
+   - verde: bane o MAIOR acampamento NAO-lendario do atacante
+     (automatico; acampamento lendario ⛺9+ e imune — so tendo
+     lendario, a armadilha nem ativa contra esse ataque); se
      sobrar acampamento mas nao sustentar o elixir, o DONO escolhe
      quem volta pra mao dele ate caber (bonus removidos); se era o
      unico, sem acampamento TUDO volta pra mao (minions, sem arma,
@@ -2150,9 +2191,11 @@ function resolveRepel(atkSide,defSide,m,repel,wasHidden){
    - amarelo: bane a arma (carta amarela); o guerreiro (vermelho) fica
      em campo, de prontidao, esperando uma arma nova;
    - vermelho: mata o minion por completo — guerreiro e arma vao
-     juntos pro cemiterio. */
+     juntos pro cemiterio.
+   LENDARIO (⚔9+ ou ♥9+, com buff) e imune: nao dispara Bloqueio
+   nem Volta, o defensor nem recebe o prompt. */
 function bloqueioEffectText(color){
-  if(color==="green") return "cancela o ataque e bane o maior acampamento dele";
+  if(color==="green") return "cancela o ataque e bane o maior acampamento não-lendário dele (lendário ⛺9+ é imune; só tendo lendário, nem ativa)";
   if(color==="yellow") return "cancela o ataque e bane a arma dele";
   return "cancela o ataque e mata o minion dele";
 }
@@ -2162,7 +2205,7 @@ function setTrap(side,card){
   sfx("trap");
   if(side===G.me){ G.started=true;
     log(card.special==="reverse"
-      ?"🪤 <b>Volta amarelo</b> armado: o golpe é <b>totalmente refletido</b> — quem ia receber não toma nada e o dano volta inteiro no atacante. (Golpe no Repelir não gasta o Volta.)"
+      ?"🪤 <b>Volta amarelo</b> armado: o golpe é <b>totalmente refletido</b> — quem ia receber não toma nada e o dano volta inteiro no atacante. (Golpe no Repelir não gasta o Volta, e contra lendário ⚔9+/♥9+ ele nem ativa: imune a armadilha.)"
       :"🪤 Armadilha armada: <b>"+esc(cardName(card))+"</b> — quando "+esc(foeName())+" atacar, "+bloqueioEffectText(card.color)+".",
       null,"🪤 <b>"+esc(myDisplayName())+"</b> armou uma armadilha virada.");
   }
@@ -2389,13 +2432,18 @@ function banishTerrain(victimSide,terr,fit){
    Bloqueio da mao: so armado, so respondendo a um ataque. */
 function activateTrap(defSide,atkSide,m){
   var trap=defSide.trap; if(!trap||!m) return false;
+  /* lendario imune a armadilha: nunca consome a armadilha contra ele */
+  if(isLegendaryMonster(m)) return false;
+  /* Bloqueio verde sem acampamento nao-lendario pra banir: nao ativa */
+  if(trap.special==="skip"&&trap.color==="green"&&
+     atkSide.terrains.length&&!greenTrapTarget(atkSide)) return false;
   defSide.trap=null; defSide.trapReveal=trap;
   m.attacked=true;
   sfx("bloqueio");
   log("🪤 <b>"+defSide.name+"</b> ativou <b>"+esc(cardName(trap))+"</b>! Ataque cancelado.");
   toCemetery(defSide,trap);
   if(trap.color==="green"){
-    var terr=atkSide.terrains.slice().sort(function(a,b){return capacity(b)-capacity(a);})[0];
+    var terr=greenTrapTarget(atkSide); /* lendario ⛺9+ nao pode ser banido */
     if(!terr){
       log("⊘ <b>"+atkSide.name+"</b> não tinha acampamento pra banir — só o ataque foi cancelado.");
     }else{
@@ -2403,6 +2451,9 @@ function activateTrap(defSide,atkSide,m){
          quem volta pra mao; era o unico: sem acampamento, tudo volta
          pra mao automaticamente (returnAllToHand) */
       banishTerrain(atkSide,terr);
+      var lend=atkSide.terrains.filter(isLegendaryTerrain)[0];
+      if(lend) log("👑 Acampamento <b>lendário ⛺"+capacity(lend)+"</b> de <b>"+atkSide.name+
+          "</b> ficou em campo — <b>lendário imune a armadilha</b>, o Bloqueio verde só bane acampamento não-lendário.");
     }
   }else if(trap.color==="yellow"){
     disarmMonster(atkSide,m);
@@ -2419,8 +2470,9 @@ function activateTrap(defSide,atkSide,m){
    defensor nao toma nada (nem o alvo, nem golpe direto) e o valor
    inteiro volta no atacante. Quem chama garante que o alvo nao e um
    Repelir — nesse golpe o Volta fica guardado. */
-function consumeVolta(defSide){
+function consumeVolta(defSide,m){
   var trap=defSide.trap; if(!trap||trap.special!=="reverse") return false;
+  if(m&&isLegendaryMonster(m)) return false; /* lendario imune a armadilha */
   defSide.trap=null; defSide.trapReveal=trap;
   toCemetery(defSide,trap);
   log("⇄ <b>"+defSide.name+"</b> ativou o <b>Volta amarelo</b>! Golpe <b>totalmente refletido</b>: o defensor não toma nada e o dano volta inteiro no atacante.");
@@ -2792,7 +2844,7 @@ async function voltaSequence(defSide,m,mid){
   if(G.id!==mid) return false;
   await bigReveal(trap,"⇄ Volta amarelo!",1200);
   if(G.id!==mid) return false;
-  consumeVolta(defSide);
+  consumeVolta(defSide,m);
   render(); fxToast("⇄ Refletido");
   await sleep(850);
   defSide.trapReveal=null; clearFx(); render();
@@ -2859,7 +2911,11 @@ async function playerAttack(m,chosen){
   /* defesa: contra a IA ela decide; online quem decide e o oponente,
      que responde com a carta revelada se ativar */
   var trapCard=null;
-  if(G.ai.trap){
+  if(G.ai.trap&&isLegendaryMonster(m)){
+    /* lendario imune: nem pergunta ao defensor online nem a IA
+       decide — o ataque resolve direto, armadilha guardada */
+    logLegendaryImmune(m);
+  }else if(G.ai.trap){
     if(MP.active){
       var ans=await mpAskTrap(m,chosen);
       if(G.id!==mid) return;
@@ -2946,6 +3002,7 @@ function aiSummonStep(combo){
 }
 function aiShouldActivateTrap(attacker){
   var trap=G.ai.trap; if(!trap) return false;
+  if(isLegendaryMonster(attacker)) return false; /* lendario imune a armadilha */
   var atk=effAtk(attacker);
   if(trap.special==="reverse"){
     /* Volta amarelo reflete tudo: o defensor nao toma nada.
@@ -2970,13 +3027,16 @@ function aiShouldActivateTrap(attacker){
   if(trap.color==="yellow") return atk>=4||(!hasDefender(G.ai)&&G.ai.hp<=2);
   return atk>=3&&aiGreenTrapGood(attacker);
 }
-/* Bloqueio verde vale quando o maior acampamento do atacante e grande
-   ou banir ele derruba o elixir e devolve minion pra mao */
+/* Bloqueio verde vale quando o maior acampamento NAO-lendario do
+   atacante e grande ou banir ele derruba o elixir e devolve minion
+   pra mao. Acampamento lendario e imune: so tendo lendario, o
+   verde nem ativa. */
 function aiGreenTrapGood(attacker){
-  if(!G.me.terrains.length) return false;
-  /* unico acampamento: banir devolve o campo INTEIRO pra mao dele */
+  var terr=greenTrapTarget(G.me);
+  if(!terr) return false;
+  /* unico acampamento (nao-lendario): banir devolve o campo INTEIRO */
   if(G.me.terrains.length===1&&hasDefender(G.me)) return true;
-  var cap=Math.max.apply(null,G.me.terrains.map(capacity));
+  var cap=capacity(terr);
   var overflow=usedElixir(G.me)-Math.max(0,rawElixir(G.me)-cap);
   return overflow>0||cap>=8||(cap>=7&&effAtk(attacker)>=4);
 }
@@ -3067,9 +3127,15 @@ function aiThreatAtks(){
   var foes=monsters(G.me).map(function(m){ return {atk:effAtk(m),life:effLife(m)-m.dmg}; });
   function atks(){ return foes.map(function(f){return f.atk;}).sort(function(a,b){return b-a;}); }
   if(G.me.repels.length) return atks();
-  var attackers=monsters(G.ai).filter(function(m){return m.ready&&!m.attacked;})
-    .map(function(m){return effAtk(m);}).sort(function(a,b){return b-a;});
-  if(G.me.trap&&attackers.length) attackers.shift();
+  var attackerMs=monsters(G.ai).filter(function(m){return m.ready&&!m.attacked;})
+    .sort(function(a,b){return effAtk(b)-effAtk(a);});
+  /* armadilha do jogador cancela o maior atacante NAO-lendario:
+     lendario e imune a armadilha e bate de qualquer jeito */
+  if(G.me.trap){
+    var cancelIdx=attackerMs.findIndex(function(m){return !isLegendaryMonster(m);});
+    if(cancelIdx>=0) attackerMs.splice(cancelIdx,1);
+  }
+  var attackers=attackerMs.map(function(m){return effAtk(m);});
   attackers.forEach(function(atk){
     if(!foes.length) return;
     var killable=foes.filter(function(f){return f.life<=atk;})
@@ -3490,6 +3556,7 @@ async function aiSmartDeploy(mid){
 /* armadilha da media/agressiva: nao gasta onde o Repelir ja mata, nao morde isca fraca */
 function aiSmartShouldActivateTrap(attacker){
   var trap=G.ai.trap; if(!trap) return false;
+  if(isLegendaryMonster(attacker)) return false; /* lendario imune a armadilha */
   var atk=effAtk(attacker);
   if(G.ai.hp<=1&&!hasDefender(G.ai)) return true;
   var strongerAhead=monsters(G.me).some(function(m){
@@ -3655,9 +3722,10 @@ function aiTrapArmScore(card){
   }
   if(card.color==="red") return 34;
   if(card.color==="yellow") return 27;
-  if(!G.me.terrains.length) return 14;
+  var terr=greenTrapTarget(G.me);
+  if(!terr) return 14; /* sem acampamento nao-lendario: verde nao bane nada (lendario imune) */
   if(G.me.terrains.length===1) return 40; /* unico: limpa o campo dele */
-  var cap=Math.max.apply(null,G.me.terrains.map(capacity));
+  var cap=capacity(terr);
   var overflow=usedElixir(G.me)-Math.max(0,rawElixir(G.me)-cap);
   return 18+cap+(overflow>0?8:0);
 }
@@ -3788,10 +3856,12 @@ async function aiTurnInner(mid){
                monsters(G.me).length+G.me.partials.length<=attackers.length))){
       /* isca fraca primeiro pra armadilha, depois o forte;
          agressiva com caminho pro direto vai forte primeiro */
-      attackers.sort(function(a,b){return effAtk(a)-effAtk(b);});
-      var weakest=attackers.shift();
+      /* isca e o mais fraco NAO-lendario: lendario e imune a
+         armadilha, nao precisa de isca e vai na ordem dos fortes */
+      var bait=attackers.filter(function(x){return !isLegendaryMonster(x);})
+        .sort(function(a,b){return effAtk(a)-effAtk(b);})[0];
       attackers.sort(function(a,b){return effAtk(b)-effAtk(a);});
-      attackers.unshift(weakest);
+      if(bait){ attackers.splice(attackers.indexOf(bait),1); attackers.unshift(bait); }
     }else{
       /* forte primeiro: derruba o alvo e o resto vai direto */
       attackers.sort(function(a,b){return effAtk(b)-effAtk(a);});
@@ -3827,8 +3897,14 @@ async function aiTurnInner(mid){
       "⚔ IA ataca com "+m.face+" ("+effAtk(m)+")",850);
     if(G.id!==mid) return;
     /* so pausa se houver decisao sua: ativar a armadilha (Volta nao
-       oferece em golpe no Repelir). Sem armadilha, resolve direto. */
-    var trapDecision=!!G.me.trap&&!(repelTarget&&G.me.trap.special==="reverse");
+       oferece em golpe no Repelir). Sem armadilha, resolve direto.
+       Lendario imune: nem oferece. Bloqueio verde sem acampamento
+       nao-lendario pra banir tambem nao oferece. */
+    if(G.me.trap&&isLegendaryMonster(m)) logLegendaryImmune(m);
+    else if(G.me.trap&&G.me.trap.special==="skip"&&G.me.trap.color==="green"&&
+            G.ai.terrains.length&&!greenTrapTarget(G.ai)) logLegendaryCampImmune();
+    var trapDecision=!!G.me.trap&&trapCanAnswer(G.me,G.ai,m)&&
+      !(repelTarget&&G.me.trap.special==="reverse");
     if(trapDecision){
       var defense=await askBlock(m,repelTarget,chosenTarget);
       if(G.id!==mid) return;
@@ -3838,6 +3914,9 @@ async function aiTurnInner(mid){
       /* trava de seguranca: Volta nunca consome em golpe no Repelir,
          mesmo se alguma janela antiga oferecer — Repelir ja defende */
       if(repelTarget&&defense&&defense.trap&&G.me.trap&&G.me.trap.special==="reverse")
+        defense=null;
+      /* trava de seguranca: lendario imune, armadilha nunca consome */
+      if(defense&&defense.trap&&isLegendaryMonster(terr.monster))
         defense=null;
       if(defense&&defense.trap&&G.me.trap&&G.me.trap.special==="reverse"){
         /* Volta amarelo: reflexo total — voce nao toma nada e o
@@ -6351,7 +6430,8 @@ function mpAskTrap(m,chosen){
   return new Promise(function(resolve){
     var id="t"+(++MP.req)+"-"+Date.now().toString(36);
     var msg={t:"trap-ask",id:id,matchId:G.mpMatchId,attackerId:m.id,
-      attackerFace:m.face,attackerAtk:effAtk(m),
+      attackerFace:m.face,attackerAtk:effAtk(m),attackerLife:effLife(m),
+      legendary:isLegendaryMonster(m),
       repelId:chosen&&chosen.repel?chosen.repel.id:null,
       targetId:chosen&&chosen.warrior?chosen.warrior.id:null,
       targetPartial:!!(chosen&&chosen.warrior&&chosen.warrior.isPartial)};
@@ -6389,6 +6469,22 @@ function mpOnTrapAsk(msg){
   }
   if(pendingBlock&&pendingBlock.askId===msg.id){ ack(); return; }
   if(!G.me.trap){
+    answer({t:"trap-answer",id:msg.id,matchId:msg.matchId,activate:false});
+    return;
+  }
+  /* lendario imune a armadilha: nem oferece prompt ao defensor */
+  var atkMon=(findMonster(G.ai,msg.attackerId)||{}).monster;
+  if(msg.legendary||(atkMon&&isLegendaryMonster(atkMon))||
+     mpNum(msg.attackerAtk,0)>=9||mpNum(msg.attackerLife,0)>=9){
+    if(atkMon) logLegendaryImmune(atkMon,"");
+    answer({t:"trap-answer",id:msg.id,matchId:msg.matchId,activate:false});
+    return;
+  }
+  /* Bloqueio verde sem acampamento nao-lendario pra banir: nao ativa
+     (acampamento lendario imune) — aviso privado, a cor nao vaza */
+  if(G.me.trap.special==="skip"&&G.me.trap.color==="green"&&
+     G.ai.terrains.length&&!greenTrapTarget(G.ai)){
+    logLegendaryCampImmune();
     answer({t:"trap-answer",id:msg.id,matchId:msg.matchId,activate:false});
     return;
   }
