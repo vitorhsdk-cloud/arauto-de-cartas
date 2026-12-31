@@ -15,6 +15,10 @@ No topo do `index.html` há o mesmo mapa resumido.
 > do topo do `index.html` e a tabela abaixo — na mesma edição.
 > Este guia vive em dois lugares iguais (raiz do projeto e `assets/`);
 > ao atualizar, atualize os dois.
+>
+> **Antes de qualquer edição de design, som, texto ou animação, consulte
+> também o `IDENTIDADE.md`** (padrão do jogo decidido por Vitor). Pediu
+> algo novo de game design, atualize o `IDENTIDADE.md` na mesma edição.
 
 ---
 
