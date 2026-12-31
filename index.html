@@ -1695,6 +1695,7 @@ function showBossBubble(boss,line,ms){
     var cls=CLASSES[CAMPAIGN[campaignPhase].cls];
     d.style.setProperty("--boss-acc",boss.acc);
     d.classList.remove("out");
+    sfx("bossVoice"); /* caixinha de fala abriu: beep profundo */
     d.innerHTML='<div class="bb-name">'+cls.icon+" "+esc(boss.name)+
       ' <span class="bb-ep">· '+esc(boss.epithet)+'</span></div>'+
       '<div class="bb-text">“'+esc(line)+'”</div>';
@@ -3159,8 +3160,15 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
 
 /* ================= efeitos sonoros =================
    Sintetizados via WebAudio, sem arquivo: pops, thuds e arpejos curtos
-   em cada acao dos dois lados. So comeca apos o primeiro toque (regra
-   do navegador); liga/desliga nas Opcoes do menu inicial. */
+   em cada acao dos dois lados, mais um efeito tematico por classe
+   (Espadachim corta "xwim" na ativacao e em cada golpe do ataque
+   duplo, Berserker ataca arrastando correntes e ruge na furia, flecha
+   do Arqueiro zune, corneta do Recrutador, sino de cura do Medico,
+   martelo de forja e estalo de perfuracao do Engenheiro) e um beep
+   grave e profundo quando o balao de fala do chefe abre. Volumes na
+   mesma faixa dos efeitos de sempre, acima da trilha. So comeca apos
+   o primeiro toque (regra do navegador); liga/desliga nas Opcoes do
+   menu inicial e no menu da partida. */
 var soundOn=true,audioCtx=null,audioUnlocked=false,masterGain=null,sfxGain=null;
 function toggleSound(){
   soundOn=!soundOn;
@@ -3232,6 +3240,22 @@ function noiseHit(dur,vol,fromFreq,toFreq,delay,type){
 function arp(notes,step,type,vol,dur,delay){
   notes.forEach(function(n,i){ tone(n,dur||.22,type||"triangle",vol||.16,null,(delay||0)+i*(step||.07)); });
 }
+/* sino/metal: parciais inarmonicos decaindo, pra forja e perfuracao */
+function metalRing(freq,vol,delay){
+  [1,2.76,5.4,8.9].forEach(function(r,i){
+    tone(freq*r,.38/(i+1),"sine",(vol||.1)/(i+1),null,delay||0);
+  });
+}
+/* correntes arrastando: elos metalicos curtos em sequencia + arrasto
+   grave por baixo — o ataque e o contra-ataque do Berserker */
+function chainRattle(delay){
+  var d=delay||0;
+  noiseHit(.42,.09,850,280,d,"bandpass");
+  for(var i=0;i<8;i++)
+    noiseHit(.045,.085,6200+Math.random()*2600,3600,
+      d+i*.045+Math.random()*.016,"highpass");
+  tone(112,.2,"sine",.15,68,d+.04);
+}
 function sfx(name){
   if(!soundOn||!audioUnlocked||!ensureAudio()) return;
   switch(name){
@@ -3302,9 +3326,63 @@ function sfx(name){
       arp([523,659,784,1047],.11,"triangle",.17,.34);
       arp([523,659,784,1047],.01,"sine",.09,.7,.46); break;
     case "lose": arp([392,330,262,196],.16,"triangle",.15,.4); break;
+    /* ---- tematicos por classe ---- */
+    case "sword": /* Espadachim: corte de espada, o "xwim" */
+      noiseHit(.22,.2,850,5400,0,"bandpass");
+      noiseHit(.17,.11,5400,1300,.07,"bandpass");
+      tone(2349,.2,"sine",.04,1568,.06); break;
+    case "chains": chainRattle(0); break; /* Berserker atacando */
+    case "berserkRoar": /* furia: rugido grave */
+      tone(82,.52,"sawtooth",.15,54,.03);
+      tone(123,.46,"sawtooth",.09,82,.06);
+      tone(65,.52,"sine",.22,45,.03);
+      noiseHit(.46,.13,520,140,.03); break;
+    case "medicRevive": /* sino/cura suave subindo */
+      noiseHit(.38,.05,750,2700,0,"bandpass");
+      arp([784,1047,1319],.09,"sine",.1,.52);
+      metalRing(1568,.05,.2); break;
+    case "horn": /* Recrutador: corneta, chamada curta + longa */
+      tone(440,.15,"sawtooth",.06,466); tone(880,.15,"sine",.025);
+      tone(659,.36,"sawtooth",.07,698,.17);
+      tone(988,.34,"triangle",.04,null,.17);
+      tone(1319,.3,"sine",.028,null,.17); break;
+    case "arrow": /* Arqueiro: corda do arco + zunido da flecha */
+      tone(196,.13,"triangle",.1,98);
+      noiseHit(.24,.14,1400,5400,0,"bandpass");
+      noiseHit(.13,.05,7000,4200,.11,"highpass"); break;
+    case "forge": /* Engenheiro fundindo: martelo na bigorna */
+      metalRing(1175,.11,0); tone(132,.2,"sine",.2,66);
+      noiseHit(.08,.08,1900,420,0);
+      metalRing(880,.11,.17); tone(124,.2,"sine",.2,62,.17);
+      noiseHit(.08,.08,1700,380,.17);
+      metalRing(1568,.12,.34); tone(147,.24,"sine",.22,73,.34);
+      arp([523,659,784],.06,"triangle",.06,.3,.4); break;
+    case "pierce": /* perfuracao do fundido: estalo metalico */
+      noiseHit(.18,.16,7200,2400,0,"highpass");
+      noiseHit(.1,.14,3300,850,0,"bandpass");
+      metalRing(2093,.06,.01);
+      tone(182,.24,"sine",.24,70,.02); break;
+    case "bossVoice": /* balao do chefe abre: beep profundo e grave */
+      tone(87,.38,"sine",.24,58);
+      tone(131,.24,"triangle",.09,98,.02);
+      tone(65,.3,"sine",.15,49,.1); break;
   }
 }
 
+
+/* som do golpe conforme a classe de quem ataca: soldado do Espadachim
+   em ataque duplo (m.swordFx, marcado na ativacao) corta "xwim" nos
+   DOIS golpes; Berserker arrasta correntes; o resto e o whoosh de
+   sempre. O segundo golpe limpa a marca; virada de turno tambem. */
+function attackSfx(side,m){
+  if(m&&m.swordFx){
+    sfx("sword");
+    if(!m.doubleStrike) m.swordFx=false; /* era o segundo golpe */
+    return;
+  }
+  if(sideHasClass(side,"berserker")){ sfx("chains"); return; }
+  sfx("attack");
+}
 
 /* ================= trilha sonora =================
    Taverna: tres trilhas 8-bit sintetizadas (sem arquivo), no mesmo
@@ -6696,6 +6774,7 @@ function berserkerGain(defSide,defender,dmg){
      restante e o depois; antes = restante + dano */
   var lifeAfter=effLife(defender)-defender.dmg;
   defender.berserk=(defender.berserk||0)+dmg;
+  sfx("berserkRoar"); /* ganhou furia: rugido grave */
   log("🪓 <b>Berserker:</b> "+defender.face+" <b>recebeu o dano</b>: "+
       "<b>−"+dmg+" ♥</b> (vida ♥"+(lifeAfter+dmg)+" → ♥"+lifeAfter+") e sobreviveu — "+
       "o valor subtraído virou ataque: <b>+"+dmg+" ⚔</b> de fúria "+
@@ -6708,7 +6787,7 @@ function berserkerCounter(atkSide,defSide,defender,attacker,dmg){
   if(!attacker||atkSide.monsters.indexOf(attacker)<0) return;
   var counter=1; /* espinho fixo: so 1 de dano, nao o ⚔ com a furia */
   attacker.dmg+=counter;
-  sfx("hit");
+  sfx("chains"); /* contra-ataque arrastando correntes */
   log("🪓 <b>Contra-ataque:</b> "+defender.face+" devolveu <b>só 1 de dano</b> em "+
       attacker.face+" (♥"+Math.max(0,effLife(attacker)-attacker.dmg)+" restante).");
   var el=fxEl("m-"+attacker.id);
@@ -6810,7 +6889,7 @@ function endMyTurn(){
   }
   discarding=false;
   sel={red:null,yellow:null}; targeting=null; attackSel=null;
-  monsters(G.me).forEach(function(m){ m.doubleStrike=false; });
+  monsters(G.me).forEach(function(m){ m.doubleStrike=false; m.swordFx=false; });
   regen(G.me);
   retireRecruits(G.me); /* recruta temporario sai antes de passar o turno */
   /* deck zerado: -1 ponto ao encerrar o turno, sem reembaralhar
@@ -6836,7 +6915,7 @@ function startMyTurn(){
   }else if(G.myTurnStarted) G.turn++; else G.myTurnStarted=true;
   G.showDice=false;
   G.me.terrainsPlayedThisTurn=0; G.attackedThisTurn=false;
-  monsters(G.me).forEach(function(m){ m.attacked=false; m.ready=true; m.doubleStrike=false; });
+  monsters(G.me).forEach(function(m){ m.attacked=false; m.ready=true; m.doubleStrike=false; m.swordFx=false; });
   G.me.partials.forEach(function(part){ part.fresh=false; });
   tickClass(G.me);   /* cooldown da classe conta pra baixo */
   tickRevived(G.me); /* tropa revivida desfalece no 3o turno */
@@ -6976,11 +7055,11 @@ async function hitSequence(atkSide,defSide,m,blocker,mid){
   if(pierce){
     await sleep(700); if(G.id!==mid) return;
     if(pierce.neighbor){
-      sfx("hit");
+      sfx("pierce");
       fxToast("🔧 Perfuração: −"+pierce.excess+" ♥ na vizinha "+pierce.neighbor.face);
       floaterAt(nbPt,"🔧 −"+pierce.excess+" ♥");
       var nbAfter=fxEl(nbSel); if(nbAfter) nbAfter.classList.add("fx-shake");
-    }else{ fxToast("🔧 Sem vizinha: vazou −1 ♥ no PV");
+    }else{ sfx("pierce"); fxToast("🔧 Sem vizinha: vazou −1 ♥ no PV");
       var faceEl=fxEl("face-"+(defSide===G.me?"me":"ai"));
       floaterAt(faceEl?centerOf(faceEl):pt,"🔧 −1 ♥"); }
     await sleep(850); clearFx(); render(); return;
@@ -7007,7 +7086,7 @@ async function voltaHitSequence(atkSide,defSide,m,blocker,mid){
 async function playerAttack(m,chosen){
   var mid=G.id;
   busy=true; attackSel=null; G.attackedThisTurn=true;
-  sfx("attack");
+  attackSfx(G.me,m);
   log("Você atacou com "+m.face+" ⚔"+effAtk(m)+
       (chosen&&chosen.warrior?" — alvo: <b>"+chosen.warrior.face+"</b>"+
         (chosen.warrior.isPartial?" (guerreiro sem arma)":"")+".":"."));
@@ -7076,7 +7155,7 @@ function finishPlayerAttack(m){
     m.doubleStrike=false;
     if(m.attacked){
       m.attacked=false;
-      sfx("attack");
+      sfx("select"); /* o xwim vem no golpe, nao no anuncio */
       log("⚔️ <b>Espadachim:</b> "+m.face+" tem o <b>segundo golpe</b> — toque nele e escolha o alvo.");
       fxToast("⚔️ Segundo golpe de "+m.face+"!");
     }
@@ -7930,7 +8009,7 @@ async function aiTurnInner(mid){
   await sleep(650); if(G.id!==mid) return;
   if(G.over){ busy=false; return; }
   G.ai.terrainsPlayedThisTurn=0;
-  monsters(G.ai).forEach(function(m){ m.attacked=false; m.ready=true; m.doubleStrike=false; });
+  monsters(G.ai).forEach(function(m){ m.attacked=false; m.ready=true; m.doubleStrike=false; m.swordFx=false; });
   G.ai.partials.forEach(function(part){ part.fresh=false; });
   tickClass(G.ai);
   tickRevived(G.ai);
@@ -8073,7 +8152,7 @@ async function aiTurnInner(mid){
     /* quem ataca escolhe o alvo: sem Repelir, a IA escolhe em qual
        guerreiro seu bater — voce nao escolhe quem apanha */
     var chosenTarget=repelTarget?null:aiChooseTarget(m);
-    sfx("attack");
+    attackSfx(G.ai,m);
     log(G.ai.name+" atacou com "+m.face+" ⚔"+effAtk(m)+
         (repelTarget?" — no seu Repelir."
          :chosenTarget?" — alvo: seu <b>"+chosenTarget.face+"</b>"+
@@ -8145,7 +8224,7 @@ async function aiTurnInner(mid){
     render(); fxToast("✋ IA descartou");
     await sleep(850); if(G.id!==mid) return;
   }
-  monsters(G.ai).forEach(function(m){ m.doubleStrike=false; });
+  monsters(G.ai).forEach(function(m){ m.doubleStrike=false; m.swordFx=false; });
   regen(G.ai);
   retireRecruits(G.ai); /* recruta temporario sai antes de passar o turno */
   busy=false; clearFx();
@@ -9303,7 +9382,7 @@ function reviveMonster(side){
   m.lifeBase=1; m.revivedBase1=true; /* arma cheia, so 1 de vida */
   m.free=true; m.revived=true; m.reviveTurnsLeft=3; m.ready=true;
   side.monsters.push(m);
-  sfx("summon");
+  sfx("medicRevive");
   log("🩺 <b>"+side.name+"</b> reviveu "+m.face+" ⚔"+effAtk(m)+"/♥"+effLife(m)+
       ", a <b>última tropa que caiu em campo</b> — <b>arma cheia, mas só ♥1 de vida</b> (voltou dos mortos), <b>sem ocupar acampamento</b>, <b>em prontidão</b>: ataca já neste turno, dura <b>3 turnos</b> e desfalece (caindo de novo, pode reviver outra vez).");
   return m;
@@ -9320,14 +9399,14 @@ function recruitSoldier(side){
                     {id:nid(),type:"yellow",value:1,recruit:true});
   m.free=true; m.recruited=true; m.ready=true;
   side.monsters.push(m);
-  sfx("summon");
+  sfx("horn");
   log("📯 <b>"+side.name+"</b> recrutou "+m.face+" <b>⚔1/♥1 temporário em prontidão</b> (sem stand by: ataca já neste turno e <b>se retira no fim dele</b>), sem ocupar acampamento — "+
       "diminuiu <b>1 ponto do acampamento</b>: <b>"+before+" → "+campList(side)+"</b> "+
       "(espaço total agora "+totalElixir(side)+").");
   return m;
 }
 function archerHit(side,foe,target){
-  sfx("attack");
+  sfx("arrow");
   if(!target){
     foe.hp-=1;
     sfx("direct");
@@ -9390,7 +9469,7 @@ function fuseMonsters(side,a,b){
   }
   side.monsters=side.monsters.filter(function(x){return x.id!==a.id&&x.id!==b.id;});
   side.monsters.push(m);
-  sfx("upgrade");
+  sfx("forge");
   log("🔧 <b>"+side.name+"</b> fundiu "+a.face+" ⚔"+atkBefore[0]+"/♥"+lifeBefore[0]+
       " + "+b.face+" ⚔"+atkBefore[1]+"/♥"+lifeBefore[1]+" num só: "+m.face+
       " <b>⚔"+effAtk(m)+"/♥"+effLife(m)+"</b>, ocupando ⛺"+cost+
@@ -9406,7 +9485,9 @@ function fuseMonsters(side,a,b){
 }
 function swordsmanPick(side,m){
   m.doubleStrike=true;
-  sfx("attack");
+  m.swordFx=true; /* os dois golpes cortam "xwim" (attackSfx) */
+  /* jogador ja ouviu o xwim no dado que ativou; IA ativa aqui */
+  sfx(side===G.me?"select":"sword");
   if(m.attacked){
     m.attacked=false;
     log("⚔️ <b>"+side.name+"</b>: "+m.face+" ganha o <b>segundo golpe</b> neste turno.");
@@ -9453,7 +9534,8 @@ async function runClassDice(def,roll,ok){
     if(verdict) verdict.innerHTML=ok
       ?"🎲 <b>"+roll+" — "+esc(def.name)+" ativado!</b>"
       :"🎲 <b>"+roll+" — não ativou.</b> Tenta de novo no próximo turno.";
-    sfx(ok?"upgrade":"think");
+    /* Espadachim ativou no dado: ja corta "xwim" aqui */
+    sfx(ok?(def===CLASSES.swordsman?"sword":"upgrade"):"think");
   }
   await sleep(diceSkip?500:1250);
   ov.innerHTML="";
