@@ -325,7 +325,8 @@
   @keyframes dash{to{stroke-dashoffset:-21}}
   .fx-label{position:absolute;left:50%;top:35%;transform:translate(-50%,-50%);z-index:7;pointer-events:none;
     background:#1b1b1b;color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(18px,4.5vw,25px);
-    border:3px solid var(--gold);border-radius:999px;padding:8px 20px;white-space:nowrap;max-width:94%;
+    border:3px solid var(--gold);border-radius:999px;padding:8px 20px;white-space:normal;text-align:center;
+    line-height:1.15;width:max-content;max-width:94%;
     box-shadow:0 10px 26px rgba(0,0,0,.45);animation:pop .3s ease}
   .fx-toast{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:7;pointer-events:none;
     background:rgba(0,0,0,.78);color:#fff;font-weight:900;font-size:14.5px;border-radius:999px;
@@ -399,11 +400,35 @@
   .big-reveal .sym{position:relative;z-index:1;font-family:Fredoka,sans-serif;font-weight:700;font-size:52px;line-height:1}
   .big-reveal .cap{position:relative;z-index:1;background:rgba(0,0,0,.6);border-radius:99px;padding:2px 12px;
     font-weight:900;font-size:14px}
-  .big-reveal .title{margin-top:10px;font-family:Fredoka,sans-serif;font-size:26px;color:#fff;
-    text-shadow:0 3px 12px rgba(0,0,0,.7)}
+  .big-reveal .title{margin-top:10px;font-family:Fredoka,sans-serif;font-size:clamp(23px,6vw,29px);color:#fff;
+    line-height:1.12;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+  .big-reveal .detail{margin:9px auto 0;max-width:min(92vw,430px);background:rgba(10,10,12,.86);color:#fff;
+    border:2px solid rgba(255,255,255,.75);border-radius:15px;padding:8px 13px;
+    font-size:15.5px;font-weight:900;line-height:1.35;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+  /* camada dos eventos importantes (armadilha, Repelir, passiva,
+     fadiga, classe): fica acima da mesa, nao bloqueia toque e nao
+     some quando a seta/toast do proximo passo limpa o #fx */
+  #event-fx{position:absolute;inset:0;pointer-events:none;z-index:10}
+  .event-banner{position:absolute;left:50%;top:21%;transform:translate(-50%,-50%);
+    width:min(92%,440px);background:rgba(16,18,22,.95);color:#fff;text-align:center;
+    border:3px solid var(--gold);border-radius:18px;padding:11px 16px 12px;
+    box-shadow:0 16px 38px rgba(0,0,0,.52);animation:eventIn .3s cubic-bezier(.2,1.35,.4,1);
+    transition:opacity .16s ease,transform .16s ease}
+  .event-banner.danger{border-color:#ff6b6b}
+  .event-banner.good{border-color:#51cf66}
+  .event-banner.wild{border-color:#e08cff}
+  .event-banner.out,.big-reveal.out{opacity:0}
+  .event-banner .ev-title{font-family:Fredoka,sans-serif;font-weight:700;
+    font-size:clamp(21px,5.6vw,27px);line-height:1.12}
+  .event-banner .ev-detail{margin-top:4px;font-size:15.5px;font-weight:800;line-height:1.35}
+  @keyframes eventIn{from{opacity:0;transform:translate(-50%,-42%) scale(.82)}
+    to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+  .fx-slot-flash{animation:slotFlash .95s ease}
+  @keyframes slotFlash{0%,100%{box-shadow:0 0 0 0 rgba(245,179,1,0)}
+    35%{box-shadow:0 0 0 5px rgba(245,179,1,.95),0 0 22px 7px rgba(245,179,1,.75)}}
   @media (prefers-reduced-motion: reduce){
     .targetable,.fx-target,#fx .arrow-line,.hand.discarding .card{animation:none}
-    .fx-label,.fx-toast,.music-toast,.big-reveal,.fx-pop,.fx-shake,.boss-bubble{animation:none}
+    .fx-label,.fx-toast,.music-toast,.big-reveal,.event-banner,.fx-slot-flash,.fx-pop,.fx-shake,.boss-bubble{animation:none}
     .floater{animation-duration:.01s}
   }
 
@@ -1152,6 +1177,7 @@
     <div class="table-wrap" id="table-wrap">
       <div class="table" id="table"></div>
       <div id="fx"></div>
+      <div id="event-fx" aria-live="polite"></div>
     </div>
   </section>
 
@@ -4057,7 +4083,8 @@ function applyFatigue(side){
   sfx("fatigue");
   var face=fxEl("face-"+(side===G.me?"me":"ai"));
   if(face) floaterAt(centerOf(face),"🂠 −1 ♥");
-  fxToast("🂠 Deck vazio: −1 ♥ pra "+side.name);
+  eventBanner("🂠","Fadiga: −1 ♥ pra "+side.name,
+    "Deck vazio ao encerrar o turno — vida agora ♥"+Math.max(0,side.hp)+"/6.",1250,"danger");
   if(side===G.ai) bossSay("hurt",{chance:.6});
   checkWin();
   return true;
@@ -4145,7 +4172,7 @@ function startMatch(){
   sel={red:null,yellow:null}; targeting=null; attackSel=null; classPending=null;
   bossState=null; hideBossBubble(); /* chefe novo, falas do zero */
   /* travado ate o dado de abertura terminar de girar no centro da tela */
-  busy=true; discarding=false; clearFx(); diePrev={}; dieRolls={};
+  busy=true; discarding=false; clearFx(); clearEventFx(); diePrev={}; dieRolls={};
   if(pendingBlock){ var r=pendingBlock.resolve; pendingBlock=null; r(null); }
   if(pendingFit){ var rf=pendingFit.resolve; pendingFit=null; if(rf) rf(); }
   logHistory=[];
@@ -5733,6 +5760,8 @@ function logLegendaryImmune(m,pub){
   log("👑 "+m.face+" ⚔"+effAtk(m)+"/♥"+effLife(m)+
       " é <b>lendário</b> — <b>lendário imune a armadilha</b>: Bloqueio/Volta não ativa contra ele e a armadilha fica guardada.",
       null,pub);
+  eventBanner("👑","Lendário imune a armadilha",
+    m.face+" ⚔"+effAtk(m)+"/♥"+effLife(m)+" — Bloqueio/Volta não ativa e a armadilha fica guardada.",1050,"wild");
 }
 function logLegendaryCampImmune(){
   /* privado (pub ""): so o dono da armadilha verde sabe a cor dela */
@@ -5941,6 +5970,8 @@ function checkDeaths(side){
       sfx("break");
       /* sem valor no log: Repelir virado nao entrega o numero */
       log("🛡 Repelir de <b>"+side.name+"</b> caiu sem o ♥ extra da <b>bola preta</b>.");
+      eventBanner("🛡","Repelir de "+side.name+" caiu",
+        "Sem o ♥ extra da bola preta, a defesa não se sustentou.",1000,"danger");
       if(side===G.ai) bossSay("lose",{chance:.5});
     }
   });
@@ -6303,6 +6334,10 @@ function expirePassive(side){
   else
     log("🌟 Habilidade passiva de <b>"+side.name+"</b> (<b>"+esc(cardName(p.card))+
         "</b>) expirou no início do turno e foi descartada — efeito desfeito.");
+  eventBanner(p.card.special==="wild"?"●":"🌟",
+    (p.card.special==="wild"?"Bola preta":"Passiva "+cardName(p.card))+" de "+side.name+" expirou",
+    passiveEffectText(side,p.color)+" desfez — a carta saiu do slot de passiva.",
+    1200,p.card.special==="wild"?"wild":"");
   if(p.card.special==="wild"){ checkDeaths(side); fitElixir(side); }
   else if(p.color==="red") checkDeaths(side);
   else if(p.color==="green") fitElixir(side);
@@ -6380,6 +6415,8 @@ function returnAllToHand(side){
   log("⛺ <b>Sem acampamento em campo</b>: <b>tudo</b> de <b>"+side.name+
       "</b> volta pra mão — minions, guerreiros sem arma e Repelir; o soldado temporário se retira (bônus removidos). "+
       "Espaço total <b>"+totalElixir(side)+"</b>.");
+  eventBanner("⛺","Sem acampamento: campo de "+side.name+" voltou pra mão",
+    "Minions, guerreiros sem arma e Repelir voltaram (bônus removidos); o soldado temporário se retira.",1200,"danger");
   side.monsters.slice().forEach(function(m){
     returnMonsterToHand(side,m,"Sem acampamento em campo"); });
   side.partials.slice().forEach(function(part){
@@ -6550,6 +6587,8 @@ function sacrificeWild(challenger,owner){
   log("● <b>"+challenger.name+"</b> sacrificou a <b>bola preta</b> da mão pra derrubar a bola preta de <b>"+
       owner.name+"</b> — as duas foram pro cemitério e o +1 em tudo desfez. "+
       "É a única forma de tirar a bola preta da passiva antes dos 6 turnos.");
+  bigReveal(mine,"● "+challenger.name+" sacrificou a bola preta!",1300,
+    "Derrubou a bola preta de "+owner.name+": o +1 em tudo desfez e as duas foram pro cemitério.");
   checkDeaths(owner);
   return fitElixir(owner);
 }
@@ -6561,6 +6600,70 @@ function centerOf(el){
   return {x:r.left-wr.left+r.width/2,y:r.top-wr.top+r.height/2};
 }
 function clearFx(){ var fx=document.getElementById("fx"); if(fx) fx.innerHTML=""; }
+function clearEventFx(){ var fx=document.getElementById("event-fx"); if(fx) fx.innerHTML=""; }
+/* fila dos eventos importantes: um de cada vez, sem travar a partida
+   (quem precisa esperar — armadilha/Repelir — aguarda a promessa;
+   o resto so aparece por ~1s e sai). Evento de partida antiga e
+   descartado pelo id. */
+var eventFxChain=Promise.resolve(), eventFxPending=0;
+function enqueueEventFx(build,ms){
+  var mid=G?G.id:null;
+  if(eventFxPending>=3) ms=Math.min(ms||1050,720); /* sem fila longa atrasando o jogo */
+  eventFxPending++;
+  eventFxChain=eventFxChain.then(async function(){
+    var el=null;
+    try{
+      if(mid!==null&&(!G||G.id!==mid)) return;
+      el=build(); if(!el) return;
+      var layer=document.getElementById("event-fx")||document.getElementById("fx");
+      if(!layer) return;
+      layer.appendChild(el);
+      await sleep(ms||1050);
+      el.classList.add("out");
+      await sleep(160);
+    }catch(err){ if(window.console&&console.error) console.error(err); }
+    finally{
+      if(el&&el.parentNode) el.parentNode.removeChild(el);
+      eventFxPending=Math.max(0,eventFxPending-1);
+    }
+  });
+  return eventFxChain;
+}
+function eventBanner(icon,title,detail,ms,tone){
+  return enqueueEventFx(function(){
+    var d=document.createElement("div");
+    d.className="event-banner"+(tone?" "+tone:"");
+    d.innerHTML='<div class="ev-title">'+esc(icon+" "+title)+'</div>'+
+      (detail?'<div class="ev-detail">'+esc(detail)+'</div>':"");
+    return d;
+  },ms||1050);
+}
+function flashFx(sel){
+  var el=fxEl(sel); if(!el) return;
+  el.classList.remove("fx-slot-flash"); void el.offsetWidth;
+  el.classList.add("fx-slot-flash");
+}
+/* texto do efeito da armadilha que esta ativando, pra revelacao
+   grande dizer O QUE vai acontecer, nao so o nome da carta */
+function trapDetailText(card,defSide,atkSide,m){
+  var face=m&&m.face?m.face:"o atacante";
+  var atk=m&&m.redCard?effAtk(m):(m&&m.atkValue?m.atkValue:0);
+  if(card.special==="reverse")
+    return "Espinho: o golpe entra no alvo normalmente e "+(atk||"o mesmo valor")+
+      " de dano volta em "+face+".";
+  if(card.color==="green"){
+    if(atkSide&&atkSide.fixedCamp!==null&&atkSide.fixedCamp!==undefined)
+      return "Ataque cancelado. O acampamento fixo ⛺"+atkSide.fixedCamp+" da Loucura não é banido.";
+    var terr=atkSide?greenTrapTarget(atkSide):null;
+    return terr
+      ?"Ataque cancelado e o maior acampamento não-lendário de "+atkSide.name+
+       " (⛺"+capacity(terr)+") é banido — quem não couber volta pra mão."
+      :"Ataque cancelado. "+(atkSide?atkSide.name:"O atacante")+" não tem acampamento pra banir.";
+  }
+  if(card.color==="yellow")
+    return "Ataque cancelado e a arma de "+face+" é banida — o guerreiro fica em prontidão, esperando arma nova.";
+  return "Ataque cancelado e "+face+" morre por completo: guerreiro + arma vão pro cemitério.";
+}
 function drawArrow(fromSel,toSel){
   var a=fxEl(fromSel),b=fxEl(toSel); if(!a||!b) return;
   var pa=centerOf(a),pb=centerOf(b),fx=document.getElementById("fx");
@@ -6600,20 +6703,26 @@ async function stage(fromSel,toSel,label,ms){
   if(label) fxLabel(label);
   await sleep(ms||820);
 }
-async function bigReveal(card,title,ms){
-  clearFx();
-  var bg=card.color==="red"?"var(--red)":card.color==="yellow"?"var(--yellow)":
-         card.color==="green"?"var(--green)":"#222";
-  var symColor=card.color==="red"?"#b80f0f":card.color==="yellow"?"#9a6a00":
-               card.color==="green"?"#176b32":"#1b1b1b";
-  var d=document.createElement("div"); d.className="big-reveal";
-  d.innerHTML='<div class="big-card" style="background:'+bg+'">'+
-    '<span class="sym" style="color:'+symColor+'">'+SPECIALS[card.special].sym+'</span>'+
-    '<span class="cap">'+esc(cardName(card))+'</span></div>'+
-    '<div class="title">'+esc(title)+'</div>';
-  document.getElementById("fx").appendChild(d);
-  await sleep(ms||1150);
-  clearFx();
+/* carta grande no centro por ~1,2s: armadilha ativando, Repelir
+   revelando, bola preta sacrificada. Titulo diz QUEM fez O QUE e a
+   faixa de baixo explica o efeito — ninguem fica perdido no log. */
+function bigReveal(card,title,ms,detail,cap){
+  return enqueueEventFx(function(){
+    var col=card.color||card.type;
+    var bg=col==="red"?"var(--red)":col==="yellow"?"var(--yellow)":
+           col==="green"?"var(--green)":"#222";
+    var symColor=col==="red"?"#b80f0f":col==="yellow"?"#9a6a00":
+                 col==="green"?"#176b32":"#1b1b1b";
+    var sym=card.special&&SPECIALS[card.special]?SPECIALS[card.special].sym
+      :col==="red"?"♥"+card.value:col==="yellow"?"⚔"+card.value:"⛺"+card.value;
+    var d=document.createElement("div"); d.className="big-reveal";
+    d.innerHTML='<div class="big-card" style="background:'+bg+'">'+
+      '<span class="sym" style="color:'+symColor+'">'+esc(sym)+'</span>'+
+      '<span class="cap">'+esc(cap||cardName(card))+'</span></div>'+
+      '<div class="title">'+esc(title)+'</div>'+
+      (detail?'<div class="detail">'+esc(detail)+'</div>':"");
+    return d;
+  },ms||1250);
 }
 function popFx(sel){
   var el=fxEl(sel); if(el) el.classList.add("fx-pop");
@@ -6775,6 +6884,11 @@ function berserkerGain(defSide,defender,dmg){
   var lifeAfter=effLife(defender)-defender.dmg;
   defender.berserk=(defender.berserk||0)+dmg;
   sfx("berserkRoar"); /* ganhou furia: rugido grave */
+  var bEl=fxEl("m-"+defender.id);
+  if(bEl) floaterAt(centerOf(bEl),"🪓 +"+dmg+" ⚔ fúria");
+  eventBanner("🪓","Berserker: fúria +"+dmg+" ⚔",
+    defender.face+" sobreviveu com arma — agora ⚔"+effAtk(defender)+"/♥"+lifeAfter+
+    " (o dano que não mata vira ataque).",950,"danger");
   log("🪓 <b>Berserker:</b> "+defender.face+" <b>recebeu o dano</b>: "+
       "<b>−"+dmg+" ♥</b> (vida ♥"+(lifeAfter+dmg)+" → ♥"+lifeAfter+") e sobreviveu — "+
       "o valor subtraído virou ataque: <b>+"+dmg+" ⚔</b> de fúria "+
@@ -6975,13 +7089,22 @@ function applyUpgrade(card,target,stat){
 async function trapSequence(defSide,atkSide,m,mid){
   var trap=defSide.trap;
   sfx("trapActivate");
-  await stage("trap-"+(defSide===G.me?"me":"ai"),"m-"+m.id,"🪤 Armadilha!",800);
+  await stage("trap-"+(defSide===G.me?"me":"ai"),"m-"+m.id,
+    "🪤 "+defSide.name+" ativou "+cardName(trap)+"!",750);
   if(G.id!==mid) return false;
-  await bigReveal(trap,"🪤 "+cardName(trap)+"!",1200);
+  await bigReveal(trap,"🪤 "+defSide.name+" ativou "+cardName(trap)+"!",1350,
+    trapDetailText(trap,defSide,atkSide,m));
   if(G.id!==mid) return false;
+  var greenTerr=trap.color==="green"?greenTrapTarget(atkSide):null;
+  var fixedCamp=atkSide.fixedCamp!==null&&atkSide.fixedCamp!==undefined;
   activateTrap(defSide,atkSide,m);
-  render(); fxToast("Ataque cancelado");
-  await sleep(900);
+  render(); flashFx("trap-"+(defSide===G.me?"me":"ai"));
+  fxToast(trap.color==="red"?"⊘ Ataque cancelado · "+m.face+" morreu"
+    :trap.color==="yellow"?"⊘ Ataque cancelado · arma banida"
+    :fixedCamp?"⊘ Ataque cancelado · acampamento fixo ficou"
+    :greenTerr?"⊘ Ataque cancelado · acampamento banido"
+    :"⊘ Ataque cancelado");
+  await sleep(950);
   defSide.trapReveal=null; clearFx(); render();
   return true;
 }
@@ -6991,12 +7114,15 @@ async function trapSequence(defSide,atkSide,m,mid){
 async function voltaSequence(defSide,m,mid){
   var trap=defSide.trap;
   sfx("volta");
-  await stage("trap-"+(defSide===G.me?"me":"ai"),"m-"+m.id,"⇄ Volta amarelo!",800);
+  await stage("trap-"+(defSide===G.me?"me":"ai"),"m-"+m.id,
+    "⇄ "+defSide.name+" ativou Volta amarelo!",750);
   if(G.id!==mid) return false;
-  await bigReveal(trap,"⇄ Volta amarelo!",1200);
+  await bigReveal(trap,"⇄ "+defSide.name+" ativou Volta amarelo!",1350,
+    trapDetailText(trap,defSide,null,m));
   if(G.id!==mid) return false;
   consumeVolta(defSide,m);
-  render(); fxToast("⇄ Espinho!");
+  render(); flashFx("trap-"+(defSide===G.me?"me":"ai"));
+  fxToast("⇄ Espinho: o golpe entra e volta no atacante");
   await sleep(850);
   defSide.trapReveal=null; clearFx(); render();
   return true;
@@ -7021,12 +7147,24 @@ async function repelSequence(atkSide,defSide,m,repel,mid){
   log(wasHidden
     ?"🛡 Repelir de <b>"+defSide.name+"</b> revelado: ♥<b>"+repelRemaining(repel)+"</b> contra ⚔"+effAtk(m)+"."
     :"🛡 Defesa de <b>"+defSide.name+"</b> (Repelir já revelado, não repele mais): ♥<b>"+repelRemaining(repel)+"</b> contra ⚔"+effAtk(m)+" — o dano só subtrai.");
-  await stage("m-"+m.id,"r-"+repel.id,(wasHidden?"Revelou: ":"Defesa: ")+"🛡 ♥"+repelRemaining(repel)+" × ⚔"+effAtk(m),1000);
+  if(wasHidden){
+    var rLife=repelRemaining(repel),rAtk=effAtk(m);
+    await bigReveal({type:"red",value:rLife},
+      "🛡 Repelir de "+defSide.name+" revelado!",1200,
+      "♥"+rLife+" contra ⚔"+rAtk+" — "+
+      (rLife>rAtk?"repele: o atacante cai e o Repelir fica com ♥"+rLife+"."
+       :rLife===rAtk?"empate: atacante e Repelir caem."
+       :"o golpe quebra o Repelir; o atacante fica intacto."),
+      "Repelir ♥"+rLife);
+  }else{
+    await stage("m-"+m.id,"r-"+repel.id,"Defesa: 🛡 ♥"+repelRemaining(repel)+" × ⚔"+effAtk(m),900);
+  }
   if(G.id!==mid) return;
   var repelEl=fxEl("r-"+repel.id), atkEl=fxEl("m-"+m.id);
   var repelPt=repelEl?centerOf(repelEl):null, atkPt=atkEl?centerOf(atkEl):null;
   var out=resolveRepel(atkSide,defSide,m,repel,wasHidden);
   render(); clearFx();
+  if(out) fxToast("🛡 "+out.text);
   if(out){
     floaterAt(out.kind==="attacker-died"?atkPt:repelPt,out.text,out.kind==="repel-died");
     var survivor=(out.kind==="attacker-died"||out.kind==="repel-hurt")
@@ -7922,8 +8060,8 @@ async function aiMaybePassive(mid){
     var wouldOverflow=aiFoeUsedEstimate()>totalElixir(G.me)-1;
     if(wouldKill||wouldOverflow||G.ai.passive){
       var fitPromise=sacrificeWild(G.ai,G.me);
-      render(); fxToast("● IA sacrificou a bola preta");
-      await sleep(800); if(G.id!==mid) return false;
+      render(); flashFx("passive-me");
+      await sleep(1050); if(G.id!==mid) return false;
       if(fitPromise) await fitPromise; /* dono escolhe quem volta pra mao */
       if(G.id!==mid) return false;
       render();
@@ -7933,9 +8071,10 @@ async function aiMaybePassive(mid){
   if(G.ai.passive) return true;
   if(wild){
     if(setPassive(G.ai,wild)){
-      render(); popFx("passive-ai");
-      fxToast("● IA: bola preta na passiva");
-      await sleep(750);
+      render(); popFx("passive-ai"); flashFx("passive-ai");
+      eventBanner("●",G.ai.name+" colocou a bola preta na passiva",
+        "+1 em tudo (⚔/♥/⛺ e Repelir ♥+1) por 6 turnos dela.",1050,"wild");
+      await sleep(850);
     }
     return G.id===mid;
   }
@@ -7967,9 +8106,10 @@ async function aiMaybePassive(mid){
   if(!options.length) return true;
   options.sort(function(a,b){return b.score-a.score;});
   if(setPassive(G.ai,options[0].card)){
-    render(); popFx("passive-ai");
-    fxToast("🌟 IA: passiva "+cardName(options[0].card)+" (2 turnos)");
-    await sleep(750);
+    render(); popFx("passive-ai"); flashFx("passive-ai");
+    eventBanner("🌟",G.ai.name+" colocou "+cardName(options[0].card)+" na passiva",
+      passiveEffectText(G.ai,options[0].card.color)+" por 2 turnos.",1000);
+    await sleep(850);
   }
   return G.id===mid;
 }
@@ -9253,6 +9393,8 @@ function tickRevived(side){
       buryMonster(side,m);
       sfx("death");
       log("🩺 "+m.face+" de <b>"+side.name+"</b> <b>desfaleceu</b> — a tropa revivida voltou ao cemitério.");
+      eventBanner("🩺","Tropa revivida de "+side.name+" desfaleceu",
+        m.face+" voltou ao cemitério (fim dos 3 turnos do Médico).",1000);
     }
   });
   side.partials.slice().forEach(function(part){
@@ -9266,6 +9408,8 @@ function tickRevived(side){
       (part.wildUpCards||[]).forEach(function(c){toCemetery(side,c);});
       sfx("death");
       log("🩺 Guerreiro revivido "+(part.face||"")+" de <b>"+side.name+"</b> <b>desfaleceu</b> e voltou ao cemitério.");
+      eventBanner("🩺","Guerreiro revivido de "+side.name+" desfaleceu",
+        "Voltou ao cemitério (fim dos 3 turnos do Médico).",1000);
     }
   });
 }
@@ -9320,8 +9464,11 @@ function retireRecruits(side){
     gone++;
   });
   side.hand=side.hand.filter(function(c){ return !c.recruit; });
-  if(gone)
+  if(gone){
     log("📯 O soldado <b>temporário</b> de <b>"+side.name+"</b> se <b>retirou de campo</b> no fim do turno — não bloqueia no turno do oponente e não vai pro cemitério.");
+    eventBanner("📯","Soldado temporário de "+side.name+" se retirou",
+      "Fim do turno do Recrutador: ele não bloqueia no turno do oponente.",950);
+  }
   return gone;
 }
 function campList(side){
@@ -9385,6 +9532,8 @@ function reviveMonster(side){
   sfx("medicRevive");
   log("🩺 <b>"+side.name+"</b> reviveu "+m.face+" ⚔"+effAtk(m)+"/♥"+effLife(m)+
       ", a <b>última tropa que caiu em campo</b> — <b>arma cheia, mas só ♥1 de vida</b> (voltou dos mortos), <b>sem ocupar acampamento</b>, <b>em prontidão</b>: ataca já neste turno, dura <b>3 turnos</b> e desfalece (caindo de novo, pode reviver outra vez).");
+  eventBanner("🩺","Médico de "+side.name+" reviveu "+m.face,
+    "⚔"+effAtk(m)+"/♥"+effLife(m)+" em prontidão, sem ocupar acampamento — dura 3 turnos.",1100,"good");
   return m;
 }
 function recruitSoldier(side){
@@ -9403,6 +9552,8 @@ function recruitSoldier(side){
   log("📯 <b>"+side.name+"</b> recrutou "+m.face+" <b>⚔1/♥1 temporário em prontidão</b> (sem stand by: ataca já neste turno e <b>se retira no fim dele</b>), sem ocupar acampamento — "+
       "diminuiu <b>1 ponto do acampamento</b>: <b>"+before+" → "+campList(side)+"</b> "+
       "(espaço total agora "+totalElixir(side)+").");
+  eventBanner("📯","Recrutador de "+side.name+" recrutou "+m.face,
+    "⚔1/♥1 temporário em prontidão (sai no fim do turno) · acampamento "+before+" → "+campList(side)+".",1000,"good");
   return m;
 }
 function archerHit(side,foe,target){
@@ -9411,6 +9562,10 @@ function archerHit(side,foe,target){
     foe.hp-=1;
     sfx("direct");
     log("🏹 <b>"+side.name+"</b>: flecha <b>direta</b> — <b>−1 ponto</b> pra <b>"+foe.name+"</b> (♥"+Math.max(0,foe.hp)+"/6).");
+    var faceEl=fxEl("face-"+(foe===G.me?"me":"ai"));
+    if(faceEl) floaterAt(centerOf(faceEl),"🏹 −1 ♥");
+    eventBanner("🏹","Arqueiro de "+side.name+": flecha direta",
+      "−1 ponto pra "+foe.name+" (♥"+Math.max(0,foe.hp)+"/6).",950,"danger");
     if(G&&foe===G.ai) bossSay("hurt",{priority:true});
     checkWin();
     return;
@@ -9418,6 +9573,10 @@ function archerHit(side,foe,target){
   target.dmg=(target.dmg||0)+1;
   sfx("hit");
   log("🏹 <b>"+side.name+"</b>: flecha em "+target.face+" — <b>−1 ♥</b> (dano subtraído da vida dele).");
+  var tEl=fxEl((target.isPartial?"p-":"m-")+target.id);
+  if(tEl) floaterAt(centerOf(tEl),"🏹 −1 ♥");
+  eventBanner("🏹","Arqueiro de "+side.name+": flecha em "+target.face,
+    "−1 ♥ na tropa de "+foe.name+".",950,"danger");
   checkDeaths(foe);
   berserkerGain(foe,target,1); /* sobreviveu com arma: furia, sem contra-ataque; sem arma, nada */
 }
@@ -9481,6 +9640,10 @@ function fuseMonsters(side,a,b){
       "<b>carta vizinha</b> (sem vizinha, <b>vaza −1 ponto no PV</b>; contra Repelir não perfura nem vaza) e <b>golpe direto dele tira 2 pontos</b>."+
       (healed>0?" 🔧 <b>A fusão curou "+healed+" de dano marcado</b> — vida cheia da soma.":"")+
       (isLegendaryMonster(m)?" 👑 <b>Lendário: imune a armadilha!</b>":""));
+  eventBanner("🔧","Engenheiro de "+side.name+" fundiu "+m.face,
+    "⚔"+effAtk(m)+"/♥"+effLife(m)+(bothReady?" em prontidão":" em stand by")+
+    " · perfura a vizinha, direto tira 2"+(isLegendaryMonster(m)?" · 👑 lendário, imune a armadilha":"")+".",
+    1150,"wild");
   return m;
 }
 function swordsmanPick(side,m){
@@ -9494,6 +9657,8 @@ function swordsmanPick(side,m){
   }else{
     log("⚔️ <b>"+side.name+"</b>: "+m.face+" vai <b>atacar duas vezes</b> neste turno.");
   }
+  eventBanner("⚔️","Espadachim de "+side.name+": "+m.face+" ataca duas vezes",
+    "Dois golpes neste turno, alvo escolhido em cada um.",950);
 }
 async function runClassDice(def,roll,ok){
   diceStageActive=true; diceSkip=false;
@@ -9583,6 +9748,8 @@ async function useMyClass(classId){
     /* sem dado: ativa direto, so cooldown 2 — escolhe os dois minions */
     cls.cooldown=def.cd;
     log("🔧 <b>"+esc(myDisplayName())+"</b> ativou o <b>Engenheiro</b> <b>sem dado</b> (cooldown <b>"+def.cd+"</b>) — escolha os <b>dois minions</b> pra fundir.");
+    eventBanner("🔧","Engenheiro ativado (sem dado)",
+      "Escolha os dois minions pra fundir num só — a fusão cura.",850);
     classPending={kind:"engineer",firstId:null};
     render();
     return;
@@ -9638,8 +9805,10 @@ async function aiUseOneClass(cls,mid){
   if(cls.id==="engineer"){
     /* sem dado: ativa direto, so cooldown 2 — funde ja abaixo */
     log("🔧 <b>"+G.ai.name+"</b> ativou o <b>Engenheiro</b> <b>sem dado</b> (cooldown <b>"+def.cd+"</b>) — fundindo dois minions.");
-    render(); fxToast("🔧 IA: Engenheiro sem dado — fundindo");
-    await sleep(650); if(G.id!==mid) return false;
+    render();
+    eventBanner("🔧","Engenheiro de "+G.ai.name+" ativado (sem dado)",
+      "Fundindo dois minions num só — a fusão cura.",850);
+    await sleep(700); if(G.id!==mid) return false;
   }else{
     var roll=rollDie(),ok=classSuccess(cls.id,roll);
     log("🎲 "+def.icon+" <b>"+G.ai.name+"</b> rolou <b>"+DIE_FACES[roll-1]+" "+roll+
@@ -10783,7 +10952,7 @@ function mpSetupMatch(dice,matchId){
   if(MP.mode==="loucura"){ G.me.fixedCamp=30; G.ai.fixedCamp=30; }
   setSideClasses(G.me,sanitizeClassIds(playerClasses,mpClassCount(MP.mode)));
   sel={red:null,yellow:null}; targeting=null; attackSel=null; classPending=null;
-  busy=true; discarding=false; clearFx(); diePrev={}; dieRolls={};
+  busy=true; discarding=false; clearFx(); clearEventFx(); diePrev={}; dieRolls={};
   if(pendingBlock){ var r=pendingBlock.resolve; pendingBlock=null; r(null); }
   if(pendingFit){ var rf=pendingFit.resolve; pendingFit=null; if(rf) rf(); }
   logHistory=[];
@@ -11004,6 +11173,48 @@ function mpSanitizeSide(side,isFoe){
     settings.maxField-out.monsters.length-out.partials.length));
   return out;
 }
+function mpShowRemoteEvents(fresh){
+  if(!fresh||!fresh.length||fresh.length>6||!G) return; /* >6 = ressincronia, nao anima o passado */
+  var foe=MP.foeName,shown=0;
+  fresh.forEach(function(text){
+    if(shown>=3) return;
+    function show(icon,title,tone){ eventBanner(icon,title,text,1050,tone); shown++; }
+    var repel=text.match(/Repelir de (.+) revelado: ♥(\d+) contra ⚔(\d+)/);
+    if(text.indexOf(foe+" sacrificou a bola preta")>=0){
+      bigReveal({type:"special",special:"wild"},
+        "● "+foe+" sacrificou a bola preta!",1300,text); shown++;
+    }
+    else if(repel){
+      bigReveal({type:"red",value:parseInt(repel[2],10)},
+        "🛡 Repelir de "+repel[1]+" revelado!",1200,
+        "♥"+repel[2]+" contra ⚔"+repel[3]+" — "+
+        (parseInt(repel[2],10)>parseInt(repel[3],10)?"repele: o atacante cai."
+         :repel[2]===repel[3]?"empate: os dois caem.":"o golpe quebra o Repelir."),
+        "Repelir ♥"+repel[2]); shown++;
+    }
+    else if((text.indexOf("Habilidade passiva de "+foe)>=0||
+             text.indexOf("Bola preta de "+foe)>=0)&&text.indexOf("expirou")>=0)
+      show("🌟","Passiva de "+foe+" expirou","wild");
+    else if(text.indexOf(foe+" colocou")>=0&&text.indexOf("slot de habilidade passiva")>=0)
+      show("🌟",foe+" colocou uma passiva","");
+    else if(text.indexOf("Deck vazio: "+foe+" perde")>=0)
+      show("🂠","Fadiga: −1 ♥ pra "+foe,"danger");
+    else if(text.indexOf(foe+" reviveu")>=0) show("🩺","Médico de "+foe+" reviveu uma tropa","good");
+    else if(text.indexOf(foe+" recrutou")>=0) show("📯","Recrutador de "+foe+" recrutou","good");
+    else if(text.indexOf(foe+" fundiu")>=0) show("🔧","Engenheiro de "+foe+" fundiu dois minions","wild");
+    else if(text.indexOf(foe+" ativou o Engenheiro")>=0) show("🔧","Engenheiro de "+foe+" ativado","");
+    else if(text.indexOf(foe+": flecha")>=0) show("🏹","Arqueiro de "+foe+": flecha","danger");
+    else if(text.indexOf(foe+":")>=0&&(text.indexOf("atacar duas vezes")>=0||
+             text.indexOf("segundo golpe")>=0)&&text.indexOf("Espadachim")<0)
+      show("⚔️","Espadachim de "+foe+": ataca duas vezes","");
+    else if(text.indexOf("Berserker:")>=0&&text.indexOf("de fúria")>=0)
+      show("🪓","Berserker: fúria","danger");
+    else if(text.indexOf("desfaleceu")>=0&&text.indexOf(foe)>=0)
+      show("🩺","Tropa revivida de "+foe+" desfaleceu","");
+    else if(text.indexOf("soldado temporário de "+foe)>=0)
+      show("📯","Soldado temporário de "+foe+" se retirou","");
+  });
+}
 function mpApplyState(msg){
   if(!G||!msg.g||msg.matchId!==G.mpMatchId) return;
   if(msg.seq<=MP.lastSeq){
@@ -11039,7 +11250,11 @@ function mpApplyState(msg){
   if(turnOwner==="me"||msg.turnPassed){
     sel={red:null,yellow:null}; targeting=null; attackSel=null;
   }
+  var freshLogs=(Array.isArray(msg.logs)?msg.logs:[])
+    .filter(function(e){ return e&&e.id&&!logHistory.some(function(x){return x.id===e.id;}); })
+    .map(function(e){ return logTextOf(sanitizeLogHtml(e.html)); });
   appendRemoteLogs(msg.logs);
+  mpShowRemoteEvents(freshLogs);
   MP.applying=false;
   mpSend({t:"state-ack",matchId:msg.matchId,seq:msg.seq});
   if(G.over){
@@ -11166,8 +11381,13 @@ function mpOnTrapAsk(msg){
         var card=G.me.trap;
         G.me.trap=null;
         answer({t:"trap-answer",id:msg.id,matchId:msg.matchId,activate:true,trap:card});
+        sfx(card.special==="reverse"?"volta":"trapActivate");
+        bigReveal(card,"🪤 Você ativou "+cardName(card)+"!",1300,
+          trapDetailText(card,G.me,G.ai,
+            atkMon||{face:pendingBlock&&pendingBlock.atkFace||"o atacante",
+                     atkValue:mpNum(msg.attackerAtk,0)}));
       }else answer({t:"trap-answer",id:msg.id,matchId:msg.matchId,activate:false});
-      render();
+      render(); flashFx("trap-me");
     }};
   ack(); /* aviso na tela: atacante para de reenviar */
   clearFx(); render();
