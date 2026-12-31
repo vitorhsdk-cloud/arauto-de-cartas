@@ -1,0 +1,205 @@
+# Arauto de Cartas — Guia do código
+
+Documento de instrução para quem for programar o jogo: o assistente (para
+localizar cada setor sem reler o arquivo inteiro e economizar tokens) e o
+Vitor (para aprender a ler o código e saber onde cada coisa mora).
+
+**O jogo inteiro é um arquivo só: `index.html`** (visual + telas + regras +
+IA + sons + multiplayer). Não há outros arquivos de código. Dentro dele,
+cada setor é marcado por um cabeçalho grande com número: procure por `§24`
+ou pelo nome do setor (ex.: `COMBATE`) com Ctrl+F / busca no arquivo.
+No topo do `index.html` há o mesmo mapa resumido.
+
+> **Regra de manutenção:** mexeu num setor, confira se este guia continua
+> verdade. Criou/moveu um setor, atualize o cabeçalho `§` no código, o mapa
+> do topo do `index.html` e a tabela abaixo — na mesma edição.
+> Este guia vive em dois lugares iguais (raiz do projeto e `assets/`);
+> ao atualizar, atualize os dois.
+
+---
+
+## 1. Como usar este guia (protocolo rápido)
+
+1. Identifique o pedido na tabela **"Quero mexer em…"** (§3 abaixo).
+2. Vá direto ao setor `§` indicado: busque `§NN` no `index.html` e leia só
+   aquele trecho (do cabeçalho até o próximo `§`).
+3. Antes de editar, leia os comentários do setor — eles registram decisões
+   e testes de balanceamento que não aparecem no código.
+4. Mudou uma regra? Atualize **três lugares**: a lógica, o texto do registro
+   (`log(...)`, §20) e a aba Regras (§08). Se a classe/deck mudou, também a
+   descrição em `CLASSES`/`CLASS_DECKS` (§11) — é o texto que o jogador lê
+   no `(?)`.
+5. Confira as **regras que não podem quebrar** (§5) antes de publicar.
+
+## 2. Mapa dos setores (na ordem do arquivo)
+
+| § | Setor | O que mora lá | Nomes-chave para buscar |
+|---|-------|---------------|--------------------------|
+| 01 | Visual base | Cores, tema claro/escuro, topo e abas | `:root`, `--felt` |
+| 02 | Visual da partida | Tela cheia, botão ☰, pausa | `.pause-btn`, `body.in-game` |
+| 03 | Visual da mesa | Lados, acampamentos, slots de armadilha/passiva | `.table`, `.terrain`, `.trap-slot` |
+| 04 | Visual do dado e cartas em campo | Dado 3D, minion, Repelir | `.die3d`, `.minion`, `.repel` |
+| 05 | Visual dos controles e da mão | Avisos, botões, mão em leque | `.banner`, `.hand`, `.card` |
+| 06 | Visual da aura e animações | Raro/épico/lendário, setas, carta grande, balão do chefe | `.aura-lendario`, `.big-reveal`, `.boss-bubble` |
+| 07 | Visual dos painéis e menus | Deck, regras, ranking, perfil, editor, menu inicial, sala online | `.menu-overlay`, `.overlay` |
+| 08 | Telas (HTML) | Esqueleto da página + texto fixo da aba Regras | `view-partida`, `view-deck`, `view-regras` |
+| 10 | Estado e config | Números gerais e variáveis globais da partida | `settings`, `G`, `MP`, `menuOpen` |
+| 11 | **Classes (definição) e decks (receitas)** | Nome/ícone/dado/cooldown/descrição de cada classe; receita do deck padrão e de cada classe | `CLASSES`, `CLASS_IDS`, `DECK01`, `CLASS_DECKS` |
+| 12 | **Campanha, chefes e diálogos** | 6 fases, dificuldades, chefes com nome e falas, desbloqueios, títulos | `CAMPAIGN`, `CAMPAIGN_DIFFS`, `BOSSES`, `bossSay` |
+| 13 | Perfil e decks personalizados | Emblema, aura neon, título, editor/importar receita (código ADC1) | `playerProfile`, `customDecks`, `encodeDeckCode` |
+| 14 | Ranking, contas e nuvem | Pontos/tiers, login local, sincronização e ranking global | `RANK_TIERS`, `loadAccounts`, `SUPA_URL`, `sbRpc` |
+| 15 | **Sons** | Efeitos por ação e por classe (WebAudio, sem arquivos de áudio) | `sfx(`, `attackSfx`, `chainRattle`, `metalRing` |
+| 16 | **Trilhas** | Taverna, fases, trilhas intensas, perseguição da fadiga | `TRACKS`, `CAMPAIGN_TRACKS`, `CAMPAIGN_TRACKS_HARD`, `syncMusicMode` |
+| 17 | Montagem de deck | Curvas de valores, pool de habilidades, embaralhar | `CURVES`, `SPECIAL_POOL`, `buildDeck`, `buildRecipeDeck` |
+| 18 | Partida (início) | Nascer partida, compra, fadiga, mão inicial, dado de abertura | `newSide`, `draw`, `applyFatigue`, `startMatch` |
+| 19 | Menus e telas | Abertura (convidado/conta), modos, escolha de classe, tela da Campanha, dado 3D de abertura, `(?)` de ajuda | `renderMenu`, `MODES`, `renderCampaign`, `runDiceStage` |
+| 20 | **Registro e regras núcleo** | `log()` da partida; cálculo dos valores reais em campo; fim de jogo | `log(`, `effAtk`, `effLife`, `capacity`, `isLegendaryMonster`, `checkWin` |
+| 21 | Repelir, armadilha e passiva | Defesa virada, Bloqueio/Volta, slot passivo (+2/bola preta), campo voltando pra mão | `setRepel`, `setTrap`, `setPassive`, `activateTrap`, `returnAllToHand` |
+| 22 | **Animações e destaques** | Carta grande no centro, setas, rótulos, avisos de evento | `bigReveal`, `eventBanner`, `enqueueEventFx`, `markFx` |
+| 23 | Ações | Baixar/trocar acampamento, convocar (com/sem arma), +2 direto, encerrar turno | `playTerrain`, `summon`, `summonSolo`, `applyUpgrade`, `endMyTurn` |
+| 24 | **Combate** | Escolha de alvo, dano, Volta/espinho, fúria do Berserker, perfuração do fundido, golpe direto | `playerAttack`, `resolveAttack`, `berserkerGain`, `applyVoltaReflect` |
+| 25 | IA | Novato/média/agressiva: planos, defesa, armadilha, alvo, crenças sobre Repelir virado | `aiSmartChoosePlan`, `aiChooseTarget`, `aiRepelBelief`, `askBlock` |
+| 26 | Dado 3D e render da mesa | Desenha a mesa inteira a cada mudança de estado | `dieHTML`, `render()`, `minionHTML`, `bannerHTML` |
+| 27 | Deck builder e cliques | Aba Deck, menu de pausa, o que cada toque faz | `renderDeck`, `openPauseMenu`, `data-act` |
+| 28 | **Lógica das classes** | Ativar a habilidade de cada classe em jogo | `reviveMonster`, `recruitSoldier`, `archerHit`, `fuseMonsters`, `swordsmanPick` |
+| 29 | Multiplayer online | Salas por código (WebRTC/PeerJS), sincronização, heartbeat | `MP`, `mpCreateRoomWithMode`, `mpBroadcast`, `mpApplyState` |
+| 30 | Início (boot) e PWA | O que roda ao abrir; instalar como app | `showMenu("auth")`, `serviceWorker` |
+
+Não há §09 de propósito: §01–§08 é a parte "que se vê" (visual/telas) e
+§10 em diante é a parte "que pensa" (JavaScript).
+
+## 3. Quero mexer em… (atalho por pedido)
+
+| Pedido típico | Ir para |
+|---|---|
+| Fortalecer/enfraquecer uma classe (dado, cooldown, efeito) | §11 `CLASSES` + §28 (lógica) |
+| Mudar as cartas de um deck (valores/quantidades) | §11 `CLASS_DECKS`/`DECK01` |
+| Mudar quantas habilidades vêm no deck (Bloqueio, +2, bola preta) | §17 `SPECIAL_POOL` |
+| Vida inicial, compra por turno, limite de mão/campo/Repelir | §10 `settings` |
+| Regra de combate (dano, excedente, golpe direto, lendário) | §20 (cálculos) + §24 (resolução) |
+| Armadilha/Repelir/passiva se comportando diferente | §21 (+ §24 se for na hora do ataque) |
+| IA mais esperta/burra, defendendo ou atacando diferente | §25 |
+| Fases, ordem das classes, dificuldade da Campanha | §12 `CAMPAIGN`/`CAMPAIGN_DIFFS` |
+| Nome, falas ou trilha de um chefe | §12 `BOSSES` (falas) + §16 `CAMPAIGN_TRACKS_HARD` (trilha) |
+| Som de um golpe/ativação, som novo por classe | §15 `sfx`/`attackSfx` |
+| Música de menu/fase/fadiga | §16 |
+| Animação/destaque faltando (armadilha, Repelir, passiva…) | §22 `bigReveal`/`eventBanner` + CSS §06 |
+| Cor, tamanho, posição de algo na mesa | CSS §03–§05; desenho em §26 `render()` |
+| Texto de uma tela, menu, botão ou `(?)` | §19 (menus) / §26 (mesa) / §08 (Regras) |
+| Emblema, aura, título, deck personalizado | §13 |
+| Pontos, tiers, ranking, login, nuvem | §14 |
+| Sala online, código, desconexão, sincronização | §29 |
+| Texto do registro da partida | onde o fato acontece: busque o trecho e ajuste o `log(...)` junto (§20 explica o formato) |
+
+## 4. Como o jogo funciona por dentro (resumo para ler o código)
+
+- **Estado:** tudo da partida vive em `G` (§10): `G.me` e `G.ai` são os dois
+  lados (no multiplayer, `G.ai` é o oponente humano). Cada lado tem mão,
+  deck, cemitério por cor, acampamentos, minions, guerreiros sem arma,
+  Repelir, armadilha, passiva, vida e classe(s).
+- **Render:** qualquer mudança chama `render()` (§26), que redesenha a mesa
+  inteira do zero a partir de `G`. Não se edita a tela na mão: muda-se o
+  estado e chama-se `render()`.
+- **Turno:** preparação (§23: acampamento, convocação, armadilha, +2) →
+  ataques (§24, um por minion pronto) → fim de turno (§23 `endMyTurn`:
+  descarte até 6, fadiga, passiva gira o dado). A IA faz o mesmo caminho
+  reusando as mesmas funções (§25 só decide).
+- **Valores reais:** o número impresso na carta não é o valor em campo.
+  Use sempre `effAtk(m)`/`effLife(m)` (minion), `capacity(t)` (acampamento)
+  e `repelLife(side,r)` (Repelir) — eles somam +2 direto, bola preta e
+  passiva (§20/§21). Aura e imunidade de lendário seguem o valor **atual**.
+- **Registro:** `log(html, cls, pub)` (§20). O terceiro parâmetro é a versão
+  pública para o multiplayer (esconde carta virada do oponente). O registro
+  não aparece durante a partida; é copiado na tela de fim.
+- **Multiplayer:** quem está no turno é dono do estado e transmite a mesa
+  completa após cada ação, com versão e ack; heartbeat detecta atraso e
+  pede reenvio (§29). Log vindo do oponente é texto não confiável e passa
+  por `sanitizeLogHtml`.
+- **Persistência:** conta local, campanha e ranqueado salvam no aparelho
+  (`localStorage`: `arauto-contas-v1`, `arauto-campanha-v1`,
+  `arauto-ranqueado-v1`) e sincronizam com a nuvem Supabase (§14).
+  Convidado não salva nada e tem tudo liberado.
+
+## 5. Regras atuais que não podem quebrar (fotografia do balanceamento)
+
+Base: vermelho = guerreiro ♥, amarelo = arma ⚔, verde = acampamento ⛺
+(espaço total = soma dos acampamentos como estão). Minion custa ♥+⚔;
+Repelir custa o ♥ dele. Vida 6, mão máx. 6 (excesso só no fim do próprio
+turno), compra 2/turno (1º jogador não compra no turno 1; 2º compra 3),
+campo máx. 5 corpos, Repelir máx. 2 por lado, deck zerado = −1 ♥ por turno
+encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
+1 ♥/turno só na Campanha (desligada no resto).
+
+- **Armadilha** (1 por lado, trocar devolve a antiga pra mão): Bloqueio e
+  Volta só ativam nela, respondendo a ataque. Verde bane o maior
+  acampamento **não-lendário** do atacante; sem acampamento, tudo volta pra
+  mão (soldado temporário se retira). Amarelo bane a arma e o guerreiro fica
+  de prontidão. Vermelho mata o minion inteiro. Volta amarelo é espinho: o
+  alvo sofre o golpe e o atacante sofre o mesmo valor (golpe no Repelir não
+  gasta o Volta).
+- **Lendário** (valor atual 9+ com buff): imune a armadilha — atacante
+  ⚔9+/♥9+ não dispara Bloqueio/Volta; acampamento ⛺9+ não é banido pelo
+  verde. Aura: 7 raro dourado, 8 épico azul, 9+ lendário roxo.
+- **+2:** direto é permanente, máx. 1 por minion, não conta no espaço
+  (verde no acampamento empilha sem limite); no slot passivo vale pra todos
+  por 2 turnos. **Bola preta** (1 por deck): passiva dá +1 em tudo por 6
+  turnos do dono e só sai se o oponente sacrificar a dele; direta é
+  ⚔+1/♥+1 permanente. Habilidades por deck: 12 (+2 e Volta em dobro,
+  Bloqueio 1 de cada cor, bola preta).
+- **Classes** (ordem da Campanha): ⚔️ Espadachim (dado 4–6, cooldown 2,
+  soldado ataca 2×) · 🩺 Médico (5–6, cd 3, revive só a última tropa caída,
+  arma cheia e ♥1, prontidão 3 turnos) · 🔧 Engenheiro (sem dado, cd 2,
+  funde 2 minions curando; fundido perfura pra vizinha, sem vizinha vaza
+  1 no PV, direto tira 2, contra Repelir não perfura) · 🪓 Berserker
+  (passivo: guerreiro **com arma** que sobrevive ao dano ganha o valor como
+  fúria permanente e devolve só 1; sem arma, nada) · 🏹 Arqueiro (5–6, cd 2,
+  1 de dano direto) · 📯 Recrutador (sem dado/cooldown, 1×/turno: soldado
+  ⚔1/♥1 temporário em prontidão que se retira no fim do turno, −1 num
+  acampamento; só com acampamento e vaga no campo).
+- **Campanha:** 6 fases desbloqueando classes/emblemas; dificuldades
+  Aprendiz/Casual/Veterano/Lenda (Veterano/Lenda só após zerar no Casual;
+  neles os chefes têm nome, diálogos e trilha intensa própria).
+- **Multiplayer:** Ranqueado (só conta, classes da Campanha, +25/−15) e
+  Arcade tudo liberado (1 classe; Multiclasses 2; Loucura 3, acampamento
+  fixo 30, cartas 9/9, deck infinito sem fadiga).
+
+Balanceamento medido em simulações IA×IA (última rodada registrada):
+Arqueiro ~65–70% · Recrutador ~55–58% · Médico ~49–53% · Espadachim
+~43–46% · Berserker ~41% (após o contra-ataque virar 1) · Engenheiro
+~33% (o mais fraco: fundir troca 2 corpos por 1 e acontece ~0,4×/partida).
+Ao rebalancear, compare com esses números e registre o resultado no
+comentário do setor mexido.
+
+## 6. Armadilhas conhecidas ao editar
+
+- **Comentário multilinha:** vários cabeçalhos antigos continuam nas linhas
+  seguintes e só fecham depois. Ao inserir banner novo, insira **antes** do
+  comentário existente — nunca feche um comentário no meio (quebra o JS).
+- **Carta virada é segredo:** Repelir/armadilha do oponente não podem vazar
+  no render, no log público nem na estimativa da IA (§25 usa crenças, não o
+  valor real).
+- **Dado 3D:** só na vida do jogador e na duração da passiva; minion/Repelir
+  não têm dado (decisão de design para não bagunçar a mesa).
+- **Sons/trilhas são sintetizados** (WebAudio): não há arquivos de áudio;
+  som novo = receita nova em `sfx` (§15), trilha nova = notas em §16.
+- **WebRTC:** não conecta entre aparelhos no mesmo Wi-Fi em alguns casos
+  (um no 5G, outro no Wi-Fi funciona) — limitação conhecida, não mexer sem
+  testar com dois aparelhos.
+- **Publicação:** o jogo também vive fora daqui (repo
+  `vitorhsdk-cloud/arauto-de-cartas`, site `arauto-de-cartas.vercel.app`,
+  PWA instalável). Mudança de regra precisa ir para os dois lugares.
+
+## 7. Glossário rápido (para quem está aprendendo a programar)
+
+- **Função** (`function nome(){...}`): uma receita com nome; o jogo chama
+  pelo nome quando precisa (ex.: `render()` redesenha a mesa).
+- **Variável** (`var G`): uma caixa com nome que guarda um valor/estado.
+- **Objeto** (`CLASSES = { medic: {...}, ... }`): uma ficha com campos;
+  é assim que classes, decks, chefes e trilhas são descritos.
+- **CSS** (§01–§07): só aparência — cores, tamanhos, posições, animações.
+  Não muda regra nenhuma.
+- **HTML** (§08): o esqueleto das telas. **JavaScript** (§10–§30): o cérebro.
+- **Render**: desenhar a tela a partir do estado. Estado certo + `render()`
+  = tela certa.
+- **Log/registro**: o texto cronológico da partida que o Vitor cola na
+  conversa para analisar; cada fato importante tem um `log(...)`.
