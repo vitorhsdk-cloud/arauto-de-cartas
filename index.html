@@ -158,17 +158,25 @@
   .table-wrap{position:relative}
   .table{background:var(--felt);border-radius:20px;padding:12px 10px 0;color:#fff;
     box-shadow:0 12px 30px rgba(10,40,22,.25)}
-  .side-head{display:flex;align-items:center;gap:8px;padding:0 2px}
+  /* cabecalho do lado: UMA linha so, tudo centralizado um do ladinho
+     do outro — avatar, nome, classe, vida (dado no tamanho de sempre)
+     e os contadores logo ao lado da vida. Nada cai pra linha de baixo:
+     quem encolhe e o nome (reticencias), nunca os numeros. */
+  .side-head{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;
+    gap:4px;padding:0 2px}
   .avatar{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--felt2);display:grid;place-items:center;
     font-family:Fredoka,sans-serif;font-weight:700;border:3px solid var(--gold);flex:none}
   .avatar.ai{background:#1b1b1b;color:#fff;border-color:#fff}
-  .side-head .name{font-family:Fredoka,sans-serif;font-size:17px}
+  .side-head .avatar,.side-head .profile-avatar{width:30px;height:30px;font-size:16px;border-width:2.5px}
+  .side-head .name{font-family:Fredoka,sans-serif;font-size:15px}
   .hp{font-weight:900;background:rgba(0,0,0,.35);border-radius:999px;padding:3px 12px 3px 5px;
     white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+  .side-head .hp{flex:none;padding:2px 9px 2px 3px;gap:5px;font-size:14px}
   .hp .lost{opacity:.35}
   .hp.low{background:var(--red)}
-  .counts{margin-left:auto;font-size:12.5px;font-weight:800;opacity:.92;display:flex;gap:8px;
-    white-space:nowrap}
+  .counts{flex:none;font-size:11px;font-weight:800;opacity:.95;display:flex;gap:4px;
+    white-space:nowrap;align-items:center}
+  .counts span{white-space:nowrap}
   .back-row,.front-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
   .back-row{margin:15px 0 8px}
   .front-row{margin:15px 0 8px;min-height:68px}
@@ -343,10 +351,17 @@
   .btn:disabled{opacity:.45;cursor:not-allowed}
   .dock{position:sticky;bottom:0;z-index:10;background:var(--felt2);margin:12px -10px 0;padding:10px 10px
     calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-radius:16px 16px 0 0}
-  .controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:9px}
-  .controls .btn{padding:8px 13px}
-  .phase{font-weight:900;font-size:13px;background:rgba(0,0,0,.35);padding:6px 12px;border-radius:999px}
-  .controls .spacer{flex:1}
+  /* controles numa linha so: selo da fase a esquerda e os botoes
+     dividindo o resto da largura, alinhados — nada quebra pra baixo */
+  .controls{display:flex;flex-wrap:nowrap;gap:7px;align-items:stretch;margin-bottom:9px}
+  .controls .btn{flex:1 1 0;min-width:0;padding:9px 4px;white-space:nowrap;
+    font-size:clamp(12px,3.5vw,14.5px);display:flex;align-items:center;justify-content:center}
+  .controls .btn[data-act="end-turn"],.controls .btn[data-act="cancel-discard"]{flex:1.38 1 0}
+  .controls .btn[data-act="mulligan"]{flex:.9 1 0}
+  .phase{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font-weight:900;font-size:12.5px;background:rgba(0,0,0,.35);padding:8px 9px;border-radius:999px;
+    display:flex;align-items:center}
+  .controls .spacer{display:none}
   /* mao em leque: cartas sobrepostas e tortinhas, como segurando na mao */
   .hand{display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-end;
     padding:16px 6px 6px;min-height:118px}
@@ -602,9 +617,10 @@
   .p-title{font-family:Fredoka,sans-serif;font-weight:700;font-size:16px;color:#b8860b;
     letter-spacing:.04em;line-height:1.15}
   @media (prefers-color-scheme: dark){ .p-title{color:#ffd34d} }
-  .side-head .who{display:flex;flex-direction:column;line-height:1.12;min-width:0}
-  .side-head .p-title-sm{font-size:11px;font-weight:900;color:#ffd34d;
-    letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+  .side-head .who{display:flex;flex-direction:column;line-height:1.12;min-width:0;flex:0 1 auto}
+  .side-head .p-title-sm{font-size:10px;font-weight:900;color:#ffd34d;
+    letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
   .rank-player .rp-title{display:block;font-size:11px;font-weight:900;color:var(--muted);
     letter-spacing:.04em;text-transform:uppercase;line-height:1.2}
   /* Campanha: titulo "Modo de jogo" tocavel que desce em cascata
@@ -1229,10 +1245,19 @@
   .class-icon.spent{opacity:.72}
   @keyframes classPulse{from{box-shadow:0 0 0 2px rgba(245,179,1,.35)}to{box-shadow:0 0 0 7px rgba(245,179,1,.6)}}
   .die3d.on-class{position:absolute;top:-10px;right:-10px;z-index:6}
-  .side-head .name{max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
-  @media (max-width:480px){
-    .side-head{flex-wrap:wrap}
-    .side-head .counts{flex-basis:100%;justify-content:flex-end;margin-top:1px}
+  .side-head .name{max-width:22vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .side-head .class-icon{width:32px;height:32px;border-radius:10px;font-size:17px}
+  /* multiclasses/loucura: 2-3 icones de classe — encolhem eles e o
+     nome, pra linha continuar uma so */
+  .side-head:has(.class-icon~.class-icon) .class-icon{width:27px;height:27px;font-size:14px;border-radius:8px}
+  .side-head:has(.class-icon~.class-icon) .name{max-width:14vw}
+  @media (max-width:380px){
+    .side-head{gap:4px}
+    .side-head .avatar,.side-head .profile-avatar{width:27px;height:27px;font-size:14px}
+    .side-head .name{font-size:13.5px;max-width:19vw}
+    .side-head .class-icon{width:29px;height:29px;font-size:15px}
+    .side-head .hp{font-size:13px;padding-right:7px}
+    .counts{font-size:10.5px;gap:4px}
   }
   @media (prefers-reduced-motion: reduce){ .class-icon.ready{animation:none} }
   @media (prefers-reduced-motion: reduce){
@@ -8864,15 +8889,15 @@ function sideHead(side,isMe){
       ?"Deck infinito (Loucura): zerou, o cemitério reembaralha de volta pro deck — sem fadiga"
       :side.deck.length===0?"Deck vazio: −1 ♥ a cada turno encerrado (fadiga)":"Cartas restantes no deck — zerou, fadiga: −1 ♥ por turno encerrado")+'"'+
     (side.deck.length===0&&!isLoucura()?' style="color:#ffb3b3"':side.deck.length<=4?' style="color:#ffd98a"':'')+
-    '>🂠 '+side.deck.length+'</span>'+
+    '>🂠'+side.deck.length+'</span>'+
     '<span title="Mão (limite '+settings.maxHand+')"'+
     (side.hand.length>settings.maxHand?' style="color:#ffb3b3"':'')+
-    '>✋ '+side.hand.length+'/'+settings.maxHand+'</span>'+
+    '>✋'+side.hand.length+'/'+settings.maxHand+'</span>'+
     '<span title="Campo: minions, guerreiros sem arma, Repelir e recrutados (máx. '+settings.maxField+')"'+
     (fieldFull(side)?' style="color:#ffb3b3"':'')+
-    '>⚔ '+fieldCount(side)+'/'+settings.maxField+'</span>'+
-    '<span title="Repelir em campo (máx. '+settings.maxRepels+')">🛡 '+side.repels.length+'/'+settings.maxRepels+'</span>'+
-    '<span title="Cemitérios">⚰ '+cem+'</span></span></div>';
+    '>⚔'+fieldCount(side)+'/'+settings.maxField+'</span>'+
+    '<span title="Repelir em campo (máx. '+settings.maxRepels+')">🛡'+side.repels.length+'/'+settings.maxRepels+'</span>'+
+    '<span title="Cemitérios">⚰'+cem+'</span></span></div>';
 }
 function cardHTML(c,i,n){
   var isSel=sel.red===c.id||sel.yellow===c.id||(targeting&&targeting.cardId===c.id);
