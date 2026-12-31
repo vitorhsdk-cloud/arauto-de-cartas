@@ -4,6 +4,18 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<meta name="description" content="Arauto de Cartas — jogo de cartas: guerreiro ♥, arma ⚔ e acampamento ⛺. Jogue contra a IA, na Campanha ou no multiplayer online." />
+<!-- PWA: permite instalar o jogo como app pelo Chrome/Android e
+     adicionar à tela inicial no iOS. manifest.webmanifest, sw.js e
+     os ícones vivem na raiz do site publicado. -->
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#0f4d2a" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="application-name" content="Arauto de Cartas" />
+<link rel="apple-touch-icon" href="icon.svg" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Arauto" />
 <link rel="icon" href="data:," />
 <title>Arauto de Cartas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -7362,6 +7374,22 @@ try{
 }catch(e){}
 renderMpBar();
 showMenu(MP.joinCode?"mp":"main");
+</script>
+<script>
+/* PWA: registra o service worker (sw.js na raiz do site) só quando
+   faz sentido — página no topo, servida por https. No preview
+   (iframe) ou em http nem tenta, e qualquer falha é silenciosa:
+   sem service worker o jogo continua funcionando normalmente. */
+(function(){
+  try{
+    if(!("serviceWorker" in navigator)) return;
+    if(location.protocol!=="https:") return;
+    if(window.top!==window.self) return;
+    window.addEventListener("load",function(){
+      navigator.serviceWorker.register("sw.js").catch(function(){});
+    });
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
