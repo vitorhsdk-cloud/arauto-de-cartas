@@ -496,6 +496,19 @@
     0%{transform:scale(1.14) rotate(-3deg)}
     55%{transform:scale(.95) rotate(2deg)}
     100%{transform:scale(1) rotate(0)}}
+  /* ---------- abertura: convidado ou conta ---------- */
+  .auth-panel{background:var(--panel);color:var(--ink);border-radius:20px;padding:20px;
+    width:100%;box-shadow:0 18px 44px rgba(0,0,0,.5);text-align:left}
+  .auth-panel h2{font-family:Fredoka,sans-serif;margin:0 0 4px;font-size:24px}
+  .auth-panel .sub{color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.45;margin:0 0 12px}
+  .auth-err{display:none;background:rgba(217,35,35,.12);border:1.5px solid rgba(217,35,35,.55);
+    border-radius:11px;padding:9px 12px;font-weight:800;font-size:14px;margin:10px 0}
+  .auth-err.on{display:block}
+  .auth-actions{display:flex;gap:9px}.auth-actions .btn{flex:1;padding:13px 8px;font-size:16px}
+  .who-chip{background:rgba(10,32,19,.72);color:#fff;border:2px solid rgba(255,255,255,.6);
+    border-radius:999px;padding:7px 16px;font-weight:900;font-size:14.5px}
+  .hist-list{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px;font-weight:700;color:var(--muted)}
+  .hist-list li{padding:6px 0;border-top:1px dashed var(--line)}
   /* ---------- classes + multiplayer ---------- */
   .menu-main{max-height:94dvh;overflow-y:auto;padding:4px 2px}
   .menu-panel{max-height:94dvh;overflow-y:auto}
@@ -594,6 +607,7 @@
   .mode-card.m-campanha{--acc:#7048e8}
   .mode-card.m-arcade{--acc:#f76707}
   .mode-card.m-ranqueado{--acc:#c9930a}
+  .mode-card.m-multiclasses{--acc:#e8590c}
   .mode-card.m-loucura{--acc:#c2255c;
     background:linear-gradient(120deg,color-mix(in srgb,#c2255c 24%,var(--panel)),
       color-mix(in srgb,#862e9c 14%,var(--panel)) 65%)}
@@ -623,6 +637,7 @@
   .mode-card-wrap.m-classico{--acc:#2e9e4f}.mode-card-wrap.m-heroi{--acc:#e8a200}
   .mode-card-wrap.m-campanha{--acc:#7048e8}
   .mode-card-wrap.m-arcade{--acc:#f76707}.mode-card-wrap.m-ranqueado{--acc:#c9930a}
+  .mode-card-wrap.m-multiclasses{--acc:#e8590c}
   .mode-card-wrap.m-loucura{--acc:#c2255c}
   /* explicacao do modo atras do (?) */
   .mode-info-backdrop{position:fixed;inset:0;z-index:65;display:grid;place-items:center;
@@ -635,6 +650,7 @@
   .mode-info-panel.m-heroi{--acc:#e8a200}.mode-info-panel.m-campanha{--acc:#7048e8}
   .mode-info-panel.m-arcade{--acc:#f76707}
   .mode-info-panel.m-ranqueado{--acc:#c9930a}
+  .mode-info-panel.m-multiclasses{--acc:#e8590c}
   .mode-info-panel.m-loucura{--acc:#c2255c}
   .mode-info-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
   .mode-info-head .mode-slots .mode-slot{width:38px;height:38px;font-size:19px}
@@ -715,6 +731,8 @@
   .mp-mode-badge.m-heroi{--acc:#e8a200}
   .mp-mode-badge.m-arcade{--acc:#f76707}
   .mp-mode-badge.m-ranqueado{--acc:#c9930a}
+  .mp-mode-badge.m-multiclasses{--acc:#e8590c}
+  .mp-mode-badge.m-loucura{--acc:#c2255c}
   .rank-badge{display:flex;align-items:center;gap:10px;border:2.5px solid #c9930a;
     border-radius:14px;padding:9px 13px;margin:10px 0;
     background:linear-gradient(120deg,rgba(245,179,1,.28),rgba(245,179,1,.07) 62%)}
@@ -851,7 +869,7 @@
       <ul class="rules">
         <li><span class="dot" style="background:var(--red)"></span> <b>Vermelho = o guerreiro</b> (a vida dele ♥) · <span class="dot" style="background:var(--yellow)"></span> <b>amarelo = a arma</b> que ele usa (⚔) · <span class="dot" style="background:var(--green)"></span> <b>verde = acampamento</b> (elixir total ⛺). Azul fora por enquanto. As cartas de efeito são <b>habilidades</b>: Bloqueio, Volta, +2 e a bola preta.</li>
         <li>✨ <b>Aura de raridade:</b> carta de valor <b>7</b> é <b>Rara</b> (aura <b>dourada</b>), <b>8</b> é <b>Épica</b> (aura <b>azul diamante</b>) e <b>9 ou mais</b> é <b>Lendária</b> (aura <b>roxa forte pulsando</b>). Vale pelo <b>valor atual, já com buff</b> — guerreiro, arma e acampamento, na mão e no campo: um <b>6 com +2 vira 8 e ganha aura épica</b>, outro +2 e vira <b>lendário</b>; bola preta e passiva contam enquanto durarem. Dá pra <b>fabricar carta rara durante a partida</b> empilhando buff. <b>Exceção: Repelir virado não brilha</b> (entregaria o valor) — a aura dele só aparece depois de revelado. No baralho, guerreiro/arma vão até 6 e acampamento 8/9 só aparece no <b>Pesado</b> (ou personalizado com muitos verdes). 👑 <b>Lendário é imune a armadilha:</b> minion com <b>arma ⚔9+ ou guerreiro ♥9+</b> (valor atual, já com buff) <b>não dispara nem pode ser alvo de Bloqueio/Volta</b> — o defensor nem recebe a opção de ativar, o ataque resolve direto e a armadilha fica armada, com aviso no registro. <b>Acampamento lendário ⛺9+ também não pode ser banido</b>: o Bloqueio verde bane o <b>maior acampamento não-lendário</b> do atacante; se ele só tiver acampamento lendário, a armadilha <b>não ativa</b> contra esse ataque. Vale pros dois lados, contra a IA e no multiplayer.</li>
-        <li>🎲 <b>Início da partida:</b> o jogo abre no <b>menu</b> (mesa desfocada atrás, <b>sem classes listadas</b>) e só começa ao tocar em <b>Iniciar jogo</b> — aí abre a <b>tela de modos</b>, em lista vertical: <b>Clássico</b> (sem classe, entra direto), <b>Modo Herói</b> (1 classe por jogador, escolhida na tela seguinte, com <b>🎲 Classe aleatória</b>), <b>Modo Campanha</b> (6 fases: você sem classe contra inimigo com classe; vencer desbloqueia a classe), <b>Arcade</b> (1 classe por jogador, <b>no multiplayer e com todas as classes liberadas</b>, sem cadeado da Campanha) e <b>Multiclasses · Loucura</b> (3 classes juntas, ainda <b>em breve</b>: o card só mostra a apresentação). Cada card mostra só ícone e nome; o <b>?</b> no canto abre a explicação. No <b>multiplayer</b>, os modos ficam <b>visíveis no painel</b> e <b>tocar num deles já cria a sala naquele modo</b> — <b>Clássico, Herói, 🎮 Arcade e 🏆 Ranqueado</b> jogáveis (Loucura em breve, só apresentação) — e quem entra vê o modo da sala ao entrar; o convite copiado cita o modo e a <b>revanche mantém o modo da sala</b>. Escolhido o modo (e a classe, quando tem), <b>os dados giram no centro da tela, um pra cada jogador</b>: <b>quem tirar o maior número é o primeiro jogador</b>. Empate, lança de novo até desempatar. O primeiro jogador <b>não compra no turno 1</b> (joga com a mão inicial de 6); <b>quem joga em segundo compra 3 cartas no turno 1 dele</b> (compensação pela vantagem do primeiro jogador) e 2 nos turnos seguintes.</li>
+        <li>🎲 <b>Início da partida:</b> ao abrir, escolha <b>🎭 Jogar como convidado</b> (tudo liberado, sem salvar) ou <b>👤 Entrar com conta</b> (usuário + senha que você cria; salva Campanha, classes, ranking e histórico neste aparelho). Solo: <b>Clássico</b>, <b>Herói</b> (1 classe) e <b>Campanha</b> (6 fases, vencer desbloqueia a classe). Multiplayer: só <b>🏆 Ranqueado</b> e <b>🎮 Arcade</b> — dentro do Arcade, <b>1 classe</b>, <b>Multiclasses</b> (2 juntas) ou <b>Loucura</b> (3 juntas, ⛺ fixo 30, cartas até 9/9). Escolheu o modo, a sala abre. <b>Maior dado começa</b>; quem joga em segundo compra 3 no turno 1.</li>
         <li>🎲 <b>Dado 3D só em duas contagens</b>, pra não bagunçar o cenário: a <b>vida do jogador</b> e <b>quantos turnos a carta passiva ainda fica em campo</b>. <b>Minion e Repelir não têm dado</b> — a vida deles fica nos números da própria carta. Perdeu PV ou passou o turno, o dado <b>gira pra face de número inferior</b>. A passiva +2 entra com o dado no <b>2</b>, gira pra <b>1</b> no turno do oponente e sai no início do seu próximo turno; a <b>bola preta</b> na passiva entra com o dado no <b>6</b> e gira pra baixo a cada turno do dono.</li>
         <li><b>Acampamento = elixir total da mesa.</b> Máx. 3 em campo, até 3 por turno (toque no verde e baixa direto). A <b>soma dos acampamentos</b> é o teto: acampamentos 9+8 = ⛺17 de elixir. São passivos, ficam atrás separados dos minions e continuam quando algo morre. <b>Substituir só com os 3 em campo</b> (velho vai pro cemitério verde) e o total novo não pode ficar abaixo do elixir já usado. O elixir total é a soma dos acampamentos <b>como estão em campo</b>: carta <b>drenada pelo Recrutador</b> vale o número menor que ela mostra (7 vira 6, depois 5…), e <b>substituir por carta nova entra com o valor cheio dela</b>. <b>Sem nenhum acampamento em campo, tudo volta pra mão do dono</b> — minions, guerreiros sem arma, Repelir e soldados recrutados — e ele <b>descarta até ficar com 6</b> no fim do turno dele.</li>
         <li><b>Minion</b> = guerreiro vermelho + arma amarela, e <b>custa ♥+⚔ do elixir total</b> enquanto estiver em campo (ex.: guerreiro 5 com arma 5 ocupa ⛺10). Quantos couberem no elixir livre, até o <b>limite de campo: máximo 5 corpos por lado no total</b>, contando <b>tudo</b> — minion com arma, guerreiro sem arma, Repelir e soldado recrutado (revivido também). O contador <b>⚔ campo X/5</b> fica ao lado do nome dos dois lados. Com <b>5 em campo não convoca, não recruta, não arma Repelir nem revive</b> até abrir vaga (completar um guerreiro sem arma com arma nova não aumenta a contagem e continua permitido). Vale pra você, pra IA e no multiplayer. Nasce em <b>stand by</b>: já pode ser alvo e impede golpe direto, mas ataca só no próximo turno do dono. Quando morre, o elixir libera. <b>Dá pra convocar o guerreiro sozinho, sem arma, de propósito</b> — ele vira uma <b>barreira humana</b> em posição normal: <b>impede golpe direto</b> e ocupa só o ♥ dele no elixir, esperando uma arma. <b>Quando ganha arma nova, ataca no mesmo turno</b> (sem stand by — só fica em stand by se ele mesmo acabou de ser convocado sozinho naquele turno).</li>
@@ -868,7 +886,7 @@
         <li><b>Deck não reembaralha:</b> cemitério não volta pro deck. A <b>contagem de cartas do deck dos dois lados fica visível na mesa</b> (🂠 deck N, ao lado do nome — solo e multiplayer), pra antecipar a fadiga: deck baixo acende em amarelo e zerado em vermelho. Se o <b>deck zerar</b>, o jogador <b>perde 1 ponto de vida a cada turno que encerrar</b> com o deck vazio — vale pra você e pra IA, até alguém cair ou fechar a partida antes de encerrar.</li>
         <li><b>Compra de 2 cartas por turno</b> (em teste), você e a IA, no início do turno de cada um — menos o <b>primeiro jogador no turno 1</b>, que abre com a mão inicial de 6 sem comprar (o dado decide quem é), e <b>quem joga em segundo, que compra 3 cartas no turno 1 dele</b> pra compensar a vantagem do primeiro jogador (depois volta pra 2). Vale solo, contra a IA e no multiplayer. Com o limite de 6 na mão, segurar carta demais força gasto ou descarte — e o deck acaba em metade do tempo, então a fadiga vira relógio mais cedo.</li>
         <li><b>Limite de 6 cartas na mão.</b> Comprou a sétima, um minion voltou pra mão ou <b>ficou sem acampamento e tudo voltou pra mão</b> (ex.: <b>Bloqueio verde</b> baniu o único acampamento), ninguém descarta na hora: o excesso se resolve <b>no fim do turno do dono da mão</b> — gastando as cartas em jogo ou <b>descartando pro cemitério até ficar com 6</b>. Não dá pra encerrar o turno com mais de 6. Vale pra você e pra IA.</li>
-        <li>🎖 <b>Classes (6, opcionais):</b> elas <b>não ficam listadas no menu inicial</b> — a escolha só abre <b>depois do play</b>: contra a IA, no <b>Modo Herói</b> da tela que abre ao tocar em <b>Iniciar jogo</b> (vale pra revanche e pra <b>Jogar com este deck</b>; no <b>Clássico</b> ninguém tem classe), numa <b>lista vertical rolável</b> de classes — cada linha só com ícone e nome, o efeito fica atrás do <b>?</b> no canto —, com botão <b>🎲 Classe aleatória</b> (sorteia só entre as desbloqueadas) e opção <b>Sem classe</b>; escolhida a classe, aí sim rolam os dados de abertura. <b>Classe se desbloqueia vencendo ela na 🏰 Campanha</b> — enquanto não vence, aparece com <b>🔒 cadeado</b> na lista (vale pro Herói e pro multiplayer; a IA inimiga usa qualquer classe). No <b>🎮 Arcade</b> (multiplayer), é <b>1 classe só por jogador</b> — nunca duas ao mesmo tempo —, mas com <b>todas as classes liberadas, sem cadeado da Campanha</b>: cada um escolhe a sua ao entrar na sala, mesmo sem ter vencido ela na Campanha (multiclasses fica só pro futuro <b>Loucura</b>). No <b>🏆 Ranqueado</b> (multiplayer), é <b>1 classe, só as desbloqueadas na Campanha</b> (trancada com 🔒; sem nenhuma desbloqueada, joga a Campanha primeiro) e <b>vitória/derrota conta no ranking salvo no aparelho</b>: <b>+25 pts</b> por vitória, <b>−15</b> por derrota, patente de 🥉 Bronze a 🥈 Prata, 🥇 Ouro, 💠 Platina, 💎 Diamante, 🔮 Mestre e 👑 Lenda — mostrado no painel do multiplayer e no fim da partida. A <b>Loucura</b> (em breve) junta <b>3 classes</b>, com dado pras 3 no mesmo turno, <b>acampamento fixo em ⛺30</b> e <b>cartas 9/9 liberadas</b>. Na mesma tela dá pra alternar a classe da IA entre <b>🎲 aleatória</b> e <b>✋ você escolhe</b> (aí você escolhe a dela logo em seguida, também com aleatória/sem classe). No <b>multiplayer</b>, o modo é do <b>anfitrião</b>: os modos ficam <b>visíveis no painel</b> e <b>tocar num deles já cria a sala nele</b> — <b>Clássico</b> (ninguém escolhe classe, a partida começa quando o outro entrar), <b>Modo Herói</b> (1 classe), <b>🎮 Arcade</b> (1 classe, todas liberadas sem cadeado) ou <b>🏆 Ranqueado</b> (1 classe desbloqueada na Campanha, vale ranking); a escolha de classe só aparece <b>depois de criar a sala ou entrar nela</b>: cada um escolhe a própria (com botão aleatório) e a <b>partida só começa quando os dois escolheram</b> — quem já escolheu vê <b>“aguardando o outro escolher”</b> e pode trocar enquanto espera. A <b>Loucura</b> aparece com selo <b>em breve</b>, ainda sem criar sala. Quem entra vê o <b>modo da sala</b> ao entrar (sincronizado com ack + reenvio, igual à classe), o <b>convite copiado cita o modo</b> e a <b>revanche mantém o modo</b>. O ícone fica <b>ao lado do nome</b>: no seu turno, se a habilidade estiver pronta, ele <b>acende e você toca pra rolar o dado 3D</b> no centro da tela — <b>acertou o número, ativa; errou, nada acontece</b> e só tenta de novo no próximo turno (1 tentativa por turno). Em <b>cooldown</b>, o dado fica <b>sobre o ícone contando pra baixo</b> a cada turno seu: cooldown 2 volta 2 turnos depois, cooldown 3 volta 3 turnos depois.</li>
+        <li>🎖 <b>Classes (6):</b> Médico, Arqueiro, Recrutador, Espadachim, Engenheiro e Berserker — ícone ao lado do nome, toque no seu turno pra usar (dado/cooldown próprios por classe). <b>Convidado: todas liberadas.</b> Na conta, classe se desbloqueia vencendo ela na 🏰 Campanha (🔒 enquanto não vence) — vale pro Herói e pro 🏆 Ranqueado. No 🎮 Arcade tudo é liberado: 1 classe, Multiclasses (2) ou Loucura (3, ⛺ fixo 30, cartas até 9/9).</li>
         <li>🩺 <b>Médico</b> — 🎲 <b>5 ou 6</b>, cooldown <b>3</b>: revive <b>só a última tropa que caiu em campo</b> (o último guerreiro+arma que foi pro cemitério como tropa — o histórico fica registrado na partida e no registro; <b>não escolhe a melhor</b> e <b>carta descartada da mão não conta</b>), <b>sem ocupar acampamento/elixir</b>. Se <b>nenhum par caiu ainda, não ativa</b> (nem gasta a tentativa). Volta <b>em prontidão</b> — <b>ataca já no turno em que revive</b> —, dura <b>3 turnos seus</b> (contados no selo dela) e depois <b>desfalece</b>, voltando ao cemitério. <b>O histórico não zera:</b> se a tropa revivida <b>cair de novo</b> (morta em combate ou desfalecida), ela volta pro cemitério e <b>pode ser revivida outra vez</b>, repetidas vezes — cada queda vira o novo histórico. Com o <b>campo cheio (5/5)</b>, também não revive até abrir vaga.</li>
         <li>🏹 <b>Arqueiro</b> — 🎲 <b>5 ou 6</b>, cooldown <b>2</b>: <b>1 de dano direto no jogador inimigo</b> (tira 1 ponto, mesmo com defensores em campo) <b>ou 1 de dano numa tropa inimiga</b> (minion ou guerreiro sem arma; Repelir não é tropa).</li>
         <li>📯 <b>Recrutador</b> — <b>sem dado</b>, <b>1 vez por turno</b>, <b>só com acampamento em campo</b> (sem acampamento, não recruta): <b>diminui 1 ponto de uma carta de acampamento em campo</b> (a de menor valor; o número menor fica <b>visível na própria carta</b> — acampamentos <b>7,7,7 viram 7,7,6</b>, outro recruta <b>7,7,5</b>) pra recrutar um <b>soldado ⚔1/♥1 em prontidão</b> — já pode atacar no mesmo turno e <b>não ocupa acampamento</b>. O elixir total é a <b>soma das cartas como estão</b>, sem penalidade separada; <b>trocar o acampamento drenado por carta nova</b> entra com o <b>valor cheio dela</b>. Só recruta se o elixir total continuar sustentando o campo e se houver <b>vaga no campo (máx. 5 corpos no total)</b> — campo cheio, não recruta. Se perder o <b>último acampamento</b>, o soldado recrutado <b>volta pra mão</b> (guerreiro ♥1 + arma ⚔1) junto com tudo que estiver em campo, e o dono descarta até ficar com 6 no fim do turno dele.</li>
@@ -882,7 +900,7 @@
     <div class="panel">
       <h2>👥 Multiplayer online</h2>
       <ul class="rules">
-        <li><b>Como jogar:</b> no menu, toque em <b>Multiplayer online</b>. Um jogador <b>toca num modo no painel</b> (Clássico, Modo Herói, 🎮 Arcade com 1 classe e todas liberadas, ou 🏆 Ranqueado com 1 classe desbloqueada na Campanha valendo pontos no ranking local; Loucura em breve) e a sala já abre naquele modo, com um <b>código de 6 letras</b> (dá pra copiar o convite — ele <b>cita o modo</b> — e mandar no WhatsApp); o outro abre o jogo, toca em Multiplayer online e <b>entra com o código</b>, vendo o <b>modo da sala</b> ao entrar. Sem conta e sem cadastro. Cada um joga com o <b>deck da própria aba Deck</b>. No <b>Clássico</b> ninguém escolhe classe e a <b>partida começa quando o outro entrar</b>; nos outros modos, a <b>classe cada um escolhe depois de criar/entrar na sala</b> (lista vertical de classes com <b>?</b> de explicação e <b>🎲 Classe aleatória</b>; no Herói dá pra ir <b>Sem classe</b>, no Arcade é <b>1 classe, qualquer uma sem cadeado</b> e no Ranqueado <b>só desbloqueada</b>) e a <b>partida só começa quando os dois escolheram</b> — quem escolheu primeiro fica <b>aguardando o outro escolher</b>, podendo trocar a sua enquanto espera. Modo e escolha de classe são <b>reenviados até o outro confirmar que recebeu</b> (ack + heartbeat, igual ao pedido de defesa), então rede oscilando não trava a largada. A <b>revanche</b> online <b>mantém o modo da sala</b> (os dois escolhem a classe de novo; no Ranqueado, cada partida conta no ranking). As regras em teste (dano marcado, cartas 1 e 2) valem as do <b>anfitrião</b> (quem criou a sala).</li>
+        <li><b>Como jogar:</b> no menu, <b>Multiplayer online</b> → toque em <b>🏆 Ranqueado</b> (só conta, classe desbloqueada, vale pontos) ou <b>🎮 Arcade</b> e escolha 1 classe / Multiclasses / Loucura — a sala abre com <b>código de 6 letras</b> pra mandar pro outro, que entra com o código embaixo. Seu nome vem da conta (ou Convidado). Cada um escolhe a(s) classe(s) na sala e a partida começa quando os dois escolheram. Revanche mantém o modo.</li>
         <li><b>Como funciona por baixo:</b> o jogo continua <b>100% estático</b> — os dois navegadores conversam <b>via WebRTC</b> (biblioteca PeerJS; o broker público gratuito só apresenta um ao outro). Se a rede de um dos dois bloquear a ligação direta — comum no <b>4G/CGNAT</b> e em Wi-Fi fechado — a partida passa por um <b>relay TURN público gratuito</b> (OpenRelay, portas 80/443), com o tráfego criptografado. Se os dois estão no <b>mesmo Wi-Fi</b> e não conecta — roteador com <b>isolamento de clientes</b> bloqueia a rota local entre os aparelhos — as <b>tentativas finais de quem entra já forçam só o relay</b> automaticamente, e o botão <b>📶 Mesmo Wi-Fi</b> na tela do multiplayer força isso desde o início, <b>nos dois celulares</b>: o tráfego sai pra internet e volta pelo relay, ignorando a rede local. Quem entra <b>tenta automaticamente algumas vezes</b> antes de mostrar erro, e o anfitrião <b>mantém a sala aberta e se reconecta sozinho</b> se a ligação com o servidor de salas cair — mas precisa <b>deixar a tela do jogo aberta</b> até o outro entrar. Quem está no turno transmite a <b>mesa completa a cada ação, com versão</b>, e o outro lado espelha e confirma; um <b>heartbeat</b> confere as versões dos dois lados e quem ficou pra trás recebe a mesa atual, então mão, campo e stand by batem nos dois aparelhos mesmo se a rede travar no meio. <b>Mão, deck e armadilha virada nunca são enviados</b> — só as contagens. Ativar armadilha e escolher quem volta pra mão são pedidos <b>reenviados até o defensor confirmar que viu</b>; sem resposta em <b>30 segundos</b>, o ataque resolve sem armadilha e os dois são avisados, em vez de congelar.</li>
         <li><b>Publicar (GitHub + Vercel):</b> suba este <code>index.html</code> num repositório e importe na Vercel como site estático — <b>sem build, sem variáveis de ambiente, sem backend</b>. O multiplayer já funciona assim, de graça, inclusive só pelo celular.</li>
         <li><b>Limites:</b> os dois precisam estar <b>online ao mesmo tempo</b> (se um sair ou cair, a partida encerra). Se não conectar, o erro diz o motivo: <b>sala não encontrada</b> = código errado ou anfitrião sem a sala aberta; <b>falha de rede/conexão não fechou</b> = a rede de um dos lados está bloqueando mesmo com relay — se estão no mesmo Wi-Fi, ativem o <b>📶 Mesmo Wi-Fi</b> nos dois celulares e tentem de novo; se ainda não fechar, troquem um dos lados de rede (Wi-Fi ⇄ 4G/5G). Sem contas nem ranking online: o <b>ranking do 🏆 Ranqueado é local, salvo no aparelho</b> (pontos, vitórias, derrotas e patente de cada jogador no próprio celular). Ranking online compartilhado um dia pediria um backend (ex.: Supabase) mantendo as mesmas regras.</li>
@@ -910,7 +928,9 @@ var sel={red:null,yellow:null}, targeting=null, attackSel=null;
 var pendingBlock=null, pendingFit=null, busy=false, matchSeq=0, logHistory=[], discarding=false;
 /* menu inicial: o jogo NAO comeca ao abrir o artefato — a mesa fica
    desfocada atras do menu ate tocar em Iniciar jogo */
-var menuOpen=true, diceStageActive=false, diceSkip=false, menuView="main";
+var menuOpen=true, diceStageActive=false, diceSkip=false, menuView="auth";
+/* abertura: convidado (tudo liberado, nao salva) ou conta local */
+var account=null, guestMode=false;
 /* classes: NADA listado antes do play. Contra a IA, a escolha abre
    ao tocar em Iniciar (revanche/deck idem) e so depois rolam os
    dados; no multiplayer, so depois de criar/entrar na sala, e a
@@ -1053,11 +1073,9 @@ try{
   if(savedCampaign&&Array.isArray(savedCampaign.beaten))
     campaignProgress.beaten=CAMPAIGN.map(function(_,i){ return !!savedCampaign.beaten[i]; });
 }catch(e){}
-function saveCampaign(){
-  try{ localStorage.setItem("arauto-campanha-v1",JSON.stringify(campaignProgress)); }catch(e){}
-}
+function saveCampaign(){ persistProgress(); }
 function campaignBeaten(i){ return !!campaignProgress.beaten[i]; }
-function campaignPlayable(i){ return i===0||campaignBeaten(i)||campaignBeaten(i-1); }
+function campaignPlayable(i){ return guestMode||i===0||campaignBeaten(i)||campaignBeaten(i-1); }
 function campaignCurrent(){
   for(var i=0;i<CAMPAIGN.length;i++) if(!campaignBeaten(i)) return i;
   return -1; /* campanha zerada */
@@ -1067,6 +1085,7 @@ function phaseForClass(id){
   return -1;
 }
 function isClassUnlocked(id){
+  if(guestMode) return !!CLASSES[id]; /* convidado: tudo liberado */
   var i=phaseForClass(id);
   return i>=0&&campaignBeaten(i);
 }
@@ -1093,9 +1112,7 @@ try{
     rankedProgress.losses=Math.max(0,Math.floor(Number(savedRanked.losses)||0));
   }
 }catch(e){}
-function saveRanked(){
-  try{ localStorage.setItem("arauto-ranqueado-v1",JSON.stringify(rankedProgress)); }catch(e){}
-}
+function saveRanked(){ persistProgress(); }
 function rankTier(points){
   for(var i=0;i<RANK_TIERS.length;i++)
     if(points>=RANK_TIERS[i].min) return RANK_TIERS[i];
@@ -1129,6 +1146,115 @@ function applyRankedResult(win){
   else{ rankedProgress.losses++; rankedProgress.points=Math.max(0,rankedProgress.points-15); }
   saveRanked();
   return {delta:rankedProgress.points-before,tier:rankTier(rankedProgress.points)};
+}
+/* ================= contas locais =================
+   Usuario + senha criados pelo jogador, guardados so neste aparelho
+   (localStorage). Senha nunca em texto puro: hash simples com sal.
+   Cada conta salva campanha, classes, ranking e historico. Convidado
+   joga com tudo liberado e nao salva nada (so a sessao). */
+var legacyProgress={campaign:JSON.parse(JSON.stringify(campaignProgress)),
+  ranked:JSON.parse(JSON.stringify(rankedProgress))};
+function loadAccounts(){
+  try{ return JSON.parse(localStorage.getItem("arauto-contas-v1")||"{}")||{}; }
+  catch(e){ return {}; }
+}
+function storeAccounts(a){
+  try{ localStorage.setItem("arauto-contas-v1",JSON.stringify(a)); }catch(e){}
+}
+function hashPass(pass,salt){
+  var h=5381,str=salt+"::"+pass;
+  for(var i=0;i<str.length;i++){ h=((h<<5)+h+str.charCodeAt(i))>>>0; }
+  for(var j=0;j<str.length;j++){ h=((h<<7)^h^str.charCodeAt(j)*31)>>>0; }
+  return h.toString(36);
+}
+function persistProgress(){
+  if(!account) return; /* convidado nao salva */
+  var all=loadAccounts(),rec=all[account.key]; if(!rec) return;
+  rec.campaign=JSON.parse(JSON.stringify(campaignProgress));
+  rec.ranked=JSON.parse(JSON.stringify(rankedProgress));
+  rec.history=account.history||[];
+  storeAccounts(all);
+}
+function recordHistory(entry){
+  if(!account) return;
+  account.history=account.history||[];
+  account.history.unshift(entry);
+  account.history=account.history.slice(0,30);
+  persistProgress();
+}
+function applyProgress(camp,rank){
+  campaignProgress={beaten:CAMPAIGN.map(function(_,i){
+    return !!(camp&&Array.isArray(camp.beaten)&&camp.beaten[i]); })};
+  rankedProgress={points:Math.max(0,Math.floor(Number(rank&&rank.points)||0)),
+    wins:Math.max(0,Math.floor(Number(rank&&rank.wins)||0)),
+    losses:Math.max(0,Math.floor(Number(rank&&rank.losses)||0))};
+}
+function enterAsGuest(){
+  account=null; guestMode=true;
+  applyProgress(null,null); /* sessao limpa; classes liberadas pelo guestMode */
+  MP.myName="Convidado";
+}
+function enterAccount(key,rec){
+  guestMode=false;
+  account={key:key,name:rec.name,history:Array.isArray(rec.history)?rec.history:[]};
+  applyProgress(rec.campaign,rec.ranked);
+  MP.myName=rec.name;
+}
+function authError(msg){
+  var el=document.getElementById("auth-err");
+  if(el){ el.textContent=msg; el.classList.add("on"); }
+  sfx("error");
+}
+async function hashPassStrong(pass,saltHex){
+  if(!(window.crypto&&crypto.subtle&&crypto.subtle.deriveBits)) return null;
+  var enc=new TextEncoder(),salt=new Uint8Array(saltHex.match(/../g).map(function(h){return parseInt(h,16);}));
+  var key=await crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveBits"]);
+  var bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:salt,iterations:120000,hash:"SHA-256"},key,256);
+  return Array.from(new Uint8Array(bits)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+}
+async function authSubmit(create){
+  var u=(document.getElementById("auth-user")||{}).value||"",
+      pw=(document.getElementById("auth-pass")||{}).value||"";
+  u=u.trim().slice(0,16);
+  if(u.length<3){ authError("Nome de usuário com pelo menos 3 letras."); return; }
+  if(pw.length<4){ authError("Senha com pelo menos 4 caracteres."); return; }
+  var key=u.toLowerCase(),all=loadAccounts(),rec=all[key];
+  if(create){
+    if(rec){ authError("Esse usuário já existe — toca em Entrar."); return; }
+    var salt=Array.from(crypto.getRandomValues(new Uint8Array(16)))
+      .map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+    var strong=await hashPassStrong(pw,salt);
+    var first=!Object.keys(all).length;
+    rec={name:u,salt:salt,hash:strong||hashPass(pw,salt),kdf:strong?"pbkdf2":"simples",
+      /* primeira conta herda o progresso antigo do aparelho */
+      campaign:first?legacyProgress.campaign:{beaten:[false,false,false,false,false,false]},
+      ranked:first?legacyProgress.ranked:{points:0,wins:0,losses:0},history:[]};
+    all[key]=rec; storeAccounts(all);
+  }else{
+    if(!rec){ authError("Usuário não encontrado — cria a conta no botão ao lado."); return; }
+    var ok=false;
+    if(rec.kdf==="pbkdf2"){ ok=(await hashPassStrong(pw,rec.salt))===rec.hash; }
+    else if(hashPass(pw,rec.salt)===rec.hash){
+      ok=true; /* migra verificador antigo pra PBKDF2 */
+      var ns=Array.from(crypto.getRandomValues(new Uint8Array(16)))
+        .map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+      var nh=await hashPassStrong(pw,ns);
+      if(nh){ rec.salt=ns; rec.hash=nh; rec.kdf="pbkdf2"; all[key]=rec; storeAccounts(all); }
+    }
+    if(!ok){ authError("Senha errada pra esse usuário."); return; }
+  }
+  enterAccount(key,rec);
+  sfx("select");
+  showMenu(MP.joinCode?"mp":"main");
+}
+function logoutAccount(){
+  if(MP.active) leaveMp(false);
+  account=null; guestMode=false; MP.myName="";
+  applyProgress(null,null);
+  showMenu("auth");
+}
+function whoLabel(){
+  return account?"👤 "+esc(account.name):"🎭 Convidado · tudo liberado";
 }
 /* tres modos de IA: novato = simples (convoca sempre que da);
    medio = esperta (defende, segura carta, criterio); agressiva =
@@ -1357,7 +1483,7 @@ function newSide(deckCards,name){
   return {name:name,hp:settings.hp,deck:shuffle(deckCards.slice()),hand:[],
     cemetery:{red:[],yellow:[],green:[],special:[]},
     terrains:[],terrainsPlayedThisTurn:0,trap:null,trapReveal:null,passive:null,repels:[],monsters:[],partials:[],
-    cls:null,classes:[],lastFallen:null};
+    cls:null,classes:[],lastFallen:null,fixedCamp:null};
 }
 /* carta sintetica do soldado recrutado (voltou pra mao sem acampamento
    ou foi descartada) nunca entra no cemiterio: sai do jogo */
@@ -1435,6 +1561,11 @@ function openingHand(side){
   }else{
     var green=take(function(c){ return c.type==="green"; });
     if(green) hand.push(green);
+    else{ /* Loucura: sem verde, garante guerreiro+arma na mao */
+      var r=take(function(c){ return c.type==="red"; });
+      var y=take(function(c){ return c.type==="yellow"; });
+      if(r) hand.push(r); if(y) hand.push(y);
+    }
   }
   side.hand=hand; draw(side,settings.maxHand-hand.length); shuffle(side.hand);
 }
@@ -1518,6 +1649,7 @@ function hideMenu(){
   document.getElementById("menu-overlay").innerHTML="";
 }
 function showMenu(view){
+  if(!account&&!guestMode) view="auth";
   menuOpen=true; busy=true;
   modeScreen=null; classPick=null;
   if(!G){
@@ -1612,24 +1744,35 @@ var MODES={
     info:["<b>Você sem classe</b> contra um <b>inimigo com classe</b>, em <b>6 fases</b> do fácil ao difícil — da classe mais fácil de vencer até a mais difícil, com a IA subindo de nível junto.",
       "<b>Venceu a fase, desbloqueou a classe</b>: ela libera pra você usar no <b>Modo Herói</b> e no <b>multiplayer</b>. Classe ainda não vencida aparece com <b>🔒 cadeado</b> na lista."],
     chips:["🏰 6 fases","∅ você sem classe","🔓 vence e desbloqueia a classe"]},
-  arcade:{pre:"Multiplayer",name:"Arcade",slots:["🎮"],soon:false,
-    info:["<b>Uma classe por jogador</b> no multiplayer — só uma de cada vez, nunca duas ao mesmo tempo. A diferença pro Herói: <b>todas as classes liberadas</b>, sem cadeado da Campanha, qualquer classe vale.",
-      "Cada um escolhe <b>1 classe</b> ao entrar na sala (ou no 🎲 aleatória, que sorteia entre todas). Multiclasses fica só pro futuro modo <b>Loucura</b>."],
-    chips:["🎮 1 classe por jogador","🔓 todas liberadas, sem cadeado","🎲 aleatória entre todas"]},
+  arcade:{pre:"Arcade",name:"1 classe",slots:["🎮"],soon:false,
+    info:["<b>Uma classe por jogador</b>, com <b>todas liberadas</b> — sem cadeado da Campanha, qualquer classe vale.",
+      "Dentro do 🎮 <b>Arcade</b> também tem <b>Multiclasses</b> (2 juntas) e <b>Loucura</b> (3 juntas)."],
+    chips:["🎮 1 classe","🔓 todas liberadas"]},
+  multiclasses:{pre:"Arcade",name:"Multiclasses",slots:["🏹","📯"],soon:false,
+    info:["<b>Duas classes simultâneas</b> por jogador, <b>todas liberadas</b>, cada uma com seu dado/cooldown.",
+      "Ex.: 🪓 Berserker + 🔧 Engenheiro ao mesmo tempo."],
+    chips:["🎖🎖 2 classes juntas","🔓 todas liberadas","🎲 dado/cooldown independentes"]},
   ranqueado:{pre:"Multiplayer",name:"Ranqueado",slots:["🏆"],soon:false,
-    info:["<b>Uma classe por jogador</b>, mas só as <b>desbloqueadas na 🏰 Campanha</b> — classe ainda não vencida aparece com <b>🔒 cadeado</b> na escolha.",
-      "<b>Vitória e derrota contam no seu ranking</b>, salvo no aparelho: <b>+25 pts</b> por vitória, <b>−15</b> por derrota, subindo de patente de 🥉 Bronze até 👑 Lenda. Sem nenhuma classe desbloqueada, joga a <b>Campanha</b> primeiro."],
-    chips:["🏆 1 classe desbloqueada","🔒 precisa vencer na Campanha","📈 pontos e patente no aparelho"]},
-  loucura:{pre:"Multiclasses",name:"Loucura",slots:["🏹","📯","⚔️"],soon:true,
+    info:["<b>Uma classe por jogador</b>, só as <b>desbloqueadas na 🏰 Campanha</b> da sua conta.",
+      "<b>Vitória +25 pts, derrota −15</b>, patente de 🥉 Bronze até 👑 Lenda, salvo na conta. <b>Convidado não joga ranqueado</b> — cria uma conta e vence na Campanha."],
+    chips:["🏆 1 classe desbloqueada","👤 precisa de conta","📈 pontos e patente"]},
+  loucura:{pre:"Arcade",name:"Loucura",slots:["🏹","📯","⚔️"],soon:false,
     info:["<b>Três classes ao mesmo tempo</b> por jogador, com <b>dado pras 3 habilidades</b> no mesmo turno.",
       "O <b>acampamento fica fixo em ⛺30</b> pros dois lados e as <b>cartas 9/9 são liberadas</b>: minion gigante pagando ♥9 + ⚔9."],
     chips:["🎖🎖🎖 3 classes juntas","🎲 dado das 3 no mesmo turno","⛺ acampamento fixo em 30","cartas 9/9 liberadas"]}};
-var MODE_ORDER=["classico","heroi","campanha","arcade","loucura"];
-var MP_MODE_ORDER=["classico","heroi","arcade","ranqueado","loucura"]; /* campanha e solo: nao cria sala */
+var MODE_ORDER=["classico","heroi","campanha"]; /* arcade/ranqueado sao do multiplayer */
+var MP_ARCADE_ORDER=["arcade","multiclasses","loucura"]; /* dentro do Arcade */
 function mpModeValid(id){
-  return id==="classico"||id==="heroi"||id==="arcade"||id==="ranqueado";
+  return id==="ranqueado"||id==="arcade"||id==="multiclasses"||id==="loucura";
 }
-function mpModeHasClass(id){ return id==="heroi"||id==="arcade"||id==="ranqueado"; }
+function mpModeHasClass(id){ return mpModeValid(id); }
+function mpClassCount(id){ return id==="loucura"?3:id==="multiclasses"?2:1; }
+function mpModeSub(id){
+  return id==="ranqueado"?"🏆 1 classe desbloqueada na Campanha — vale ranking"
+    :id==="multiclasses"?"🎖🎖 2 classes simultâneas, todas liberadas"
+    :id==="loucura"?"🎖🎖🎖 3 classes · ⛺ acampamento fixo 30 · cartas até 9/9"
+    :"🎮 1 classe, todas liberadas — sem cadeado";
+}
 function modeLabel(id){
   var m=MODES[id]; if(!m) return "";
   return (m.pre?m.pre+" ":"")+m.name;
@@ -1689,7 +1832,7 @@ function renderModePick(){
     '<h2>Escolha o modo</h2>'+
     '<p class="pick-sub">Toca num modo pra jogar — o <b>?</b> de cada um explica como ele funciona.</p>'+
     '<div class="mode-list">'+
-    modeCardsHTML(MODE_ORDER,"mode-pick",{num:true,arcadeSoon:true})+'</div>'+
+    modeCardsHTML(MODE_ORDER,"mode-pick",{num:true})+'</div>'+
     '<button class="btn outline menu-back" data-menu="mode-back">← Voltar ao menu</button>'+
     '</div></div>';
 }
@@ -1780,15 +1923,9 @@ function showModeInfo(id){
       return '<span class="mode-chip">'+c+'</span>'; }).join("")+'</div>'+
     '<div class="mode-info-actions">'+
     (modePickContext==="mp"
-      ?(id==="classico"
-        ?'<button class="btn primary" data-menu="mp-mode-pick" data-v="classico">🏠 Criar sala Clássico</button>'
-        :id==="heroi"
-        ?'<button class="btn primary" data-menu="mp-mode-pick" data-v="heroi">🎖 Criar sala Herói</button>'
-        :id==="arcade"
-        ?'<button class="btn primary" data-menu="mp-mode-pick" data-v="arcade">🎮 Criar sala Arcade</button>'
-        :id==="ranqueado"
-        ?'<button class="btn primary" data-menu="mp-mode-pick" data-v="ranqueado">🏆 Criar sala Ranqueado</button>'
-        :'<button class="btn primary" data-menu="mp-mode-pick" data-v="'+id+'">👀 Ver como vai ficar</button>')
+      ?(id==="arcade"&&menuView==="mp"
+        ?'<button class="btn primary" data-menu="mp-arcade-open">🎮 Ver os modos do Arcade</button>'
+        :'<button class="btn primary" data-menu="mp-mode-pick" data-v="'+id+'">🏠 Criar sala '+modeLabel(id)+'</button>')
       :(id==="classico"
         ?'<button class="btn primary" data-menu="mode-pick" data-v="classico">▶ Jogar Clássico</button>'
         :id==="heroi"
@@ -1855,7 +1992,8 @@ function renderSoloClassPick(){
       ?"Você escolheu "+(playerClass?CLASSES[playerClass].icon+" <b>"+CLASSES[playerClass].name+"</b>":"<b>sem classe</b>")+
        ". Agora a classe da <b>"+aiModeName()+"</b> — ou toca em aleatória pra sortear."
       :"Modo Herói: toca numa classe pra começar — o <b>?</b> explica cada uma, e os dados de abertura rolam logo em seguida."+
-       (unlockedClassIds().length<CLASS_IDS.length
+       (guestMode?" 🎭 Convidado: <b>todas liberadas</b>."
+        :unlockedClassIds().length<CLASS_IDS.length
         ?" <b>🔒 Classe trancada?</b> Vença ela na <b>🏰 Campanha</b> pra desbloquear.":""))+'</p>'+
     classGridHTML("pick-class","pick-random",!aiStep)+
     (aiStep?"":'<div class="pick-ai-row"><span class="lab">Classe da IA'+
@@ -1922,7 +2060,8 @@ function renderCampaign(){
     '<h2>🏰 Campanha</h2>'+
     '<p class="pick-sub">Você <b>sem classe</b> contra inimigo <b>com classe</b>, do fácil ao difícil. '+
     '<b>Venceu a fase, desbloqueou a classe</b> pro Modo Herói e pro multiplayer. '+
-    'Progresso: <b>'+unlocked+'/'+CAMPAIGN.length+' classes</b>'+
+    (guestMode?'Convidado: <b>todas as fases e classes liberadas</b>, sem salvar. '
+      :'Progresso: <b>'+unlocked+'/'+CAMPAIGN.length+' classes</b>')+
     (cur===-1?' — <b>campanha zerada! 🏆</b> Dá pra refazer qualquer fase.':'.')+'</p>'+
     '<div class="phase-list" role="group" aria-label="Fases da campanha">'+rows+'</div>'+
     '<button class="btn outline menu-back" data-menu="campaign-back">← Voltar aos modos</button>'+
@@ -1967,11 +2106,41 @@ function startCampaignPhase(i){
   hideMenu(); startMatch();
 }
 function renderMenu(view){
+  if(!account&&!guestMode) view="auth";
   menuView=view;
   var ov=document.getElementById("menu-overlay");
+  if(view==="auth"){
+    ov.innerHTML='<div class="menu-overlay"><div class="menu-main" role="dialog" aria-label="Arauto de Cartas — entrar">'+
+      '<div class="menu-fan" aria-hidden="true"><span class="mf-red">♥</span>'+
+      '<span class="mf-yellow">⚔</span><span class="mf-green">⛺</span></div>'+
+      '<h1 class="menu-title">Arauto<span>de Cartas</span></h1>'+
+      '<button class="menu-btn start" data-menu="auth-guest">🎭 Jogar como convidado</button>'+
+      '<p class="menu-hint">Convidado: <b>tudo liberado</b>, sem salvar.</p>'+
+      '<div class="auth-panel"><h2>👤 Entrar com conta</h2>'+
+      '<p class="sub">Usuário e senha que <b>você cria</b> — salva Campanha, classes, ranking e histórico neste aparelho.</p>'+
+      '<label class="mp-lab" for="auth-user">Usuário</label>'+
+      '<input class="mp-input" id="auth-user" maxlength="16" placeholder="Ex.: Vitor" autocomplete="username">'+
+      '<label class="mp-lab" for="auth-pass">Senha</label>'+
+      '<input class="mp-input" id="auth-pass" type="password" maxlength="40" placeholder="Sua senha" autocomplete="current-password">'+
+      '<div class="auth-err" id="auth-err" role="alert"></div>'+
+      '<div class="auth-actions">'+
+      '<button class="btn dark" data-menu="auth-login">Entrar</button>'+
+      '<button class="btn outline" data-menu="auth-create">Criar conta</button>'+
+      '</div></div></div></div>';
+    return;
+  }
   if(view==="options"){
     ov.innerHTML='<div class="menu-overlay"><div class="menu-panel" role="dialog" aria-label="Opções">'+
       '<h2>Opções</h2>'+
+      '<div class="menu-row"><span class="lab">'+whoLabel()+'<span class="sub">'+
+        (account?"Campanha, classes, ranking e histórico salvos nesta conta."
+          :"Tudo liberado nesta sessão — nada é salvo.")+
+        '</span></span><div class="seg"><button data-menu="logout">⇄ '+
+        (account?"Sair / trocar conta":"Entrar com conta")+'</button></div></div>'+
+      (account&&account.history&&account.history.length
+        ?'<div class="menu-row" style="display:block"><span class="lab">📜 Histórico</span>'+
+         '<ul class="hist-list">'+account.history.slice(0,8).map(function(h){
+           return '<li>'+esc(h)+'</li>'; }).join("")+'</ul></div>':"")+
       '<div class="menu-row" style="display:block"><span class="lab">Modo da IA<span class="sub">'+
         AI_MODES[aiMode()].icon+" "+AI_MODES[aiMode()].desc+" · troca vale na hora"+
         '</span></span><div class="seg ai-mode-seg" style="margin-top:9px">'+
@@ -1986,7 +2155,7 @@ function renderMenu(view){
         '<button data-menu="ai-class-mode" data-v="random" class="'+(aiClassMode==="random"?"on":"")+'">🎲 Aleatória</button>'+
         '<button data-menu="ai-class-mode" data-v="manual" class="'+(aiClassMode==="manual"?"on":"")+'">✋ Eu escolho</button>'+
       '</div></div>'+
-      '<div class="menu-row"><span class="lab">Modo de jogo<span class="sub">escolhido depois de tocar em Iniciar jogo — e, no multiplayer, tocando no modo no painel: Clássico (sem classe), Herói (1 classe, com botão aleatório), Campanha (6 fases sem classe contra inimigo com classe; vencer desbloqueia a classe), Arcade multiplayer (1 classe, todas liberadas sem cadeado), Ranqueado multiplayer (1 classe desbloqueada, vale pontos) e Loucura em breve</span></span></div>'+
+      '<div class="menu-row"><span class="lab">Modo de jogo<span class="sub">solo: Clássico, Herói e Campanha (vencer desbloqueia a classe). Multiplayer: 🏆 Ranqueado (classe desbloqueada) e 🎮 Arcade (1 classe, Multiclasses ou Loucura — tudo liberado)</span></span></div>'+
       '<div class="menu-row"><span class="lab">Som<span class="sub">efeitos de cada ação</span></span>'+
         '<div class="seg"><button data-menu="sound" class="'+(soundOn?"on":"")+'">'+
         (soundOn?"🔊 Ligado":"🔇 Desligado")+'</button></div></div>'+
@@ -1998,29 +2167,33 @@ function renderMenu(view){
       '</div></div>';
     return;
   }
-  if(view==="mp"){
-    /* painel curto: nome, modos visiveis (tocar cria a sala no
-       modo), entrar com codigo, ranking numa linha, Wi-Fi pequeno.
-       Explicacao de cada modo so no (?) — e nas Regras. */
+  if(view==="mp"||view==="mp-arcade"){
     modePickContext="mp"; modeScreen=null;
+    var arcadeView=view==="mp-arcade";
     ov.innerHTML='<div class="menu-overlay"><div class="menu-panel mp" role="dialog" aria-label="Multiplayer online">'+
-      '<h2>👥 Multiplayer online</h2>'+
-      '<label class="mp-lab" for="mp-name">Seu nome</label>'+
-      '<input class="mp-input" id="mp-name" maxlength="16" placeholder="Ex.: Vitor" value="'+esc(MP.myName)+'" autocomplete="off">'+
+      '<h2>'+(arcadeView?"🎮 Arcade":"👥 Multiplayer online")+'</h2>'+
+      '<p class="pick-sub">'+whoLabel()+' · escolhe o modo e a sala abre.</p>'+
       '<p class="mp-sec">🏠 Criar sala</p>'+
       '<div class="mode-list mp-mode-list">'+
-      modeCardsHTML(MP_MODE_ORDER,"mp-mode-pick",
-        {hidePre:true,ariaPrefix:"Criar sala no modo"})+'</div>'+
+      (arcadeView
+        ?modeCardsHTML(MP_ARCADE_ORDER,"mp-mode-pick",{ariaPrefix:"Criar sala no modo"})
+        :modeCardsHTML(["ranqueado"],"mp-mode-pick",{hidePre:true,ariaPrefix:"Criar sala no modo"})+
+         '<div class="mode-card-wrap m-arcade">'+
+         '<button class="mode-card m-arcade" data-menu="mp-arcade-open" aria-label="Abrir os modos do Arcade">'+
+         modeSlotsHTML(["🎮"])+'<span class="mode-name"><span class="big">Arcade</span></span></button>'+
+         '<button class="mode-info-btn" data-menu="mode-info" data-v="arcade" aria-label="Como funciona o Arcade?">?</button></div>')+
+      '</div>'+
       '<div class="mp-status" id="mp-status-box" aria-live="polite"></div>'+
-      '<p class="mp-sec"><label for="mp-code-input">🚪 Entrar numa sala</label></p>'+
-      '<div class="mp-join-row">'+
-      '<input class="mp-input code" id="mp-code-input" maxlength="6" placeholder="CÓDIGO" value="'+esc(MP.joinCode)+'" autocomplete="off" autocapitalize="characters">'+
-      '<button class="btn dark" data-menu="mp-join">Entrar</button></div>'+
-      rankLineHTML()+
-      '<button type="button" class="btn outline mp-relay mp-wifi'+(MP.relayOnly?" on":"")+
-      '" data-menu="mp-relay" aria-pressed="'+(MP.relayOnly?"true":"false")+'">'+
-      (MP.relayOnly?"📶 Mesmo Wi-Fi: ligado ✓":"📶 Mesmo Wi-Fi: desligado")+'</button>'+
-      '<button class="btn outline menu-back" data-menu="mp-back">← Voltar</button>'+
+      (arcadeView?""
+        :'<p class="mp-sec"><label for="mp-code-input">🚪 Entrar numa sala</label></p>'+
+         '<div class="mp-join-row">'+
+         '<input class="mp-input code" id="mp-code-input" maxlength="6" placeholder="CÓDIGO" value="'+esc(MP.joinCode)+'" autocomplete="off" autocapitalize="characters">'+
+         '<button class="btn dark" data-menu="mp-join">Entrar</button></div>'+
+         (account?rankLineHTML():'<p class="mp-rank-line">🏆 Ranqueado é só pra conta — convidado joga no 🎮 Arcade.</p>')+
+         '<button type="button" class="btn outline mp-relay mp-wifi'+(MP.relayOnly?" on":"")+
+         '" data-menu="mp-relay" aria-pressed="'+(MP.relayOnly?"true":"false")+'">'+
+         (MP.relayOnly?"📶 Mesmo Wi-Fi: ligado ✓":"📶 Mesmo Wi-Fi: desligado")+'</button>')+
+      '<button class="btn outline menu-back" data-menu="'+(arcadeView?"mp":"mp-back")+'">← Voltar</button>'+
       '</div></div>';
     return;
   }
@@ -2029,6 +2202,7 @@ function renderMenu(view){
     '<div class="menu-fan" aria-hidden="true"><span class="mf-red">♥</span>'+
     '<span class="mf-yellow">⚔</span><span class="mf-green">⛺</span></div>'+
     '<h1 class="menu-title">Arauto<span>de Cartas</span></h1>'+
+    '<span class="who-chip">'+whoLabel()+'</span>'+
     '<button class="menu-btn start" data-menu="start" '+(valid?"":"disabled")+'>▶ Iniciar jogo</button>'+
     '<button class="menu-btn mp" data-menu="mp">👥 Multiplayer online</button>'+
     '<button class="menu-btn options" data-menu="options">⚙ Opções</button>'+
@@ -2040,7 +2214,15 @@ function renderMenu(view){
 document.getElementById("menu-overlay").addEventListener("click",function(e){
   var b=e.target.closest("[data-menu]"); if(!b) return;
   var act=b.dataset.menu;
-  if(act==="start"){
+  if(act==="auth-guest"){
+    audioUnlocked=true; ensureAudio(); sfx("select");
+    enterAsGuest(); showMenu(MP.joinCode?"mp":"main");
+  }
+  else if(act==="auth-login"){ audioUnlocked=true; ensureAudio(); authSubmit(false); }
+  else if(act==="auth-create"){ audioUnlocked=true; ensureAudio(); authSubmit(true); }
+  else if(act==="logout"){ sfx("tick"); logoutAccount(); }
+  else if(act==="mp-arcade-open"){ sfx("tick"); closeInfoModal(); renderMenu("mp-arcade"); }
+  else if(act==="start"){
     audioUnlocked=true; ensureAudio(); sfx("select");
     openModePick(); /* modos so depois do play; classe/dados depois deles */
   }
@@ -2066,8 +2248,19 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
        intermediaria); guarda nome/codigo digitados antes de sair */
     audioUnlocked=true; ensureAudio(); sfx("select"); closeInfoModal();
     MP.role="host"; mpReadLobby();
-    if(mpModeValid(b.dataset.v)) mpCreateRoomWithMode(b.dataset.v);
-    else renderModePreview(b.dataset.v); /* loucura: so apresentacao, sem sala ainda */
+    if(b.dataset.v==="ranqueado"&&!account){
+      showInfoModal('<div class="mode-info-backdrop" data-menu="info-close">'+
+        '<div class="mode-info-panel m-ranqueado" role="dialog" data-menu="noop">'+
+        '<h3>🏆 Ranqueado é só pra conta</h3>'+
+        '<p>Convidado joga com <b>tudo liberado</b> no 🎮 <b>Arcade</b>. '+
+        'Pro Ranqueado, <b>cria uma conta</b> e vence as classes na 🏰 <b>Campanha</b> — '+
+        'só classe desbloqueada entra, e os pontos salvam na conta.</p>'+
+        '<div class="mode-info-actions">'+
+        '<button class="btn primary" data-menu="logout">👤 Criar conta / entrar</button>'+
+        '<button class="btn outline" data-menu="info-close">Voltar</button>'+
+        '</div></div></div>');
+    }
+    else if(mpModeValid(b.dataset.v)) mpCreateRoomWithMode(b.dataset.v);
   }
   else if(act==="preview-back"){
     sfx("tick");
@@ -2102,9 +2295,7 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
   }
   else if(act==="mp-pick-random"){
     sfx("dice");
-    if(MP.mode==="arcade")
-      mpChooseClass(randomClassId(),true); /* arcade: 1 classe, sorteia entre TODAS (sem cadeado) */
-    else mpChooseClass(randomUnlockedClassId(),true); /* heroi/ranqueado: so desbloqueadas */
+    mpChooseClass(null,true); /* completa com aleatoria(s) do modo */
   }
   else if(act==="mp-pick-change"){
     sfx("tick"); mpUnchooseClass();
@@ -2134,6 +2325,9 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
     document.getElementById("menu-overlay").innerHTML="";
     showTab(act);
   }
+});
+document.getElementById("menu-overlay").addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&menuView==="auth"){ e.preventDefault(); authSubmit(false); }
 });
 document.getElementById("dice-overlay").addEventListener("click",function(){
   if(diceStageActive) diceSkip=true;
@@ -2378,8 +2572,29 @@ function monsters(side){ return side.monsters; }
    das cartas, e trocar a carta drenada por uma nova entra com o
    valor cheio dela. */
 function rawElixir(side){
-  return side.terrains.reduce(function(a,t){return a+capacity(t);},0)
-       + passiveBonus(side,"green");
+  var base=side.fixedCamp!==null&&side.fixedCamp!==undefined
+    ?side.fixedCamp
+    :side.terrains.reduce(function(a,t){return a+capacity(t);},0);
+  return base+passiveBonus(side,"green");
+}
+/* Loucura: deck sem verde (acampamento fixo 30) e guerreiro/arma ate 9 */
+function buildLoucuraDeck(){
+  var counts=deckCfg.counts,cards=[],curve=[4,5,6,7,8,9,5,6,7,8,9,4,6,8,9,7,5,9];
+  ["red","yellow"].forEach(function(type){
+    for(var i=0;i<counts[type];i++)
+      cards.push({id:nid(),type:type,value:curve[i%curve.length]});
+  });
+  for(var g=0;g<counts.green;g++)
+    cards.push({id:nid(),type:g%2?"yellow":"red",value:[7,8,9,8,9][g%5]});
+  var wildSeen=false;
+  for(var j=0;j<counts.special;j++){
+    var spec=SPECIAL_POOL[j%SPECIAL_POOL.length];
+    if(spec[0]==="wild"){ if(wildSeen) spec=["skip","green"]; else wildSeen=true; }
+    var c={id:nid(),type:"special",value:null,special:spec[0]};
+    if(spec[1]) c.color=spec[1];
+    cards.push(c);
+  }
+  return cards;
 }
 function totalElixir(side){ return Math.max(0,rawElixir(side)); }
 /* tropa revivida (Medico) e soldado recrutado (Recrutador) nao
@@ -2501,6 +2716,9 @@ function checkWin(){
       ?CAMPAIGN[campaignPhase]:null,extra="",acts="";
     if(camp){
       var fc=CLASSES[camp.cls],firstWin=win&&!campaignBeaten(campaignPhase);
+      if(!G.historyCounted){ G.historyCounted=true;
+        recordHistory("🏰 Campanha fase "+(campaignPhase+1)+" ("+fc.name+"): "+
+          (win?"vitória ✅":"derrota")+" · "+new Date().toLocaleDateString("pt-BR")); }
       if(firstWin){
         campaignProgress.beaten[campaignPhase]=true; saveCampaign();
         log("🔓 <b>Classe desbloqueada: "+fc.icon+" "+fc.name+"!</b> Agora dá pra usar no "+
@@ -2511,7 +2729,7 @@ function checkWin(){
           ?'<p>🔓 <b>Classe desbloqueada: '+fc.icon+' '+fc.name+'!</b><br>'+
            'Agora dá pra usar no Modo Herói e no multiplayer.'+
            (campaignCurrent()===-1?'<br>🏆 <b>Campanha zerada!</b>':'')+'</p>'
-          :win?'<p>'+fc.icon+' '+fc.name+' já estava desbloqueada.</p>'
+          :win?'<p>'+fc.icon+' '+fc.name+(guestMode?" liberada pro convidado (não salva).":" já estava desbloqueada.")+'</p>'
           :'<p>'+fc.icon+' '+fc.name+' continua 🔒 — vença a fase pra desbloquear.</p>');
       acts=(win&&campaignPhase+1<CAMPAIGN.length
           ?'<button class="btn primary" data-act="campaign-next">▶ Fase '+(campaignPhase+2)+'</button>':"")+
@@ -2521,7 +2739,10 @@ function checkWin(){
     }
     /* ranqueado online: vitoria/derrota conta no ranking local
        (uma vez por partida, nos dois aparelhos, cada um o seu) */
-    if(MP.active&&MP.mode==="ranqueado"&&!G.rankedCounted){
+    if(MP.active&&!G.historyCounted){ G.historyCounted=true;
+      recordHistory("👥 "+modeLabel(MP.mode)+" × "+MP.foeName+": "+
+        (win?"vitória ✅":"derrota")+" · "+new Date().toLocaleDateString("pt-BR")); }
+    if(MP.active&&MP.mode==="ranqueado"&&account&&!G.rankedCounted){
       G.rankedCounted=true;
       var rr=applyRankedResult(win);
       log("🏆 <b>Ranqueado:</b> "+(rr.delta>=0?"+":"")+rr.delta+" pts — agora "+
@@ -2908,7 +3129,9 @@ function activateTrap(defSide,atkSide,m){
   toCemetery(defSide,trap);
   if(trap.color==="green"){
     var terr=greenTrapTarget(atkSide); /* lendario ⛺9+ nao pode ser banido */
-    if(!terr){
+    if(atkSide.fixedCamp!==null&&atkSide.fixedCamp!==undefined){
+      log("⊘ Acampamento <b>fixo ⛺"+atkSide.fixedCamp+"</b> da Loucura não é banido — só o ataque foi cancelado.");
+    }else if(!terr){
       log("⊘ <b>"+atkSide.name+"</b> não tinha acampamento pra banir — só o ataque foi cancelado.");
     }else{
       /* sobrou acampamento mas nao sustenta o campo: o dono escolhe
@@ -3050,6 +3273,7 @@ function myTurn(){
     !(MP.active&&MP.started&&!MP.connected);
 }
 function playTerrain(card){
+  if(G.me.fixedCamp!==null&&G.me.fixedCamp!==undefined){ sfx("error"); log("⛺ Na Loucura o acampamento já é fixo em 30.",null,""); return; }
   if(G.me.terrainsPlayedThisTurn>=settings.maxTerrainPerTurn){ sfx("error"); log("Já foram 3 acampamentos neste turno.",null,""); return; }
   if(G.me.terrains.length>=settings.maxTerr){ sfx("error"); log("3 acampamentos já em campo — troque um deles.",null,""); return; }
   removeFromHand(G.me,card.id);
@@ -4654,7 +4878,12 @@ function passiveHTML(side,isMe){
 }
 function backRowHTML(side,isMe){
   var cells=[];
-  for(var i=0;i<settings.maxTerr;i++) cells.push(terrainHTML(side,isMe,side.terrains[i]||null));
+  if(side.fixedCamp!==null&&side.fixedCamp!==undefined)
+    cells.push('<div class="terrain'+rarityClass(side.fixedCamp)+'" title="Acampamento fixo da Loucura: ⛺'+
+      side.fixedCamp+' pros dois lados, sem baixar carta verde"><span class="n">'+side.fixedCamp+
+      '</span><span class="up">⛺ fixo</span></div>');
+  else
+    for(var i=0;i<settings.maxTerr;i++) cells.push(terrainHTML(side,isMe,side.terrains[i]||null));
   cells.push(elixirHTML(side,isMe));
   cells.push(trapHTML(side,isMe));
   cells.push(passiveHTML(side,isMe));
@@ -5455,7 +5684,12 @@ function drainTarget(side){
   return best;
 }
 function campList(side){
+  if(side.fixedCamp!==null&&side.fixedCamp!==undefined) return String(side.fixedCamp);
   return side.terrains.map(function(t){return capacity(t);}).join(",");
+}
+function hasCamp(side){
+  return side.terrains.length>0||
+    (side.fixedCamp!==null&&side.fixedCamp!==undefined&&side.fixedCamp>0);
 }
 /* pre-requisito antes de rolar: sem alvo valido nao gasta a tentativa */
 function classPrereq(side,st){
@@ -5471,9 +5705,9 @@ function classPrereq(side,st){
       "/♥"+side.lastFallen.redCard.value+") <b>não está no cemitério agora</b> — revive quando ela cair de novo.";
   if(id==="recruiter"&&fieldFull(side))
     return "📯 <b>Campo cheio ("+fieldCount(side)+"/"+settings.maxField+"):</b> o Recrutador não recruta até abrir vaga.";
-  if(id==="recruiter"&&!side.terrains.length)
+  if(id==="recruiter"&&!hasCamp(side))
     return "📯 Recrutador só com <b>acampamento em campo</b> — baixe um acampamento primeiro.";
-  if(id==="recruiter"&&!drainTarget(side))
+  if(id==="recruiter"&&!drainTarget(side)&&!(side.fixedCamp>0))
     return "📯 Acampamentos zerados ("+campList(side)+") — sem ponto pra diminuir, não recruta.";
   if(id==="recruiter"&&totalElixir(side)-1<usedElixir(side))
     return "📯 Diminuir 1 do acampamento ("+campList(side)+") deixaria o campo sem sustento (elixir "+usedElixir(side)+"/"+totalElixir(side)+").";
@@ -5508,11 +5742,12 @@ function reviveMonster(side){
 }
 function recruitSoldier(side){
   if(fieldFull(side)) return null; /* limite de campo: 5 corpos no total */
-  if(!side.terrains.length) return null; /* so com acampamento em campo */
+  if(!hasCamp(side)) return null; /* so com acampamento em campo */
   var camp=drainTarget(side);
-  if(!camp||totalElixir(side)-1<usedElixir(side)) return null;
+  if((!camp&&!(side.fixedCamp>0))||totalElixir(side)-1<usedElixir(side)) return null;
   var before=campList(side);
-  camp.drained=(camp.drained||0)+1; /* -1 NA CARTA, visivel nela */
+  if(camp) camp.drained=(camp.drained||0)+1; /* -1 NA CARTA, visivel nela */
+  else side.fixedCamp-=1; /* Loucura: 30 -> 29 */
   var m=makeMonster({id:nid(),type:"red",value:1,recruit:true},
                     {id:nid(),type:"yellow",value:1,recruit:true});
   m.free=true; m.recruited=true; m.ready=true;
@@ -5967,13 +6202,18 @@ function mpOnMode(msg){
   if(msg.pickId>=MP.foeModePickId){
     MP.foeModePickId=msg.pickId;
     MP.mode=msg.mode; gameMode=msg.mode;
-    if(msg.mode==="classico"){ playerClass=null; playerClasses=[]; MP.myClassReady=false; }
+    playerClass=null; playerClasses=[]; MP.myClassReady=false;
     if(msg.name&&!MP.foeName){
       MP.foeName=mpCleanName(msg.name,"Jogador 1");
       MP.foeDeckTotal=msg.deckTotal||34;
     }
   }
   mpSend({t:"mode-ack",pickId:msg.pickId});
+  if(MP.mode==="ranqueado"&&!account){
+    /* convidado nao joga ranqueado nem entrando com codigo */
+    mpFailLobby("🏆 Essa sala é <b>Ranqueado</b> — só pra conta. Cria uma conta e vence na 🏰 Campanha, ou joga no 🎮 Arcade.");
+    return;
+  }
   renderMpBar();
   if(MP.classPhase) renderMpRoomPanel();
 }
@@ -6007,7 +6247,7 @@ function mpEnterClassPhase(note){
 function mpClassPickMsg(){
   return {t:"class-pick",pickId:MP.classPickId,ready:MP.myClassReady,
     cls:MP.myClassReady?playerClass:null,
-    classes:MP.myClassReady?sanitizeClassIds(playerClasses,1):[],
+    classes:sanitizeClassIds(playerClasses,mpClassCount(MP.mode)),
     random:MP.myClassRandom,
     name:MP.myName,deckTotal:totalCounts()};
 }
@@ -6024,21 +6264,25 @@ function mpSendClassPick(){
   }
 }
 function mpChooseClass(id,random){
-  if(!MP.active||!MP.classPhase) return;
-  if(MP.mode==="arcade"){
-    /* arcade: 1 classe so por jogador, mas TODAS liberadas (sem
-       cadeado da Campanha) — nunca duas ao mesmo tempo */
-    id=validClassId(id);
-    if(!id) return;
-    playerClass=id;
-    playerClasses=[id];
-    MP.myClassRandom=!!random; MP.myClassReady=true;
+  if(!MP.active||!MP.classPhase||MP.myClassReady) return;
+  if(MP.mode==="ranqueado"&&!account) return; /* convidado nao joga ranqueado */
+  var need=mpClassCount(MP.mode);
+  var pool=MP.mode==="ranqueado"?unlockedClassIds():CLASS_IDS.slice();
+  if(random){
+    var rest=pool.filter(function(x){ return playerClasses.indexOf(x)<0; });
+    while(playerClasses.length<need&&rest.length){
+      var pick=rest.splice(Math.floor(Math.random()*rest.length),1)[0];
+      playerClasses.push(pick);
+    }
+    MP.myClassRandom=true;
   }else{
-    if(MP.mode==="ranqueado"&&!(id&&isClassUnlocked(id))) return;
-    playerClass=id;
-    playerClasses=id?[id]:[];
-    MP.myClassRandom=!!random; MP.myClassReady=true;
+    id=validClassId(id);
+    if(!id||playerClasses.indexOf(id)>=0) return;
+    if(MP.mode==="ranqueado"&&!isClassUnlocked(id)) return;
+    playerClasses.push(id);
   }
+  playerClass=playerClasses[0]||null;
+  MP.myClassReady=playerClasses.length>=need;
   MP.classPickId++;
   mpSendClassPick();
   renderMpRoomPanel();
@@ -6063,9 +6307,8 @@ function mpOnClassPick(msg){
   if(msg.pickId>=MP.foeClassPickId){
     MP.foeClassPickId=msg.pickId;
     MP.foeClassReady=!!msg.ready;
-    MP.foeClasses=msg.ready
-      ?sanitizeClassIds(Array.isArray(msg.classes)&&msg.classes.length
-          ?msg.classes:[msg.cls],1):[]; /* 1 classe: cliente velho mandando 2 e cortado */
+    MP.foeClasses=sanitizeClassIds(Array.isArray(msg.classes)&&msg.classes.length
+          ?msg.classes:[msg.cls],mpClassCount(MP.mode));
     MP.foeClass=MP.foeClasses[0]||null;
     MP.foeClassRandom=!!msg.random;
   }
@@ -6101,21 +6344,16 @@ function renderMpRoomPanel(note){
   menuOpen=true; busy=true; menuView="mp-room";
   var rematch=MP.started&&MP.classPhase;
   var foeLabel=MP.foeName?esc(MP.foeName):"o outro jogador";
-  var classic=MP.mode==="classico",arcade=MP.mode==="arcade",
-      ranked=MP.mode==="ranqueado",hasClass=mpModeHasClass(MP.mode);
-  var classWord="sua classe";
+  var ranked=MP.mode==="ranqueado",hasClass=mpModeHasClass(MP.mode);
+  var need=mpClassCount(MP.mode);
+  var classWord=need>1?"suas "+need+" classes":"sua classe";
   var html='<div class="menu-overlay"><div class="menu-panel pick" role="dialog" '+
     'aria-label="'+(rematch?"Revanche online":"Sala online")+
     (MP.mode?" — modo "+modeLabel(MP.mode):"")+'">'+
     '<h2>'+(rematch?"↺ Revanche online":"👥 Sala "+esc(MP.code||""))+'</h2>';
   /* modo da sala visivel pros dois: anfitriao escolheu ao criar,
      convidado ve assim que entra (antes disso, aguardando) */
-  if(MP.mode)
-    html+=modeBadgeHTML(MP.mode,classic
-      ?"sem classe dos dois lados — só as cartas decidem"
-      :arcade?"🎮 1 classe por jogador, todas liberadas — sem cadeado da Campanha"
-      :ranked?"🏆 1 classe desbloqueada na Campanha — vitória/derrota conta no ranking"
-      :"1 classe por jogador, escolhida aqui na sala");
+  if(MP.mode) html+=modeBadgeHTML(MP.mode,mpModeSub(MP.mode));
   if(ranked) html+=rankBadgeHTML();
   else if(!MP.mode)
     html+='<p class="pick-waiting">⏳ Conectado — aguardando o modo da sala…</p>';
@@ -6123,8 +6361,7 @@ function renderMpRoomPanel(note){
     html+='<div class="mp-code" aria-label="Código da sala">'+esc(MP.code||"")+'</div>'+
       '<p class="mp-hint">Manda esse código pro outro jogador: ele abre o jogo, toca em '+
       '<b>Multiplayer online</b> e entra com o código'+
-      (classic?". Assim que ele entrar, a partida começa."
-        :hasClass?". Enquanto espera, já escolhe "+classWord+".":".")+'</p>'+
+      ". Enquanto espera, já escolhe "+classWord+"."+'</p>'+
       '<button class="btn primary mp-copy" data-menu="mp-copy">📋 Copiar convite</button>'+
       '<button type="button" class="btn outline mp-copy mp-relay'+(MP.relayOnly?" on":"")+
       '" data-menu="mp-relay" aria-pressed="'+(MP.relayOnly?"true":"false")+'">'+
@@ -6134,29 +6371,19 @@ function renderMpRoomPanel(note){
       '<p class="mp-hint">Deixa esta tela aberta até o outro entrar — se fechar ou trocar de app por muito tempo, a sala cai.</p>';
   }else if(MP.connected){
     html+='<p class="pick-sub">✅ Conectado com <b>'+foeLabel+'</b> · sala <b>'+esc(MP.code||"")+
-      '</b>.'+(classic?" Começando a partida…"
-        :hasClass?" A partida começa quando os dois escolherem "+
-          "a classe.":"")+'</p>';
+      '</b>. A partida começa quando os dois escolherem '+classWord+'.</p>';
   }else{
     html+='<p class="pick-sub">🔄 Reconectando na sala <b>'+esc(MP.code||"")+'</b>… '+
       (hasClass?"sua escolha fica guardada e é enviada ao reconectar."
         :"a partida começa ao reconectar.")+'</p>';
   }
   if(note) html+='<p class="pick-waiting">'+note+'</p>';
-  if(classic){
-    /* classico: ninguem escolhe classe */
-    if(MP.role==="host"&&!MP.connected&&!rematch)
-      html+='<p class="pick-waiting">⏳ Aguardando o outro jogador entrar na sala… '+
-        'entrou, os dados rolam e a partida começa.</p>';
-    else if(!MP.connected)
-      html+='<p class="pick-waiting">⏳ Aguardando reconectar pra começar…</p>';
-    else if(MP.role==="guest")
-      html+='<p class="pick-waiting">⏳ Modo Clássico — aguardando <b>'+foeLabel+
-        '</b> começar a partida…</p>';
-    else
-      html+='<p class="pick-waiting">✅ Os dois na sala — começando a partida…</p>';
-  }else if(hasClass){
-    if(ranked&&!unlockedClassIds().length){
+  if(hasClass){
+    if(ranked&&!account){
+      html+='<p class="pick-waiting">🏆 <b>Ranqueado é só pra conta</b> — convidado não joga. '+
+        'Cria uma conta, vence na 🏰 Campanha e volta. No 🎮 Arcade, tudo liberado.</p>'+
+        '<button class="btn primary mp-copy" data-menu="logout">👤 Criar conta / entrar (sair da sala)</button>';
+    }else if(ranked&&!unlockedClassIds().length){
       /* ranqueado sem classe desbloqueada: avisa pra jogar a campanha */
       html+='<p class="pick-waiting">🔒 <b>Ranqueado precisa de classe desbloqueada</b> — '+
         'você ainda não desbloqueou nenhuma. Vença uma fase da <b>🏰 Campanha</b> primeiro: '+
@@ -6165,40 +6392,34 @@ function renderMpRoomPanel(note){
         '🏰 Jogar a Campanha (sair da sala)</button>';
     }else if(!MP.myClassReady){
       html+='<h2 style="font-size:23px;margin-top:6px">'+
-        (ranked?"Escolha sua classe desbloqueada":"Escolha sua classe")+'</h2>'+
-        (arcade?'<p class="pick-sub">🎮 <b>1 classe só</b> — e <b>todas liberadas</b>, '+
-          'sem cadeado da Campanha: qualquer classe vale, mesmo sem ter vencido ela.</p>'
-          :ranked?'<p class="pick-sub">🏆 Só classe <b>desbloqueada na Campanha</b> — '+
-          'a trancada aparece com 🔒. Vitória <b>+25 pts</b>, derrota <b>−15 pts</b>.</p>':"")+
-        classGridHTML("mp-pick-class","mp-pick-random",!arcade,
-          arcade?{noNone:true,randomLabel:"🎲 Classe aleatória (todas liberadas)"}
-            :ranked?{noNone:true}:null);
+        (ranked?"Escolha sua classe desbloqueada"
+          :need>1?"Escolha suas "+need+" classes ("+playerClasses.length+"/"+need+")"
+          :"Escolha sua classe")+'</h2>'+
+        '<p class="pick-sub">'+mpModeSub(MP.mode)+
+        (playerClasses.length?"<br>Já escolhida(s): "+classIdsLabel(playerClasses):"")+'</p>'+
+        classGridHTML("mp-pick-class","mp-pick-random",ranked,
+          {noNone:true,exclude:playerClasses,
+           randomLabel:need>1?"🎲 Completar com aleatórias":"🎲 Classe aleatória"});
+      if(playerClasses.length)
+        html+='<button class="btn outline mp-copy" data-menu="mp-pick-change">⇄ Recomeçar a escolha</button>';
     }else{
-      html+=classChosenHTML(playerClass,MP.myClassRandom);
+      html+=classesChosenHTML(playerClasses,MP.myClassRandom);(playerClass,MP.myClassRandom);
       if(MP.myClassReady&&MP.foeClassReady&&MP.connected)
-        html+='<p class="pick-waiting">✅ Os dois escolheram '+
-          "a classe"+' — começando a partida…</p>';
+        html+='<p class="pick-waiting">✅ Os dois escolheram — começando a partida…</p>';
       else if(!MP.connected&&MP.role==="host"&&!rematch)
-        html+='<p class="pick-waiting">⏳ Aguardando o outro jogador entrar na sala… '+
-          'depois ele escolhe '+"a classe dele"+
-          ' e a partida começa.</p>';
+        html+='<p class="pick-waiting">⏳ Aguardando o outro jogador entrar na sala…</p>';
       else if(!MP.connected)
         html+='<p class="pick-waiting">⏳ Aguardando reconectar pra confirmar '+
           classWord+'…</p>';
       else
-        html+='<p class="pick-waiting">⏳ Aguardando <b>'+foeLabel+'</b> escolher '+
-          "a classe"+'…</p>';
+        html+='<p class="pick-waiting">⏳ Aguardando <b>'+foeLabel+'</b> escolher…</p>';
       if(!(MP.foeClassReady&&MP.connected))
-        html+='<button class="btn outline mp-copy" data-menu="mp-pick-change">⇄ Trocar '+
-          "classe"+'</button>';
+        html+='<button class="btn outline mp-copy" data-menu="mp-pick-change">⇄ Trocar</button>';
     }
     if(MP.connected&&MP.foeName)
       html+='<p class="mp-hint">'+(MP.foeClassReady
-        ?"🎖 <b>"+foeLabel+"</b> já escolheu "+
-          "a classe dele"+
-          " (revela quando a partida começar)."
-        :"🎖 <b>"+foeLabel+"</b> ainda está escolhendo "+
-          "a classe…")+'</p>';
+        ?"🎖 <b>"+foeLabel+"</b> já escolheu (revela quando a partida começar)."
+        :"🎖 <b>"+foeLabel+"</b> ainda está escolhendo…")+'</p>';
   }
   html+='<div class="mp-status" id="mp-status-box" aria-live="polite"></div>'+
     '<button class="btn outline menu-back" data-menu="mp-back">← Sair da sala</button>'+
@@ -6230,10 +6451,8 @@ function mpSyncSettingsUI(){
   });
 }
 function mpReadLobby(){
-  var nameEl=document.getElementById("mp-name"),
-      codeEl=document.getElementById("mp-code-input");
-  MP.myName=mpCleanName(nameEl?nameEl.value:MP.myName,
-    MP.role==="guest"?"Jogador 2":"Jogador 1");
+  var codeEl=document.getElementById("mp-code-input");
+  if(!MP.myName) MP.myName=account?account.name:"Convidado";
   if(codeEl) MP.joinCode=codeEl.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
 }
 function mpDeckValid(){ var t=totalCounts(); return t>=20&&t<=40; }
@@ -6391,7 +6610,7 @@ document.addEventListener("visibilitychange",function(){
     mpHeartbeat();
     if(MP.trapWait&&!MP.trapWait.acked) mpSend(MP.trapWait.msg);
     if(MP.fitWait&&!MP.fitWait.acked) mpSend(MP.fitWait.msg);
-    if(MP.classPhase&&MP.mode==="heroi"&&MP.classAckedId<MP.classPickId) mpSend(mpClassPickMsg());
+    if(MP.classPhase&&mpModeHasClass(MP.mode)&&MP.classAckedId<MP.classPickId) mpSend(mpClassPickMsg());
     if(MP.classPhase&&MP.role==="host"&&MP.modeAckedId<MP.modePickId) mpSend(mpModeMsg());
   }
 });
@@ -6405,7 +6624,7 @@ function mpCreateRoomWithMode(mode){
     mpSetStatus("⚠ Deck com "+totalCounts()+" cartas — ajuste pra 20–40 na aba Deck antes de criar a sala.");
     return;
   }
-  if(mode==="ranqueado"&&!unlockedClassIds().length){
+  if(mode==="ranqueado"&&account&&!unlockedClassIds().length){
     /* ranqueado precisa vencer na campanha: sem nenhuma classe
        desbloqueada, avisa e nao cria a sala */
     showInfoModal('<div class="mode-info-backdrop" data-menu="info-close">'+
@@ -6434,8 +6653,8 @@ function mpCreateRoomWithMode(mode){
   MP.brokerTries=0; MP.hostOpened=false; MP.hostNote=null; MP.foeName="";
   MP.classPhase=false; MP.helloReceived=false;
   mpResetModeSync(); MP.mode=mode; gameMode=mode;
-  if(mode==="classico"){ playerClass=null; playerClasses=[]; }
-  /* sala criada: no heroi libera a escolha de classe ja enquanto
+  playerClass=null; playerClasses=[];
+  /* sala criada: libera a escolha de classe ja enquanto
      espera; no classico so espera o outro entrar */
   mpEnterClassPhase("⏳ Criando a sala…");
   mpSendMode(true); /* pickId novo; envia ao conectar e reenvia ate o ack */
@@ -6712,11 +6931,7 @@ function mpOnDisconnect(conn){
 function mpCopyInvite(btn){
   var text="👥 Joga comigo no Arauto de Cartas! Abre o jogo, toca em Multiplayer online "+
     "e entra com o código da sala: "+MP.code+
-    (MP.mode?" — modo "+modeLabel(MP.mode)+
-      (MP.mode==="classico"?" (sem classe)"
-        :MP.mode==="arcade"?" (1 classe cada um, todas liberadas)"
-        :MP.mode==="ranqueado"?" (1 classe desbloqueada na Campanha, vale ranking)"
-        :" (1 classe cada um)"):"")+
+    (MP.mode?" — modo "+modeLabel(MP.mode)+" ("+mpModeSub(MP.mode)+")":"")+
     (MP.relayOnly?". Ativa o 📶 Mesmo Wi-Fi na tela do multiplayer antes de entrar.":"");
   function done(ok){
     sfx(ok?"copy":"error");
@@ -6772,12 +6987,10 @@ function mpOnMessage(msg){
     MP.foeName=mpCleanName(msg.hostName,"Jogador 1");
     MP.foeDeckTotal=msg.hostDeckTotal||34;
     if(mpModeValid(msg.mode)){ MP.mode=msg.mode; gameMode=msg.mode; }
-    MP.foeClasses=MP.mode==="classico"?[]
-      :sanitizeClassIds(Array.isArray(msg.hostClasses)&&msg.hostClasses.length
-          ?msg.hostClasses:[msg.hostClass],1);
+    MP.foeClasses=sanitizeClassIds(Array.isArray(msg.hostClasses)&&msg.hostClasses.length
+          ?msg.hostClasses:[msg.hostClass],mpClassCount(MP.mode));
     MP.foeClass=MP.foeClasses[0]||null;
     MP.foeClassRandom=!!msg.hostClassRandom;
-    if(MP.mode==="classico"){ playerClass=null; playerClasses=[]; }
     settings.regen=msg.settings.regen;
     settings.low=msg.settings.low;
     regenPlayerDeck(); renderDeck(); mpSyncSettingsUI();
@@ -6829,11 +7042,10 @@ function mpHostStartMatch(){
     me:g,ai:h,first:g>h?"me":"ai"};
   var hostDice={attempts:attempts.map(function(a){return {me:a.host,ai:a.guest};}),
     me:h,ai:g,first:h>g?"me":"ai"};
-  if(MP.mode==="classico"){ playerClass=null; playerClasses=[]; MP.foeClass=null; MP.foeClasses=[]; }
   MP.setupMsg={t:"setup",matchId:matchId,dice:guestDice,hostName:MP.myName,
     mode:MP.mode,
     hostDeckTotal:totalCounts(),hostClass:playerClass,
-    hostClasses:sanitizeClassIds(playerClasses,1),
+    hostClasses:sanitizeClassIds(playerClasses,mpClassCount(MP.mode)),
     hostClassRandom:MP.myClassRandom,
     settings:{regen:settings.regen,low:settings.low}};
   MP.setupAcked=false;
@@ -6847,7 +7059,8 @@ function mpPlaceholderSide(name,deckTotal,clsIds){
   var side0={name:name,hp:settings.hp,deck:deck,hand:hand,
     cemetery:{red:[],yellow:[],green:[],special:[]},
     terrains:[],terrainsPlayedThisTurn:0,trap:null,trapReveal:null,passive:null,
-    repels:[],monsters:[],partials:[],cls:null,classes:[],lastFallen:null};
+    repels:[],monsters:[],partials:[],cls:null,classes:[],lastFallen:null,
+    fixedCamp:MP.mode==="loucura"?30:null};
   return setSideClasses(side0,Array.isArray(clsIds)?clsIds:[clsIds].filter(Boolean));
 }
 function mpSetupMatch(dice,matchId){
@@ -6861,14 +7074,15 @@ function mpSetupMatch(dice,matchId){
   MP.staleWarned=false; MP.lastHeardAt=Date.now();
   MP.suppressLogSync=true;
   G={id:++matchSeq,mpMatchId:matchId,
-     me:newSide(playerDeckCards.map(cloneCard),MP.myName),
+     me:newSide(MP.mode==="loucura"?buildLoucuraDeck():playerDeckCards.map(cloneCard),MP.myName),
      ai:mpPlaceholderSide(MP.foeName,MP.foeDeckTotal,MP.foeClasses),
      turn:1,phase:dice.first==="me"?"main":"ai",over:false,started:false,
      attackedThisTurn:false,dice:dice,showDice:true,
      myTurnStarted:dice.first==="me",skipAiDraw:false,
      firstIsMe:dice.first==="me",turnsPlayed:dice.first==="me"?1:0};
   openingHand(G.me);
-  setSideClasses(G.me,MP.mode==="classico"?[]:sanitizeClassIds(playerClasses,1));
+  if(MP.mode==="loucura"){ G.me.fixedCamp=30; G.ai.fixedCamp=30; }
+  setSideClasses(G.me,sanitizeClassIds(playerClasses,mpClassCount(MP.mode)));
   sel={red:null,yellow:null}; targeting=null; attackSel=null; classPending=null;
   busy=true; discarding=false; clearFx(); diePrev={}; dieRolls={};
   if(pendingBlock){ var r=pendingBlock.resolve; pendingBlock=null; r(null); }
@@ -6877,18 +7091,10 @@ function mpSetupMatch(dice,matchId){
   log("👥 Partida online contra <b>"+esc(MP.foeName)+"</b> — sala <b>"+MP.code+"</b>, "+
       "modo <b>"+modeLabel(MP.mode||gameMode)+"</b>. "+
       "Cada um com o deck da própria aba Deck (o seu: "+totalCounts()+" cartas)"+
-      (MP.mode==="classico"
-        ?" — <b>sem classe dos dois lados</b>, só as cartas decidem"
-        :(MP.mode==="arcade"
-          ?" e <b>1 classe cada um, todas liberadas</b> (sem cadeado da Campanha), escolhida depois de entrar na sala: você "
-          :MP.mode==="ranqueado"
-          ?" e a própria classe <b>desbloqueada na Campanha</b>, escolhida depois de entrar na sala — <b>vitória/derrota conta no ranking</b> ("+
-            rankTier(rankedProgress.points).icon+" "+rankTier(rankedProgress.points).name+
-            " · "+rankedProgress.points+" pts): você "
-          :" e a própria classe, escolhida depois de entrar na sala: você ")+
+      " — "+mpModeSub(MP.mode)+": você "+
           classIdsLabel(playerClasses)+(MP.myClassRandom?" (aleatória)":"")+" × "+
           esc(MP.foeName)+" "+classIdsLabel(MP.foeClasses)+
-          (MP.foeClassRandom?" (aleatória)":""))+
+          (MP.foeClassRandom?" (aleatória)":"")+
       ". 🎲 Maior dado começa; primeiro jogador não compra no turno 1 e <b>quem joga em segundo compra 3 cartas no turno 1 dele</b>. <b>Limite de campo: 5 corpos por lado no total</b> (contador ⚔ campo X/5) e <b>deck dos dois visível na mesa</b> (🂠 deck N) pra antecipar a fadiga. <b>Médico revive só a última tropa que caiu em campo, em prontidão por 3 turnos</b> (histórico não zera: caiu de novo, revive de novo). <b>Sem acampamento, tudo volta pra mão</b> (minions, sem arma, Repelir e recrutados) e descarta até 6 no fim do turno do dono; <b>Recrutador diminui 1 ponto de um acampamento em campo</b> (7,7,7 → 7,7,6).","turn");
   dice.attempts.forEach(function(a,i){
     log("🎲 Dado"+(dice.attempts.length>1?" ("+(i+1)+"º lançamento)":"")+": você tirou <b>"+
@@ -6923,11 +7129,8 @@ function mpRematch(){
   mpEnterClassPhase();
   mpSend({t:MP.role==="host"?"rematch-pick":"rematch-ask"});
   if(MP.role==="host"){ mpSendMode(true); mpMaybeStartMatch(); }
-  log(MP.mode==="classico"
-    ?"↺ Revanche no modo <b>Clássico</b> — começando…"
-    :"↺ Revanche no modo <b>"+modeLabel(MP.mode)+"</b>: "+
-      (MP.mode==="arcade"?"escolha sua <b>classe</b> (todas liberadas)"
-        :"escolha sua classe")+
+  log("↺ Revanche no modo <b>"+modeLabel(MP.mode)+"</b>: escolha "+
+      (mpClassCount(MP.mode)>1?"suas "+mpClassCount(MP.mode)+" classes":"sua classe")+
       " — a partida começa quando <b>"+esc(MP.foeName)+"</b> também escolher.",null,"");
 }
 /* estado que viaja: lado de quem envia com mao/deck/armadilha
@@ -7067,6 +7270,7 @@ function mpSanitizeSide(side,isFoe){
         berserk:Math.max(0,Math.min(99,mpNum(part.berserk,0)))};
     }),
     cls:null,classes:[],
+    fixedCamp:(side.fixedCamp===null||side.fixedCamp===undefined)?null:Math.max(0,Math.min(99,mpNum(side.fixedCamp,0))),
     /* historico do Medico viaja com a mesa: ultima tropa que caiu,
        sem zerar no revive (inCemetery diz se o par esta no cemiterio) */
     lastFallen:side.lastFallen&&typeof side.lastFallen==="object"&&
@@ -7082,7 +7286,7 @@ function mpSanitizeSide(side,isFoe){
   var seenCls={};
   out.classes=rawClasses.filter(function(c){
     return c&&CLASSES[c.id]&&!seenCls[c.id]&&(seenCls[c.id]=true);
-  }).slice(0,1).map(function(c){
+  }).slice(0,3).map(function(c){
     return {id:c.id,cooldown:Math.max(0,Math.min(9,mpNum(c.cooldown,0))),
       attempted:!!c.attempted};
   });
@@ -7373,7 +7577,7 @@ try{
   if(salaParam) MP.joinCode=salaParam.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
 }catch(e){}
 renderMpBar();
-showMenu(MP.joinCode?"mp":"main");
+showMenu("auth");
 </script>
 <script>
 /* PWA: registra o service worker (sw.js na raiz do site) só quando
