@@ -41,4 +41,5 @@ Consultar junto com `GUIA-DO-CODIGO.md` (setores do código) e `IDENTIDADE.md` (
 - Solo: Clássico sem classe, Herói 1 classe, Campanha.
 - Campanha: 6 fases (Espadachim → Médico → Engenheiro → Berserker → Arqueiro → Recrutador), vencer desbloqueia classe e emblema. Dificuldades: 🌱 Aprendiz, 🧠 Casual, 🔥 Veterano, 💀 Lenda (jogador ♥1). Veterano/Lenda são a campanha principal: chefes com nome, diálogos e trilha intensa.
 - Multiplayer: Ranqueado (só conta, classe desbloqueada) e Arcade (tudo liberado; Multiclasses 2, Loucura 3 com acampamento fixo 30, cartas 9/9, deck infinito sem fadiga).
+- Fundador 2026: quem criou conta até 31/12/2026 (Vitor, jheny e Mateus já entram) ganha o emblema exclusivo 🃏✦ Fundador 2026 — selecionável no Perfil, com selo dourado ao lado do nome no ranking e na partida. Depois de 2026 ninguém mais ganha; convidado não tem.
 - Ranking global na nuvem: Ranqueado +25/−15; Campanha Veterano +5/fase, Lenda +10/fase, uma vez por fase+dificuldade.

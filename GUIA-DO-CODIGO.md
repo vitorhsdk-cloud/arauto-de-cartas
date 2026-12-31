@@ -46,7 +46,7 @@ No topo do `index.html` há o mesmo mapa resumido.
 | 10 | Estado e config | Números gerais e variáveis globais da partida | `settings`, `G`, `MP`, `menuOpen` |
 | 11 | **Classes (definição) e decks (receitas)** | Nome/ícone/dado/cooldown/descrição de cada classe; receita do deck padrão e de cada classe | `CLASSES`, `CLASS_IDS`, `DECK01`, `CLASS_DECKS` |
 | 12 | **Campanha, chefes e diálogos** | 6 fases, dificuldades, chefes com nome e falas, desbloqueios, títulos | `CAMPAIGN`, `CAMPAIGN_DIFFS`, `BOSSES`, `bossSay` |
-| 13 | Perfil e decks personalizados | Emblema, aura neon, título, editor/importar receita (código ADC1) | `playerProfile`, `customDecks`, `encodeDeckCode` |
+| 13 | Perfil e decks personalizados | Emblema (incl. Fundador 2026), aura neon, título, editor/importar receita (código ADC1) | `playerProfile`, `FOUNDER_EMBLEM`, `isFounderAccount`, `customDecks`, `encodeDeckCode` |
 | 14 | Ranking, contas e nuvem | Pontos/tiers, login local, sincronização e ranking global | `RANK_TIERS`, `loadAccounts`, `SUPA_URL`, `sbRpc` |
 | 15 | **Sons** | Efeitos por ação e por classe (WebAudio, sem arquivos de áudio) | `sfx(`, `attackSfx`, `chainRattle`, `metalRing` |
 | 16 | **Trilhas** | Taverna, fases, trilhas intensas, perseguição da fadiga | `TRACKS`, `CAMPAIGN_TRACKS`, `CAMPAIGN_TRACKS_HARD`, `syncMusicMode` |
@@ -170,6 +170,13 @@ encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
 - **Campanha:** 6 fases desbloqueando classes/emblemas; dificuldades
   Aprendiz/Casual/Veterano/Lenda (Veterano/Lenda só após zerar no Casual;
   neles os chefes têm nome, diálogos e trilha intensa própria).
+- **Fundador 2026:** emblema exclusivo `fundador2026` de quem começou em
+  2026 — conta com `createdAt` até 31/12/2026 (salvo local e no `data` da
+  nuvem) ou lista conhecida sem data salva (`FOUNDER_KNOWN`: vitor, jheny,
+  mateus). Selecionável no Perfil como os emblemas da Campanha (convidado
+  não tem) e selo dourado fixo ao lado do nome no ranking e na partida
+  (`founderTagHTML`, viaja no payload do multiplayer como `founder`).
+  Fundador sem emblema escolhido entra com ele equipado.
 - **Multiplayer:** Ranqueado (só conta, classes da Campanha, +25/−15) e
   Arcade tudo liberado (1 classe; Multiclasses 2; Loucura 3, acampamento
   fixo 30, cartas 9/9, deck infinito sem fadiga).
