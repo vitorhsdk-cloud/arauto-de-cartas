@@ -722,6 +722,32 @@
   .mp-copy{width:100%;padding:13px;font-size:16px;margin-top:6px}
   .mp-relay{margin-top:12px}
   .mp-relay.on{background:var(--gold);border-color:var(--gold);color:#3a2a00}
+  /* painel do multiplayer: curto e direto — nome, modos visiveis
+     (tocar num modo ja cria a sala nele), entrar com codigo,
+     ranking numa linha e Mesmo Wi-Fi pequeno. Sem paredao de
+     texto: a explicacao de cada modo fica atras do (?). */
+  .menu-panel.mp{width:min(460px,96vw);padding:18px}
+  .menu-panel.mp h2{margin-bottom:8px;font-size:25px}
+  .menu-panel.mp .mp-lab{margin-top:0}
+  .menu-panel.mp .mp-input{margin:4px 0 2px;padding:11px 13px}
+  .mp-sec{font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;margin:14px 0 8px}
+  .mp-mode-list{gap:8px;margin-top:0}
+  .mp-mode-list::before{display:none}
+  .mp-mode-list .mode-card{padding:10px 52px 10px 12px;border-radius:15px}
+  .mp-mode-list .mode-slot{width:30px;height:30px;font-size:16px;border-radius:9px}
+  .mp-mode-list .mode-name .big{font-size:23px}
+  .mp-mode-list .mode-info-btn{top:50%;transform:translateY(-50%);width:32px;height:32px}
+  .mp-mode-list .mode-info-btn:active{transform:translateY(-50%) scale(.92)}
+  .mp-join-row{display:flex;gap:8px}
+  .mp-join-row .mp-input.code{flex:1;min-width:0;margin:0;padding:11px 6px;
+    font-size:19px;letter-spacing:.22em;text-indent:.22em}
+  .mp-join-row .btn{flex:none;padding:11px 18px;font-size:16.5px}
+  .mp-rank-line{text-align:center;color:var(--muted);font-weight:900;
+    font-size:13.5px;margin:12px 0 0}
+  .mp-wifi{display:block;margin:8px auto 0;padding:7px 14px;font-size:13.5px;
+    border-radius:999px}
+  .menu-panel.mp .mp-status:empty{display:none}
+  .menu-panel.mp .menu-back{padding:10px;font-size:15.5px;margin-top:12px}
   .class-icon{width:38px;height:38px;border-radius:12px;border:2px solid rgba(255,255,255,.65);
     background:rgba(0,0,0,.38);display:grid;place-items:center;font-size:20px;position:relative;
     flex:none;padding:0;color:#fff;line-height:1}
@@ -813,7 +839,7 @@
       <ul class="rules">
         <li><span class="dot" style="background:var(--red)"></span> <b>Vermelho = o guerreiro</b> (a vida dele ♥) · <span class="dot" style="background:var(--yellow)"></span> <b>amarelo = a arma</b> que ele usa (⚔) · <span class="dot" style="background:var(--green)"></span> <b>verde = acampamento</b> (elixir total ⛺). Azul fora por enquanto. As cartas de efeito são <b>habilidades</b>: Bloqueio, Volta, +2 e a bola preta.</li>
         <li>✨ <b>Aura de raridade:</b> carta de valor <b>7</b> é <b>Rara</b> (aura <b>dourada</b>), <b>8</b> é <b>Épica</b> (aura <b>azul diamante</b>) e <b>9 ou mais</b> é <b>Lendária</b> (aura <b>roxa forte pulsando</b>). Vale pelo <b>valor atual, já com buff</b> — guerreiro, arma e acampamento, na mão e no campo: um <b>6 com +2 vira 8 e ganha aura épica</b>, outro +2 e vira <b>lendário</b>; bola preta e passiva contam enquanto durarem. Dá pra <b>fabricar carta rara durante a partida</b> empilhando buff. <b>Exceção: Repelir virado não brilha</b> (entregaria o valor) — a aura dele só aparece depois de revelado. No baralho, guerreiro/arma vão até 6 e acampamento 8/9 só aparece no <b>Pesado</b> (ou personalizado com muitos verdes). 👑 <b>Lendário é imune a armadilha:</b> minion com <b>arma ⚔9+ ou guerreiro ♥9+</b> (valor atual, já com buff) <b>não dispara nem pode ser alvo de Bloqueio/Volta</b> — o defensor nem recebe a opção de ativar, o ataque resolve direto e a armadilha fica armada, com aviso no registro. <b>Acampamento lendário ⛺9+ também não pode ser banido</b>: o Bloqueio verde bane o <b>maior acampamento não-lendário</b> do atacante; se ele só tiver acampamento lendário, a armadilha <b>não ativa</b> contra esse ataque. Vale pros dois lados, contra a IA e no multiplayer.</li>
-        <li>🎲 <b>Início da partida:</b> o jogo abre no <b>menu</b> (mesa desfocada atrás, <b>sem classes listadas</b>) e só começa ao tocar em <b>Iniciar jogo</b> — aí abre a <b>tela de modos</b>, em lista vertical: <b>Clássico</b> (sem classe, entra direto), <b>Modo Herói</b> (1 classe por jogador, escolhida na tela seguinte, com <b>🎲 Classe aleatória</b>), <b>Modo Campanha</b> (6 fases: você sem classe contra inimigo com classe; vencer desbloqueia a classe), <b>Arcade</b> (2 classes juntas, <b>no multiplayer e tudo liberado</b>) e <b>Multiclasses · Loucura</b> (3 classes juntas, ainda <b>em breve</b>: o card só mostra a apresentação). Cada card mostra só ícone e nome; o <b>?</b> no canto abre a explicação. No <b>multiplayer</b>, quem cria a sala escolhe o modo na mesma lista — <b>Clássico, Herói, 🎮 Arcade e 🏆 Ranqueado</b> jogáveis (Loucura em breve) — e quem entra vê o modo da sala ao entrar; o convite copiado cita o modo e a <b>revanche mantém o modo da sala</b>. Escolhido o modo (e a classe, quando tem), <b>os dados giram no centro da tela, um pra cada jogador</b>: <b>quem tirar o maior número é o primeiro jogador</b>. Empate, lança de novo até desempatar. O primeiro jogador <b>não compra no turno 1</b> (joga com a mão inicial de 6); <b>quem joga em segundo compra 3 cartas no turno 1 dele</b> (compensação pela vantagem do primeiro jogador) e 2 nos turnos seguintes.</li>
+        <li>🎲 <b>Início da partida:</b> o jogo abre no <b>menu</b> (mesa desfocada atrás, <b>sem classes listadas</b>) e só começa ao tocar em <b>Iniciar jogo</b> — aí abre a <b>tela de modos</b>, em lista vertical: <b>Clássico</b> (sem classe, entra direto), <b>Modo Herói</b> (1 classe por jogador, escolhida na tela seguinte, com <b>🎲 Classe aleatória</b>), <b>Modo Campanha</b> (6 fases: você sem classe contra inimigo com classe; vencer desbloqueia a classe), <b>Arcade</b> (2 classes juntas, <b>no multiplayer e tudo liberado</b>) e <b>Multiclasses · Loucura</b> (3 classes juntas, ainda <b>em breve</b>: o card só mostra a apresentação). Cada card mostra só ícone e nome; o <b>?</b> no canto abre a explicação. No <b>multiplayer</b>, os modos ficam <b>visíveis no painel</b> e <b>tocar num deles já cria a sala naquele modo</b> — <b>Clássico, Herói, 🎮 Arcade e 🏆 Ranqueado</b> jogáveis (Loucura em breve, só apresentação) — e quem entra vê o modo da sala ao entrar; o convite copiado cita o modo e a <b>revanche mantém o modo da sala</b>. Escolhido o modo (e a classe, quando tem), <b>os dados giram no centro da tela, um pra cada jogador</b>: <b>quem tirar o maior número é o primeiro jogador</b>. Empate, lança de novo até desempatar. O primeiro jogador <b>não compra no turno 1</b> (joga com a mão inicial de 6); <b>quem joga em segundo compra 3 cartas no turno 1 dele</b> (compensação pela vantagem do primeiro jogador) e 2 nos turnos seguintes.</li>
         <li>🎲 <b>Dado 3D só em duas contagens</b>, pra não bagunçar o cenário: a <b>vida do jogador</b> e <b>quantos turnos a carta passiva ainda fica em campo</b>. <b>Minion e Repelir não têm dado</b> — a vida deles fica nos números da própria carta. Perdeu PV ou passou o turno, o dado <b>gira pra face de número inferior</b>. A passiva +2 entra com o dado no <b>2</b>, gira pra <b>1</b> no turno do oponente e sai no início do seu próximo turno; a <b>bola preta</b> na passiva entra com o dado no <b>6</b> e gira pra baixo a cada turno do dono.</li>
         <li><b>Acampamento = elixir total da mesa.</b> Máx. 3 em campo, até 3 por turno (toque no verde e baixa direto). A <b>soma dos acampamentos</b> é o teto: acampamentos 9+8 = ⛺17 de elixir. São passivos, ficam atrás separados dos minions e continuam quando algo morre. <b>Substituir só com os 3 em campo</b> (velho vai pro cemitério verde) e o total novo não pode ficar abaixo do elixir já usado. O elixir total é a soma dos acampamentos <b>como estão em campo</b>: carta <b>drenada pelo Recrutador</b> vale o número menor que ela mostra (7 vira 6, depois 5…), e <b>substituir por carta nova entra com o valor cheio dela</b>. <b>Sem nenhum acampamento em campo, tudo volta pra mão do dono</b> — minions, guerreiros sem arma, Repelir e soldados recrutados — e ele <b>descarta até ficar com 6</b> no fim do turno dele.</li>
         <li><b>Minion</b> = guerreiro vermelho + arma amarela, e <b>custa ♥+⚔ do elixir total</b> enquanto estiver em campo (ex.: guerreiro 5 com arma 5 ocupa ⛺10). Quantos couberem no elixir livre, até o <b>limite de campo: máximo 5 corpos por lado no total</b>, contando <b>tudo</b> — minion com arma, guerreiro sem arma, Repelir e soldado recrutado (revivido também). O contador <b>⚔ campo X/5</b> fica ao lado do nome dos dois lados. Com <b>5 em campo não convoca, não recruta, não arma Repelir nem revive</b> até abrir vaga (completar um guerreiro sem arma com arma nova não aumenta a contagem e continua permitido). Vale pra você, pra IA e no multiplayer. Nasce em <b>stand by</b>: já pode ser alvo e impede golpe direto, mas ataca só no próximo turno do dono. Quando morre, o elixir libera. <b>Dá pra convocar o guerreiro sozinho, sem arma, de propósito</b> — ele vira uma <b>barreira humana</b> em posição normal: <b>impede golpe direto</b> e ocupa só o ♥ dele no elixir, esperando uma arma. <b>Quando ganha arma nova, ataca no mesmo turno</b> (sem stand by — só fica em stand by se ele mesmo acabou de ser convocado sozinho naquele turno).</li>
@@ -830,7 +856,7 @@
         <li><b>Deck não reembaralha:</b> cemitério não volta pro deck. A <b>contagem de cartas do deck dos dois lados fica visível na mesa</b> (🂠 deck N, ao lado do nome — solo e multiplayer), pra antecipar a fadiga: deck baixo acende em amarelo e zerado em vermelho. Se o <b>deck zerar</b>, o jogador <b>perde 1 ponto de vida a cada turno que encerrar</b> com o deck vazio — vale pra você e pra IA, até alguém cair ou fechar a partida antes de encerrar.</li>
         <li><b>Compra de 2 cartas por turno</b> (em teste), você e a IA, no início do turno de cada um — menos o <b>primeiro jogador no turno 1</b>, que abre com a mão inicial de 6 sem comprar (o dado decide quem é), e <b>quem joga em segundo, que compra 3 cartas no turno 1 dele</b> pra compensar a vantagem do primeiro jogador (depois volta pra 2). Vale solo, contra a IA e no multiplayer. Com o limite de 6 na mão, segurar carta demais força gasto ou descarte — e o deck acaba em metade do tempo, então a fadiga vira relógio mais cedo.</li>
         <li><b>Limite de 6 cartas na mão.</b> Comprou a sétima, um minion voltou pra mão ou <b>ficou sem acampamento e tudo voltou pra mão</b> (ex.: <b>Bloqueio verde</b> baniu o único acampamento), ninguém descarta na hora: o excesso se resolve <b>no fim do turno do dono da mão</b> — gastando as cartas em jogo ou <b>descartando pro cemitério até ficar com 6</b>. Não dá pra encerrar o turno com mais de 6. Vale pra você e pra IA.</li>
-        <li>🎖 <b>Classes (6, opcionais):</b> elas <b>não ficam listadas no menu inicial</b> — a escolha só abre <b>depois do play</b>: contra a IA, no <b>Modo Herói</b> da tela que abre ao tocar em <b>Iniciar jogo</b> (vale pra revanche e pra <b>Jogar com este deck</b>; no <b>Clássico</b> ninguém tem classe), numa <b>lista vertical rolável</b> de classes — cada linha só com ícone e nome, o efeito fica atrás do <b>?</b> no canto —, com botão <b>🎲 Classe aleatória</b> (sorteia só entre as desbloqueadas) e opção <b>Sem classe</b>; escolhida a classe, aí sim rolam os dados de abertura. <b>Classe se desbloqueia vencendo ela na 🏰 Campanha</b> — enquanto não vence, aparece com <b>🔒 cadeado</b> na lista (vale pro Herói e pro multiplayer; a IA inimiga usa qualquer classe). No <b>🎮 Arcade</b> (multiplayer), são <b>2 classes simultâneas</b> por jogador (ex.: Arqueiro + Recrutador), <b>tudo liberado sem cadeado da Campanha</b>: cada um escolhe <b>2 classes diferentes</b> ao entrar na sala, os dois ícones ficam ao lado do nome com <b>dado e cooldown independentes</b> e dá pra usar as 2 no mesmo turno (🪓 Berserker passivo + outra classe funciona). No <b>🏆 Ranqueado</b> (multiplayer), é <b>1 classe, só as desbloqueadas na Campanha</b> (trancada com 🔒; sem nenhuma desbloqueada, joga a Campanha primeiro) e <b>vitória/derrota conta no ranking salvo no aparelho</b>: <b>+25 pts</b> por vitória, <b>−15</b> por derrota, patente de 🥉 Bronze a 🥈 Prata, 🥇 Ouro, 💠 Platina, 💎 Diamante, 🔮 Mestre e 👑 Lenda — mostrado no painel do multiplayer e no fim da partida. A <b>Loucura</b> (em breve) junta <b>3 classes</b>, com dado pras 3 no mesmo turno, <b>acampamento fixo em ⛺30</b> e <b>cartas 9/9 liberadas</b>. Na mesma tela dá pra alternar a classe da IA entre <b>🎲 aleatória</b> e <b>✋ você escolhe</b> (aí você escolhe a dela logo em seguida, também com aleatória/sem classe). No <b>multiplayer</b>, o modo é do <b>anfitrião</b>: ao tocar em <b>Criar sala</b> abre a mesma lista de modos — <b>Clássico</b> (ninguém escolhe classe, a partida começa quando o outro entrar), <b>Modo Herói</b> (1 classe), <b>🎮 Arcade</b> (2 classes diferentes, tudo liberado) ou <b>🏆 Ranqueado</b> (1 classe desbloqueada na Campanha, vale ranking); a escolha de classe só aparece <b>depois de criar a sala ou entrar nela</b>: cada um escolhe a própria (com botão aleatório) e a <b>partida só começa quando os dois escolheram</b> — quem já escolheu vê <b>“aguardando o outro escolher”</b> e pode trocar enquanto espera. A <b>Loucura</b> aparece com selo <b>em breve</b>, ainda sem criar sala. Quem entra vê o <b>modo da sala</b> ao entrar (sincronizado com ack + reenvio, igual à classe), o <b>convite copiado cita o modo</b> e a <b>revanche mantém o modo</b>. O ícone fica <b>ao lado do nome</b>: no seu turno, se a habilidade estiver pronta, ele <b>acende e você toca pra rolar o dado 3D</b> no centro da tela — <b>acertou o número, ativa; errou, nada acontece</b> e só tenta de novo no próximo turno (1 tentativa por turno). Em <b>cooldown</b>, o dado fica <b>sobre o ícone contando pra baixo</b> a cada turno seu: cooldown 2 volta 2 turnos depois, cooldown 3 volta 3 turnos depois.</li>
+        <li>🎖 <b>Classes (6, opcionais):</b> elas <b>não ficam listadas no menu inicial</b> — a escolha só abre <b>depois do play</b>: contra a IA, no <b>Modo Herói</b> da tela que abre ao tocar em <b>Iniciar jogo</b> (vale pra revanche e pra <b>Jogar com este deck</b>; no <b>Clássico</b> ninguém tem classe), numa <b>lista vertical rolável</b> de classes — cada linha só com ícone e nome, o efeito fica atrás do <b>?</b> no canto —, com botão <b>🎲 Classe aleatória</b> (sorteia só entre as desbloqueadas) e opção <b>Sem classe</b>; escolhida a classe, aí sim rolam os dados de abertura. <b>Classe se desbloqueia vencendo ela na 🏰 Campanha</b> — enquanto não vence, aparece com <b>🔒 cadeado</b> na lista (vale pro Herói e pro multiplayer; a IA inimiga usa qualquer classe). No <b>🎮 Arcade</b> (multiplayer), são <b>2 classes simultâneas</b> por jogador (ex.: Arqueiro + Recrutador), <b>tudo liberado sem cadeado da Campanha</b>: cada um escolhe <b>2 classes diferentes</b> ao entrar na sala, os dois ícones ficam ao lado do nome com <b>dado e cooldown independentes</b> e dá pra usar as 2 no mesmo turno (🪓 Berserker passivo + outra classe funciona). No <b>🏆 Ranqueado</b> (multiplayer), é <b>1 classe, só as desbloqueadas na Campanha</b> (trancada com 🔒; sem nenhuma desbloqueada, joga a Campanha primeiro) e <b>vitória/derrota conta no ranking salvo no aparelho</b>: <b>+25 pts</b> por vitória, <b>−15</b> por derrota, patente de 🥉 Bronze a 🥈 Prata, 🥇 Ouro, 💠 Platina, 💎 Diamante, 🔮 Mestre e 👑 Lenda — mostrado no painel do multiplayer e no fim da partida. A <b>Loucura</b> (em breve) junta <b>3 classes</b>, com dado pras 3 no mesmo turno, <b>acampamento fixo em ⛺30</b> e <b>cartas 9/9 liberadas</b>. Na mesma tela dá pra alternar a classe da IA entre <b>🎲 aleatória</b> e <b>✋ você escolhe</b> (aí você escolhe a dela logo em seguida, também com aleatória/sem classe). No <b>multiplayer</b>, o modo é do <b>anfitrião</b>: os modos ficam <b>visíveis no painel</b> e <b>tocar num deles já cria a sala nele</b> — <b>Clássico</b> (ninguém escolhe classe, a partida começa quando o outro entrar), <b>Modo Herói</b> (1 classe), <b>🎮 Arcade</b> (2 classes diferentes, tudo liberado) ou <b>🏆 Ranqueado</b> (1 classe desbloqueada na Campanha, vale ranking); a escolha de classe só aparece <b>depois de criar a sala ou entrar nela</b>: cada um escolhe a própria (com botão aleatório) e a <b>partida só começa quando os dois escolheram</b> — quem já escolheu vê <b>“aguardando o outro escolher”</b> e pode trocar enquanto espera. A <b>Loucura</b> aparece com selo <b>em breve</b>, ainda sem criar sala. Quem entra vê o <b>modo da sala</b> ao entrar (sincronizado com ack + reenvio, igual à classe), o <b>convite copiado cita o modo</b> e a <b>revanche mantém o modo</b>. O ícone fica <b>ao lado do nome</b>: no seu turno, se a habilidade estiver pronta, ele <b>acende e você toca pra rolar o dado 3D</b> no centro da tela — <b>acertou o número, ativa; errou, nada acontece</b> e só tenta de novo no próximo turno (1 tentativa por turno). Em <b>cooldown</b>, o dado fica <b>sobre o ícone contando pra baixo</b> a cada turno seu: cooldown 2 volta 2 turnos depois, cooldown 3 volta 3 turnos depois.</li>
         <li>🩺 <b>Médico</b> — 🎲 <b>5 ou 6</b>, cooldown <b>3</b>: revive <b>só a última tropa que caiu em campo</b> (o último guerreiro+arma que foi pro cemitério como tropa — o histórico fica registrado na partida e no registro; <b>não escolhe a melhor</b> e <b>carta descartada da mão não conta</b>), <b>sem ocupar acampamento/elixir</b>. Se <b>nenhum par caiu ainda, não ativa</b> (nem gasta a tentativa). Volta <b>em prontidão</b> — <b>ataca já no turno em que revive</b> —, dura <b>3 turnos seus</b> (contados no selo dela) e depois <b>desfalece</b>, voltando ao cemitério. <b>O histórico não zera:</b> se a tropa revivida <b>cair de novo</b> (morta em combate ou desfalecida), ela volta pro cemitério e <b>pode ser revivida outra vez</b>, repetidas vezes — cada queda vira o novo histórico. Com o <b>campo cheio (5/5)</b>, também não revive até abrir vaga.</li>
         <li>🏹 <b>Arqueiro</b> — 🎲 <b>5 ou 6</b>, cooldown <b>2</b>: <b>1 de dano direto no jogador inimigo</b> (tira 1 ponto, mesmo com defensores em campo) <b>ou 1 de dano numa tropa inimiga</b> (minion ou guerreiro sem arma; Repelir não é tropa).</li>
         <li>📯 <b>Recrutador</b> — <b>sem dado</b>, <b>1 vez por turno</b>, <b>só com acampamento em campo</b> (sem acampamento, não recruta): <b>diminui 1 ponto de uma carta de acampamento em campo</b> (a de menor valor; o número menor fica <b>visível na própria carta</b> — acampamentos <b>7,7,7 viram 7,7,6</b>, outro recruta <b>7,7,5</b>) pra recrutar um <b>soldado ⚔1/♥1 em prontidão</b> — já pode atacar no mesmo turno e <b>não ocupa acampamento</b>. O elixir total é a <b>soma das cartas como estão</b>, sem penalidade separada; <b>trocar o acampamento drenado por carta nova</b> entra com o <b>valor cheio dela</b>. Só recruta se o elixir total continuar sustentando o campo e se houver <b>vaga no campo (máx. 5 corpos no total)</b> — campo cheio, não recruta. Se perder o <b>último acampamento</b>, o soldado recrutado <b>volta pra mão</b> (guerreiro ♥1 + arma ⚔1) junto com tudo que estiver em campo, e o dono descarta até ficar com 6 no fim do turno dele.</li>
@@ -844,7 +870,7 @@
     <div class="panel">
       <h2>👥 Multiplayer online</h2>
       <ul class="rules">
-        <li><b>Como jogar:</b> no menu, toque em <b>Multiplayer online</b>. Um jogador toca em <b>Criar sala</b>, <b>escolhe o modo da sala</b> na lista de modos (Clássico, Modo Herói, 🎮 Arcade com 2 classes tudo liberado, ou 🏆 Ranqueado com 1 classe desbloqueada na Campanha valendo pontos no ranking local; Loucura em breve) e recebe um <b>código de 6 letras</b> (dá pra copiar o convite — ele <b>cita o modo</b> — e mandar no WhatsApp); o outro abre o jogo, toca em Multiplayer online e <b>entra com o código</b>, vendo o <b>modo da sala</b> ao entrar. Sem conta e sem cadastro. Cada um joga com o <b>deck da própria aba Deck</b>. No <b>Clássico</b> ninguém escolhe classe e a <b>partida começa quando o outro entrar</b>; nos outros modos, a <b>classe cada um escolhe depois de criar/entrar na sala</b> (lista vertical de classes com <b>?</b> de explicação e <b>🎲 Classe aleatória</b>; no Herói dá pra ir <b>Sem classe</b>, no Arcade são <b>2 diferentes sem cadeado</b> e no Ranqueado <b>só desbloqueada</b>) e a <b>partida só começa quando os dois escolheram</b> — quem escolheu primeiro fica <b>aguardando o outro escolher</b>, podendo trocar a sua enquanto espera. Modo e escolha de classe são <b>reenviados até o outro confirmar que recebeu</b> (ack + heartbeat, igual ao pedido de defesa), então rede oscilando não trava a largada. A <b>revanche</b> online <b>mantém o modo da sala</b> (os dois escolhem a classe de novo; no Ranqueado, cada partida conta no ranking). As regras em teste (dano marcado, cartas 1 e 2) valem as do <b>anfitrião</b> (quem criou a sala).</li>
+        <li><b>Como jogar:</b> no menu, toque em <b>Multiplayer online</b>. Um jogador <b>toca num modo no painel</b> (Clássico, Modo Herói, 🎮 Arcade com 2 classes tudo liberado, ou 🏆 Ranqueado com 1 classe desbloqueada na Campanha valendo pontos no ranking local; Loucura em breve) e a sala já abre naquele modo, com um <b>código de 6 letras</b> (dá pra copiar o convite — ele <b>cita o modo</b> — e mandar no WhatsApp); o outro abre o jogo, toca em Multiplayer online e <b>entra com o código</b>, vendo o <b>modo da sala</b> ao entrar. Sem conta e sem cadastro. Cada um joga com o <b>deck da própria aba Deck</b>. No <b>Clássico</b> ninguém escolhe classe e a <b>partida começa quando o outro entrar</b>; nos outros modos, a <b>classe cada um escolhe depois de criar/entrar na sala</b> (lista vertical de classes com <b>?</b> de explicação e <b>🎲 Classe aleatória</b>; no Herói dá pra ir <b>Sem classe</b>, no Arcade são <b>2 diferentes sem cadeado</b> e no Ranqueado <b>só desbloqueada</b>) e a <b>partida só começa quando os dois escolheram</b> — quem escolheu primeiro fica <b>aguardando o outro escolher</b>, podendo trocar a sua enquanto espera. Modo e escolha de classe são <b>reenviados até o outro confirmar que recebeu</b> (ack + heartbeat, igual ao pedido de defesa), então rede oscilando não trava a largada. A <b>revanche</b> online <b>mantém o modo da sala</b> (os dois escolhem a classe de novo; no Ranqueado, cada partida conta no ranking). As regras em teste (dano marcado, cartas 1 e 2) valem as do <b>anfitrião</b> (quem criou a sala).</li>
         <li><b>Como funciona por baixo:</b> o jogo continua <b>100% estático</b> — os dois navegadores conversam <b>via WebRTC</b> (biblioteca PeerJS; o broker público gratuito só apresenta um ao outro). Se a rede de um dos dois bloquear a ligação direta — comum no <b>4G/CGNAT</b> e em Wi-Fi fechado — a partida passa por um <b>relay TURN público gratuito</b> (OpenRelay, portas 80/443), com o tráfego criptografado. Se os dois estão no <b>mesmo Wi-Fi</b> e não conecta — roteador com <b>isolamento de clientes</b> bloqueia a rota local entre os aparelhos — as <b>tentativas finais de quem entra já forçam só o relay</b> automaticamente, e o botão <b>📶 Mesmo Wi-Fi</b> na tela do multiplayer força isso desde o início, <b>nos dois celulares</b>: o tráfego sai pra internet e volta pelo relay, ignorando a rede local. Quem entra <b>tenta automaticamente algumas vezes</b> antes de mostrar erro, e o anfitrião <b>mantém a sala aberta e se reconecta sozinho</b> se a ligação com o servidor de salas cair — mas precisa <b>deixar a tela do jogo aberta</b> até o outro entrar. Quem está no turno transmite a <b>mesa completa a cada ação, com versão</b>, e o outro lado espelha e confirma; um <b>heartbeat</b> confere as versões dos dois lados e quem ficou pra trás recebe a mesa atual, então mão, campo e stand by batem nos dois aparelhos mesmo se a rede travar no meio. <b>Mão, deck e armadilha virada nunca são enviados</b> — só as contagens. Ativar armadilha e escolher quem volta pra mão são pedidos <b>reenviados até o defensor confirmar que viu</b>; sem resposta em <b>30 segundos</b>, o ataque resolve sem armadilha e os dois são avisados, em vez de congelar.</li>
         <li><b>Publicar (GitHub + Vercel):</b> suba este <code>index.html</code> num repositório e importe na Vercel como site estático — <b>sem build, sem variáveis de ambiente, sem backend</b>. O multiplayer já funciona assim, de graça, inclusive só pelo celular.</li>
         <li><b>Limites:</b> os dois precisam estar <b>online ao mesmo tempo</b> (se um sair ou cair, a partida encerra). Se não conectar, o erro diz o motivo: <b>sala não encontrada</b> = código errado ou anfitrião sem a sala aberta; <b>falha de rede/conexão não fechou</b> = a rede de um dos lados está bloqueando mesmo com relay — se estão no mesmo Wi-Fi, ativem o <b>📶 Mesmo Wi-Fi</b> nos dois celulares e tentem de novo; se ainda não fechar, troquem um dos lados de rede (Wi-Fi ⇄ 4G/5G). Sem contas nem ranking online: o <b>ranking do 🏆 Ranqueado é local, salvo no aparelho</b> (pontos, vitórias, derrotas e patente de cada jogador no próprio celular). Ranking online compartilhado um dia pediria um backend (ex.: Supabase) mantendo as mesmas regras.</li>
@@ -1075,6 +1101,14 @@ function rankBadgeHTML(){
     ' · '+rankedProgress.losses+' derrota'+(rankedProgress.losses===1?"":"s")+
     (next?' · faltam '+(next.min-rankedProgress.points)+' pts pra '+next.icon+' '+next.name
          :' · patente máxima')+'</span></span></div>';
+}
+/* ranking numa linha curta, pro painel do multiplayer (o badge
+   grande com detalhes fica na sala do Ranqueado) */
+function rankLineHTML(){
+  var tier=rankTier(rankedProgress.points);
+  return '<p class="mp-rank-line">🏆 '+tier.icon+' '+tier.name+' · '+
+    rankedProgress.points+' pts · '+rankedProgress.wins+'V–'+
+    rankedProgress.losses+'D</p>';
 }
 function applyRankedResult(win){
   var before=rankedProgress.points;
@@ -1608,32 +1642,42 @@ function openModePick(){
   classPick=null; modeScreen="modes";
   renderModePick();
 }
-function renderModePick(){
-  menuView="modes"; modeScreen="modes";
-  var mp=modePickContext==="mp",ov=document.getElementById("menu-overlay");
-  var cards=(mp?MP_MODE_ORDER:MODE_ORDER).map(function(id,i){
+/* lista vertical de modos (icone + nome + (?) da explicacao):
+   a mesma no solo (depois do Iniciar, com numero e pre-titulo) e
+   no painel do multiplayer (compacta, sem numero/pre — tocar num
+   modo ja cria a sala nele) */
+function modeCardsHTML(ids,act,opts){
+  opts=opts||{};
+  return ids.map(function(id,i){
     var m=MODES[id];
     return '<div class="mode-card-wrap m-'+id+'">'+
-      '<button class="mode-card m-'+id+'" data-menu="'+(mp?"mp-mode-pick":"mode-pick")+'" data-v="'+id+'">'+
-      '<span class="mode-num" aria-hidden="true">'+(i+1)+'</span>'+
+      '<button class="mode-card m-'+id+'" data-menu="'+act+'" data-v="'+id+'"'+
+      (opts.ariaPrefix?' aria-label="'+(m.soon
+        ?"Ver como vai ficar o modo "+m.name+" (em breve)"
+        :opts.ariaPrefix+" "+m.name)+'"':"")+'>'+
+      (opts.num?'<span class="mode-num" aria-hidden="true">'+(i+1)+'</span>':"")+
       modeSlotsHTML(m.slots)+
-      '<span class="mode-name">'+(m.pre?'<span class="pre">'+m.pre+'</span>':"")+
+      '<span class="mode-name">'+
+      (!opts.hidePre&&m.pre?'<span class="pre">'+m.pre+'</span>':"")+
       '<span class="big">'+m.name+'</span></span>'+
-      ((m.soon||(id==="arcade"&&!mp))
-        ?'<span class="mode-soon">'+(id==="arcade"&&!mp?"no multiplayer":"em breve")+'</span>':"")+
+      ((m.soon||(id==="arcade"&&opts.arcadeSoon))
+        ?'<span class="mode-soon">'+(id==="arcade"&&opts.arcadeSoon&&!m.soon
+          ?"no multiplayer":"em breve")+'</span>':"")+
       '</button>'+
       '<button class="mode-info-btn" data-menu="mode-info" data-v="'+id+
       '" aria-label="Como funciona o modo '+(m.pre?m.pre+" ":"")+m.name+'?">?</button></div>';
   }).join("");
+}
+function renderModePick(){
+  menuView="modes"; modeScreen="modes";
+  var ov=document.getElementById("menu-overlay");
   ov.innerHTML='<div class="menu-overlay"><div class="menu-panel modes" role="dialog" '+
-    'aria-label="'+(mp?"Escolha o modo da sala":"Escolha o modo de jogo")+'">'+
-    '<h2>'+(mp?"Modo da sala":"Escolha o modo")+'</h2>'+
-    '<p class="pick-sub">'+(mp
-      ?"Você cria a sala: toca num modo pra abrir a sala nele — quem entrar vê o modo da sala. O <b>?</b> de cada um explica como ele funciona."
-      :"Toca num modo pra jogar — o <b>?</b> de cada um explica como ele funciona.")+'</p>'+
-    '<div class="mode-list">'+cards+'</div>'+
-    '<button class="btn outline menu-back" data-menu="'+(mp?"mp-mode-back":"mode-back")+'">← '+
-    (mp?"Voltar ao multiplayer":"Voltar ao menu")+'</button>'+
+    'aria-label="Escolha o modo de jogo">'+
+    '<h2>Escolha o modo</h2>'+
+    '<p class="pick-sub">Toca num modo pra jogar — o <b>?</b> de cada um explica como ele funciona.</p>'+
+    '<div class="mode-list">'+
+    modeCardsHTML(MODE_ORDER,"mode-pick",{num:true,arcadeSoon:true})+'</div>'+
+    '<button class="btn outline menu-back" data-menu="mode-back">← Voltar ao menu</button>'+
     '</div></div>';
 }
 /* apresentacao Arcade (solo) / Loucura (so design): como vai ficar na mesa,
@@ -1688,14 +1732,14 @@ function renderModePreview(id){
     '<ul class="mock-rules">'+rules.map(function(r){ return "<li>"+r+"</li>"; }).join("")+'</ul>'+
     '<div class="preview-play">'+
     (modePickContext==="mp"
-      ?'<button class="btn primary" data-menu="mp-mode-pick" data-v="classico">🏠 Criar sala Clássico</button>'+
-       '<button class="btn dark" data-menu="mp-mode-pick" data-v="heroi">🎖 Criar sala Herói</button>'
+      ?'<button class="btn primary" data-menu="preview-back">👥 Voltar ao multiplayer</button>'
       :(id==="arcade"
         ?'<button class="btn primary" data-menu="mp">👥 Ir pro multiplayer</button>'
         :'<button class="btn primary" data-menu="mode-pick" data-v="classico">▶ Jogar Clássico</button>'+
          '<button class="btn dark" data-menu="mode-pick" data-v="heroi">🎖 Jogar Herói</button>'))+
     '</div>'+
-    '<button class="btn outline menu-back" data-menu="preview-back">← Voltar aos modos</button>'+
+    (modePickContext==="mp"?""
+      :'<button class="btn outline menu-back" data-menu="preview-back">← Voltar aos modos</button>')+
     '</div></div>';
 }
 /* explicacao atras do (?): modal por cima da tela atual */
@@ -1831,6 +1875,7 @@ function soloClassChosen(id,random){
    so abre vencendo a anterior. O (?) de cada fase explica o inimigo
    e a recompensa. Progresso salvo no aparelho. */
 function openCampaign(){
+  modePickContext="solo"; /* campanha e solo, mesmo vindo do multiplayer */
   if(MP.active) leaveMp(false);
   hideOverlay(); showTab("partida");
   menuOpen=true; busy=true;
@@ -1928,7 +1973,7 @@ function renderMenu(view){
         '<button data-menu="ai-class-mode" data-v="random" class="'+(aiClassMode==="random"?"on":"")+'">🎲 Aleatória</button>'+
         '<button data-menu="ai-class-mode" data-v="manual" class="'+(aiClassMode==="manual"?"on":"")+'">✋ Eu escolho</button>'+
       '</div></div>'+
-      '<div class="menu-row"><span class="lab">Modo de jogo<span class="sub">escolhido depois de tocar em Iniciar jogo — e, no multiplayer, por quem cria a sala: Clássico (sem classe), Herói (1 classe, com botão aleatório), Campanha (6 fases sem classe contra inimigo com classe; vencer desbloqueia a classe), Arcade multiplayer (2 classes, tudo liberado), Ranqueado multiplayer (1 classe desbloqueada, vale pontos) e Loucura em breve</span></span></div>'+
+      '<div class="menu-row"><span class="lab">Modo de jogo<span class="sub">escolhido depois de tocar em Iniciar jogo — e, no multiplayer, tocando no modo no painel: Clássico (sem classe), Herói (1 classe, com botão aleatório), Campanha (6 fases sem classe contra inimigo com classe; vencer desbloqueia a classe), Arcade multiplayer (2 classes, tudo liberado), Ranqueado multiplayer (1 classe desbloqueada, vale pontos) e Loucura em breve</span></span></div>'+
       '<div class="menu-row"><span class="lab">Som<span class="sub">efeitos de cada ação</span></span>'+
         '<div class="seg"><button data-menu="sound" class="'+(soundOn?"on":"")+'">'+
         (soundOn?"🔊 Ligado":"🔇 Desligado")+'</button></div></div>'+
@@ -1941,28 +1986,27 @@ function renderMenu(view){
     return;
   }
   if(view==="mp"){
-    ov.innerHTML='<div class="menu-overlay"><div class="menu-panel" role="dialog" aria-label="Multiplayer online">'+
+    /* painel curto: nome, modos visiveis (tocar cria a sala no
+       modo), entrar com codigo, ranking numa linha, Wi-Fi pequeno.
+       Explicacao de cada modo so no (?) — e nas Regras. */
+    modePickContext="mp"; modeScreen=null;
+    ov.innerHTML='<div class="menu-overlay"><div class="menu-panel mp" role="dialog" aria-label="Multiplayer online">'+
       '<h2>👥 Multiplayer online</h2>'+
-      '<p class="mp-hint">Um cria a sala e manda o <b>código de 6 letras</b>; o outro entra com o código. '+
-      'Quem cria <b>escolhe o modo da sala</b> — Clássico (sem classe), Herói (1 classe), '+
-      '🎮 <b>Arcade</b> (2 classes, <b>tudo liberado</b>), 🏆 <b>Ranqueado</b> (1 classe '+
-      '<b>desbloqueada na Campanha</b>, vitória/derrota conta no ranking) ou Loucura (em breve) — '+
-      'e quem entra vê o modo ao entrar. Cada um com o próprio deck — a '+
-      '<b>classe cada um escolhe depois de criar/entrar na sala</b> e a partida começa quando os dois escolheram; '+
-      'no Clássico, começa assim que o outro entrar.</p>'+
-      rankBadgeHTML()+
       '<label class="mp-lab" for="mp-name">Seu nome</label>'+
       '<input class="mp-input" id="mp-name" maxlength="16" placeholder="Ex.: Vitor" value="'+esc(MP.myName)+'" autocomplete="off">'+
-      '<button class="btn primary mp-copy" data-menu="mp-create">🏠 Criar sala</button>'+
-      '<label class="mp-lab" for="mp-code-input">Entrar numa sala</label>'+
+      '<p class="mp-sec">🏠 Criar sala</p>'+
+      '<div class="mode-list mp-mode-list">'+
+      modeCardsHTML(MP_MODE_ORDER,"mp-mode-pick",
+        {hidePre:true,ariaPrefix:"Criar sala no modo"})+'</div>'+
+      '<div class="mp-status" id="mp-status-box" aria-live="polite"></div>'+
+      '<p class="mp-sec"><label for="mp-code-input">🚪 Entrar numa sala</label></p>'+
+      '<div class="mp-join-row">'+
       '<input class="mp-input code" id="mp-code-input" maxlength="6" placeholder="CÓDIGO" value="'+esc(MP.joinCode)+'" autocomplete="off" autocapitalize="characters">'+
-      '<button class="btn dark mp-copy" data-menu="mp-join">🚪 Entrar com o código</button>'+
-      '<button type="button" class="btn outline mp-copy mp-relay'+(MP.relayOnly?" on":"")+
+      '<button class="btn dark" data-menu="mp-join">Entrar</button></div>'+
+      rankLineHTML()+
+      '<button type="button" class="btn outline mp-relay mp-wifi'+(MP.relayOnly?" on":"")+
       '" data-menu="mp-relay" aria-pressed="'+(MP.relayOnly?"true":"false")+'">'+
       (MP.relayOnly?"📶 Mesmo Wi-Fi: ligado ✓":"📶 Mesmo Wi-Fi: desligado")+'</button>'+
-      '<p class="mp-hint">Mesmo Wi-Fi e não conectou? Ative nos dois celulares — '+
-      'a conexão sai pra internet e volta pelo relay, ignorando a rede local.</p>'+
-      '<div class="mp-status" id="mp-status-box" aria-live="polite"></div>'+
       '<button class="btn outline menu-back" data-menu="mp-back">← Voltar</button>'+
       '</div></div>';
     return;
@@ -2005,12 +2049,18 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
   else if(act==="noop"){ /* clique dentro do modal de explicacao */ }
   else if(act==="mode-back"){ sfx("tick"); modeScreen=null; showMenu("main"); }
   else if(act==="mp-mode-pick"){
-    sfx("select"); closeInfoModal();
+    /* tocar num modo no painel ja cria a sala nele (sem tela
+       intermediaria); guarda nome/codigo digitados antes de sair */
+    audioUnlocked=true; ensureAudio(); sfx("select"); closeInfoModal();
+    MP.role="host"; mpReadLobby();
     if(mpModeValid(b.dataset.v)) mpCreateRoomWithMode(b.dataset.v);
     else renderModePreview(b.dataset.v); /* loucura: so apresentacao, sem sala ainda */
   }
-  else if(act==="mp-mode-back"){ sfx("tick"); modeScreen=null; renderMenu("mp"); }
-  else if(act==="preview-back"){ sfx("tick"); renderModePick(); }
+  else if(act==="preview-back"){
+    sfx("tick");
+    if(modePickContext==="mp") renderMenu("mp");
+    else renderModePick();
+  }
   else if(act==="options"){ sfx("tick"); renderMenu("options"); }
   else if(act==="back"){ sfx("tick"); renderMenu("main"); }
   else if(act==="pick-class"){
@@ -2054,7 +2104,6 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
     if(MP.active) leaveMp(false);
     showMenu("main");
   }
-  else if(act==="mp-create"){ audioUnlocked=true; ensureAudio(); sfx("select"); mpCreateRoom(); }
   else if(act==="mp-join"){ audioUnlocked=true; ensureAudio(); sfx("select"); mpJoinRoom(); }
   else if(act==="mp-relay"){ sfx("tick"); mpToggleRelay(); }
   else if(act==="mp-copy"){ mpCopyInvite(b); }
@@ -5857,7 +5906,7 @@ function mpSetStatus(html){
    trava a largada. A classe do outro nao e mostrada ate a partida
    comecar (sem counterpick). */
 /* ---- modo da sala ----
-   Anfitriao escolhe ao criar (tela de modos, mesma lista do solo);
+   Anfitriao toca num modo no painel e a sala ja abre nele;
    Arcade (2 classes, tudo liberado) e Ranqueado (1 desbloqueada,
    vale ranking local) criam sala; Loucura segue em breve.
    O modo viaja pro convidado com pickId, reenviado (timer +
@@ -6335,21 +6384,15 @@ document.addEventListener("visibilitychange",function(){
   }
 });
 window.addEventListener("online",mpWakeBroker);
-function mpCreateRoom(){
-  MP.role="host";
-  mpReadLobby();
+/* tocar num modo no painel do multiplayer ja cria a sala nele:
+   nome/codigo digitados foram guardados pelo handler (mpReadLobby) */
+function mpCreateRoomWithMode(mode){
+  if(!mpModeValid(mode)) return;
   if(!mpDeckValid()){
+    renderMenu("mp");
     mpSetStatus("⚠ Deck com "+totalCounts()+" cartas — ajuste pra 20–40 na aba Deck antes de criar a sala.");
     return;
   }
-  /* anfitriao escolhe o modo ANTES de abrir a sala (mesma lista do
-     solo): classico/heroi criam a sala; arcade/loucura so apresentam */
-  modePickContext="mp"; menuOpen=true; busy=true;
-  classPick=null; modeScreen="modes";
-  renderModePick();
-}
-function mpCreateRoomWithMode(mode){
-  if(!mpModeValid(mode)) return;
   if(mode==="ranqueado"&&!unlockedClassIds().length){
     /* ranqueado precisa vencer na campanha: sem nenhuma classe
        desbloqueada, avisa e nao cria a sala */
@@ -6595,7 +6638,7 @@ function mpPeerError(err,isHost,peer){
       MP.hostNote="⚠ O código mudou pra <b>"+MP.code+"</b> — manda esse novo pro outro jogador.";
       mpHostListen(); return;
     }
-    mpFailLobby("⚠ Não deu pra abrir a sala (código em uso). Toca em Criar sala de novo.");
+    mpFailLobby("⚠ Não deu pra abrir a sala (código em uso). Toca no modo de novo pra criar outra sala.");
     return;
   }
   if(!isHost&&type==="peer-unavailable"){
