@@ -343,6 +343,34 @@
     white-space:nowrap;max-width:calc(100vw - 130px);overflow:hidden;
     text-overflow:ellipsis;box-shadow:0 8px 22px rgba(0,0,0,.45);
     animation:popT .25s ease}
+  /* balao de dialogo do chefe (Campanha Veterano/Lenda): fala dele
+     nas acoes da luta, discreto, sem bloquear toque e some sozinho */
+  .boss-bubble{position:fixed;z-index:45;left:12px;pointer-events:none;
+    top:calc(104px + env(safe-area-inset-top,0px));
+    max-width:min(400px,calc(100vw - 24px));
+    background:rgba(16,18,22,.94);color:#fff;
+    border:2px solid var(--boss-acc,#f5b301);border-radius:16px;
+    padding:9px 14px 10px;box-shadow:0 12px 30px rgba(0,0,0,.5);
+    animation:bossIn .28s cubic-bezier(.2,1.4,.4,1)}
+  .boss-bubble::before{content:"";position:absolute;top:-9px;left:26px;
+    width:14px;height:14px;background:#101216;
+    border-left:2px solid var(--boss-acc,#f5b301);
+    border-top:2px solid var(--boss-acc,#f5b301);
+    border-top-left-radius:3px;transform:rotate(45deg)}
+  .boss-bubble .bb-name{font-family:Fredoka,sans-serif;font-weight:700;
+    font-size:13px;color:var(--boss-acc,#f5b301);line-height:1.2}
+  .boss-bubble .bb-name .bb-ep{color:rgba(255,255,255,.72);font-weight:600}
+  .boss-bubble .bb-text{font-size:15.5px;font-weight:700;line-height:1.35;margin-top:2px}
+  .boss-bubble.out{opacity:0;transform:translateY(-6px);
+    transition:opacity .3s ease,transform .3s ease}
+  @keyframes bossIn{from{opacity:0;transform:translateY(-8px) scale(.94)}
+    to{opacity:1;transform:none}}
+  .boss-quote{background:rgba(16,18,22,.92);color:#fff;text-align:left;
+    border:2px solid var(--boss-acc,#f5b301);border-radius:14px;
+    padding:10px 14px;margin:10px 0}
+  .boss-quote .bb-name{font-family:Fredoka,sans-serif;font-weight:700;
+    font-size:13px;color:var(--boss-acc,#f5b301)}
+  .boss-quote .bb-text{font-size:16px;font-weight:700;line-height:1.4;margin-top:2px}
   .fx-attacker{outline:4px solid var(--gold)!important;outline-offset:2px;transform:scale(1.1) translateY(-4px);
     z-index:3;transition:transform .25s}
   .fx-target{outline:4px solid var(--red)!important;outline-offset:2px;animation:targetPulse .5s infinite alternate;z-index:3}
@@ -375,7 +403,7 @@
     text-shadow:0 3px 12px rgba(0,0,0,.7)}
   @media (prefers-reduced-motion: reduce){
     .targetable,.fx-target,#fx .arrow-line,.hand.discarding .card{animation:none}
-    .fx-label,.fx-toast,.music-toast,.big-reveal,.fx-pop,.fx-shake{animation:none}
+    .fx-label,.fx-toast,.music-toast,.big-reveal,.fx-pop,.fx-shake,.boss-bubble{animation:none}
     .floater{animation-duration:.01s}
   }
 
@@ -1184,7 +1212,7 @@
         <li>⚔️ <b>Espadachim</b> — 🎲 <b>4, 5 ou 6</b>, cooldown <b>2</b>: escolha um <b>soldado seu em campo</b> pra <b>atacar duas vezes no turno</b>, escolhendo o alvo de cada golpe. <b>Primeiro golpe não matou?</b> Pode bater <b>no mesmo de novo</b>. <b>Matou?</b> Segundo golpe <b>em outro guerreiro</b> — ou <b>direto no jogador</b>, se era o único defensor. Vale também depois que ele já atacou: a habilidade devolve o segundo golpe. Se a armadilha cancelar o primeiro golpe, o segundo ainda acontece (se o soldado sobreviver).</li>
         <li>🔧 <b>Engenheiro</b> — <b>sem dado</b>, cooldown <b>2</b>: <b>funde dois minions seus em campo num só</b>, <b>somando ⚔ e ♥ com buffs e tudo</b> (⚔5/♥4 + ⚔2/♥3 = <b>⚔7/♥7</b>; +2, bola preta e fúria entram na soma). Se <b>os dois já estavam em prontidão</b>, o fundido <b>continua em prontidão e ataca já no turno da fusão</b> (sem ganhar golpe extra se um deles já tinha atacado); se <b>algum estava em stand by</b>, o fundido <b>entra em stand by</b> e não ataca no turno da fusão. Ocupa o <b>espaço dos dois juntos</b> e a <b>fusão cura</b>: o fundido nasce com a <b>vida cheia da soma</b> — o dano marcado dos dois <b>some</b> (fundir minion machucado é o conserto da forja). Fundir pode <b>fabricar um lendário</b> (⚔9+ ou ♥9+, imune a armadilha). O fundido ganha <b>🔧 perfuração</b> (espadão gigante varrendo a fileira): atacando um <b>guerreiro</b> — minion ou sem arma, <b>nunca o Repelir</b> —, o <b>dano excedente além da vida restante do alvo atinge a carta vizinha</b> na fileira inimiga (⚔10 em ♥6 → <b>4 na vizinha</b>; vizinha é a adjacente, a da <b>direita</b> ou, sem direita, a da <b>esquerda</b>; Repelir não conta como vizinha). <b>Sem vizinha, o excedente vaza pro PV do oponente: 1 ponto</b> (não o excedente inteiro) — e a perfuração é <b>um salto só</b>: o que sobrar depois da vizinha some. <b>Golpe direto do fundido (campo vazio) tira 2 pontos</b> em vez de 1. Contra Repelir não perfura nem vaza: <b>Repelir segura o fundido</b> (mesmo um Repelir 3 obriga o golpe nele), e o <b>Bloqueio verde</b> desmonta o acampamento dele. Desarmado pelo Bloqueio amarelo, a fusão se desfaz: armas banidas, guerreiro fundido volta pra mão. Se um dos dois era tropa revivida do Médico, o fundido desfalece junto no prazo dela.</li>
         <li>🪓 <b>Berserker</b> — <b>passivo, sempre ativo, sem dado e sem cooldown</b>: o guerreiro <b>recebe o dano normalmente: subtrai da vida dele</b> (♥ cai de verdade, dano marcado na carta) e, <b>se sobreviver e estiver completo, com arma</b>, o valor subtraído <b>aumenta o ataque dele</b> — <b>−X ♥ vira +X ⚔</b> (fúria permanente, selo 🪓+N) e <b>contra-ataca quem bateu nele com só 1 de dano</b> (espinho fixo, não o ⚔ inteiro com a fúria) — mesmo em stand by. <b>Guerreiro sem arma não ganha fúria nem devolve golpe</b>: só apanha, como barreira. Flecha do Arqueiro e o espinho do Volta geram fúria (só em guerreiro com arma), mas sem contra-ataque. <b>Dano de contra-ataque não gera fúria nem outro contra-ataque</b> (sem loop entre dois Berserkers). Repelir não é guerreiro: não gera fúria. Contra ele, a saída é <b>matar de uma vez</b> — golpe que não mata só deixa ele mais forte.</li>
-        <li>🏰 <b>Modo Campanha:</b> antes de cada luta você <b>escolhe a sua classe</b> entre as já desbloqueadas vencendo fases anteriores (na primeira luta, sem nada desbloqueado, a tela mostra tudo 🔒 e você vai de <b>Sem classe</b>; dá pra ir sem classe ou de aleatória entre as desbloqueadas, e vale refazendo fase e na Lenda) e em seguida <b>escolhe o seu deck</b>: o <b>deck otimizado da classe</b>, o <b>deck padrão</b> (receita equilibrada, 31 cartas) ou um <b>deck personalizado</b> de Meus decks (sem classe, padrão ou personalizado) — cada opção tem <b>(?)</b> com funcionamento e receita, e no personalizado dá pra criar um deck ou colar uma receita na hora. O inimigo mantém a <b>classe da fase</b>, em <b>6 fases do fácil ao difícil</b>: <b>1 ⚔️ Espadachim</b>, <b>2 🩺 Médico</b>, <b>3 🔧 Engenheiro</b>, <b>4 🪓 Berserker</b>, <b>5 🏹 Arqueiro</b> e <b>6 📯 Recrutador</b> (o chefe final). A fase seguinte só abre vencendo a anterior; fase vencida dá pra <b>refazer</b> quando quiser. <b>Modo de jogo</b> em cascata no topo da Campanha (toca no título e as opções descem): 🌱 <b>Aprendiz</b> (IA novata), 🧠 <b>Casual</b> (IA média), 🔥 <b>Veterano</b> (IA agressiva, ♥6 × ♥6) e 💀 <b>Lenda</b> (IA agressiva, você com <b>1 ♥</b>, chefe com <b>6 ♥</b>: <b>tomou um golpe direto, acabou</b>). <b>Veterano e Lenda ficam bloqueados até zerar a campanha no Casual.</b> Vencer fase no <b>Veterano</b> soma <b>+5 pts</b> e na <b>Lenda +10 pts</b> no ranking, uma única vez por fase (Aprendiz/Casual não pontuam; refazer não farma). No <b>Aprendiz</b> o inimigo usa o <b>deck padrão</b> (equilibrado, pra aprender); do <b>Casual</b> pra cima (<b>Casual/Veterano/Lenda</b>) ele já usa o <b>deck otimizado da classe dele</b>. Zerar as 6 fases num modo rende o <b>título dele</b> (<b>Aprendiz/Casual/Veterano/Lenda</b>) — no Perfil você escolhe qual título conquistado mostrar embaixo do nome (ou nenhum), no ranking e na partida online. <b>Venceu a fase, desbloqueou aquela classe</b> pra usar já na <b>próxima luta da Campanha</b>, no <b>Modo Herói</b> e no <b>multiplayer</b> e <b>ganhou o emblema do inimigo vencido</b> 🎖 pra usar como ícone no <b>Perfil</b> — lá um card compacto reúne <b>emblema</b>, <b>cor da aura</b> e <b>título</b> (toca, escolhe no popup, salva e fecha), você configura o <b>deck de cada classe pro multiplayer</b> (deck da classe, padrão ou personalizado, com (?) e receita) e monta seus decks em <b>Meus decks</b>. O progresso fica <b>salvo na conta</b> (nuvem; sem internet, no aparelho e sincroniza depois).</li>
+        <li>🏰 <b>Modo Campanha:</b> antes de cada luta você <b>escolhe a sua classe</b> entre as já desbloqueadas vencendo fases anteriores (na primeira luta, sem nada desbloqueado, a tela mostra tudo 🔒 e você vai de <b>Sem classe</b>; dá pra ir sem classe ou de aleatória entre as desbloqueadas, e vale refazendo fase e na Lenda) e em seguida <b>escolhe o seu deck</b>: o <b>deck otimizado da classe</b>, o <b>deck padrão</b> (receita equilibrada, 31 cartas) ou um <b>deck personalizado</b> de Meus decks (sem classe, padrão ou personalizado) — cada opção tem <b>(?)</b> com funcionamento e receita, e no personalizado dá pra criar um deck ou colar uma receita na hora. O inimigo mantém a <b>classe da fase</b>, em <b>6 fases do fácil ao difícil</b>: <b>1 ⚔️ Espadachim</b>, <b>2 🩺 Médico</b>, <b>3 🔧 Engenheiro</b>, <b>4 🪓 Berserker</b>, <b>5 🏹 Arqueiro</b> e <b>6 📯 Recrutador</b> (o chefe final). A fase seguinte só abre vencendo a anterior; fase vencida dá pra <b>refazer</b> quando quiser. <b>Modo de jogo</b> em cascata no topo da Campanha (toca no título e as opções descem): 🌱 <b>Aprendiz</b> (IA novata), 🧠 <b>Casual</b> (IA média), 🔥 <b>Veterano</b> (IA agressiva, ♥6 × ♥6) e 💀 <b>Lenda</b> (IA agressiva, você com <b>1 ♥</b>, chefe com <b>6 ♥</b>: <b>tomou um golpe direto, acabou</b>). <b>Veterano e Lenda ficam bloqueados até zerar a campanha no Casual.</b> Eles são a <b>campanha principal</b> (a que pontua): cada fase tem um <b>chefe com nome próprio</b> — ⚔️ <b>Ruan</b>, a Lâmina do Vale; 🩺 <b>Anselmo</b>, o Curandeiro da Ponte; 🔧 <b>Bento Ferraço</b>, o Mestre da Forja; 🪓 <b>Ricko</b>, a Fúria do Norte; 🏹 <b>Sira</b>, a Flecha Certeira; 📯 <b>Vesper</b>, o Arauto do Exército — que <b>fala com você durante a luta</b> em balões de texto (abertura, atacando, defendendo/Repelir, perdendo carta ou minion, usando a habilidade da classe, tomando golpe direto, com pouca vida e vencendo/perdendo; <b>só o chefe fala</b>, o jogador não), cada um com a personalidade dele e várias falas por situação, sem travar a partida. E cada luta do Veterano/Lenda tem <b>trilha sonora própria mais intensa</b> que a da fase no Aprendiz/Casual (mais rápida, com variação e percussão mais pesada). Vencer fase no <b>Veterano</b> soma <b>+5 pts</b> e na <b>Lenda +10 pts</b> no ranking, uma única vez por fase (Aprendiz/Casual não pontuam; refazer não farma). No <b>Aprendiz</b> o inimigo usa o <b>deck padrão</b> (equilibrado, pra aprender); do <b>Casual</b> pra cima (<b>Casual/Veterano/Lenda</b>) ele já usa o <b>deck otimizado da classe dele</b>. Zerar as 6 fases num modo rende o <b>título dele</b> (<b>Aprendiz/Casual/Veterano/Lenda</b>) — no Perfil você escolhe qual título conquistado mostrar embaixo do nome (ou nenhum), no ranking e na partida online. <b>Venceu a fase, desbloqueou aquela classe</b> pra usar já na <b>próxima luta da Campanha</b>, no <b>Modo Herói</b> e no <b>multiplayer</b> e <b>ganhou o emblema do inimigo vencido</b> 🎖 pra usar como ícone no <b>Perfil</b> — lá um card compacto reúne <b>emblema</b>, <b>cor da aura</b> e <b>título</b> (toca, escolhe no popup, salva e fecha), você configura o <b>deck de cada classe pro multiplayer</b> (deck da classe, padrão ou personalizado, com (?) e receita) e monta seus decks em <b>Meus decks</b>. O progresso fica <b>salvo na conta</b> (nuvem; sem internet, no aparelho e sincroniza depois).</li>
         <li><b>Três modos de IA</b> (nas <b>Opções</b> do menu inicial — durante a partida a mesa fica limpa, sem menus no topo; só o botão ☰ no canto pra <b>ligar/desligar o som e a trilha</b>, continuar, reiniciar ou sair — sem sair da partida. Padrão <b>Médio</b>): 🌱 <b>Novato</b> convoca sempre que dá, sem segurar carta. 🧠 <b>Médio</b> defende bem: segura guerreiro que morreria, tanqueia ponto pra juntar carta, baixa 2 corpos de uma vez e usa Repelir e armadilha com critério. 🔥 <b>Agressiva</b> parte da Média mas pressiona: convoca cedo mesmo sem defesa perfeita, ataca sempre que a troca for razoável em vez de segurar com medo do Repelir, prioriza matar o defensor que abre caminho pro golpe direto, usa +2 ofensivo e a classe de forma ativa.</li>
       </ul>
     </div>
@@ -1466,9 +1494,9 @@ var CAMPAIGN_DIFFS=[
   {id:"medium",icon:"🧠",label:"Casual",ai:"medium",hp:6,title:"Casual",
    sub:"IA média · você ♥6 × chefe ♥6 · inimigo de deck da classe"},
   {id:"aggressive",icon:"🔥",label:"Veterano",ai:"aggressive",hp:6,title:"Veterano",
-   sub:"IA agressiva · você ♥6 × chefe ♥6 · inimigo de deck da classe · +5 pts/fase no ranking"},
+   sub:"IA agressiva · você ♥6 × chefe ♥6 · chefe com nome, falas e trilha intensa · +5 pts/fase no ranking"},
   {id:"survivor",icon:"💀",label:"Lenda",ai:"aggressive",hp:1,title:"Lenda",
-   sub:"IA agressiva · você ♥1 × chefe ♥6 · inimigo de deck da classe · +10 pts/fase no ranking"}];
+   sub:"IA agressiva · você ♥1 × chefe ♥6 · chefe com nome, falas e trilha intensa · +10 pts/fase no ranking"}];
 function campaignDiff(id){
   for(var i=0;i<CAMPAIGN_DIFFS.length;i++)
     if(CAMPAIGN_DIFFS[i].id===id) return CAMPAIGN_DIFFS[i];
@@ -1483,6 +1511,250 @@ function campaignEnemyDeckKind(diffId){
 }
 var campaignDifficulty="medium";
 var campaignRunDiff="medium"; /* dificuldade da batalha em andamento */
+/* ================= chefes da Campanha principal =================
+   VETERANO e LENDA sao a campanha de verdade (a que pontua): cada
+   fase tem um CHEFE com nome proprio, personalidade e DIALOGOS so
+   dele (o jogador nao fala) — balao de texto durante a luta nas
+   acoes dele: abertura, atacando, golpe direto, defendendo/Repelir/
+   armadilha, perdendo carta/minion, habilidade da classe, tomando
+   golpe direto, com pouca vida e no fim (vencendo/perdendo, na tela
+   de fim). Varias falas por gatilho, sem repetir a ultima e com
+   trava de tempo/chance pra nao virar spam nem travar a partida.
+   Aprendiz/Casual seguem como estavam: sem nome, sem falas.
+   Na LENDA a abertura muda (ele sabe do seu ♥1). */
+var BOSSES=[
+ {name:"Ruan",epithet:"a Lâmina do Vale",acc:"#f5b301",lines:{
+  open:["Então você voltou ao vale. Desta vez, sem treino: minha lâmina não erra duas vezes.",
+        "Empunhe suas cartas como uma espada. Quero ver se você sabe duelar de verdade.",
+        "O vale tem um guardião, e ele sou eu. Passe por mim, se conseguir."],
+  openLenda:["Um coração só? Corajoso... ou tolo. Um golpe meu e o duelo acaba.",
+             "Na Lenda, não há segunda chance. Nem pra você, nem pra mim."],
+  attack:["Guarda alta! Lá vai!","Minha lâmina canta — ouça!",
+          "Um corte limpo, como manda o duelo!","Você deixou a guarda aberta!"],
+  direct:["Tocou! Ponto meu, duelista.","Direto no coração do vale — e no seu!"],
+  defend:["Parada perfeita. Tente de novo.","Minha guarda não cede tão fácil.",
+          "Você bateu na lâmina, não em mim."],
+  lose:["Um soldado meu caiu... Ele será vingado.","Bom golpe. Mas o duelo continua.",
+        "Perdi um homem. Não perco o vale.","Isso... não estava nos meus planos."],
+  ability:["Dois golpes, um só fôlego! É assim que se duela!",
+           "Minha técnica secreta: a lâmina volta antes de você piscar!",
+           "Um, dois! Acompanhe se puder!"],
+  hurt:["Argh! Você me acertou de verdade...","Um arranhão. Só isso. Continue.",
+        "Bom. Um duelo sem sangue não é duelo."],
+  low:["Ainda de pé... O vale não cai enquanto eu respirar!",
+       "Se vou cair, caio de espada na mão!"],
+  win:["O vale continua meu. Treine mais e volte.",
+       "Um bom duelo. Mas a lâmina do vale venceu."],
+  defeat:["Você... passou. O vale reconhece um duelista melhor.",
+          "Minha lâmina se curva. A vitória é sua."]}},
+ {name:"Anselmo",epithet:"o Curandeiro da Ponte",acc:"#2fbf71",lines:{
+  open:["Pare na ponte, viajante. Aqui, quem cai... levanta. E quem desafia, paga o pedágio.",
+        "Já costurei exércitos inteiros. Você acha que me assusta?",
+        "Respire fundo. Vai precisar de todo o fôlego."],
+  openLenda:["Um coração só batendo... Eu ouço daqui. Cuidado pra ele não parar.",
+             "Na Lenda, nem eu consigo te trazer de volta. Pense bem."],
+  attack:["Um corte preciso, sem desperdício.","Isso vai doer um pouco. Respire.",
+          "Cirúrgico. Como deve ser.","Segure firme, já acaba."],
+  direct:["Direto no peito. Anotei no prontuário.","Esse foi no coração. Literalmente."],
+  defend:["A ponte se defende sozinha, meu caro.",
+          "Prevenir é melhor que remediar. Viu?","Não hoje. A ponte continua de pé."],
+  lose:["Ele caiu... mas eu conheço o caminho de volta.",
+        "Calma. Morte, aqui na ponte, é só um intervalo.",
+        "Perdi um paciente. Temporariamente.",
+        "Anotei: ele volta. Eles sempre voltam."],
+  ability:["Levanta, soldado. Seu turno ainda não acabou.",
+           "Eu disse: aqui, quem cai, levanta!",
+           "Um coração volta a bater. Ouça."],
+  hurt:["Você me feriu... Interessante. Fazia tempo.",
+        "Um corte em mim? Eu mesmo costuro.","Ai. Anotado. Não se repete."],
+  low:["Minhas mãos tremem... mas a ponte não cai!",
+       "Se eu cair, quem cura os outros? Não posso cair!"],
+  win:["A ponte continua minha. Volte quando estiver curado.",
+       "Diagnóstico final: você ainda não está pronto."],
+  defeat:["Você atravessou... Cuide bem dos seus feridos, viajante.",
+          "Pela primeira vez, quem precisa de cura sou eu."]}},
+ {name:"Bento Ferraço",epithet:"o Mestre da Forja",acc:"#ff8c42",lines:{
+  open:["Entra na forja, mas não encosta em nada. Tudo aqui foi feito pra esmagar.",
+        "Dois soldados meus viram um gigante. Você vai ver de perto.",
+        "O martelo já tá quente. E você, tá pronto?"],
+  openLenda:["Um coração só? Na minha forja, isso derrete num golpe.",
+             "Lenda, é? Então sem margem pra erro. Nem meu, nem seu."],
+  attack:["Martela! Sem dó!","Isso é aço da minha forja, rapaz!",
+          "Sente o peso da engenharia!","Bate que a forja agradece!"],
+  direct:["Direto na bigorna — digo, em você!","Um golpe só e já amassou!"],
+  defend:["Bateu no aço. O aço nem sentiu.",
+          "Minha defesa foi forjada, não improvisada.",
+          "Isso aí? Nem arranhou a couraça."],
+  lose:["Quebrou uma peça minha... Eu conserto. Eu sempre conserto.",
+        "Um soldado a menos. A forja faz outro.",
+        "Você desmontou ele! Maldito...","Peça perdida. Anota aí: vou cobrar."],
+  ability:["Junta os dois! Nasce o gigante da forja!",
+           "Fusão! Dois viram um — e que um!","Olha o tamanho disso! Obra minha!"],
+  hurt:["Você me acertou?! Ninguém acerta o ferreiro!",
+        "Argh! Isso vai entrar na conta.","Um golpe em mim... A forja vai responder."],
+  low:["A forja ainda tá acesa! Não acabou!","Posso cair, mas meu gigante fica!"],
+  win:["A forja continua minha. Volta com aço melhor.",
+       "Você virou sucata, rapaz. Sucata."],
+  defeat:["Você apagou minha forja... Como?!","O gigante caiu. E o ferreiro junto."]}},
+ {name:"Ricko",epithet:"a Fúria do Norte",acc:"#ff4d4d",lines:{
+  open:["EU SOU RICKO! O norte inteiro treme quando eu grito!",
+        "Bate em mim! BATE! Cada golpe me deixa mais forte!",
+        "Você veio até a fúria. Agora aguenta."],
+  openLenda:["UM CORAÇÃO SÓ?! Um golpe meu e acabou, fraquinho!",
+             "Na Lenda eu não seguro a mão. NUNCA seguro."],
+  attack:["ESMAGA!","RICKO BATE! RICKO QUEBRA!",
+          "SENTE A FÚRIA DO NORTE!","MAIS! EU QUERO MAIS!"],
+  direct:["DIRETO! RICKO ACERTOU!","Um ponto meu! E vem mais!"],
+  defend:["HA! Isso nem coçou!","Minha pele é pedra do norte!",
+          "Bate mais forte, fraquinho!"],
+  lose:["Ele caiu?! VOU VINGAR!","Um guerreiro meu no chão... ALGUÉM VAI PAGAR!",
+        "Perdi um. A fúria dobra!","Não! Levanta! LEVANTA!"],
+  ability:["ISSO! Bate que eu fico MAIS FORTE!",
+           "FÚRIA! Cada golpe vira raiva!","Você me feriu... AGORA EU DEVOLVO!"],
+  hurt:["Você me acertou... GOSTEI!","Sangue meu?! Agora sim a luta começou!",
+        "Argh! Ricko sente. Ricko responde!"],
+  low:["Ricko não cai! RICKO NUNCA CAI!","Quanto mais apanho, mais forte fico!"],
+  win:["O NORTE VENCEU! Ricko continua de pé!","Você caiu. A fúria fica."],
+  defeat:["Ricko... caiu? Impossível...","Você venceu a fúria. O norte se curva."]}},
+ {name:"Sira",epithet:"a Flecha Certeira",acc:"#4dabf7",lines:{
+  open:["Você já está no meu alcance. Sempre esteve.",
+        "Não corro, não grito. Eu só acerto.",
+        "O vento está a meu favor hoje. Azar o seu."],
+  openLenda:["Um coração só... Uma flecha só. Faça as contas.",
+             "Na Lenda, eu nem preciso mirar duas vezes."],
+  attack:["Soltei.","Você nem viu de onde veio.",
+          "A flecha já estava a caminho.","Mirei. Acertei. Simples."],
+  direct:["Direto. Como sempre.","Um ponto. Sem esforço."],
+  defend:["Você atirou no vento.","Minha defesa também é precisa.",
+          "Não passou. Nem vai passar."],
+  lose:["Um dos meus caiu... Anotei o seu nome.",
+        "Você derrubou ele. Eu derrubo você.",
+        "Perda registrada. Resposta a caminho.",
+        "Ele era bom. Você vai pagar por isso."],
+  ability:["Uma flecha, um ponto. É o meu jeito.",
+           "De longe, sem defesa. Sinta.","Essa você não bloqueia."],
+  hurt:["Você me alcançou... Impressionante.",
+        "Um golpe em mim. Não haverá segundo.",
+        "Argh. Você é mais rápido do que eu pensava."],
+  low:["Ainda tenho flechas. Ainda tenho mira.","Encurralada, eu acerto melhor."],
+  win:["Você nunca esteve fora do meu alcance.",
+       "A flecha certeira venceu. Como sempre."],
+  defeat:["Você desviou de tudo... Quem é você?",
+          "Minha última flecha errou. A vitória é sua."]}},
+ {name:"Vesper",epithet:"o Arauto do Exército",acc:"#b197fc",lines:{
+  open:["Eu sou Vesper, o Arauto. Atrás de mim, um exército inteiro escuta.",
+        "Você não luta contra um homem. Luta contra todos que eu chamar.",
+        "A trombeta soou. Começou a sua última batalha."],
+  openLenda:["Um coração contra um exército. A Lenda será curta.",
+             "Na Lenda, meu exército inteiro vem por um coração só."],
+  attack:["Avançar! Sem piedade!","O exército inteiro bate comigo!",
+          "Sintam o peso de mil soldados!","Por Vesper! Pelo Arauto!"],
+  direct:["Um ponto para o exército!","Direto! A trombeta comemora!"],
+  defend:["Um exército não se atravessa assim.",
+          "Minha muralha de homens segura.",
+          "Você bateu numa legião, não num homem."],
+  lose:["Um soldado caiu. Cem tomam o lugar dele.",
+        "Perdi um homem. O exército nem notou.",
+        "Ele caiu pela causa. Outros virão.","Uma baixa. Nada mais que isso."],
+  ability:["Soldado, apresente-se! O exército cresce!",
+           "Mais um para as fileiras!","Eu chamo, eles vêm. Sempre vêm."],
+  hurt:["Você feriu o Arauto?! O exército viu isso.",
+        "Um golpe em mim... Mil olhos se voltam pra você.",
+        "Argh! Isso não ficará impune."],
+  low:["O Arauto não cai enquanto houver exército!",
+       "Mesmo ferido, eu ainda chamo soldados!"],
+  win:["O exército venceu. A trombeta anuncia: Vesper reina.",
+       "Você lutou bem. Mas contra um exército, ninguém vence."],
+  defeat:["O exército... se calou. Você venceu o Arauto.",
+          "A trombeta caiu das minhas mãos. A vitória é sua."]}}];
+function bossDiff(diffId){ return diffId==="aggressive"||diffId==="survivor"; }
+function bossForPhase(i,diffId){
+  return bossDiff(diffId)&&BOSSES[i]?BOSSES[i]:null;
+}
+/* chefe da batalha em andamento (so Veterano/Lenda da Campanha) */
+function currentBoss(){
+  if(typeof MP!=="undefined"&&MP.active) return null;
+  if(gameMode!=="campanha"||campaignPhase===null) return null;
+  return bossForPhase(campaignPhase,campaignRunDiff);
+}
+var bossState=null,bossBubbleTimer=null;
+function hideBossBubble(){
+  if(bossBubbleTimer){ clearTimeout(bossBubbleTimer); bossBubbleTimer=null; }
+  var d=document.getElementById("boss-bubble");
+  if(d&&d.parentNode) d.parentNode.removeChild(d);
+}
+function showBossBubble(boss,line,ms){
+  try{
+    var d=document.getElementById("boss-bubble");
+    if(!d){
+      d=document.createElement("div");
+      d.id="boss-bubble"; d.className="boss-bubble";
+      d.setAttribute("role","status");
+      document.body.appendChild(d);
+    }
+    var cls=CLASSES[CAMPAIGN[campaignPhase].cls];
+    d.style.setProperty("--boss-acc",boss.acc);
+    d.classList.remove("out");
+    d.innerHTML='<div class="bb-name">'+cls.icon+" "+esc(boss.name)+
+      ' <span class="bb-ep">· '+esc(boss.epithet)+'</span></div>'+
+      '<div class="bb-text">“'+esc(line)+'”</div>';
+    d.style.animation="none"; void d.offsetWidth; d.style.animation="";
+    if(bossBubbleTimer) clearTimeout(bossBubbleTimer);
+    bossBubbleTimer=setTimeout(function(){
+      bossBubbleTimer=null;
+      d.classList.add("out");
+      setTimeout(function(){
+        if(d.parentNode&&d.classList.contains("out"))
+          d.parentNode.removeChild(d);
+      },320);
+    },ms||3400);
+  }catch(e){}
+}
+/* o chefe fala: gatilho + chance + trava de tempo (prioridade fura
+   a trava, abertura e forçada). A fala tambem entra no registro da
+   partida, pra copiar junto no fim. */
+function bossSay(trigger,opts){
+  var boss=currentBoss();
+  if(!boss||menuOpen||!G) return false;
+  opts=opts||{};
+  if(G.over&&!opts.force) return false;
+  if(trigger==="hurt"&&G.ai.hp<=0) return false; /* fim: fala na tela final */
+  if(trigger==="direct"&&G.me.hp<=0) return false;
+  if(!bossState||bossState.phase!==campaignPhase||bossState.matchId!==G.id)
+    bossState={phase:campaignPhase,matchId:G.id,lastAt:0,last:{},lowSaid:false};
+  var now=Date.now();
+  if(!opts.force){
+    if(opts.chance!==undefined&&Math.random()>opts.chance) return false;
+    if(now-bossState.lastAt<(opts.priority?750:2800)) return false;
+  }
+  var key=trigger;
+  if(trigger==="open"&&campaignRunDiff==="survivor") key="openLenda";
+  if(trigger==="hurt"&&G.ai.hp<=2&&!bossState.lowSaid){
+    key="low"; bossState.lowSaid=true;
+  }
+  var lines=boss.lines[key];
+  if(!lines||!lines.length) return false;
+  var pool=lines.filter(function(l){ return l!==bossState.last[key]; });
+  if(!pool.length) pool=lines;
+  var line=pool[Math.floor(Math.random()*pool.length)];
+  bossState.last[key]=line; bossState.lastAt=now;
+  showBossBubble(boss,line,opts.ms);
+  log("💬 <b>"+esc(boss.name)+":</b> “"+esc(line)+"”",null,"");
+  return true;
+}
+/* fala final do chefe (vencendo/perdendo): vai pra tela de fim de
+   partida e pro registro, uma vez so */
+function bossFinalQuote(playerWon){
+  var boss=currentBoss(); if(!boss) return "";
+  var lines=boss.lines[playerWon?"defeat":"win"];
+  var line=lines[Math.floor(Math.random()*lines.length)];
+  hideBossBubble();
+  log("💬 <b>"+esc(boss.name)+":</b> “"+esc(line)+"”",null,"");
+  return '<div class="boss-quote" style="--boss-acc:'+boss.acc+'">'+
+    '<div class="bb-name">'+CLASSES[CAMPAIGN[campaignPhase].cls].icon+" "+
+    esc(boss.name)+" · "+esc(boss.epithet)+'</div>'+
+    '<div class="bb-text">“'+esc(line)+'”</div></div>';
+}
 function normalizeCampaign(camp){
   var out={beaten:CAMPAIGN.map(function(_,i){
       return !!(camp&&Array.isArray(camp.beaten)&&camp.beaten[i]); }),
@@ -2871,7 +3143,7 @@ function setAiMode(v){
   if(MP.active) return;
   settings.ai=AI_MODES[v]?v:"medium";
   if(G){
-    G.ai.name=aiModeName();
+    G.ai.name=currentBoss()?currentBoss().name:aiModeName();
     if(!menuOpen)
       log("IA trocou pra <b>"+aiModeName()+"</b> — vale já no próximo turno dela.","turn");
     render();
@@ -3137,6 +3409,49 @@ var CAMPAIGN_TRACKS=[
   melody:[62,62,62,65,69,69,67,65,62,62,62,65,74,72,69,65],
   bass:[50,53,57,53]}
 ];
+/* trilhas INTENSAS do Veterano/Lenda: uma por luta, derivada do tema
+   da fase mas mais rapida, com o dobro de notas (motivo + variacao
+   subindo), percussao mais densa e camadas extras no segmento
+   (oitava na melodia, baixo em todo beat, chimbal nos contratempos).
+   E a trilha do chefe nomeado daquela fase. */
+var CAMPAIGN_TRACKS_HARD=[
+ {name:"Fase 1 — Duelo com Ruan 🔥",hard:true,beat:.23,type:"square",
+  leadVol:.06,bassVol:.09,drum:"k.hsk.hhk.hsk.hs",drumVol:.8,
+  melody:[62,66,69,66,62,66,71,69,66,62,64,66,62,0,62,0,
+          64,69,71,69,66,69,74,71,69,66,64,62,59,62,66,0],
+  bass:[50,55,57,55]},
+ {name:"Fase 2 — Ponte de Anselmo 🔥",hard:true,beat:.34,type:"triangle",
+  leadVol:.09,bassVol:.075,drum:"k..h..k.h..h..ks",drumVol:.55,
+  melody:[65,69,72,69,65,64,62,64,65,69,74,72,69,65,62,0,
+          69,72,76,72,69,67,65,67,69,72,74,72,69,65,64,0],
+  bass:[53,57,55,50]},
+ {name:"Fase 3 — Forja de Bento 🔥",hard:true,beat:.27,type:"square",
+  leadVol:.06,bassVol:.09,drum:"k.hhk.hsk.hhk.hs",drumVol:.75,
+  melody:[57,57,60,57,62,60,57,55,57,57,60,64,62,60,57,0,
+          60,60,64,60,65,64,60,57,62,62,65,69,65,64,60,0],
+  bass:[45,48,50,48]},
+ {name:"Fase 4 — Fúria de Ricko 🔥",hard:true,beat:.21,type:"square",
+  leadVol:.062,bassVol:.095,drum:"k.k.k.ksk.k.k.ks",drumVol:1,
+  melody:[50,50,53,50,55,53,50,48,50,50,53,58,55,53,50,0,
+          53,53,58,53,60,58,53,50,55,55,58,62,58,55,53,0],
+  bass:[38,41,43,41]},
+ {name:"Fase 5 — Vento de Sira 🔥",hard:true,beat:.28,type:"triangle",
+  leadVol:.09,bassVol:.08,drum:"h.k.h.k.h.k.h.ks",drumVol:.6,
+  melody:[69,0,72,0,76,72,69,0,67,0,69,0,74,72,69,0,
+          72,0,76,0,79,76,72,0,71,0,72,0,76,74,72,0],
+  bass:[57,60,62,60]},
+ {name:"Fase 6 — Exército de Vesper 🔥",hard:true,beat:.23,type:"square",
+  leadVol:.062,bassVol:.095,drum:"k.ksk.k.k.ksk.ks",drumVol:.9,
+  melody:[62,62,62,65,69,69,67,65,62,62,62,65,74,72,69,65,
+          65,65,65,69,72,72,71,69,67,65,62,65,69,67,65,62],
+  bass:[50,53,57,53]}
+];
+/* trilha da fase conforme a dificuldade da batalha: Veterano/Lenda
+   toca a versao intensa do chefe; Aprendiz/Casual, a tematica */
+function campaignTrackFor(phase){
+  return (bossDiff(campaignRunDiff)&&CAMPAIGN_TRACKS_HARD[phase])
+    ?CAMPAIGN_TRACKS_HARD[phase]:CAMPAIGN_TRACKS[phase];
+}
 function midiHz(m){ return 440*Math.pow(2,(m-69)/12); }
 function musicTone(midi,start,dur,type,vol){
   var o=audioCtx.createOscillator(),g=audioCtx.createGain();
@@ -3324,16 +3639,24 @@ function fadeMusicTo(next){
    baixo em triangulo a cada 2 notas durando 2 beats. Agenda o
    proximo loop colado no fim deste — toca a batalha inteira. */
 function playCampaignSegment(phase,start){
-  var tr=CAMPAIGN_TRACKS[phase],dur=tr.melody.length*tr.beat;
+  var tr=campaignTrackFor(phase),dur=tr.melody.length*tr.beat;
   tr.melody.forEach(function(midi,i){
     var t=start+i*tr.beat;
-    if(midi>0) musicTone(midi,t,tr.beat*.92,tr.type,tr.leadVol);
+    if(midi>0){
+      musicTone(midi,t,tr.beat*.92,tr.type,tr.leadVol);
+      /* intensa: melodia dobrada uma oitava acima, curtinha */
+      if(tr.hard) musicTone(midi+12,t,tr.beat*.5,"sine",tr.leadVol*.45);
+    }
     if(i%2===0)
       musicTone(tr.bass[(i/2)%tr.bass.length],t,tr.beat*2*.95,
         "triangle",tr.bassVol);
+    else if(tr.hard) /* intensa: baixo pulsando em todo beat */
+      musicTone(tr.bass[((i-1)/2)%tr.bass.length]+12,t,tr.beat*.9,
+        "triangle",tr.bassVol*.8);
     if(tr.drum){
       var kind=tr.drum.charAt(i%tr.drum.length);
       if(kind!==".") musicDrum(kind,t,tr.drumVol||.5);
+      else if(tr.hard&&i%2===1) musicDrum("h",t,.32); /* chimbal no contratempo */
     }
   });
   musicPlaying=true; musicNowName=tr.name; campaignMusicPhase=phase;
@@ -3373,7 +3696,7 @@ function startCampaignMusic(phase){
   else { gp.cancelScheduledValues(t); gp.setValueAtTime(gp.value,t); }
   gp.linearRampToValueAtTime(1,t+CAMPAIGN_FADE_IN);
   playCampaignSegment(phase,t+.05);
-  showMusicToast("♪ "+CAMPAIGN_TRACKS[phase].name);
+  showMusicToast("♪ "+campaignTrackFor(phase).name);
 }
 /* fase cuja trilha devia estar tocando agora (-1 = nenhuma):
    batalha da Campanha em andamento, fora do menu e sem fadiga
@@ -3430,11 +3753,12 @@ function syncMusicMode(){
     if(musicPlaying&&!musicFading&&soundOn&&musicOn&&audioUnlocked&&
        ensureAudio()){
       if(wantCampaign>=0&&
-         musicNowName!==CAMPAIGN_TRACKS[wantCampaign].name){
+         musicNowName!==campaignTrackFor(wantCampaign).name){
         fadeMusicTo(function(){ startCampaignMusic(wantCampaign); });
         return;
       }
-      if(wantCampaign<0&&!wantFatigue&&CAMPAIGN_TRACKS.some(
+      if(wantCampaign<0&&!wantFatigue&&CAMPAIGN_TRACKS
+           .concat(CAMPAIGN_TRACKS_HARD).some(
            function(tr){ return tr.name===musicNowName; })){
         fadeMusicTo(function(){ startMusic(); });
         return;
@@ -3656,6 +3980,7 @@ function applyFatigue(side){
   var face=fxEl("face-"+(side===G.me?"me":"ai"));
   if(face) floaterAt(centerOf(face),"🂠 −1 ♥");
   fxToast("🂠 Deck vazio: −1 ♥ pra "+side.name);
+  if(side===G.ai) bossSay("hurt",{chance:.6});
   checkWin();
   return true;
 }
@@ -3728,7 +4053,8 @@ function startMatch(){
      me:newSide(campDecks?buildRecipeDeck(campaignPlayerDeck.kind,campaignPlayerDeck.cls)
         :playerDeckCards.map(cloneCard),"Você"),
      ai:newSide(campDecks?buildRecipeDeck(campaignEnemyDeck.kind,campaignEnemyDeck.cls)
-        :buildDeck(deckCfg.counts,deckCfg.style),aiModeName()),
+        :buildDeck(deckCfg.counts,deckCfg.style),
+        currentBoss()?currentBoss().name:aiModeName()),
      turn:1,phase:dice.first==="ai"?"ai":"main",over:false,started:false,attackedThisTurn:false,
      dice:dice,showDice:true,myTurnStarted:dice.first==="me",skipAiDraw:dice.first==="ai",
      aiTurnStarted:dice.first==="ai"};
@@ -3739,12 +4065,17 @@ function startMatch(){
   setSideClasses(G.me,playerClass?[playerClass]:[]);
   setSideClasses(G.ai,[resolveAiClass()].filter(Boolean));
   sel={red:null,yellow:null}; targeting=null; attackSel=null; classPending=null;
+  bossState=null; hideBossBubble(); /* chefe novo, falas do zero */
   /* travado ate o dado de abertura terminar de girar no centro da tela */
   busy=true; discarding=false; clearFx(); diePrev={}; dieRolls={};
   if(pendingBlock){ var r=pendingBlock.resolve; pendingBlock=null; r(null); }
   if(pendingFit){ var rf=pendingFit.resolve; pendingFit=null; if(rf) rf(); }
   logHistory=[];
-  log("Partida nova contra a <b>"+aiModeName()+"</b> ("+AI_MODES[aiMode()].desc+") — 🎲 <b>dado decide quem começa: maior número é o primeiro jogador</b> (empate, lança de novo). "+(campDecks?"Decks da luta: você de "+deckRecipeLabel(campaignPlayerDeck.kind,campaignPlayerDeck.cls)+", inimigo de "+deckRecipeLabel(campaignEnemyDeck.kind,campaignEnemyDeck.cls)+".":"Decks espelhados: mesma receita dos dois lados ("+totalCounts()+" cartas), só o embaralhamento muda.")+" Vermelho é o <b>guerreiro</b> ♥, amarelo é a <b>arma</b> ⚔, verde é o <b>acampamento</b> ⛺ (espaço total): minion custa ♥+⚔ e Repelir custa o ♥ dele (<b>máx. 2 Repelir em campo por lado</b>). Na preparação: baixe acampamentos (até 3), convoque, arme a armadilha (<b>dá pra trocar: a antiga volta pra mão</b>) e use +2/bola preta antes de atacar. <b>Quem ataca escolhe em qual guerreiro inimigo bater</b> (com Repelir em campo, o golpe é obrigado nele). <b>Bloqueio e Volta não ativam da mão — só na armadilha</b>, respondendo a um ataque: <b>verde</b> bane o maior acampamento não-lendário do atacante (automático; se sobrar acampamento mas não sustentar o campo, <b>o dono escolhe quem volta pra mão</b>, bônus removidos; <b>sem acampamento, tudo volta pra mão</b> — minions, guerreiros sem arma e Repelir; o soldado temporário se retira — e o dono descarta até 6 no fim do turno dele), <b>amarelo</b> bane a arma e o guerreiro fica em posição normal, de prontidão — <b>impede golpe direto</b>, ocupa só a vida no espaço e com arma nova <b>ataca no mesmo turno</b>. <b>Volta amarelo é espinho</b>: o alvo sofre o golpe normalmente (direto tira 1 ponto, 2 se for o fundido) e o atacante sofre o mesmo valor de volta. <b>Dá pra convocar guerreiro sozinho, sem arma</b> (barreira humana). <b>+2 direto não conta no espaço</b>, é <b>no máximo 1 por minion</b> (não empilha dois no mesmo; passiva e bola preta seguem somando) e +2 verde no acampamento empilha sem limite. <b>Excedente some</b>: matar o alvo sobrando dano não vira golpe direto (<b>exceção: o fundido do 🔧 Engenheiro perfura</b> — excedente bate na <b>carta vizinha</b>, sem vizinha <b>vaza 1 ponto no PV</b>, contra Repelir não perfura nem vaza; <b>golpe direto do fundido tira 2 pontos</b>), <b>vermelho</b> mata o minion por completo (guerreiro + arma pro cemitério). <b>Limite de campo: máximo 5 corpos por lado no total</b> (minion, guerreiro sem arma, Repelir e recrutado contam; contador <b>⚔ campo X/5</b> ao lado do nome) — com 5 em campo não convoca, não recruta, não arma Repelir nem revive. <b>Compra de 2 cartas por turno</b> (em teste), pros dois lados — <b>o primeiro jogador não compra no turno 1</b> e <b>quem joga em segundo compra 3 no turno 1 dele</b>. <b>Deck não reembaralha</b>: zerou, perde 1 ♥ a cada turno encerrado — a <b>contagem do deck dos dois lados (🂠 deck N)</b> fica visível na mesa pra antecipar a fadiga. <b>Limite de 6 cartas na mão</b>: excesso se gasta ou descarta no fim do seu turno. <b>+2 continua passiva e direto</b>: no slot 🌟 ao lado da armadilha vira passiva pra todos os minions (ou +2 de espaço se verde) por 2 turnos, ou direto permanente num minion/acampamento. <b>Bola preta colorida ● ×1 por deck</b> (também passiva ou direto): no slot passivo dá <b>+1 em tudo</b> (⚔/♥/⛺ e <b>Repelir ♥+1</b>, virado e revelado) por <b>6 turnos do dono</b> (dado 6→1) e <b>ninguém remove</b> — só o oponente sacrificando a bola preta dele da mão pra derrubar a sua; direto num minion é <b>permanente ⚔+1/♥+1</b>. <b>Habilidades (12 por deck):</b> +2 e Volta em dobro, <b>Bloqueio limitado a 1 de cada cor</b> (vermelho/amarelo/verde, em teste) e a bola preta. <b>Recrutador recruta 1× por turno, sem cooldown, só com acampamento em campo</b> e vaga no campo, <b>diminuindo 1 ponto de uma carta de acampamento</b> (7,7,7 → 7,7,6 → 7,7,5; espaço total é a soma das cartas como estão): o soldado ⚔1/♥1 é <b>temporário</b> — entra em prontidão, ataca já e <b>se retira no fim do turno do dono</b>, sem bloquear no turno adversário. <b>Engenheiro funde dois minions sem dado, só cooldown 2</b> (a fusão cura). <b>Berserker</b>: guerreiro <b>com arma</b> que toma dano e sobrevive ganha <b>fúria</b> (+⚔ igual ao dano) e <b>contra-ataca só 1 de dano</b>; <b>sem arma não ganha fúria nem devolve golpe</b>. <b>Médico revive só a última tropa que caiu em campo</b>, com a <b>arma cheia mas só ♥1</b>, <b>em prontidão por 3 turnos</b> (histórico não zera: caiu de novo, revive de novo; sem par caído, não ativa). ✨ <b>Aura de raridade pelo valor atual com buff</b>: <b>7 raro</b> dourado, <b>8 épico</b> azul diamante, <b>9+ lendário</b> roxo pulsando — 6 com +2 vira épico na hora (Repelir virado não brilha, só revelado). 👑 <b>Lendário é imune a armadilha</b>: atacante com <b>⚔9+ ou ♥9+</b> não dispara Bloqueio/Volta (defensor nem recebe a opção, ataque resolve direto), e <b>acampamento ⛺9+ não é banido</b> pelo Bloqueio verde — ele bane o maior não-lendário; só tendo lendário, nem ativa. 🎲 <b>Dado 3D só na vida do jogador e na duração da passiva</b> (minion/Repelir sem dado, pra não bagunçar): perdeu PV ou passou o turno, o dado gira pro número menor.","turn");
+  log("Partida nova contra "+(currentBoss()
+      ?"<b>"+esc(currentBoss().name)+"</b>, "+esc(currentBoss().epithet)+
+       " ("+campaignDiff(campaignRunDiff).icon+" <b>"+campaignDiff(campaignRunDiff).label+
+       "</b> — chefe com nome, falas durante a luta e trilha intensa própria)"
+      :"a <b>"+aiModeName()+"</b> ("+AI_MODES[aiMode()].desc+")")+" — 🎲 <b>dado decide quem começa: maior número é o primeiro jogador</b> (empate, lança de novo). "+(campDecks?"Decks da luta: você de "+deckRecipeLabel(campaignPlayerDeck.kind,campaignPlayerDeck.cls)+", inimigo de "+deckRecipeLabel(campaignEnemyDeck.kind,campaignEnemyDeck.cls)+".":"Decks espelhados: mesma receita dos dois lados ("+totalCounts()+" cartas), só o embaralhamento muda.")+" Vermelho é o <b>guerreiro</b> ♥, amarelo é a <b>arma</b> ⚔, verde é o <b>acampamento</b> ⛺ (espaço total): minion custa ♥+⚔ e Repelir custa o ♥ dele (<b>máx. 2 Repelir em campo por lado</b>). Na preparação: baixe acampamentos (até 3), convoque, arme a armadilha (<b>dá pra trocar: a antiga volta pra mão</b>) e use +2/bola preta antes de atacar. <b>Quem ataca escolhe em qual guerreiro inimigo bater</b> (com Repelir em campo, o golpe é obrigado nele). <b>Bloqueio e Volta não ativam da mão — só na armadilha</b>, respondendo a um ataque: <b>verde</b> bane o maior acampamento não-lendário do atacante (automático; se sobrar acampamento mas não sustentar o campo, <b>o dono escolhe quem volta pra mão</b>, bônus removidos; <b>sem acampamento, tudo volta pra mão</b> — minions, guerreiros sem arma e Repelir; o soldado temporário se retira — e o dono descarta até 6 no fim do turno dele), <b>amarelo</b> bane a arma e o guerreiro fica em posição normal, de prontidão — <b>impede golpe direto</b>, ocupa só a vida no espaço e com arma nova <b>ataca no mesmo turno</b>. <b>Volta amarelo é espinho</b>: o alvo sofre o golpe normalmente (direto tira 1 ponto, 2 se for o fundido) e o atacante sofre o mesmo valor de volta. <b>Dá pra convocar guerreiro sozinho, sem arma</b> (barreira humana). <b>+2 direto não conta no espaço</b>, é <b>no máximo 1 por minion</b> (não empilha dois no mesmo; passiva e bola preta seguem somando) e +2 verde no acampamento empilha sem limite. <b>Excedente some</b>: matar o alvo sobrando dano não vira golpe direto (<b>exceção: o fundido do 🔧 Engenheiro perfura</b> — excedente bate na <b>carta vizinha</b>, sem vizinha <b>vaza 1 ponto no PV</b>, contra Repelir não perfura nem vaza; <b>golpe direto do fundido tira 2 pontos</b>), <b>vermelho</b> mata o minion por completo (guerreiro + arma pro cemitério). <b>Limite de campo: máximo 5 corpos por lado no total</b> (minion, guerreiro sem arma, Repelir e recrutado contam; contador <b>⚔ campo X/5</b> ao lado do nome) — com 5 em campo não convoca, não recruta, não arma Repelir nem revive. <b>Compra de 2 cartas por turno</b> (em teste), pros dois lados — <b>o primeiro jogador não compra no turno 1</b> e <b>quem joga em segundo compra 3 no turno 1 dele</b>. <b>Deck não reembaralha</b>: zerou, perde 1 ♥ a cada turno encerrado — a <b>contagem do deck dos dois lados (🂠 deck N)</b> fica visível na mesa pra antecipar a fadiga. <b>Limite de 6 cartas na mão</b>: excesso se gasta ou descarta no fim do seu turno. <b>+2 continua passiva e direto</b>: no slot 🌟 ao lado da armadilha vira passiva pra todos os minions (ou +2 de espaço se verde) por 2 turnos, ou direto permanente num minion/acampamento. <b>Bola preta colorida ● ×1 por deck</b> (também passiva ou direto): no slot passivo dá <b>+1 em tudo</b> (⚔/♥/⛺ e <b>Repelir ♥+1</b>, virado e revelado) por <b>6 turnos do dono</b> (dado 6→1) e <b>ninguém remove</b> — só o oponente sacrificando a bola preta dele da mão pra derrubar a sua; direto num minion é <b>permanente ⚔+1/♥+1</b>. <b>Habilidades (12 por deck):</b> +2 e Volta em dobro, <b>Bloqueio limitado a 1 de cada cor</b> (vermelho/amarelo/verde, em teste) e a bola preta. <b>Recrutador recruta 1× por turno, sem cooldown, só com acampamento em campo</b> e vaga no campo, <b>diminuindo 1 ponto de uma carta de acampamento</b> (7,7,7 → 7,7,6 → 7,7,5; espaço total é a soma das cartas como estão): o soldado ⚔1/♥1 é <b>temporário</b> — entra em prontidão, ataca já e <b>se retira no fim do turno do dono</b>, sem bloquear no turno adversário. <b>Engenheiro funde dois minions sem dado, só cooldown 2</b> (a fusão cura). <b>Berserker</b>: guerreiro <b>com arma</b> que toma dano e sobrevive ganha <b>fúria</b> (+⚔ igual ao dano) e <b>contra-ataca só 1 de dano</b>; <b>sem arma não ganha fúria nem devolve golpe</b>. <b>Médico revive só a última tropa que caiu em campo</b>, com a <b>arma cheia mas só ♥1</b>, <b>em prontidão por 3 turnos</b> (histórico não zera: caiu de novo, revive de novo; sem par caído, não ativa). ✨ <b>Aura de raridade pelo valor atual com buff</b>: <b>7 raro</b> dourado, <b>8 épico</b> azul diamante, <b>9+ lendário</b> roxo pulsando — 6 com +2 vira épico na hora (Repelir virado não brilha, só revelado). 👑 <b>Lendário é imune a armadilha</b>: atacante com <b>⚔9+ ou ♥9+</b> não dispara Bloqueio/Volta (defensor nem recebe a opção, ataque resolve direto), e <b>acampamento ⛺9+ não é banido</b> pelo Bloqueio verde — ele bane o maior não-lendário; só tendo lendário, nem ativa. 🎲 <b>Dado 3D só na vida do jogador e na duração da passiva</b> (minion/Repelir sem dado, pra não bagunçar): perdeu PV ou passou o turno, o dado gira pro número menor.","turn");
   dice.attempts.forEach(function(a,i){
     log("🎲 Dado"+(dice.attempts.length>1?" ("+(i+1)+"º lançamento)":"")+": você tirou <b>"+
         DIE_FACES[a.me-1]+" "+a.me+"</b> × <b>"+G.ai.name+"</b> tirou <b>"+
@@ -3792,6 +4123,7 @@ function startMatch(){
   var mid=G.id;
   runDiceStage(dice,mid).then(function(){
     if(!G||G.id!==mid||G.over) return;
+    bossSay("open",{force:true,ms:4600}); /* abertura do chefe (Veterano/Lenda) */
     if(dice.first==="ai") aiTurn();
     else { busy=false; render(); }
   });
@@ -3810,6 +4142,7 @@ function hideMenu(){
 }
 function showMenu(view){
   if(!account&&!guestMode) view="auth";
+  hideBossBubble();
   menuOpen=true; busy=true;
   setInGame(false);
   syncMusicMode(); /* voltou pro menu: sai da fadiga, volta a taverna */
@@ -4276,7 +4609,9 @@ function renderCampaign(){
     var c=CLASSES[fase.cls],done=campaignBeaten(i),playable=campaignPlayable(i);
     var state=done?"✅":(i===cur?"▶":"🔒");
     var diffDone=campaignProgress.diffBeaten[diff.id][i];
-    var sub="Fase "+(i+1)+" · "+c.icon+" "+c.name+" · "+
+    var boss=bossForPhase(i,diff.id);
+    var sub="Fase "+(i+1)+" · "+(boss?"<b>"+esc(boss.name)+"</b>, "+esc(boss.epithet)+" · ":"")+
+      c.icon+" "+c.name+" · "+
       (diffDone?"vencida no "+diff.label+" ✓"
         :done?"classe + emblema desbloqueados"
         :playable?"vença e ganhe a classe + o emblema "+c.icon
@@ -4284,7 +4619,8 @@ function renderCampaign(){
     return '<div class="class-row-wrap">'+
       '<button class="phase-row'+(done?" done":i===cur?" current":playable?"":" locked")+'" '+
       (playable?'data-menu="campaign-play" data-v="'+i+'"':'disabled aria-disabled="true"')+
-      ' aria-label="Fase '+(i+1)+': '+esc(fase.title)+' — '+c.name+
+      ' aria-label="Fase '+(i+1)+': '+esc(fase.title)+' — '+
+      (boss?esc(boss.name)+', '+esc(boss.epithet)+', ':'')+c.name+
       (done?", vencida":playable?", jogar":", bloqueada")+'">'+
       '<span class="ci" aria-hidden="true">'+c.icon+'</span>'+
       '<span class="cn">'+esc(fase.title)+'<span class="csub">'+sub+'</span></span>'+
@@ -4377,6 +4713,12 @@ function showCampaignModeInfo(id){
     'pontuam; vencer uma fase no <b>🔥 Veterano</b> soma <b>+5 pts</b> e na '+
     '<b>💀 Lenda +10 pts</b>, <b>uma única vez por fase</b> (refazer não '+
     'farma) — somando com o 🏆 Ranqueado do multiplayer (+25/−15).</p>'+
+    '<p>🔥💀 <b>Veterano e Lenda são a campanha principal</b> (a que pontua): '+
+    'cada fase tem um <b>chefe com nome próprio</b> — ⚔️ Ruan, 🩺 Anselmo, '+
+    '🔧 Bento Ferraço, 🪓 Ricko, 🏹 Sira e 📯 Vesper — que <b>fala durante a luta</b> '+
+    '(abertura, atacando, defendendo, perdendo carta, usando a habilidade, '+
+    'tomando golpe direto e no fim; só ele fala), com <b>trilha sonora intensa '+
+    'própria de cada luta</b>, mais pesada que a da fase no Aprendiz/Casual.</p>'+
     '<p><b>Deck do inimigo:</b> só no <b>Aprendiz</b> ele usa o '+
     '<b>Deck padrão</b> (a receita equilibrada, pra aprender); do <b>Casual</b> '+
     'pra cima (<b>Casual/Veterano/Lenda</b>) ele já usa o '+
@@ -4407,7 +4749,11 @@ function showPhaseInfo(i){
     '<span class="mode-slot" aria-hidden="true">'+c.icon+'</span></span>'+
     '<h3><span class="pre">Fase '+(i+1)+' de '+CAMPAIGN.length+'</span>'+esc(fase.title)+'</h3></div>'+
     '<p>'+esc(fase.desc)+'</p>'+
-    '<p><b>Inimigo:</b> '+c.icon+' <b>'+c.name+'</b> no modo '+
+    '<p><b>Inimigo:</b> '+(bossForPhase(i,diff.id)
+      ?'<b>'+esc(bossForPhase(i,diff.id).name)+'</b>, '+
+       esc(bossForPhase(i,diff.id).epithet)+' ('+c.icon+' <b>'+c.name+'</b>) — '+
+       'ele fala durante a luta e a trilha é a versão intensa da fase. '
+      :c.icon+' <b>'+c.name+'</b> ')+'no modo '+
     diff.icon+' <b>'+diff.label+'</b> ('+diff.sub+'), de '+
     deckRecipeLabel(enemyKind,fase.cls)+'. '+
     (unlockedClassIds().length
@@ -4456,7 +4802,10 @@ function renderCampaignClassPick(){
     'aria-label="Escolha sua classe pra fase '+(i+1)+' da Campanha">'+
     '<h2>Escolha sua classe</h2>'+
     '<p class="pick-sub">🏰 <b>Fase '+(i+1)+' de '+CAMPAIGN.length+': '+esc(fase.title)+'</b> '+
-    '('+diff.icon+' <b>'+diff.label+'</b>) — inimigo '+c.icon+' <b>'+c.name+'</b>. '+
+    '('+diff.icon+' <b>'+diff.label+'</b>) — inimigo '+
+    (bossForPhase(i,diff.id)?'<b>'+esc(bossForPhase(i,diff.id).name)+'</b>, '+
+      esc(bossForPhase(i,diff.id).epithet)+' ('+c.icon+' <b>'+c.name+'</b>)'
+      :c.icon+' <b>'+c.name+'</b>')+'. '+
     'Toca numa classe <b>já desbloqueada</b> — o <b>?</b> explica cada uma e, em seguida, '+
     'você escolhe o <b>deck</b> (da classe, padrão ou personalizado).'+
     (diff.id==="survivor"?' 💀 <b>Lenda: você com 1 ♥</b>, chefe com 6 ♥.':"")+
@@ -4527,7 +4876,8 @@ function renderCampaignDeckPick(){
     diff.icon+' <b>'+diff.label+'</b>) — você '+
     (mine?(pick.random?"🎲 <b>classe aleatória</b>":mine.icon+" <b>"+mine.name+"</b>")
          :"<b>sem classe</b>")+
-    ' × '+foe.icon+' <b>'+foe.name+'</b> de '+
+    ' × '+(bossForPhase(i,diff.id)?'<b>'+esc(bossForPhase(i,diff.id).name)+'</b> ('+
+      foe.icon+' <b>'+foe.name+'</b>)':foe.icon+' <b>'+foe.name+'</b>')+' de '+
     deckRecipeLabel(enemyKind,fase.cls)+'. '+
     (mine?'Toca num deck pra começar — o <b>?</b> mostra o funcionamento e a receita. '+
           'No <b>personalizado</b> você escolhe um de Meus decks, cria um novo ou cola uma receita.'
@@ -4565,8 +4915,8 @@ function beginCampaignPhase(i,cls,random,deckKind){
      vale pra qualquer dificuldade, convidado ou conta, revanche
      e proxima fase, que passam todos por aqui */
   syncMusicMode();
-  if(soundOn&&musicOn&&CAMPAIGN_TRACKS[i])
-    showMusicToast("♪ "+CAMPAIGN_TRACKS[i].name);
+  if(soundOn&&musicOn&&campaignTrackFor(i))
+    showMusicToast("♪ "+campaignTrackFor(i).name);
 }
 function renderMenu(view){
   if(!account&&!guestMode) view="auth";
@@ -4752,7 +5102,7 @@ function renderMenu(view){
       '<div class="menu-row"><span class="lab">Som<span class="sub">efeitos de cada ação, mais altos que a trilha — desliga tudo</span></span>'+
         '<div class="seg"><button data-menu="sound" class="'+(soundOn?"on":"")+'">'+
         (soundOn?"🔊 Ligado":"🔇 Desligado")+'</button></div></div>'+
-      '<div class="menu-row"><span class="lab">Trilha sonora<span class="sub">Hidromel e Cartas · Noite na Estalagem · Briga na Taverna — tocam sozinhas, com fade e pausa entre elas; cada batalha da Campanha tem trilha temática própria em loop; na fadiga, perseguição arcade em loop'+
+      '<div class="menu-row"><span class="lab">Trilha sonora<span class="sub">Hidromel e Cartas · Noite na Estalagem · Briga na Taverna — tocam sozinhas, com fade e pausa entre elas; cada batalha da Campanha tem trilha temática própria em loop — no 🔥 Veterano e na 💀 Lenda, uma versão intensa por chefe (Duelo com Ruan, Ponte de Anselmo, Forja de Bento, Fúria de Ricko, Vento de Sira, Exército de Vesper); na fadiga, perseguição arcade em loop'+
         (musicOn&&musicNowName?" · agora: "+musicNowName:"")+
         '</span></span><div class="seg"><button data-menu="music" class="'+(musicOn?"on":"")+'">'+
         (musicOn?"🎵 Ligada":"🔇 Desligada")+'</button></div></div>'+
@@ -5210,7 +5560,7 @@ function logText(){
   var head="Registro da partida — Arauto de Cartas";
   if(G&&MP.active) head+=" (online, sala "+MP.code+", turno "+G.turn+
     ", ♥ "+MP.myName+" "+Math.max(0,G.me.hp)+"/6 × "+MP.foeName+" "+Math.max(0,G.ai.hp)+"/6)";
-  else if(G) head+=" ("+aiModeName()+", turno "+G.turn+
+  else if(G) head+=" ("+G.ai.name+", turno "+G.turn+
     ", ♥ você "+Math.max(0,G.me.hp)+"/6 × IA "+Math.max(0,G.ai.hp)+"/6)";
   return head+"\n"+logHistory.map(function(e){return e.text;}).join("\n");
 }
@@ -5488,6 +5838,7 @@ function buryMonster(side,m){
   m.lifeUpCards.forEach(function(c){toCemetery(side,c);});
   m.atkUpCards.forEach(function(c){toCemetery(side,c);});
   (m.wildUpCards||[]).forEach(function(c){toCemetery(side,c);});
+  if(G&&side===G.ai) bossSay("lose",{chance:.7});
 }
 /* guerreiro sem arma que era a ultima tropa caida (revivido e
    desarmado pelo Bloqueio amarelo: a arma dele ja esta no cemiterio
@@ -5512,6 +5863,7 @@ function checkDeaths(side){
       sfx("break");
       /* sem valor no log: Repelir virado nao entrega o numero */
       log("🛡 Repelir de <b>"+side.name+"</b> caiu sem o ♥ extra da <b>bola preta</b>.");
+      if(side===G.ai) bossSay("lose",{chance:.5});
     }
   });
   side.partials.slice().forEach(function(part){
@@ -5525,6 +5877,7 @@ function checkDeaths(side){
       log("💀 Guerreiro sem arma "+(part.face||"")+" de <b>"+side.name+
           "</b> caiu bloqueando"+(part.free?"":" e liberou ⛺"+part.card.value)+
           " ("+spaceText(side)+").");
+      if(side===G.ai) bossSay("lose",{chance:.65});
     }
   });
   side.monsters.slice().forEach(function(m){
@@ -5585,7 +5938,8 @@ function checkWin(){
             (autoEquip?" — já equipado no seu perfil":"")+
             ": troca o ícone e a <b>aura neon</b> no <b>Perfil</b> do menu.");
       }
-      extra='<p>🏰 <b>Fase '+(campaignPhase+1)+' de '+CAMPAIGN.length+': '+esc(camp.title)+'</b> '+
+      extra=bossFinalQuote(win)+
+        '<p>🏰 <b>Fase '+(campaignPhase+1)+' de '+CAMPAIGN.length+': '+esc(camp.title)+'</b> '+
         '('+diff.icon+' '+diff.label+' · '+diffBeatenCount(diff.id)+'/'+CAMPAIGN.length+' fases)</p>'+
         (campPtsEarned?'<p>🏆 <b>+'+campPtsEarned+' pts no ranking</b> ('+
            diff.label+', fase '+(campaignPhase+1)+') — total <b>'+
@@ -5745,6 +6099,12 @@ function resolveRepel(atkSide,defSide,m,repel,wasHidden){
     defSide.repels=defSide.repels.filter(function(x){return x.id!==repel.id;});
     out={kind:"repel-died",text:"💥 Repelir caiu"};
   }
+  if(defSide===G.ai){
+    if(out.kind==="attacker-died"||out.kind==="both-died")
+      bossSay("defend",{chance:.85,priority:true});
+    else if(out.kind==="repel-hurt") bossSay("defend",{chance:.5});
+    else if(out.kind==="repel-died") bossSay("lose",{chance:.65});
+  }
   checkWin();
   return out;
 }
@@ -5896,6 +6256,7 @@ function disarmMonster(victimSide,m){
       " banida pro cemitério amarelo. O guerreiro ♥"+(m.revivedBase1?1:m.redCard.value)+
       " fica em campo em <b>posição normal, de prontidão</b>: <b>impede golpe direto</b>, ocupando ⛺"+(m.free?0:m.redCard.value)+" (só a vida), esperando uma arma nova — e com arma nova <b>ataca no mesmo turno</b>."+
       (fusedBack.length?" 🔧 A <b>fusão se desfez</b>: guerreiro fundido voltou pra mão.":""));
+  if(G&&victimSide===G.ai) bossSay("lose",{chance:.7,priority:true});
 }
 /* minion sem acampamento suficiente pra sustentar o espaço dele:
    guerreiro e arma voltam juntos pra mao do dono; os upgrades caem */
@@ -6019,6 +6380,7 @@ function banishTerrain(victimSide,terr,fit){
   /* era o unico: sem acampamento, tudo volta pra mao (sem escolha) */
   if(!victimSide.terrains.length) returnAllToHand(victimSide);
   else if(fit!==false) fitElixir(victimSide);
+  if(G&&victimSide===G.ai) bossSay("lose",{chance:.75,priority:true});
 }
 /* Bloqueio armadilha: cancela o ataque (o atacante gasta o ataque do
    turno) e aplica o efeito da cor sobre quem atacou. Nao existe
@@ -6059,6 +6421,7 @@ function activateTrap(defSide,atkSide,m){
     log("⊘ "+m.face+" de <b>"+atkSide.name+"</b> <b>morreu por completo</b>: guerreiro ♥"+
         m.redCard.value+" e arma ⚔"+m.yellowCard.value+" foram juntos pro cemitério.");
   }
+  if(defSide===G.ai) bossSay("defend",{chance:.85,priority:true});
   return true;
 }
 /* Volta amarelo (so armadilha): ESPINHO, nao reflexo — o alvo sofre
@@ -6072,6 +6435,7 @@ function consumeVolta(defSide,m){
   defSide.trap=null; defSide.trapReveal=trap;
   toCemetery(defSide,trap);
   log("⇄ <b>"+defSide.name+"</b> ativou o <b>Volta amarelo</b> (espinho)! O golpe entra no alvo normalmente e o <b>mesmo valor volta no atacante</b>.");
+  if(defSide===G.ai) bossSay("defend",{chance:.8,priority:true});
   return true;
 }
 function applyVoltaReflect(atkSide,m,dmg){
@@ -6336,6 +6700,7 @@ function berserkerGain(defSide,defender,dmg){
       "<b>−"+dmg+" ♥</b> (vida ♥"+(lifeAfter+dmg)+" → ♥"+lifeAfter+") e sobreviveu — "+
       "o valor subtraído virou ataque: <b>+"+dmg+" ⚔</b> de fúria "+
       "(agora ⚔"+effAtk(defender)+"/♥"+lifeAfter+").");
+  if(G&&defSide===G.ai) bossSay("ability",{chance:.6});
   return dmg;
 }
 function berserkerCounter(atkSide,defSide,defender,attacker,dmg){
@@ -6381,6 +6746,7 @@ function resolveAttack(atkSide,defSide,monster,blocker){
       log("🔧 <b>Perfuração</b> sem vizinha: o excedente de <b>"+pierce.excess+
           "</b> <b>vazou pro PV</b> — <b>−1 ponto</b> pra <b>"+defSide.name+
           "</b> (♥"+Math.max(0,defSide.hp)+"/6).");
+      if(defSide===G.ai) bossSay("hurt",{priority:true});
     }else if(atk>remaining){
       /* excedente simplesmente some: nao vira golpe direto */
       log("Excedente de <b>"+(atk-remaining)+"</b> some — <b>não passa como golpe direto</b>.");
@@ -6407,6 +6773,8 @@ function resolveAttack(atkSide,defSide,monster,blocker){
         (directPts===2?", 🔧 <b>fundido</b>":"")+"): <b>−"+directPts+
         (directPts===2?" pontos":" ponto")+"</b> pra <b>"+defSide.name+
         "</b> (♥"+Math.max(0,defSide.hp)+"/6).");
+    if(atkSide===G.ai) bossSay("direct",{chance:.9,priority:true});
+    else if(defSide===G.ai) bossSay("hurt",{priority:true});
   }
   checkWin();
   return null;
@@ -7456,6 +7824,7 @@ function aiDiscardExcess(){
     })[0];
     discardFromHand(G.ai,worst); n++;
   }
+  if(n>0) bossSay("lose",{chance:.45});
   return n;
 }
 /* IA no slot de passiva: bola preta entra na hora que o slot esta livre
@@ -7709,6 +8078,7 @@ async function aiTurnInner(mid){
         (repelTarget?" — no seu Repelir."
          :chosenTarget?" — alvo: seu <b>"+chosenTarget.face+"</b>"+
            (chosenTarget.isPartial?" (guerreiro sem arma)":"")+".":"."));
+    if(repelTarget||chosenTarget) bossSay("attack",{chance:.45});
     var chosenSel=repelTarget?"r-"+repelTarget.id
       :chosenTarget?(chosenTarget.isPartial?"p-":"m-")+chosenTarget.id:"face-me";
     await stage("m-"+m.id,chosenSel,
@@ -8077,10 +8447,12 @@ function sideHead(side,isMe){
   var cem=side.cemetery.red.length+side.cemetery.yellow.length+side.cemetery.green.length+side.cemetery.special.length;
   var hp=Math.max(0,Math.min(6,side.hp));
   var initial=(side.name||"?").trim().charAt(0).toUpperCase()||"?";
+  var boss=isMe?null:currentBoss();
   var face=isMe?myAvatarHTML("sm",' data-fx="face-me"')
     :MP.active?foeAvatarHTML("sm",' data-fx="face-ai"')
-    :'<span class="avatar ai" data-fx="face-ai">IA</span>';
-  var title=isMe?myTitle():(MP.active?MP.foeTitle:null);
+    :'<span class="avatar ai" data-fx="face-ai">'+
+      (boss?CLASSES[CAMPAIGN[campaignPhase].cls].icon:"IA")+'</span>';
+  var title=isMe?myTitle():(MP.active?MP.foeTitle:(boss?boss.epithet:null));
   return '<div class="side-head">'+face+'<span class="who"><span class="name">'+esc(side.name)+'</span>'+
     (title?'<span class="p-title-sm">'+esc(title)+'</span>':"")+'</span>'+
     classIconHTML(side,isMe)+
@@ -8960,6 +9332,7 @@ function archerHit(side,foe,target){
     foe.hp-=1;
     sfx("direct");
     log("🏹 <b>"+side.name+"</b>: flecha <b>direta</b> — <b>−1 ponto</b> pra <b>"+foe.name+"</b> (♥"+Math.max(0,foe.hp)+"/6).");
+    if(G&&foe===G.ai) bossSay("hurt",{priority:true});
     checkWin();
     return;
   }
@@ -9176,6 +9549,7 @@ async function aiUseOneClass(cls,mid){
     if(!rm) return true; /* sem acampamento em campo nao recruta */
     /* sem cooldown: attempted ja limita a 1x por turno */
     render(); popFx("m-"+rm.id); fxToast("📯 IA recrutou ⚔1/♥1 temporário");
+    bossSay("ability",{chance:.85});
     await sleep(750);
     return G.id===mid;
   }
@@ -9196,7 +9570,7 @@ async function aiUseOneClass(cls,mid){
   if(cls.id==="medic"){
     /* mesma regra: so a ultima tropa que caiu em campo, sem escolher */
     var mm=reviveMonster(G.ai);
-    if(mm){ render(); popFx("m-"+mm.id); }
+    if(mm){ render(); popFx("m-"+mm.id); bossSay("ability",{chance:.95,priority:true}); }
   }else if(cls.id==="archer"){
     var killable=monsters(G.me).filter(function(m){return effLife(m)-m.dmg<=1;})
       .sort(function(a,b){return effAtk(b)-effAtk(a);})[0]
@@ -9206,11 +9580,12 @@ async function aiUseOneClass(cls,mid){
     var soleDefender=killable&&monsters(G.me).length+G.me.partials.length+G.me.repels.length===1;
     if(aiAggressive()&&G.me.hp<=2&&!soleDefender) killable=null;
     archerHit(G.ai,G.me,killable||null);
-    render();
+    render(); bossSay("ability",{chance:.9,priority:true});
   }else if(cls.id==="swordsman"){
     var best=monsters(G.ai).filter(function(m){return m.ready;})
       .sort(function(a,b){return effAtk(b)-effAtk(a);})[0];
-    if(best){ swordsmanPick(G.ai,best); render(); popFx("m-"+best.id); }
+    if(best){ swordsmanPick(G.ai,best); render(); popFx("m-"+best.id);
+      bossSay("ability",{chance:.9,priority:true}); }
   }else if(cls.id==="engineer"){
     /* funde na primeira oportunidade (2 minions ja bastam): com os
        dois em prontidao o fundido ataca no mesmo turno perfurando,
@@ -9235,7 +9610,8 @@ async function aiUseOneClass(cls,mid){
     }
     if(pair){
       var fm=fuseMonsters(G.ai,pair[0],pair[1]);
-      if(fm){ render(); popFx("m-"+fm.id); fxToast("🔧 IA fundiu: ⚔"+effAtk(fm)+"/♥"+effLife(fm)); }
+      if(fm){ render(); popFx("m-"+fm.id); fxToast("🔧 IA fundiu: ⚔"+effAtk(fm)+"/♥"+effLife(fm));
+        bossSay("ability",{chance:.95,priority:true}); }
     }
   }
   await sleep(650);
