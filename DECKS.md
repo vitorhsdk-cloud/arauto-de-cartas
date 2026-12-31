@@ -4,8 +4,8 @@ Receitas dos decks. O código segue este documento: mudou uma receita aqui, o c�
 Todos os decks têm 31 cartas: acampamentos ⛺ + guerreiros ♥ + armas ⚔ + 12 habilidades (+2 e Volta em dobro, Bloqueio 1 de cada cor, bola preta ×1).
 
 ## Deck padrão
-- ⛺ 5,6,7,7,7 · ♥ 3,4,4,5,5,6,3 · ⚔ 3,4,4,5,5,6,3
-- Equilibrado, funciona com qualquer classe. Deck do inimigo no Aprendiz.
+- ⛺ 5,6,6,7,7,7 · ♥ 3,4,4,5,5,6,4 · ⚔ 3,4,4,5,5,6 (6/7/6 + 12 habilidades = 31, espaço máx ⛺21)
+- Balanceado pra funcionar com qualquer classe, sem especialidade e sem ponto fraco: 6 acampamentos dão fôlego pro Recrutador drenar e pro Médico/Engenheiro caberem o campo; guerreiros ♥4–6 sobrevivem pra virar fúria do Berserker e parede de Repelir do Arqueiro; 6 armas ⚔3–6 ainda dão o segundo golpe do Espadachim. Nenhum deck de classe é dominado por ele. Deck do inimigo no Aprendiz e preset Equilibrado do solo.
 
 ## Decks das classes
 - ⚔️ **Espadachim** — armas altas pro segundo golpe matar.
@@ -22,4 +22,4 @@ Todos os decks têm 31 cartas: acampamentos ⛺ + guerreiros ♥ + armas ⚔ + 1
   ⛺ 7,7,8,7,8,6,7 · ♥ 3,4,4,5,4,5 · ⚔ 4,4,5,4,3,5
 
 ## Presets genéricos (solo)
-- Leve 28 · Equilibrado 31 · Pesado 36. Construtor personalizado: 20–40 cartas.
+- Leve 28 · Equilibrado 31 · Pesado 36. Construtor personalizado: 20–40 cartas, Volta só amarelo (receita antiga com Volta verde/vermelha é convertida pra amarela ao importar/carregar).

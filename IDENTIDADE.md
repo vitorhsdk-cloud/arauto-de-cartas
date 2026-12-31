@@ -5,8 +5,12 @@ Consultar junto com o `GUIA-DO-CODIGO.md` (mapa dos setores do código).
 
 ## Design e tela
 - Pouca informação fixa na tela; detalhe só ao tocar (ex.: explicação atrás de (?)).
+- **Uma coisa por tela**, sem informação empilhada embaixo da outra: abertura só entrar (logo, Jogar como convidado, usuário/senha, Entrar/Criar conta); multiplayer só criar sala ou entrar com código.
+- **Explicação sempre atrás de (?)**: a tela mostra só o botão/campo; o porquê (convidado × conta, modo, classe) abre no (?) — nunca parede de texto na tela principal.
+- **Ranking global em tela própria**, acessada pelo botão 🏆 Ranking — nunca embutido no lobby, na sala ou na escolha de classe. No Perfil fica só o resumo do próprio jogador + o botão.
+- **Seletores em cascata**: tocar no botão e as opções descem (Modo de jogo da Campanha, classe na sala online) — lista fechada por padrão, sem ocupar a tela toda.
 - Cartas grandes, linhas resumidas; nada de parede de texto na mesa.
-- Modos e classes em lista vertical, nunca cards quadrados lado a lado.
+- Modos e classes em lista vertical quando a lista abre, nunca cards quadrados lado a lado.
 - Partida fullscreen limpa: só a mesa e o menu ☰.
 - Ícone ao lado do nome da classe; dado 3D só na vida do jogador, duração da passiva, abertura e classe — nunca em minions/Repelir.
 - Aura de raridade pelo valor atual com buff: 7 dourado, 8 azul diamante, 9+ roxo pulsando. Repelir virado não brilha.
@@ -29,6 +33,7 @@ Consultar junto com o `GUIA-DO-CODIGO.md` (mapa dos setores do código).
 - Todo evento importante tem destaque visual temporário e legível: armadilha/Volta revelando a carta grande no centro (~1,3s, quem ativou + efeito + resultado), Repelir revelando, passiva expirando, bola sacrificada, fadiga, habilidade de classe, lendário imune, campo voltando pra mão.
 - Animações em fila curta, sem travar a partida além do necessário.
 - O jogador nunca deve ficar perdido sobre o que acabou de acontecer.
+- Perigo dessatura a mesa, bem discreto e gradual: deck do jogador zerado (fadiga) ou 2 PV = cores perdem vibração e voltam em ritmo de coração (~2,6s); 1 PV = perda de saturação maior e fixa. Transição lenta (~3s) pra nunca parecer corte seco, só na partida (menu e overlays normais) e sem atrapalhar a leitura das cartas.
 
 ## Regras de ouro do design
 - Uma decisão por vez com Vitor; correções dele valem exatamente, sem recolocar o que ele removeu.

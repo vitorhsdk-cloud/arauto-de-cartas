@@ -36,7 +36,7 @@ No topo do `index.html` há o mesmo mapa resumido.
 | § | Setor | O que mora lá | Nomes-chave para buscar |
 |---|-------|---------------|--------------------------|
 | 01 | Visual base | Cores, tema claro/escuro, topo e abas | `:root`, `--felt` |
-| 02 | Visual da partida | Tela cheia, botão ☰, pausa | `.pause-btn`, `body.in-game` |
+| 02 | Visual da partida | Tela cheia, botão ☰, pausa, saturação do perigo (fadiga/2 PV pulsa, 1 PV dessatura) | `.pause-btn`, `body.in-game`, `.danger-pulse`, `.danger-low` |
 | 03 | Visual da mesa | Lados, acampamentos, slots de armadilha/passiva | `.table`, `.terrain`, `.trap-slot` |
 | 04 | Visual do dado e cartas em campo | Dado 3D, minion, Repelir | `.die3d`, `.minion`, `.repel` |
 | 05 | Visual dos controles e da mão | Avisos, botões, mão em leque | `.banner`, `.hand`, `.card` |
@@ -84,6 +84,7 @@ Não há §09 de propósito: §01–§08 é a parte "que se vê" (visual/telas) 
 | Som de um golpe/ativação, som novo por classe | §15 `sfx`/`attackSfx` |
 | Música de menu/fase/fadiga | §16 |
 | Animação/destaque faltando (armadilha, Repelir, passiva…) | §22 `bigReveal`/`eventBanner` + CSS §06 |
+| Saturação da tela na fadiga/vida baixa | CSS §02 `.danger-pulse`/`.danger-low` + §19 `syncDangerFx` (chamado no `render()`) |
 | Cor, tamanho, posição de algo na mesa | CSS §03–§05; desenho em §26 `render()` |
 | Texto de uma tela, menu, botão ou `(?)` | §19 (menus) / §26 (mesa) / §08 (Regras) |
 | Emblema, aura, título, deck personalizado | §13 |
@@ -97,6 +98,11 @@ Não há §09 de propósito: §01–§08 é a parte "que se vê" (visual/telas) 
   lados (no multiplayer, `G.ai` é o oponente humano). Cada lado tem mão,
   deck, cemitério por cor, acampamentos, minions, guerreiros sem arma,
   Repelir, armadilha, passiva, vida e classe(s).
+- **Perigo na tela:** `syncDangerFx()` (§19), chamado a cada `render()`,
+  liga `danger-pulse` no `body` quando o deck do jogador zera (fadiga,
+  fora da Loucura) ou ele está com 2 PV, e `danger-low` com 1 PV; o CSS
+  (§02) dessatura só a mesa, com transição gradual. Menu/fim de jogo
+  desligam.
 - **Render:** qualquer mudança chama `render()` (§26), que redesenha a mesa
   inteira a partir de `G`. Não se edita a tela na mão: muda-se o estado e
   chama-se `render()`. Se o HTML gerado for igual ao que já está na tela,

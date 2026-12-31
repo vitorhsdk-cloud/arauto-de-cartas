@@ -14,4 +14,5 @@ Arqueiro 70% · Recrutador 58% · Médico 53% · Espadachim 46% · Berserker 41%
 - **Berserker**: contra-ataque com ⚔ inteiro era forte demais e guerreiro sem arma devolvendo golpe estava errado. Correção: sem arma sem fúria/devolução, contra de só 1 de dano → 56% pra 41%.
 - **Espadachim**: deck 7 guerreiros/7 armas subiu pouco (35% → 46% com os outros ajustes).
 - **Arqueiro** segue o mais forte (65–70%): próximo candidato a ajuste se Vitor quiser.
+- **Deck padrão pra qualquer classe (2026-12-31)**: era ⛺5,6,7,7,7 · ♥/⚔ 3,3,4,4,5,5,6 — ponto fraco com Berserker (guerreiro ♥3 morria antes da fúria), Recrutador (só 5 acampamentos pra drenar) e Arqueiro (Repelir baixo). Virou ⛺5,6,6,7,7,7 · ♥3,4,4,4,5,5,6 · ⚔3,4,4,5,5,6: trocou 1 arma baixa por 1 acampamento e subiu um ♥3→♥4, **sem aumentar o poder total** (corpo 60→58, espaço máx segue ⛺21) pra não dominar nenhum deck de classe — cada um segue melhor na especialidade dele. Ajuste por análise de receita, ainda sem rodada nova de simulação; conferir na próxima.
 - Ritmo saudável: ~12 turnos, maioria decidida no golpe direto, primeiro jogador perto de 50%.

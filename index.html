@@ -118,6 +118,25 @@
     font-size:19px;line-height:1;place-items:center;
     -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
   body.in-game .pause-btn{display:grid}
+  /* perigo na mesa (decisao do Vitor): deck zerado (fadiga) ou 2 PV =
+     as cores perdem vibracao e voltam em ritmo de coracao (~2,6s,
+     bem discreto); 1 PV = perda maior e fixa. A entrada/saida e
+     gradual (transicao de 3s) pra ninguem perceber um corte seco.
+     So a mesa dessatura — menus e overlays ficam normais. Quem
+     liga/desliga as classes e syncDangerFx() (§19), a cada render. */
+  body.in-game .table{transition:filter 3s ease}
+  body.in-game.danger-pulse .table{animation:dangerPulse 2.6s ease-in-out infinite}
+  body.in-game.danger-low .table{filter:saturate(.7)}
+  @keyframes dangerPulse{
+    0%,100%{filter:saturate(1)}
+    18%{filter:saturate(.86)}
+    32%{filter:saturate(.94)}
+    46%{filter:saturate(.87)}
+    70%{filter:saturate(.98)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    body.in-game.danger-pulse .table{animation:none;filter:saturate(.88)}
+  }
   /* com menu/dado/fim de partida na tela, o botao some de vez */
   body:has(.menu-overlay) .pause-btn,body:has(.dice-overlay) .pause-btn,
   body:has(.overlay) .pause-btn{display:none!important}
@@ -1305,7 +1324,7 @@
         <li><b>Bola preta colorida ●: só 1 por deck</b> (uma das 15 habilidades dos presets, dos dois lados) — o jogo é baseado no <b>6</b>: 6 vidas, 6 cartas na mão, dado até 6. Como o +2, ela é <b>passiva ou direto</b>: no <b>slot de habilidade passiva</b>, aumenta <b>1 de status em tudo</b>: todos os seus minions <b>⚔+1 e ♥+1</b>, o <b>espaço total ⛺+1</b> e o <b>Repelir ♥+1</b> — virado e já revelado/defesa, enquanto a passiva durar (o custo de espaço do Repelir não muda; virado ele continua sem mostrar valor nem aura pro oponente), por <b>6 turnos do dono</b>: o dado de duração entra no <b>6</b>, gira pra baixo ao fim de cada turno de quem colocou (6→5→4→3→2→1) e ela sai no início do <b>7º turno do dono</b>, desfazendo o efeito. <b>Ninguém consegue remover ela antes</b> — a única exceção: se o oponente tiver uma <b>bola preta na mão, ele pode sacrificar a dele pra derrubar a do inimigo</b> (as duas vão pro cemitério). Do contrário, não tem outra forma de tirar. <b>Direto num minion, é permanente</b> e sobe os dois status de uma vez: <b>⚔+1 e ♥+1</b> (direto num acampamento, ⛺+1 permanente). Ao sair da passiva, minion ou defesa machucados podem cair sem o ♥ extra e o que não couber no espaço volta pra mão — <b>o dono escolhe quem volta</b>.</li>
         <li><b>Quem ataca escolhe o alvo</b>: toque no seu guerreiro pronto e depois <b>no guerreiro inimigo em que quer bater</b> — minion ou guerreiro sem arma, quem escolhe é o atacante, nunca o defensor (vale pra IA também: ela escolhe em qual guerreiro seu bater). <b>Com Repelir em campo, o golpe é obrigado nele</b> primeiro. <b>Quem ataca não perde vida</b> — só quem recebe. <b>Com defensor em campo — minion, guerreiro sem arma ou Repelir — nada de dano direto</b>: tem que derrotar os defensores primeiro. Golpe direto só com o campo vazio. <b>Excedente some</b>: se o ataque mata o alvo sobrando dano, o que sobrou <b>simplesmente some, não vira golpe direto</b> — <b>exceção: o minion fundido do 🔧 Engenheiro perfura</b> e o excedente bate na <b>carta vizinha</b> (sem vizinha, <b>vaza 1 ponto no PV do oponente</b>; contra Repelir não perfura nem vaza). Dano no minion fica marcado e <b>não regenera</b> — nem no solo, nem no multiplayer. <b>Exceção: na 🏰 Campanha</b> os guerreiros regeneram <b>1 ♥ por turno</b>. Fora dela, regeneração só ligando a <b>opção de desenvolvedor “Regeneração (teste)” nas Opções</b> (desligada por padrão; no multiplayer vale a do anfitrião).</li>
         <li><b>Vida do jogador: 6 pontos ♥♥♥♥♥♥.</b> Cada golpe direto tira <b>só 1 ponto</b>, seja ⚔1, ⚔5 ou ⚔9 — <b>exceção: o minion fundido do 🔧 Engenheiro tira 2 pontos</b> no golpe direto. Perde quando os pontos zeram.</li>
-        <li>Deck de <b>20–40 cartas</b> montado por você, 1×1 contra a IA. <b>Decks balanceados:</b> a IA usa a <b>mesma receita</b> do seu deck (quantidades e curva de valores idênticas, só embaralha diferente) e os valores são de <b>curva fixa</b> por estilo, não sorteados carta a carta — ninguém perde porque rolou só carta baixa. Os presets têm ♥ = ⚔ e <b>12 habilidades</b> (+2 e Volta em dobro, <b>Bloqueio só 1 de cada cor</b> — vermelho, amarelo e verde — e a bola preta ×1): <b>Leve 28</b> (4/6/6/12, espaço máx ⛺19), <b>Equilibrado 31</b> (5/7/7/12, ⛺21) e <b>Pesado 36</b> (6/9/9/12, ⛺25). No construtor, forçar habilidade além das 12 vagas <b>nunca duplica Bloqueio nem bola preta</b> (a vaga repetida vira +2). Comprando 2 por turno e com fadiga no deck vazio, deck maior cabe sem travar a partida.</li>
+        <li>Deck de <b>20–40 cartas</b> montado por você, 1×1 contra a IA. <b>Decks balanceados:</b> a IA usa a <b>mesma receita</b> do seu deck (quantidades e curva de valores idênticas, só embaralha diferente) e os valores são de <b>curva fixa</b> por estilo, não sorteados carta a carta — ninguém perde porque rolou só carta baixa. Os presets têm <b>12 habilidades</b> (+2 e Volta em dobro, <b>Bloqueio só 1 de cada cor</b> — vermelho, amarelo e verde — e a bola preta ×1): <b>Leve 28</b> (4/6/6/12, espaço máx ⛺19), <b>Equilibrado 31</b> (6/7/6/12, ⛺21 — a receita do deck padrão, balanceada pra qualquer classe) e <b>Pesado 36</b> (6/9/9/12, ⛺25). No construtor, forçar habilidade além das 12 vagas <b>nunca duplica Bloqueio nem bola preta</b> (a vaga repetida vira +2). Comprando 2 por turno e com fadiga no deck vazio, deck maior cabe sem travar a partida.</li>
         <li><b>Deck não reembaralha:</b> cemitério não volta pro deck. A <b>contagem de cartas do deck dos dois lados fica visível na mesa</b> (🂠 deck N, ao lado do nome — solo e multiplayer), pra antecipar a fadiga: deck baixo acende em amarelo e zerado em vermelho. Se o <b>deck zerar</b>, o jogador <b>perde 1 ponto de vida a cada turno que encerrar</b> com o deck vazio — vale pra você e pra IA, até alguém cair ou fechar a partida antes de encerrar. <b>Exceção: na Loucura (multiplayer) o deck é infinito</b> — zerou no meio da compra, o <b>cemitério reembaralha de volta pro deck</b> e a compra continua, <b>sem fadiga</b> (o registro avisa o reembaralhamento).</li>
         <li><b>Compra de 2 cartas por turno</b> (em teste), você e a IA, no início do turno de cada um — menos o <b>primeiro jogador no turno 1</b>, que abre com a mão inicial de 6 sem comprar (o dado decide quem é), e <b>quem joga em segundo, que compra 3 cartas no turno 1 dele</b> pra compensar a vantagem do primeiro jogador (depois volta pra 2). Vale solo, contra a IA e no multiplayer. Com o limite de 6 na mão, segurar carta demais força gasto ou descarte — e o deck acaba em metade do tempo, então a fadiga vira relógio mais cedo.</li>
         <li><b>Limite de 6 cartas na mão.</b> Comprou a sétima, um minion voltou pra mão ou <b>ficou sem acampamento e tudo voltou pra mão</b> (ex.: <b>Bloqueio verde</b> baniu o único acampamento), ninguém descarta na hora: o excesso se resolve <b>no fim do turno do dono da mão</b> — gastando as cartas em jogo ou <b>descartando pro cemitério até ficar com 6</b>. Não dá pra encerrar o turno com mais de 6. Vale pra você e pra IA.</li>
@@ -1366,7 +1385,7 @@ function nid(){ return (MP.active?(MP.role==="host"?1000000:2000000):0)+(uid++);
    Berserker+regen virava imparavel. So liga na opcao de
    desenvolvedor em Opcoes; na Campanha fica ativa (ver regen()). */
 var settings={regen:"none",low:false,hp:6,maxTerr:3,maxTerrainPerTurn:3,ai:"medium",maxHand:6,drawPerTurn:2,maxRepels:2,maxField:5};
-var deckCfg={preset:"eq",style:"eq",counts:{green:5,red:7,yellow:7,special:12}};
+var deckCfg={preset:"eq",style:"eq",counts:{green:6,red:7,yellow:6,special:12}};
 var playerDeckCards=[], G=null;
 var sel={red:null,yellow:null}, targeting=null, attackSel=null;
 var pendingBlock=null, pendingFit=null, busy=false, matchSeq=0, logHistory=[], discarding=false;
@@ -1449,16 +1468,25 @@ var CLASSES={
     desc:"Passivo, sempre ativo, sem dado: o guerreiro RECEBE o dano normalmente — subtrai da vida dele — e, se sobreviver E estiver completo, com arma, o valor subtraído aumenta o ataque dele (fúria permanente) e ele contra-ataca quem bateu nele com só 1 de dano (espinho fixo). Guerreiro sem arma não ganha fúria nem devolve golpe. Dano de contra-ataque não gera fúria nem outro contra-ataque."}};
 var CLASS_IDS=["swordsman","medic","engineer","berserker","archer","recruiter"];
 /* ================= decks =================
-   DECK PADRÃO: a receita padrao de sempre (Equilibrado, 31 cartas) —
-   e o deck do inimigo no Aprendiz e a alternativa ao deck
-   da classe na Campanha e no multiplayer (config no Perfil).
+   DECK PADRÃO: receita equilibrada de 31 cartas, balanceada pra
+   funcionar com QUALQUER classe (decisao do Vitor) — e o deck do
+   inimigo no Aprendiz e a alternativa ao deck da classe na
+   Campanha e no multiplayer (config no Perfil). Revisao
+   2026-12-31: trocou 1 arma baixa (⚔3) por 1 acampamento (⛺6) e
+   subiu um guerreiro ♥3 pra ♥4, sem aumentar o poder total
+   (corpo 60 -> 58): 6 acampamentos dao folego pro Recrutador
+   drenar e pro Engenheiro/Medico caberem o campo, guerreiros
+   ♥4-6 sobrevivem pra virar furia do Berserker e parede de
+   Repelir do Arqueiro, e as 6 armas ⚔3-6 (media maior) ainda
+   dao o segundo golpe do Espadachim. Nenhum deck de classe fica
+   dominado por ele: cada um segue melhor na sua especialidade.
    DECK DA CLASSE: preset otimizado pra habilidade de cada uma,
    tambem com 31 cartas e as mesmas 12 habilidades (Bloqueio 1 de
    cada cor + bola preta), mudando quantidades e valores.
    Do Casual pra cima o inimigo ja entra com o deck da classe dele. */
 var DECK01={name:"Deck padrão",icon:"🃏",
-  identity:"A receita padrão equilibrada: guerreiro e arma na mesma medida, espaço ⛺21 — funciona com qualquer classe.",
-  green:[5,6,7,7,7],red:[3,4,4,5,5,6,3],yellow:[3,4,4,5,5,6,3]};
+  identity:"A receita padrão equilibrada pra qualquer classe: 6 acampamentos (espaço máx ⛺21), guerreiros ♥3–6 que aguentam golpe e 6 armas ⚔3–6 — sem especialidade, sem ponto fraco.",
+  green:[5,6,6,7,7,7],red:[3,4,4,5,5,6,4],yellow:[3,4,4,5,5,6]};
 var CLASS_DECKS={
   swordsman:{identity:"Armas altas pra o segundo golpe matar: 7 guerreiros e 7 armas ⚔5–6 — corpo pra segurar o campo e lâmina pra bater duas vezes.",
     green:[6,7,7,7,6],red:[3,3,4,4,5,5,4],yellow:[5,6,6,5,6,5,6]},
@@ -2076,8 +2104,10 @@ function setTitleChoice(choice){
    (1 a 9) do jeito que ele quiser, total de 20 a 40 cartas (a
    mesma faixa do construtor), pelo menos 1 acampamento, 1
    guerreiro e 1 arma pra deck ser jogavel, e os limites de
-   sempre: Bloqueio no maximo 1 de cada cor e bola preta no
-   maximo 1. Salvo na conta (convidado: so na sessao). Receita
+   sempre: Bloqueio no maximo 1 de cada cor, bola preta no
+   maximo 1 e Volta SO amarelo (verde/vermelha sairam do
+   construtor em 2026-12-31; receita antiga com elas e convertida
+   pra Volta amarelo ao carregar/importar, sem perder a carta). Salvo na conta (convidado: so na sessao). Receita
    copiavel como texto + codigo (ADC1...) pra mandar pra outro
    jogador colar e importar. Selecionavel por classe no Perfil
    (multiplayer) e na escolha de deck da Campanha. */
@@ -2086,8 +2116,6 @@ var CUSTOM_SPECIAL_DEFS=[
   {special:"plus2",color:"green",label:"+2 verde"},
   {special:"plus2",color:"red",label:"+2 vermelho"},
   {special:"reverse",color:"yellow",label:"Volta amarelo"},
-  {special:"reverse",color:"green",label:"Volta verde"},
-  {special:"reverse",color:"red",label:"Volta vermelho"},
   {special:"skip",color:"red",label:"Bloqueio ⊘ vermelho",max:1},
   {special:"skip",color:"yellow",label:"Bloqueio ⊘ amarelo",max:1},
   {special:"skip",color:"green",label:"Bloqueio ⊘ verde",max:1},
@@ -2150,6 +2178,11 @@ function sanitizeCustomDeck(raw){
     name:String(raw.name||"Meu deck").trim().slice(0,24)||"Meu deck",
     green:vals(raw.green),red:vals(raw.red),yellow:vals(raw.yellow),
     specials:(Array.isArray(raw.specials)?raw.specials:[])
+      .map(function(pair){
+        /* Volta verde/vermelha de receita antiga vira amarela */
+        return Array.isArray(pair)&&pair[0]==="reverse"
+          ?["reverse","yellow"]:pair;
+      })
       .filter(function(pair){
         return Array.isArray(pair)&&specialDef(pair[0],pair[1]||null);
       })
@@ -2272,7 +2305,8 @@ function parseDeckRecipeText(text){
     if(m[1]) addSpecial("plus2",colorMap[m[1]],m[2]?parseInt(m[2],10):1);
   var voltaRe=/volta\s*(vermelho|amarelo|verde)?\s*(?:x|×|:)?\s*(\d+)?/g;
   while((m=voltaRe.exec(lower))!==null)
-    addSpecial("reverse",m[1]?colorMap[m[1]]:"yellow",m[2]?parseInt(m[2],10):1);
+    /* Volta e so amarelo: cor citada em receita antiga e ignorada */
+    addSpecial("reverse","yellow",m[2]?parseInt(m[2],10):1);
   if(/bloqueio[^.\n]*1 de cada cor/.test(lower)){
     addSpecial("skip","red",1); addSpecial("skip","yellow",1);
     addSpecial("skip","green",1);
@@ -4027,7 +4061,7 @@ function stopMusic(){
    jogava com receita fixa de 25 contra qualquer preset. Agora:
    - curva FIXA por estilo: mesma receita = mesmos valores, so embaralha;
    - a IA espelha a receita do jogador (quantidades + estilo);
-   - presets com vermelho = amarelo e 12 habilidades (+2/Volta em
+   - presets com 12 habilidades (+2/Volta em
      dobro, Bloqueio 1 de cada cor), mudando tamanho e altura:
      leve 28 espaço max 19, equilibrado 31 espaço 21, pesado 36 espaço 25,
      todos cabendo ~2 minions + 1 Repelir no espaço cheio;
@@ -4036,8 +4070,8 @@ function stopMusic(){
 var CURVES={
   fast:{green:[5,6,6,7,5,6,7,6,7,8,6,7,7,8,8],
         body:[3,3,4,4,5,5,3,4,5,6,3,4,5,6,6]},
-  eq:{green:[5,6,7,7,7,6,7,8,6,7,8,7,8,8,9],
-      body:[3,4,4,5,5,6,3,4,5,6,4,5,6,3,5]},
+  eq:{green:[5,6,6,7,7,7,7,8,6,7,8,7,8,8,9],
+      body:[3,4,4,5,5,6,4,4,5,6,4,5,6,3,5]},
   heavy:{green:[7,7,8,8,9,7,8,9,7,8,9,8,9,9,9],
          body:[4,5,5,6,6,5,6,4,5,6,5,6,4,6,5]},
   low:{green:[4,5,6,6,7,5,6,7,8,6,7,7,8,8,9],
@@ -4357,7 +4391,26 @@ function startMatch(){
    centro da tela (empate relanca) e so depois libera a partida. */
 /* partida rolando: body.in-game esconde titulo/abas e estica a mesa
    pra tela cheia, so com o botao de menu no canto */
-function setInGame(on){ document.body.classList.toggle("in-game",!!on); }
+function setInGame(on){
+  document.body.classList.toggle("in-game",!!on);
+  if(!on) document.body.classList.remove("danger-pulse","danger-low");
+}
+/* saturacao da mesa conforme o perigo do JOGADOR (decisao do
+   Vitor): deck proprio zerado (fadiga, fora da Loucura) ou 2 PV =
+   pulso discreto de coracao; 1 PV = dessaturacao maior e fixa.
+   So durante a partida — menu, fim de jogo e o deck do oponente
+   zerado nao mexem na tela. Chamado a cada render(), igual a
+   trilha da fadiga (syncMusicMode); o CSS (§02) cuida da
+   transicao gradual, entao ligar/desligar aqui nunca e abrupto. */
+function syncDangerFx(){
+  var inMatch=!!(G&&G.me&&!menuOpen&&!G.over&&
+    document.body.classList.contains("in-game"));
+  var hp=inMatch?G.me.hp:99;
+  var fatigue=inMatch&&!isLoucura()&&G.me.deck.length===0;
+  document.body.classList.toggle("danger-low",inMatch&&hp<=1);
+  document.body.classList.toggle("danger-pulse",
+    inMatch&&hp>1&&(hp===2||fatigue));
+}
 function hideMenu(){
   menuOpen=false;
   setInGame(true);
@@ -9077,6 +9130,7 @@ function bannerHTML(){
 function render(){
   if(!G) return;
   syncMusicMode(); /* deck zerou (fora da Loucura): entra a fadiga */
+  syncDangerFx(); /* fadiga/2 PV pulsa a cor; 1 PV dessatura fixo */
   var phaseTxt=G.over?"Fim de jogo"
     :G.phase==="menu"?"Menu"
     :pendingFit?"⛺ Escolha quem volta pra mão"
@@ -9148,12 +9202,12 @@ function render(){
 
 /* 12 habilidades nos tres presets (+2 e Volta em dobro, Bloqueio
    limitado a 1 de cada cor, bola preta x1 — so uma por deck):
-   Leve 28, Equilibrado 31 (5+7+7+12) e Pesado 36.
+   Leve 28, Equilibrado 31 (6+7+6+12, a receita do deck padrao) e Pesado 36.
    Construtor aceita ate 40 cartas: comprando
    2 por turno e com fadiga no deck vazio, cabe deck maior. */
 var PRESETS={
   fast:{name:"Leve · 28",desc:"4⛺ 6♥ 6⚔ 12★ c/ ●×1 e ⊘ 1 de cada cor · espaço máx ⛺19",style:"fast",counts:{green:4,red:6,yellow:6,special:12}},
-  eq:{name:"Deck padrão · Equilibrado · 31",desc:"5⛺ 7♥ 7⚔ 12★ c/ ●×1 e ⊘ 1 de cada cor · espaço máx ⛺21",style:"eq",counts:{green:5,red:7,yellow:7,special:12}},
+  eq:{name:"Deck padrão · Equilibrado · 31",desc:"6⛺ 7♥ 6⚔ 12★ c/ ●×1 e ⊘ 1 de cada cor · espaço máx ⛺21",style:"eq",counts:{green:6,red:7,yellow:6,special:12}},
   heavy:{name:"Pesado · 36",desc:"6⛺ 9♥ 9⚔ 12★ c/ ●×1 e ⊘ 1 de cada cor · espaço máx ⛺25",style:"heavy",counts:{green:6,red:9,yellow:9,special:12}}
 };
 var STEPPER_INFO=[["green","⛺ Verde · acampamento"],["red","♥ Vermelho · guerreiro/Repelir"],
