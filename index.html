@@ -54,16 +54,30 @@
     .tabs button{padding:6px 10px}
   }
   .hidden{display:none!important}
-  .ai-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 10px}
-  .ai-bar .ai-lab{font-family:Fredoka,sans-serif;font-weight:600;font-size:16px}
-  .ai-bar .seg{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px}
-  .ai-bar .seg button{border:0;background:transparent;color:var(--muted);font-weight:900;border-radius:999px;padding:6px 11px;cursor:pointer;white-space:nowrap}
-  @media (max-width:480px){ .ai-bar .seg button{padding:6px 8px;font-size:13.5px} }
-  .ai-bar .seg button.on{background:var(--felt);color:#fff}
-  .ai-note{color:var(--muted);font-size:13px;font-weight:700}
-  .sound-btn{margin-left:auto;border:1px solid var(--line);background:var(--panel);color:var(--ink);
-    font-weight:900;border-radius:999px;padding:6px 14px;cursor:pointer}
-  .sound-btn.off{color:var(--muted);opacity:.75}
+  /* ---------- partida em tela cheia, sem menus no topo ----------
+     Entrou no jogo, é só a mesa: somem título, abas Jogo/Deck/Regras,
+     seletor de IA e botão de som (tudo isso mora no menu inicial /
+     Opções). Na partida fica só o botão discreto de menu no canto,
+     pra continuar ou sair. */
+  body.in-game{background:var(--felt2);padding-bottom:0}
+  body.in-game .wrap{max-width:880px;padding:0}
+  body.in-game .top{display:none}
+  body.in-game .table{border-radius:0;box-shadow:none;min-height:100dvh;
+    display:flex;flex-direction:column;padding-top:54px}
+  body.in-game .dock{margin-top:auto}
+  .pause-btn{display:none;position:fixed;z-index:40;
+    top:calc(8px + env(safe-area-inset-top,0px));right:10px;
+    width:42px;height:42px;border-radius:50%;padding:0;cursor:pointer;
+    background:rgba(0,0,0,.38);color:#fff;border:2px solid rgba(255,255,255,.55);
+    font-size:19px;line-height:1;place-items:center;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  body.in-game .pause-btn{display:grid}
+  /* com menu/dado/fim de partida na tela, o botao some de vez */
+  body:has(.menu-overlay) .pause-btn,body:has(.dice-overlay) .pause-btn,
+  body:has(.overlay) .pause-btn{display:none!important}
+  .pause-btn:active{transform:scale(.94)}
+  .pause-acts{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+  .pause-acts .btn{padding:13px;font-size:16.5px}
 
   /* ---------- mesa ---------- */
   .table-wrap{position:relative}
@@ -352,19 +366,38 @@
     .floater{animation-duration:.01s}
   }
 
-  /* ---------- registro / deck / regras ---------- */
-  details.log{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
-  details.log summary{font-weight:900;cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none}
-  details.log summary::-webkit-details-marker{display:none}
-  details.log summary::before{content:"▸";color:var(--muted);transition:transform .15s}
-  details.log[open] summary::before{transform:rotate(90deg)}
-  .copy-btn{margin-left:auto;border:0;border-radius:999px;padding:6px 14px;font-weight:900;font-size:13.5px;
-    background:var(--felt);color:#fff;cursor:pointer;flex:none}
-  .copy-btn:active{transform:scale(.96)}
-  details.log ul{list-style:none;margin:9px 0 2px;padding:0;display:flex;flex-direction:column;gap:6px;
-    max-height:300px;overflow:auto;font-size:13.5px;font-weight:600;color:var(--muted)}
-  details.log li{border-bottom:1px dashed var(--line);padding-bottom:5px;line-height:1.4}
-  details.log li b{color:var(--ink)} details.log li.turn{color:var(--ink);font-weight:900}
+  /* ---------- deck / regras / ranking / usuário ---------- */
+  /* tabela do Ranqueado: contas deste aparelho, ordenada por pontos */
+  .rank-table-wrap{margin-top:10px;border:1.5px solid var(--line);
+    border-radius:14px;overflow:hidden}
+  .rank-table{width:100%;border-collapse:collapse;font-size:14px}
+  .rank-table th,.rank-table td{padding:8px 10px;text-align:left;white-space:nowrap}
+  .rank-table th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted);background:rgba(127,127,127,.09)}
+  .rank-table td{font-weight:800;border-top:1px dashed var(--line)}
+  .rank-table td.pos{font-family:Fredoka,sans-serif;font-weight:700;color:var(--muted)}
+  .rank-table td.pts{font-family:Fredoka,sans-serif;font-weight:700;font-size:16px}
+  .rank-table td.wl{color:var(--muted)}
+  .rank-table tr.me td{background:rgba(245,179,1,.16)}
+  .rank-empty{padding:12px 14px;font-weight:700;color:var(--muted);font-size:13.5px;
+    line-height:1.45}
+  .rank-note{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:7px;line-height:1.45}
+  @media (max-width:480px){
+    .rank-table{font-size:12.5px}
+    .rank-table th,.rank-table td{padding:7px 4px}
+    .rank-table td:nth-child(2){max-width:118px;overflow:hidden;text-overflow:ellipsis}
+    .rank-table td.pts{font-size:14px}
+  }
+  /* menu do usuário dentro das Opções */
+  .user-card{border:2px solid var(--gold);border-radius:16px;padding:14px 15px;
+    background:rgba(245,179,1,.09);margin-bottom:4px}
+  .user-card .u-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .user-card .u-name{font-family:Fredoka,sans-serif;font-weight:600;font-size:20px}
+  .user-card .u-sub{color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.45}
+  .user-card .u-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .user-card .u-actions .btn{flex:1;padding:11px 10px;font-size:15px;white-space:nowrap}
+  .user-sec{font-weight:900;margin-top:14px}
+  button.who-chip{cursor:pointer;font:inherit}
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
   .panel h2{font-family:Fredoka,sans-serif;margin:0 0 6px;font-size:22px}
   .panel p{color:var(--muted);font-weight:600;line-height:1.5;margin:0}
@@ -817,23 +850,15 @@
   </div>
 
   <section id="view-partida">
-    <div class="ai-bar">
-      <span class="ai-lab" id="ai-lab">IA</span>
-      <span class="ai-note hidden" id="mp-bar-status"></span>
-      <button type="button" class="sound-btn hidden" id="mp-leave" title="Sair da sala online">Sair da sala</button>
-      <div class="seg" id="seg-ai" role="group" aria-label="Modo da IA">
-        <button data-v="novice">🌱 Novato</button>
-        <button data-v="medium" class="on">🧠 Médio</button>
-        <button data-v="aggressive">🔥 Agressiva</button>
-      </div>
-      <span class="ai-note" id="ai-note">🧠 defende bem, segura carta e usa Repelir/armadilha com critério</span>
-      <button type="button" class="sound-btn" id="sound-toggle" aria-pressed="true" title="Som: efeitos e trilha sonora">🔊 Som</button>
-    </div>
+    <!-- partida limpa: só a mesa em tela cheia e o botão de menu no
+         canto. Deck, Regras, IA, som/trilha, regeneração e conta
+         ficam no menu inicial / Opções. O registro não aparece
+         durante o jogo — copiar só na tela de fim de partida. -->
+    <button type="button" class="pause-btn" id="pause-btn" aria-label="Menu da partida" title="Menu da partida">☰</button>
     <div class="table-wrap" id="table-wrap">
       <div class="table" id="table"></div>
       <div id="fx"></div>
     </div>
-    <details class="log"><summary>Registro<button type="button" class="copy-btn" id="copy-log">📋 Copiar</button></summary><ul id="log"></ul></details>
   </section>
 
   <section id="view-deck" class="hidden">
@@ -894,7 +919,7 @@
         <li>🔧 <b>Engenheiro</b> — 🎲 <b>4, 5 ou 6</b>, cooldown <b>2</b>: <b>funde dois minions seus em campo num só</b>, <b>somando ⚔ e ♥ com buffs e tudo</b> (⚔5/♥4 + ⚔2/♥3 = <b>⚔7/♥7</b>; +2, bola preta e fúria entram na soma). O fundido fica em <b>stand by</b> — <b>não ataca no turno da fusão</b> —, ocupa o <b>espaço dos dois juntos</b> e o dano marcado soma. Fundir pode <b>fabricar um lendário</b> (⚔9+ ou ♥9+, imune a armadilha). Desarmado pelo Bloqueio amarelo, a fusão se desfaz: armas banidas, guerreiro fundido volta pra mão. Se um dos dois era tropa revivida do Médico, o fundido desfalece junto no prazo dela.</li>
         <li>🪓 <b>Berserker</b> — <b>passivo, sempre ativo, sem dado e sem cooldown</b>: o guerreiro <b>recebe o dano normalmente: subtrai da vida dele</b> (♥ cai de verdade, dano marcado na carta) e, <b>se sobreviver, o valor subtraído aumenta o ataque dele</b> — <b>−X ♥ vira +X ⚔</b> (fúria permanente, selo 🪓+N) e <b>contra-ataca quem bateu nele</b> com o ataque atual — mesmo em stand by, mesmo guerreiro sem arma (contra-ataca com a fúria). Flecha do Arqueiro e reflexo do Volta geram fúria, mas sem contra-ataque. <b>Dano de contra-ataque não gera fúria nem outro contra-ataque</b> (sem loop entre dois Berserkers). Repelir não é guerreiro: não gera fúria. Contra ele, a saída é <b>matar de uma vez</b> — golpe que não mata só deixa ele mais forte.</li>
         <li>🏰 <b>Modo Campanha:</b> você <b>sem classe</b> contra inimigo <b>com classe</b>, em <b>6 fases do fácil ao difícil</b>, ordenadas da classe mais fácil de vencer pra mais difícil, com a IA subindo de nível junto: <b>1 ⚔️ Espadachim</b> (🌱 novata), <b>2 🩺 Médico</b> (🌱), <b>3 🔧 Engenheiro</b> (🧠 média), <b>4 🪓 Berserker</b> (🧠), <b>5 🏹 Arqueiro</b> (🔥 agressiva) e <b>6 📯 Recrutador</b> (🔥, o chefe final). A fase seguinte só abre vencendo a anterior; fase vencida dá pra <b>refazer</b> quando quiser. <b>Venceu a fase, desbloqueou aquela classe</b> pra usar no <b>Modo Herói</b> e no <b>multiplayer</b> — o progresso fica <b>salvo no aparelho</b>.</li>
-        <li><b>Três modos de IA</b> (seletor acima da mesa e nas <b>Opções</b>, troca vale na hora, padrão <b>Médio</b>): 🌱 <b>Novato</b> convoca sempre que dá, sem segurar carta. 🧠 <b>Médio</b> defende bem: segura guerreiro que morreria, tanqueia ponto pra juntar carta, baixa 2 corpos de uma vez e usa Repelir e armadilha com critério. 🔥 <b>Agressiva</b> parte da Média mas pressiona: convoca cedo mesmo sem defesa perfeita, ataca sempre que a troca for razoável em vez de segurar com medo do Repelir, prioriza matar o defensor que abre caminho pro golpe direto, usa +2 ofensivo e a classe de forma ativa.</li>
+        <li><b>Três modos de IA</b> (nas <b>Opções</b> do menu inicial — durante a partida a mesa fica limpa, sem menus no topo; só o botão ☰ no canto pra continuar ou sair. Padrão <b>Médio</b>): 🌱 <b>Novato</b> convoca sempre que dá, sem segurar carta. 🧠 <b>Médio</b> defende bem: segura guerreiro que morreria, tanqueia ponto pra juntar carta, baixa 2 corpos de uma vez e usa Repelir e armadilha com critério. 🔥 <b>Agressiva</b> parte da Média mas pressiona: convoca cedo mesmo sem defesa perfeita, ataca sempre que a troca for razoável em vez de segurar com medo do Repelir, prioriza matar o defensor que abre caminho pro golpe direto, usa +2 ofensivo e a classe de forma ativa.</li>
       </ul>
     </div>
     <div class="panel">
@@ -903,7 +928,7 @@
         <li><b>Como jogar:</b> no menu, <b>Multiplayer online</b> → toque em <b>🏆 Ranqueado</b> (só conta, classe desbloqueada, vale pontos) ou <b>🎮 Arcade</b> e escolha 1 classe / Multiclasses / Loucura — a sala abre com <b>código de 6 letras</b> pra mandar pro outro, que entra com o código embaixo. Seu nome vem da conta (ou Convidado). Cada um escolhe a(s) classe(s) na sala e a partida começa quando os dois escolheram. Revanche mantém o modo.</li>
         <li><b>Como funciona por baixo:</b> o jogo continua <b>100% estático</b> — os dois navegadores conversam <b>via WebRTC</b> (biblioteca PeerJS; o broker público gratuito só apresenta um ao outro). Se a rede de um dos dois bloquear a ligação direta — comum no <b>4G/CGNAT</b> e em Wi-Fi fechado — a partida passa por um <b>relay TURN público gratuito</b> (OpenRelay, portas 80/443), com o tráfego criptografado. Se os dois estão no <b>mesmo Wi-Fi</b> e não conecta — roteador com <b>isolamento de clientes</b> bloqueia a rota local entre os aparelhos — as <b>tentativas finais de quem entra já forçam só o relay</b> automaticamente, e o botão <b>📶 Mesmo Wi-Fi</b> na tela do multiplayer força isso desde o início, <b>nos dois celulares</b>: o tráfego sai pra internet e volta pelo relay, ignorando a rede local. Quem entra <b>tenta automaticamente algumas vezes</b> antes de mostrar erro, e o anfitrião <b>mantém a sala aberta e se reconecta sozinho</b> se a ligação com o servidor de salas cair — mas precisa <b>deixar a tela do jogo aberta</b> até o outro entrar. Quem está no turno transmite a <b>mesa completa a cada ação, com versão</b>, e o outro lado espelha e confirma; um <b>heartbeat</b> confere as versões dos dois lados e quem ficou pra trás recebe a mesa atual, então mão, campo e stand by batem nos dois aparelhos mesmo se a rede travar no meio. <b>Mão, deck e armadilha virada nunca são enviados</b> — só as contagens. Ativar armadilha e escolher quem volta pra mão são pedidos <b>reenviados até o defensor confirmar que viu</b>; sem resposta em <b>30 segundos</b>, o ataque resolve sem armadilha e os dois são avisados, em vez de congelar.</li>
         <li><b>Publicar (GitHub + Vercel):</b> suba este <code>index.html</code> num repositório e importe na Vercel como site estático — <b>sem build, sem variáveis de ambiente, sem backend</b>. O multiplayer já funciona assim, de graça, inclusive só pelo celular.</li>
-        <li><b>Limites:</b> os dois precisam estar <b>online ao mesmo tempo</b> (se um sair ou cair, a partida encerra). Se não conectar, o erro diz o motivo: <b>sala não encontrada</b> = código errado ou anfitrião sem a sala aberta; <b>falha de rede/conexão não fechou</b> = a rede de um dos lados está bloqueando mesmo com relay — se estão no mesmo Wi-Fi, ativem o <b>📶 Mesmo Wi-Fi</b> nos dois celulares e tentem de novo; se ainda não fechar, troquem um dos lados de rede (Wi-Fi ⇄ 4G/5G). Sem contas nem ranking online: o <b>ranking do 🏆 Ranqueado é local, salvo no aparelho</b> (pontos, vitórias, derrotas e patente de cada jogador no próprio celular). Ranking online compartilhado um dia pediria um backend (ex.: Supabase) mantendo as mesmas regras.</li>
+        <li><b>Limites:</b> os dois precisam estar <b>online ao mesmo tempo</b> (se um sair ou cair, a partida encerra). Se não conectar, o erro diz o motivo: <b>sala não encontrada</b> = código errado ou anfitrião sem a sala aberta; <b>falha de rede/conexão não fechou</b> = a rede de um dos lados está bloqueando mesmo com relay — se estão no mesmo Wi-Fi, ativem o <b>📶 Mesmo Wi-Fi</b> nos dois celulares e tentem de novo; se ainda não fechar, troquem um dos lados de rede (Wi-Fi ⇄ 4G/5G). Sem ranking online ainda: a <b>tabela do 🏆 Ranqueado junta as contas salvas neste aparelho</b> — nome, pontos (<b>vitória +25, derrota −15</b>, mínimo 0), vitórias/derrotas e patente, ordenada por pontos — e aparece no <b>painel do multiplayer</b> e no <b>menu do usuário (Opções)</b>. Ranking online compartilhado um dia pediria um backend (ex.: Supabase) mantendo as mesmas regras.</li>
       </ul>
     </div>
   </section>
@@ -1157,6 +1182,51 @@ function rankLineHTML(){
     rankedProgress.points+' pts · '+rankedProgress.wins+'V–'+
     rankedProgress.losses+'D</p>';
 }
+/* tabela do Ranqueado: nome, pontos, vitorias/derrotas e patente,
+   ordenada por pontos (vitoria +25, derrota -15, minimo 0 — ver
+   applyRankedResult). Sem servidor por enquanto, a fonte sao as
+   contas salvas NESTE aparelho; quando houver backend, e so trocar
+   o corpo de rankingRows() pela resposta dele — a tabela e o resto
+   do jogo consomem sempre este formato:
+   [{name,points,wins,losses,me}] ja ordenado. */
+function rankingRows(){
+  var all=loadAccounts(),rows=Object.keys(all).map(function(key){
+    var rec=all[key]||{},r=rec.ranked||{};
+    /* conta logada: vale o progresso em memoria, o mais fresco */
+    if(account&&account.key===key) r=rankedProgress;
+    return {name:rec.name||key,
+      points:Math.max(0,Math.floor(Number(r.points)||0)),
+      wins:Math.max(0,Math.floor(Number(r.wins)||0)),
+      losses:Math.max(0,Math.floor(Number(r.losses)||0)),
+      me:!!(account&&account.key===key)};
+  });
+  rows.sort(function(a,b){
+    return b.points-a.points||b.wins-a.wins||a.losses-b.losses||
+      a.name.localeCompare(b.name,"pt-BR");
+  });
+  return rows;
+}
+function rankingTableHTML(){
+  var rows=rankingRows();
+  var head='<div class="rank-table-wrap">';
+  if(!rows.length)
+    return head+'<div class="rank-empty">Nenhuma conta neste aparelho ainda — '+
+      'cria uma conta e joga o 🏆 Ranqueado pra aparecer aqui.</div></div>'+
+      '<p class="rank-note">Vitória +25 pts · derrota −15 pts (mínimo 0). '+
+      'Sem servidor por enquanto: a tabela junta as contas salvas neste aparelho.</p>';
+  return head+'<table class="rank-table" aria-label="Ranking do Ranqueado">'+
+    '<thead><tr><th>#</th><th>Jogador</th><th>Pts</th><th>V–D</th><th>Patente</th></tr></thead>'+
+    '<tbody>'+rows.map(function(r,i){
+      var tier=rankTier(r.points);
+      return '<tr'+(r.me?' class="me"':'')+'><td class="pos">'+(i+1)+'º</td>'+
+        '<td>'+esc(r.name)+(r.me?" (você)":"")+'</td>'+
+        '<td class="pts">'+r.points+'</td>'+
+        '<td class="wl">'+r.wins+'V–'+r.losses+'D</td>'+
+        '<td>'+tier.icon+' '+tier.name+'</td></tr>';
+    }).join("")+'</tbody></table></div>'+
+    '<p class="rank-note">Vitória +25 pts · derrota −15 pts (mínimo 0). '+
+    'Sem servidor por enquanto: a tabela junta as contas salvas neste aparelho.</p>';
+}
 function applyRankedResult(win){
   var before=rankedProgress.points;
   if(win){ rankedProgress.wins++; rankedProgress.points+=25; }
@@ -1291,6 +1361,18 @@ function aiAggressive(){ return aiMode()==="aggressive"; }
 /* medio e agressiva compartilham o cerebro esperto; a agressiva
    muda os pesos e os limiares (ver aiPointValue/aiSmartEvaluate) */
 function aiSmart(){ return !aiNovice(); }
+/* troca do modo da IA mora nas Opcoes do menu inicial — durante a
+   partida nao tem seletor na tela */
+function setAiMode(v){
+  if(MP.active) return;
+  settings.ai=AI_MODES[v]?v:"medium";
+  if(G){
+    G.ai.name=aiModeName();
+    if(!menuOpen)
+      log("IA trocou pra <b>"+aiModeName()+"</b> — vale já no próximo turno dela.","turn");
+    render();
+  }
+}
 var COLOR_NAME={red:"vermelho",yellow:"amarelo",green:"verde"};
 var FACES=[""]; /* sem emoji nos minions: convocacao limpa na mesa e no registro */
 function isTrap(c){ return c.type==="special"&&(c.special==="skip"||c.special==="reverse"); }
@@ -1301,8 +1383,13 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 /* ================= efeitos sonoros =================
    Sintetizados via WebAudio, sem arquivo: pops, thuds e arpejos curtos
    em cada acao dos dois lados. So comeca apos o primeiro toque (regra
-   do navegador) e tem botao de mudo ao lado do seletor da IA. */
+   do navegador); liga/desliga nas Opcoes do menu inicial. */
 var soundOn=true,audioCtx=null,audioUnlocked=false,masterGain=null,sfxGain=null;
+function toggleSound(){
+  soundOn=!soundOn;
+  if(soundOn){ audioUnlocked=true; ensureAudio(); startMusic(); sfx("copy"); }
+  else stopMusic();
+}
 function ensureAudio(){
   if(!soundOn) return null;
   try{
@@ -1935,7 +2022,7 @@ function startMatch(){
   busy=true; discarding=false; clearFx(); diePrev={}; dieRolls={};
   if(pendingBlock){ var r=pendingBlock.resolve; pendingBlock=null; r(null); }
   if(pendingFit){ var rf=pendingFit.resolve; pendingFit=null; if(rf) rf(); }
-  document.getElementById("log").innerHTML=""; logHistory=[];
+  logHistory=[];
   log("Partida nova contra a <b>"+aiModeName()+"</b> ("+AI_MODES[aiMode()].desc+") — 🎲 <b>dado decide quem começa: maior número é o primeiro jogador</b> (empate, lança de novo). Decks espelhados: mesma receita dos dois lados ("+totalCounts()+" cartas), só o embaralhamento muda. Vermelho é o <b>guerreiro</b> ♥, amarelo é a <b>arma</b> ⚔, verde é o <b>acampamento</b> ⛺ (espaço total): minion custa ♥+⚔ e Repelir custa o ♥ dele (<b>máx. 2 Repelir em campo por lado</b>). Na preparação: baixe acampamentos (até 3), convoque, arme a armadilha e use +2/bola preta antes de atacar. <b>Quem ataca escolhe em qual guerreiro inimigo bater</b> (com Repelir em campo, o golpe é obrigado nele). <b>Bloqueio e Volta não ativam da mão — só na armadilha</b>, respondendo a um ataque: <b>verde</b> bane o maior acampamento não-lendário do atacante (automático; se sobrar acampamento mas não sustentar o campo, <b>o dono escolhe quem volta pra mão</b>, bônus removidos; <b>sem acampamento, tudo volta pra mão</b> — minions, guerreiros sem arma, Repelir e soldados recrutados — e o dono descarta até 6 no fim do turno dele), <b>amarelo</b> bane a arma e o guerreiro fica em posição normal, de prontidão — <b>impede golpe direto</b>, ocupa só a vida no espaço e com arma nova <b>ataca no mesmo turno</b>. <b>Volta amarelo reflete tudo</b>: o defensor não toma nada e o dano inteiro volta no atacante. <b>Dá pra convocar guerreiro sozinho, sem arma</b> (barreira humana). <b>+2 direto não conta no espaço</b> e +2 verde empilha sem limite. <b>Excedente some</b>: matar o alvo sobrando dano não vira golpe direto, <b>vermelho</b> mata o minion por completo (guerreiro + arma pro cemitério). <b>Limite de campo: máximo 5 corpos por lado no total</b> (minion, guerreiro sem arma, Repelir e recrutado contam; contador <b>⚔ campo X/5</b> ao lado do nome) — com 5 em campo não convoca, não recruta, não arma Repelir nem revive. <b>Compra de 2 cartas por turno</b> (em teste), pros dois lados — <b>o primeiro jogador não compra no turno 1</b> e <b>quem joga em segundo compra 3 no turno 1 dele</b>. <b>Deck não reembaralha</b>: zerou, perde 1 ♥ a cada turno encerrado — a <b>contagem do deck dos dois lados (🂠 deck N)</b> fica visível na mesa pra antecipar a fadiga. <b>Limite de 6 cartas na mão</b>: excesso se gasta ou descarta no fim do seu turno. <b>+2 continua passiva e direto</b>: no slot 🌟 ao lado da armadilha vira passiva pra todos os minions (ou +2 de espaço se verde) por 2 turnos, ou direto permanente num minion/acampamento. <b>Bola preta colorida ● ×1 por deck</b> (também passiva ou direto): no slot passivo dá <b>+1 em tudo</b> (⚔/♥/⛺) por <b>6 turnos do dono</b> (dado 6→1) e <b>ninguém remove</b> — só o oponente sacrificando a bola preta dele da mão pra derrubar a sua; direto num minion é <b>permanente ⚔+1/♥+1</b>. <b>Habilidades em dobro:</b> duas cópias de cada um dos sete tipos nos dois decks — <b>incluindo Bloqueio verde ×2</b> — mais a bola preta. <b>Recrutador só recruta com acampamento em campo</b> e vaga no campo, <b>diminuindo 1 ponto de uma carta de acampamento</b> (7,7,7 → 7,7,6 → 7,7,5; espaço total é a soma das cartas como estão). <b>Médico revive só a última tropa que caiu em campo</b>, <b>em prontidão por 3 turnos</b> (histórico não zera: caiu de novo, revive de novo; sem par caído, não ativa). ✨ <b>Aura de raridade pelo valor atual com buff</b>: <b>7 raro</b> dourado, <b>8 épico</b> azul diamante, <b>9+ lendário</b> roxo pulsando — 6 com +2 vira épico na hora (Repelir virado não brilha, só revelado). 👑 <b>Lendário é imune a armadilha</b>: atacante com <b>⚔9+ ou ♥9+</b> não dispara Bloqueio/Volta (defensor nem recebe a opção, ataque resolve direto), e <b>acampamento ⛺9+ não é banido</b> pelo Bloqueio verde — ele bane o maior não-lendário; só tendo lendário, nem ativa. 🎲 <b>Dado 3D só na vida do jogador e na duração da passiva</b> (minion/Repelir sem dado, pra não bagunçar): perdeu PV ou passou o turno, o dado gira pro número menor.","turn");
   dice.attempts.forEach(function(a,i){
     log("🎲 Dado"+(dice.attempts.length>1?" ("+(i+1)+"º lançamento)":"")+": você tirou <b>"+
@@ -1980,13 +2067,18 @@ function startMatch(){
    Abrir o artefato cai no menu: mesa desfocada atras, Iniciar jogo no
    centro e Opcoes embaixo. Iniciar gira os dois dados grandes no
    centro da tela (empate relanca) e so depois libera a partida. */
+/* partida rolando: body.in-game esconde titulo/abas e estica a mesa
+   pra tela cheia, so com o botao de menu no canto */
+function setInGame(on){ document.body.classList.toggle("in-game",!!on); }
 function hideMenu(){
   menuOpen=false;
+  setInGame(true);
   document.getElementById("menu-overlay").innerHTML="";
 }
 function showMenu(view){
   if(!account&&!guestMode) view="auth";
   menuOpen=true; busy=true;
+  setInGame(false);
   syncMusicMode(); /* voltou pro menu: sai da fadiga, volta a taverna */
   modeScreen=null; classPick=null;
   if(!G){
@@ -2441,10 +2533,8 @@ function startCampaignPhase(i){
   gameMode="campanha"; campaignPhase=i; modeScreen=null; classPick=null;
   playerClass=null; playerClassRandom=false;
   aiClassMode="manual"; aiClassChoice=fase.cls;
-  /* a IA da fase manda no seletor: novata -> media -> agressiva */
-  var seg=document.querySelector('#seg-ai button[data-v="'+fase.ai+'"]');
-  if(seg&&settings.ai!==fase.ai) seg.click();
-  settings.ai=fase.ai;
+  /* a IA da fase manda no modo: novata -> media -> agressiva */
+  setAiMode(fase.ai);
   hideMenu(); startMatch();
 }
 function renderMenu(view){
@@ -2474,15 +2564,19 @@ function renderMenu(view){
   if(view==="options"){
     ov.innerHTML='<div class="menu-overlay"><div class="menu-panel" role="dialog" aria-label="Opções">'+
       '<h2>Opções</h2>'+
-      '<div class="menu-row"><span class="lab">'+whoLabel()+'<span class="sub">'+
-        (account?"Campanha, classes, ranking e histórico salvos nesta conta."
-          :"Tudo liberado nesta sessão — nada é salvo.")+
-        '</span></span><div class="seg"><button data-menu="logout">⇄ '+
-        (account?"Sair / trocar conta":"Entrar com conta")+'</button></div></div>'+
+      /* menu do usuario: conta/convidado, ranking, historico e sair/trocar */
+      '<div class="user-card"><div class="u-head"><span class="u-name">'+whoLabel()+'</span></div>'+
+      '<p class="u-sub">'+
+        (account?"Campanha, classes, ranking e histórico salvos nesta conta, neste aparelho."
+          :"🎭 Convidado: tudo liberado nesta sessão — nada é salvo e não pontua no Ranqueado.")+
+      '</p>'+
+      '<div class="user-sec">🏆 Ranking do Ranqueado</div>'+rankingTableHTML()+
       (account&&account.history&&account.history.length
-        ?'<div class="menu-row" style="display:block"><span class="lab">📜 Histórico</span>'+
+        ?'<div class="user-sec">📜 Histórico</div>'+
          '<ul class="hist-list">'+account.history.slice(0,8).map(function(h){
-           return '<li>'+esc(h)+'</li>'; }).join("")+'</ul></div>':"")+
+           return '<li>'+esc(h)+'</li>'; }).join("")+'</ul>':"")+
+      '<div class="u-actions"><button class="btn outline" data-menu="logout">⇄ '+
+        (account?"Sair / trocar conta":"Entrar com conta")+'</button></div></div>'+
       '<div class="menu-row" style="display:block"><span class="lab">Modo da IA<span class="sub">'+
         AI_MODES[aiMode()].icon+" "+AI_MODES[aiMode()].desc+" · troca vale na hora"+
         '</span></span><div class="seg ai-mode-seg" style="margin-top:9px">'+
@@ -2539,6 +2633,7 @@ function renderMenu(view){
          '<input class="mp-input code" id="mp-code-input" maxlength="6" placeholder="CÓDIGO" value="'+esc(MP.joinCode)+'" autocomplete="off" autocapitalize="characters">'+
          '<button class="btn dark" data-menu="mp-join">Entrar</button></div>'+
          (account?rankLineHTML():'<p class="mp-rank-line">🏆 Ranqueado é só pra conta — convidado joga no 🎮 Arcade.</p>')+
+         '<p class="mp-sec">🏆 Ranking do Ranqueado</p>'+rankingTableHTML()+
          '<button type="button" class="btn outline mp-relay mp-wifi'+(MP.relayOnly?" on":"")+
          '" data-menu="mp-relay" aria-pressed="'+(MP.relayOnly?"true":"false")+'">'+
          (MP.relayOnly?"📶 Mesmo Wi-Fi: ligado ✓":"📶 Mesmo Wi-Fi: desligado")+'</button>')+
@@ -2551,7 +2646,7 @@ function renderMenu(view){
     '<div class="menu-fan" aria-hidden="true"><span class="mf-red">♥</span>'+
     '<span class="mf-yellow">⚔</span><span class="mf-green">⛺</span></div>'+
     '<h1 class="menu-title">Arauto<span>de Cartas</span></h1>'+
-    '<span class="who-chip">'+whoLabel()+'</span>'+
+    '<button type="button" class="who-chip" data-menu="options" aria-label="Abrir o menu do usuário nas Opções">'+whoLabel()+' ⚙</button>'+
     '<button class="menu-btn start" data-menu="start" '+(valid?"":"disabled")+'>▶ Iniciar jogo</button>'+
     '<button class="menu-btn mp" data-menu="mp">👥 Multiplayer online</button>'+
     '<button class="menu-btn options" data-menu="options">⚙ Opções</button>'+
@@ -2659,12 +2754,11 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
   else if(act==="mp-relay"){ sfx("tick"); mpToggleRelay(); }
   else if(act==="mp-copy"){ mpCopyInvite(b); }
   else if(act==="ai"){
-    var seg=document.querySelector('#seg-ai button[data-v="'+b.dataset.v+'"]');
-    if(seg) seg.click();
+    setAiMode(b.dataset.v);
     renderMenu("options");
   }
   else if(act==="sound"){
-    document.getElementById("sound-toggle").click();
+    toggleSound();
     renderMenu("options");
   }
   else if(act==="music"){
@@ -2780,13 +2874,15 @@ async function runDiceStage(dice,mid){
    "voce/seu" no nome do jogador, "" nao envia (erro privado, mao,
    armadilha virada), texto envia esse texto no lugar */
 var logSeqCounter=0;
+/* o registro nao aparece durante a partida (mesa limpa): fica so no
+   historico em memoria, pra copiar na tela de fim de partida */
+function logTextOf(html){
+  var d=document.createElement("div"); d.innerHTML=html;
+  return d.textContent.trim();
+}
 function log(html,cls,pub){
-  var ul=document.getElementById("log"); if(!ul) return;
-  var li=document.createElement("li"); if(cls) li.className=cls; li.innerHTML=html;
-  ul.prepend(li);
   logHistory.push({id:(MP.active?MP.role:"solo")+":"+(++logSeqCounter),html:html,cls:cls||"",
-    text:li.textContent.trim(),pub:pub,local:true,never:MP.suppressLogSync?true:false});
-  while(ul.children.length>60) ul.removeChild(ul.lastChild);
+    text:logTextOf(html),pub:pub,local:true,never:MP.suppressLogSync?true:false});
 }
 /* log vindo do oponente e texto nao confiavel: escapa tudo e so
    devolve o <b> que o proprio jogo usa */
@@ -2795,16 +2891,13 @@ function sanitizeLogHtml(html){
     .replace(/&lt;b>/g,"<b>").replace(/&lt;\/b>/g,"</b>");
 }
 function appendRemoteLogs(entries){
-  var ul=document.getElementById("log"); if(!ul||!entries) return;
+  if(!entries) return;
   entries.forEach(function(e){
     if(logHistory.some(function(x){return x.id===e.id;})) return;
-    var li=document.createElement("li"); if(e.cls) li.className=e.cls;
-    li.innerHTML=sanitizeLogHtml(e.html);
-    ul.prepend(li);
-    logHistory.push({id:e.id,html:e.html,cls:e.cls||"",text:li.textContent.trim(),
+    logHistory.push({id:e.id,html:e.html,cls:e.cls||"",
+      text:logTextOf(sanitizeLogHtml(e.html)),
       pub:"",local:false,sent:true});
   });
-  while(ul.children.length>60) ul.removeChild(ul.lastChild);
 }
 /* texto do registro inteiro, em ordem cronologica, pra colar e analisar */
 function logText(){
@@ -2823,7 +2916,6 @@ function copyLog(btn){
     if(!btn.dataset.label) btn.dataset.label=btn.textContent;
     btn.textContent=ok?"✓ Copiado!":"Não deu pra copiar";
     setTimeout(function(){ btn.textContent=btn.dataset.label; },2000);
-    if(!ok){ var d=document.querySelector("details.log"); if(d) d.open=true; }
   }
   function fallback(){
     try{
@@ -5671,6 +5763,7 @@ function renderDeck(){
 
 /* ================= eventos ================= */
 function showTab(name){
+  if(name!=="partida") setInGame(false); /* deck/regras: volta o topo com as abas */
   ["partida","deck","regras"].forEach(function(t){
     document.getElementById("view-"+t).classList.toggle("hidden",t!==name);
     document.getElementById("tab-"+t).classList.toggle("on",t===name);
@@ -5689,17 +5782,30 @@ function showTab(name){
 document.querySelectorAll(".tabs button").forEach(function(b){
   b.addEventListener("click",function(){ sfx("tick"); showTab(b.dataset.tab); });
 });
-document.getElementById("sound-toggle").addEventListener("click",function(){
-  soundOn=!soundOn;
-  this.textContent=soundOn?"🔊 Som":"🔇 Som";
-  this.classList.toggle("off",!soundOn);
-  this.setAttribute("aria-pressed",soundOn?"true":"false");
-  if(soundOn){ audioUnlocked=true; ensureAudio(); startMusic(); sfx("copy"); }
-  else stopMusic();
-});
-document.getElementById("copy-log").addEventListener("click",function(e){
-  e.preventDefault(); e.stopPropagation(); copyLog(this);
-});
+/* menu da partida (botao discreto no canto): nada de deck/configuracao
+   no meio do jogo — isso fica no menu inicial / Opcoes. Aqui e so
+   continuar ou sair/voltar. */
+function openPauseMenu(){
+  if(menuOpen||diceStageActive||!G||G.over) return;
+  if(document.getElementById("overlay").innerHTML) return; /* fim/desconexao na tela */
+  sfx("tick");
+  var status=MP.active
+    ?"👥 Sala "+esc(MP.code||"")+(MP.mode?" · "+modeLabel(MP.mode):"")+
+      (MP.connected&&MP.foeName?" · com "+esc(MP.foeName):" · aguardando…")
+    :gameMode==="campanha"&&campaignPhase!==null&&CAMPAIGN[campaignPhase]
+      ?"🏰 Campanha — Fase "+(campaignPhase+1)+" de "+CAMPAIGN.length+
+        ": "+esc(CAMPAIGN[campaignPhase].title)
+      :modeLabel(gameMode)+" · contra a "+aiModeName();
+  document.getElementById("overlay").innerHTML=
+    '<div class="overlay"><div class="box" role="dialog" aria-label="Menu da partida">'+
+    '<h2>☰ Partida</h2><p>'+status+'</p>'+
+    '<div class="pause-acts">'+
+    '<button class="btn primary" data-act="pause-continue">▶ Continuar jogando</button>'+
+    '<button class="btn outline" data-act="pause-exit">🚪 '+
+      (MP.active?"Sair da sala":"Sair da partida")+'</button>'+
+    '</div></div></div>';
+}
+document.getElementById("pause-btn").addEventListener("click",openPauseMenu);
 document.getElementById("presets").addEventListener("click",function(e){
   var b=e.target.closest("[data-preset]"); if(!b) return;
   sfx("select");
@@ -5732,18 +5838,6 @@ segWire("seg-low",function(v){
   if(MP.active){ mpSyncSettingsUI(); return; }
   settings.low=v==="in"; regenPlayerDeck(); renderDeck();
 });
-segWire("seg-ai",function(v){
-  if(MP.active) return;
-  settings.ai=AI_MODES[v]?v:"medium";
-  document.getElementById("ai-note").textContent=
-    AI_MODES[aiMode()].icon+" "+AI_MODES[aiMode()].desc;
-  if(G){
-    G.ai.name=aiModeName();
-    if(!menuOpen)
-      log("IA trocou pra <b>"+aiModeName()+"</b> — vale já no próximo turno dela.","turn");
-    render();
-  }
-});
 
 document.body.addEventListener("click",function(e){
   var b=e.target.closest("[data-act]"); if(!b) return;
@@ -5758,11 +5852,12 @@ document.body.addEventListener("click",function(e){
   if(act==="campaign-next"){ hideOverlay(); startCampaignPhase(campaignPhase+1); return; }
   if(act==="campaign-retry"){ hideOverlay(); startCampaignPhase(campaignPhase); return; }
   if(act==="campaign-list"){ hideOverlay(); openCampaign(); return; }
-  if(act==="goto-menu"){
+  if(act==="goto-menu"||act==="pause-exit"){
     hideOverlay();
     if(MP.active) leaveMp(false);
     showTab("partida"); showMenu("main"); return;
   }
+  if(act==="pause-continue"){ sfx("tick"); hideOverlay(); return; }
   if(act==="class-use"){ useMyClass(b.dataset.v); return; }
   if(act==="class-archer-direct"&&classPending&&classPending.kind==="archer-choice"){
     classPending=null; archerHit(G.me,G.ai,null); render(); return;
@@ -6804,19 +6899,8 @@ function renderMpRoomPanel(note){
   renderMpBar();
 }
 function renderMpBar(){
-  var bar=document.getElementById("mp-bar-status"),leave=document.getElementById("mp-leave");
-  var aiLab=document.getElementById("ai-lab"),seg=document.getElementById("seg-ai"),
-      note=document.getElementById("ai-note");
-  if(!bar) return;
-  var on=MP.active;
-  if(aiLab) aiLab.classList.toggle("hidden",on);
-  if(seg) seg.classList.toggle("hidden",on);
-  if(note) note.classList.toggle("hidden",on);
-  bar.classList.toggle("hidden",!on);
-  if(leave) leave.classList.toggle("hidden",!on);
-  if(on) bar.textContent="👥 Sala "+(MP.code||"")+
-    (MP.mode?" · "+modeLabel(MP.mode):"")+
-    (MP.connected?" · com "+MP.foeName:" · aguardando…");
+  /* sem barra no topo durante a partida: sala/modo/adversario aparecem
+     no menu da partida (botao ☰ no canto) e sair da sala e por la */
 }
 function mpSyncSettingsUI(){
   [["seg-low",settings.low?"in":"out"]].forEach(function(pair){
@@ -6997,7 +7081,7 @@ function mpCreateRoomWithMode(mode){
   if(!mpModeValid(mode)) return;
   if(!mpDeckValid()){
     renderMenu("mp");
-    mpSetStatus("⚠ Deck com "+totalCounts()+" cartas — ajuste pra 20–40 na aba Deck antes de criar a sala.");
+    mpSetStatus("⚠ Deck com "+totalCounts()+" cartas — ajuste pra 20–40 em Opções → Deck antes de criar a sala.");
     return;
   }
   if(mode==="ranqueado"&&account&&!unlockedClassIds().length){
@@ -7083,7 +7167,7 @@ function mpJoinRoom(){
     return;
   }
   if(!mpDeckValid()){
-    mpSetStatus("⚠ Deck com "+totalCounts()+" cartas — ajuste pra 20–40 na aba Deck antes de entrar.");
+    mpSetStatus("⚠ Deck com "+totalCounts()+" cartas — ajuste pra 20–40 em Opções → Deck antes de entrar.");
     return;
   }
   if(typeof Peer==="undefined"){
@@ -7466,10 +7550,10 @@ function mpSetupMatch(dice,matchId){
   busy=true; discarding=false; clearFx(); diePrev={}; dieRolls={};
   if(pendingBlock){ var r=pendingBlock.resolve; pendingBlock=null; r(null); }
   if(pendingFit){ var rf=pendingFit.resolve; pendingFit=null; if(rf) rf(); }
-  document.getElementById("log").innerHTML=""; logHistory=[];
+  logHistory=[];
   log("👥 Partida online contra <b>"+esc(MP.foeName)+"</b> — sala <b>"+MP.code+"</b>, "+
       "modo <b>"+modeLabel(MP.mode||gameMode)+"</b>. "+
-      "Cada um com o deck da própria aba Deck (o seu: "+totalCounts()+" cartas)"+
+      "Cada um com o deck que montou em Opções → Deck (o seu: "+totalCounts()+" cartas)"+
       " — "+mpModeSub(MP.mode)+": você "+
           classIdsLabel(playerClasses)+(MP.myClassRandom?" (aleatória)":"")+" × "+
           esc(MP.foeName)+" "+classIdsLabel(MP.foeClasses)+
@@ -7943,11 +8027,6 @@ async function mpSacrificeWild(){
   }
   busy=false; render();
 }
-document.getElementById("mp-leave").addEventListener("click",function(){
-  sfx("tick");
-  leaveMp(true);
-});
-
 /* ================= início =================
    Abre no menu, com a mesa desfocada atras — a partida so comeca
    no Iniciar jogo, com os dados girando no centro da tela. */
