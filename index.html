@@ -118,28 +118,18 @@
     font-size:19px;line-height:1;place-items:center;
     -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
   body.in-game .pause-btn{display:grid}
-  /* perigo na mesa (decisao do Vitor): deck zerado (fadiga) ou 2 PV =
-     as cores perdem vibracao e voltam em ritmo de coracao (~2,6s),
-     com amplitude BEM perceptivel (a versao discreta, dip de .86,
-     ele quase nao viu: agora a mesa nunca volta a cor cheia e o
-     batimento derruba pra ~.35); 1 PV = quase cinza, fixo, um
-     pouco mais escuro. A entrada/saida e gradual (transicao de 3s)
-     pra ninguem perceber um corte seco. So a mesa dessatura —
-     menus e overlays ficam normais. Quem liga/desliga as classes
-     e syncDangerFx() (§19), a cada render. */
+  /* perigo na mesa (decisao do Vitor): SEM pulso — ele pediu pra
+     tirar o pulsar de saturacao da fadiga (2026-12-31), entao deck
+     zerado nao mexe mais na cor da mesa (a trilha da fadiga segue).
+     O que fica e dessaturacao FIXA perto da morte: 2 PV = cores
+     bem apagadas; 1 PV = quase cinza, um pouco mais escuro.
+     A entrada/saida e gradual (transicao de 3s) pra ninguem
+     perceber um corte seco. So a mesa dessatura — menus e
+     overlays ficam normais. Quem liga/desliga as classes e
+     syncDangerFx() (§19), a cada render. */
   body.in-game .table{transition:filter 3s ease}
-  body.in-game.danger-pulse .table{animation:dangerPulse 2.6s ease-in-out infinite}
+  body.in-game.danger-mid .table{filter:saturate(.5) brightness(.93)}
   body.in-game.danger-low .table{filter:saturate(.18) brightness(.88)}
-  @keyframes dangerPulse{
-    0%,100%{filter:saturate(.8) brightness(.97)}
-    18%{filter:saturate(.35) brightness(.9)}
-    32%{filter:saturate(.6) brightness(.94)}
-    46%{filter:saturate(.4) brightness(.91)}
-    70%{filter:saturate(.72) brightness(.96)}
-  }
-  @media (prefers-reduced-motion: reduce){
-    body.in-game.danger-pulse .table{animation:none;filter:saturate(.5) brightness(.93)}
-  }
   /* com menu/dado/fim de partida na tela, o botao some de vez */
   body:has(.menu-overlay) .pause-btn,body:has(.dice-overlay) .pause-btn,
   body:has(.overlay) .pause-btn{display:none!important}
@@ -4382,23 +4372,21 @@ function startMatch(){
    pra tela cheia, so com o botao de menu no canto */
 function setInGame(on){
   document.body.classList.toggle("in-game",!!on);
-  if(!on) document.body.classList.remove("danger-pulse","danger-low");
+  if(!on) document.body.classList.remove("danger-mid","danger-low");
 }
-/* saturacao da mesa conforme o perigo do JOGADOR (decisao do
-   Vitor): deck proprio zerado (fadiga, fora da Loucura) ou 2 PV =
-   pulso de coracao bem perceptivel; 1 PV = quase cinza, fixo.
-   So durante a partida — menu, fim de jogo e o deck do oponente
-   zerado nao mexem na tela. Chamado a cada render(), igual a
-   trilha da fadiga (syncMusicMode); o CSS (§02) cuida da
-   transicao gradual, entao ligar/desligar aqui nunca e abrupto. */
+/* saturacao da mesa conforme o PV do JOGADOR (decisao do Vitor):
+   SEM pulso — o pulsar da fadiga foi removido a pedido dele
+   (2026-12-31) e deck zerado nao mexe mais na cor. Fica so a
+   dessaturacao fixa: 2 PV = cores apagadas; 1 PV = quase cinza.
+   So durante a partida — menu e fim de jogo nao mexem na tela.
+   Chamado a cada render(); o CSS (§02) cuida da transicao
+   gradual, entao ligar/desligar aqui nunca e abrupto. */
 function syncDangerFx(){
   var inMatch=!!(G&&G.me&&!menuOpen&&!G.over&&
     document.body.classList.contains("in-game"));
   var hp=inMatch?G.me.hp:99;
-  var fatigue=inMatch&&!isLoucura()&&G.me.deck.length===0;
   document.body.classList.toggle("danger-low",inMatch&&hp<=1);
-  document.body.classList.toggle("danger-pulse",
-    inMatch&&hp>1&&(hp===2||fatigue));
+  document.body.classList.toggle("danger-mid",inMatch&&hp===2);
 }
 function hideMenu(){
   menuOpen=false;
@@ -9083,7 +9071,7 @@ function bannerHTML(){
 function render(){
   if(!G) return;
   syncMusicMode(); /* deck zerou (fora da Loucura): entra a fadiga */
-  syncDangerFx(); /* fadiga/2 PV pulsa a cor; 1 PV dessatura fixo */
+  syncDangerFx(); /* 2 PV dessatura fixo; 1 PV quase cinza; fadiga nao pulsa mais */
   var phaseTxt=G.over?"Fim de jogo"
     :G.phase==="menu"?"Menu"
     :pendingFit?"⛺ Escolha quem volta pra mão"
