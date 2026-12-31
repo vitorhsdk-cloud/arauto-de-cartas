@@ -521,6 +521,35 @@
   .class-info-btn:active{transform:translateY(-50%) scale(.92)}
   .class-info-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   @media (prefers-reduced-motion: reduce){ .class-row{transition:none} }
+  /* classe ainda nao desbloqueada: linha apagada com cadeado — o (?)
+     explica e o toque na linha abre a mesma explicacao */
+  .class-row.locked{opacity:.62;border-style:dashed}
+  .class-row.locked .ci{filter:grayscale(.85);border-color:var(--muted)}
+  .class-row .csub{display:block;font-family:Nunito,sans-serif;font-size:12.5px;
+    font-weight:800;color:var(--muted);margin-top:1px}
+  .class-random:disabled{opacity:.55;cursor:not-allowed}
+  /* tela da campanha: 6 fases em lista vertical, igual as classes */
+  .menu-panel.campaign{width:min(560px,96vw)}
+  .phase-list{display:flex;flex-direction:column;gap:9px;width:100%;
+    max-height:min(58dvh,520px);overflow-y:auto;padding:2px;scrollbar-width:thin}
+  .phase-row{width:100%;display:flex;align-items:center;gap:13px;text-align:left;
+    border:2.5px solid var(--line);background:transparent;color:var(--ink);border-radius:16px;
+    padding:11px 54px 11px 12px;cursor:pointer;transition:transform .15s ease}
+  .phase-row:active{transform:scale(.98)}
+  .phase-row.current{border-color:#7048e8;background:rgba(112,72,232,.12);
+    box-shadow:0 0 0 3px rgba(112,72,232,.25)}
+  .phase-row.done{border-color:var(--green)}
+  .phase-row.locked{opacity:.55;border-style:dashed;cursor:default}
+  .phase-row.locked .ci{filter:grayscale(.9)}
+  .phase-row .ci{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+    font-size:23px;line-height:1;background:rgba(0,0,0,.34);border:2.5px solid #7048e8}
+  .phase-row.done .ci{border-color:var(--green)}
+  .phase-row .cn{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px;line-height:1.15}
+  .phase-row .csub{display:block;font-family:Nunito,sans-serif;font-size:12.5px;
+    font-weight:800;color:var(--muted);margin-top:1px}
+  .phase-state{margin-left:auto;flex:none;font-size:19px}
+  /* primeiro minion escolhido pra fusao do Engenheiro */
+  .minion.fuse-sel{outline:4px solid var(--gold);outline-offset:2px}
   .pick-ai-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
     margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
   .pick-ai-row .lab{font-weight:900}
@@ -550,6 +579,7 @@
   .mode-card:active{transform:scale(.98)}
   .mode-card:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
   .mode-card.m-heroi{--acc:#e8a200}
+  .mode-card.m-campanha{--acc:#7048e8}
   .mode-card.m-arcade{--acc:#f76707}
   .mode-card.m-loucura{--acc:#c2255c;
     background:linear-gradient(120deg,color-mix(in srgb,#c2255c 24%,var(--panel)),
@@ -578,6 +608,7 @@
   .mode-info-btn:active{transform:scale(.92)}
   .mode-info-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   .mode-card-wrap.m-classico{--acc:#2e9e4f}.mode-card-wrap.m-heroi{--acc:#e8a200}
+  .mode-card-wrap.m-campanha{--acc:#7048e8}
   .mode-card-wrap.m-arcade{--acc:#f76707}.mode-card-wrap.m-loucura{--acc:#c2255c}
   /* explicacao do modo atras do (?) */
   .mode-info-backdrop{position:fixed;inset:0;z-index:65;display:grid;place-items:center;
@@ -587,7 +618,8 @@
     border-top:8px solid var(--acc);padding:20px 20px 16px;width:min(430px,95vw);
     max-height:92dvh;overflow-y:auto;box-shadow:0 18px 44px rgba(0,0,0,.5);
     animation:menuIn .35s cubic-bezier(.2,1.4,.4,1)}
-  .mode-info-panel.m-heroi{--acc:#e8a200}.mode-info-panel.m-arcade{--acc:#f76707}
+  .mode-info-panel.m-heroi{--acc:#e8a200}.mode-info-panel.m-campanha{--acc:#7048e8}
+  .mode-info-panel.m-arcade{--acc:#f76707}
   .mode-info-panel.m-loucura{--acc:#c2255c}
   .mode-info-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
   .mode-info-head .mode-slots .mode-slot{width:38px;height:38px;font-size:19px}
@@ -769,7 +801,7 @@
       <ul class="rules">
         <li><span class="dot" style="background:var(--red)"></span> <b>Vermelho = o guerreiro</b> (a vida dele ♥) · <span class="dot" style="background:var(--yellow)"></span> <b>amarelo = a arma</b> que ele usa (⚔) · <span class="dot" style="background:var(--green)"></span> <b>verde = acampamento</b> (elixir total ⛺). Azul fora por enquanto. As cartas de efeito são <b>habilidades</b>: Bloqueio, Volta, +2 e a bola preta.</li>
         <li>✨ <b>Aura de raridade:</b> carta de valor <b>7</b> é <b>Rara</b> (aura <b>dourada</b>), <b>8</b> é <b>Épica</b> (aura <b>azul diamante</b>) e <b>9 ou mais</b> é <b>Lendária</b> (aura <b>roxa forte pulsando</b>). Vale pelo <b>valor atual, já com buff</b> — guerreiro, arma e acampamento, na mão e no campo: um <b>6 com +2 vira 8 e ganha aura épica</b>, outro +2 e vira <b>lendário</b>; bola preta e passiva contam enquanto durarem. Dá pra <b>fabricar carta rara durante a partida</b> empilhando buff. <b>Exceção: Repelir virado não brilha</b> (entregaria o valor) — a aura dele só aparece depois de revelado. No baralho, guerreiro/arma vão até 6 e acampamento 8/9 só aparece no <b>Pesado</b> (ou personalizado com muitos verdes). 👑 <b>Lendário é imune a armadilha:</b> minion com <b>arma ⚔9+ ou guerreiro ♥9+</b> (valor atual, já com buff) <b>não dispara nem pode ser alvo de Bloqueio/Volta</b> — o defensor nem recebe a opção de ativar, o ataque resolve direto e a armadilha fica armada, com aviso no registro. <b>Acampamento lendário ⛺9+ também não pode ser banido</b>: o Bloqueio verde bane o <b>maior acampamento não-lendário</b> do atacante; se ele só tiver acampamento lendário, a armadilha <b>não ativa</b> contra esse ataque. Vale pros dois lados, contra a IA e no multiplayer.</li>
-        <li>🎲 <b>Início da partida:</b> o jogo abre no <b>menu</b> (mesa desfocada atrás, <b>sem classes listadas</b>) e só começa ao tocar em <b>Iniciar jogo</b> — aí abre a <b>tela de modos</b>, em lista vertical: <b>Clássico</b> (sem classe, entra direto), <b>Modo Herói</b> (1 classe por jogador, escolhida na tela seguinte, com <b>🎲 Classe aleatória</b>), <b>Multiclasses · Arcade</b> (2 classes juntas) e <b>Multiclasses · Loucura</b> (3 classes juntas) — esses dois últimos ainda <b>em breve</b>: por enquanto o card só mostra a apresentação do modo. Cada card mostra só ícone e nome; o <b>?</b> no canto abre a explicação. No <b>multiplayer</b>, quem cria a sala escolhe o modo na mesma lista (Clássico/Herói jogáveis, Arcade/Loucura em breve, sem criar sala ainda) e quem entra vê o modo da sala ao entrar; o convite copiado cita o modo e a <b>revanche mantém o modo da sala</b>. Escolhido o modo (e a classe, no Herói), <b>os dados giram no centro da tela, um pra cada jogador</b>: <b>quem tirar o maior número é o primeiro jogador</b>. Empate, lança de novo até desempatar. O primeiro jogador <b>não compra no turno 1</b> (joga com a mão inicial de 6); <b>quem joga em segundo compra 3 cartas no turno 1 dele</b> (compensação pela vantagem do primeiro jogador) e 2 nos turnos seguintes.</li>
+        <li>🎲 <b>Início da partida:</b> o jogo abre no <b>menu</b> (mesa desfocada atrás, <b>sem classes listadas</b>) e só começa ao tocar em <b>Iniciar jogo</b> — aí abre a <b>tela de modos</b>, em lista vertical: <b>Clássico</b> (sem classe, entra direto), <b>Modo Herói</b> (1 classe por jogador, escolhida na tela seguinte, com <b>🎲 Classe aleatória</b>), <b>Modo Campanha</b> (6 fases: você sem classe contra inimigo com classe; vencer desbloqueia a classe), <b>Multiclasses · Arcade</b> (2 classes juntas) e <b>Multiclasses · Loucura</b> (3 classes juntas) — esses dois últimos ainda <b>em breve</b>: por enquanto o card só mostra a apresentação do modo. Cada card mostra só ícone e nome; o <b>?</b> no canto abre a explicação. No <b>multiplayer</b>, quem cria a sala escolhe o modo na mesma lista (Clássico/Herói jogáveis, Arcade/Loucura em breve, sem criar sala ainda) e quem entra vê o modo da sala ao entrar; o convite copiado cita o modo e a <b>revanche mantém o modo da sala</b>. Escolhido o modo (e a classe, no Herói), <b>os dados giram no centro da tela, um pra cada jogador</b>: <b>quem tirar o maior número é o primeiro jogador</b>. Empate, lança de novo até desempatar. O primeiro jogador <b>não compra no turno 1</b> (joga com a mão inicial de 6); <b>quem joga em segundo compra 3 cartas no turno 1 dele</b> (compensação pela vantagem do primeiro jogador) e 2 nos turnos seguintes.</li>
         <li>🎲 <b>Dado 3D só em duas contagens</b>, pra não bagunçar o cenário: a <b>vida do jogador</b> e <b>quantos turnos a carta passiva ainda fica em campo</b>. <b>Minion e Repelir não têm dado</b> — a vida deles fica nos números da própria carta. Perdeu PV ou passou o turno, o dado <b>gira pra face de número inferior</b>. A passiva +2 entra com o dado no <b>2</b>, gira pra <b>1</b> no turno do oponente e sai no início do seu próximo turno; a <b>bola preta</b> na passiva entra com o dado no <b>6</b> e gira pra baixo a cada turno do dono.</li>
         <li><b>Acampamento = elixir total da mesa.</b> Máx. 3 em campo, até 3 por turno (toque no verde e baixa direto). A <b>soma dos acampamentos</b> é o teto: acampamentos 9+8 = ⛺17 de elixir. São passivos, ficam atrás separados dos minions e continuam quando algo morre. <b>Substituir só com os 3 em campo</b> (velho vai pro cemitério verde) e o total novo não pode ficar abaixo do elixir já usado. O elixir total é a soma dos acampamentos <b>como estão em campo</b>: carta <b>drenada pelo Recrutador</b> vale o número menor que ela mostra (7 vira 6, depois 5…), e <b>substituir por carta nova entra com o valor cheio dela</b>. <b>Sem nenhum acampamento em campo, tudo volta pra mão do dono</b> — minions, guerreiros sem arma, Repelir e soldados recrutados — e ele <b>descarta até ficar com 6</b> no fim do turno dele.</li>
         <li><b>Minion</b> = guerreiro vermelho + arma amarela, e <b>custa ♥+⚔ do elixir total</b> enquanto estiver em campo (ex.: guerreiro 5 com arma 5 ocupa ⛺10). Quantos couberem no elixir livre, até o <b>limite de campo: máximo 5 corpos por lado no total</b>, contando <b>tudo</b> — minion com arma, guerreiro sem arma, Repelir e soldado recrutado (revivido também). O contador <b>⚔ campo X/5</b> fica ao lado do nome dos dois lados. Com <b>5 em campo não convoca, não recruta, não arma Repelir nem revive</b> até abrir vaga (completar um guerreiro sem arma com arma nova não aumenta a contagem e continua permitido). Vale pra você, pra IA e no multiplayer. Nasce em <b>stand by</b>: já pode ser alvo e impede golpe direto, mas ataca só no próximo turno do dono. Quando morre, o elixir libera. <b>Dá pra convocar o guerreiro sozinho, sem arma, de propósito</b> — ele vira uma <b>barreira humana</b> em posição normal: <b>impede golpe direto</b> e ocupa só o ♥ dele no elixir, esperando uma arma. <b>Quando ganha arma nova, ataca no mesmo turno</b> (sem stand by — só fica em stand by se ele mesmo acabou de ser convocado sozinho naquele turno).</li>
@@ -786,11 +818,14 @@
         <li><b>Deck não reembaralha:</b> cemitério não volta pro deck. A <b>contagem de cartas do deck dos dois lados fica visível na mesa</b> (🂠 deck N, ao lado do nome — solo e multiplayer), pra antecipar a fadiga: deck baixo acende em amarelo e zerado em vermelho. Se o <b>deck zerar</b>, o jogador <b>perde 1 ponto de vida a cada turno que encerrar</b> com o deck vazio — vale pra você e pra IA, até alguém cair ou fechar a partida antes de encerrar.</li>
         <li><b>Compra de 2 cartas por turno</b> (em teste), você e a IA, no início do turno de cada um — menos o <b>primeiro jogador no turno 1</b>, que abre com a mão inicial de 6 sem comprar (o dado decide quem é), e <b>quem joga em segundo, que compra 3 cartas no turno 1 dele</b> pra compensar a vantagem do primeiro jogador (depois volta pra 2). Vale solo, contra a IA e no multiplayer. Com o limite de 6 na mão, segurar carta demais força gasto ou descarte — e o deck acaba em metade do tempo, então a fadiga vira relógio mais cedo.</li>
         <li><b>Limite de 6 cartas na mão.</b> Comprou a sétima, um minion voltou pra mão ou <b>ficou sem acampamento e tudo voltou pra mão</b> (ex.: <b>Bloqueio verde</b> baniu o único acampamento), ninguém descarta na hora: o excesso se resolve <b>no fim do turno do dono da mão</b> — gastando as cartas em jogo ou <b>descartando pro cemitério até ficar com 6</b>. Não dá pra encerrar o turno com mais de 6. Vale pra você e pra IA.</li>
-        <li>🎖 <b>Classes (opcional):</b> elas <b>não ficam listadas no menu inicial</b> — a escolha só abre <b>depois do play</b>: contra a IA, no <b>Modo Herói</b> da tela que abre ao tocar em <b>Iniciar jogo</b> (vale pra revanche e pra <b>Jogar com este deck</b>; no <b>Clássico</b> ninguém tem classe), numa <b>lista vertical rolável</b> de classes — cada linha só com ícone e nome, o efeito fica atrás do <b>?</b> no canto —, com botão <b>🎲 Classe aleatória</b> e opção <b>Sem classe</b>; escolhida a classe, aí sim rolam os dados de abertura. Nos modos <b>Multiclasses</b> (em breve), o <b>Arcade</b> junta <b>2 classes simultâneas</b> por jogador (ex.: Arqueiro + Recrutador), podendo rolar o dado das 2 habilidades no mesmo turno, e a <b>Loucura</b> junta <b>3 classes</b>, com dado pras 3 no mesmo turno, <b>acampamento fixo em ⛺30</b> e <b>cartas 9/9 liberadas</b>. Na mesma tela dá pra alternar a classe da IA entre <b>🎲 aleatória</b> e <b>✋ você escolhe</b> (aí você escolhe a dela logo em seguida, também com aleatória/sem classe). No <b>multiplayer</b>, o modo é do <b>anfitrião</b>: ao tocar em <b>Criar sala</b> abre a mesma lista de modos — <b>Clássico</b> (ninguém escolhe classe, a partida começa quando o outro entrar) ou <b>Modo Herói</b> (a escolha de classe só aparece <b>depois de criar a sala ou entrar nela</b>: cada um escolhe a própria, com botão aleatório, e a <b>partida só começa quando os dois escolheram</b> — quem já escolheu vê <b>“aguardando o outro escolher a classe”</b> e pode trocar enquanto espera); <b>Arcade/Loucura</b> aparecem na lista com selo <b>em breve</b> e apresentação, ainda sem criar sala. Quem entra vê o <b>modo da sala</b> ao entrar (sincronizado com ack + reenvio, igual à classe), o <b>convite copiado cita o modo</b> e a <b>revanche mantém o modo</b>. O ícone fica <b>ao lado do nome</b>: no seu turno, se a habilidade estiver pronta, ele <b>acende e você toca pra rolar o dado 3D</b> no centro da tela — <b>acertou o número, ativa; errou, nada acontece</b> e só tenta de novo no próximo turno (1 tentativa por turno). Em <b>cooldown</b>, o dado fica <b>sobre o ícone contando pra baixo</b> a cada turno seu: cooldown 2 volta 2 turnos depois, cooldown 3 volta 3 turnos depois.</li>
+        <li>🎖 <b>Classes (6, opcionais):</b> elas <b>não ficam listadas no menu inicial</b> — a escolha só abre <b>depois do play</b>: contra a IA, no <b>Modo Herói</b> da tela que abre ao tocar em <b>Iniciar jogo</b> (vale pra revanche e pra <b>Jogar com este deck</b>; no <b>Clássico</b> ninguém tem classe), numa <b>lista vertical rolável</b> de classes — cada linha só com ícone e nome, o efeito fica atrás do <b>?</b> no canto —, com botão <b>🎲 Classe aleatória</b> (sorteia só entre as desbloqueadas) e opção <b>Sem classe</b>; escolhida a classe, aí sim rolam os dados de abertura. <b>Classe se desbloqueia vencendo ela na 🏰 Campanha</b> — enquanto não vence, aparece com <b>🔒 cadeado</b> na lista (vale pro Herói e pro multiplayer; a IA inimiga usa qualquer classe). Nos modos <b>Multiclasses</b> (em breve), o <b>Arcade</b> junta <b>2 classes simultâneas</b> por jogador (ex.: Arqueiro + Recrutador), podendo rolar o dado das 2 habilidades no mesmo turno, e a <b>Loucura</b> junta <b>3 classes</b>, com dado pras 3 no mesmo turno, <b>acampamento fixo em ⛺30</b> e <b>cartas 9/9 liberadas</b>. Na mesma tela dá pra alternar a classe da IA entre <b>🎲 aleatória</b> e <b>✋ você escolhe</b> (aí você escolhe a dela logo em seguida, também com aleatória/sem classe). No <b>multiplayer</b>, o modo é do <b>anfitrião</b>: ao tocar em <b>Criar sala</b> abre a mesma lista de modos — <b>Clássico</b> (ninguém escolhe classe, a partida começa quando o outro entrar) ou <b>Modo Herói</b> (a escolha de classe só aparece <b>depois de criar a sala ou entrar nela</b>: cada um escolhe a própria, com botão aleatório, e a <b>partida só começa quando os dois escolheram</b> — quem já escolheu vê <b>“aguardando o outro escolher a classe”</b> e pode trocar enquanto espera); <b>Arcade/Loucura</b> aparecem na lista com selo <b>em breve</b> e apresentação, ainda sem criar sala. Quem entra vê o <b>modo da sala</b> ao entrar (sincronizado com ack + reenvio, igual à classe), o <b>convite copiado cita o modo</b> e a <b>revanche mantém o modo</b>. O ícone fica <b>ao lado do nome</b>: no seu turno, se a habilidade estiver pronta, ele <b>acende e você toca pra rolar o dado 3D</b> no centro da tela — <b>acertou o número, ativa; errou, nada acontece</b> e só tenta de novo no próximo turno (1 tentativa por turno). Em <b>cooldown</b>, o dado fica <b>sobre o ícone contando pra baixo</b> a cada turno seu: cooldown 2 volta 2 turnos depois, cooldown 3 volta 3 turnos depois.</li>
         <li>🩺 <b>Médico</b> — 🎲 <b>5 ou 6</b>, cooldown <b>3</b>: revive <b>só a última tropa que caiu em campo</b> (o último guerreiro+arma que foi pro cemitério como tropa — o histórico fica registrado na partida e no registro; <b>não escolhe a melhor</b> e <b>carta descartada da mão não conta</b>), <b>sem ocupar acampamento/elixir</b>. Se <b>nenhum par caiu ainda, não ativa</b> (nem gasta a tentativa). Volta <b>em prontidão</b> — <b>ataca já no turno em que revive</b> —, dura <b>3 turnos seus</b> (contados no selo dela) e depois <b>desfalece</b>, voltando ao cemitério. <b>O histórico não zera:</b> se a tropa revivida <b>cair de novo</b> (morta em combate ou desfalecida), ela volta pro cemitério e <b>pode ser revivida outra vez</b>, repetidas vezes — cada queda vira o novo histórico. Com o <b>campo cheio (5/5)</b>, também não revive até abrir vaga.</li>
         <li>🏹 <b>Arqueiro</b> — 🎲 <b>5 ou 6</b>, cooldown <b>2</b>: <b>1 de dano direto no jogador inimigo</b> (tira 1 ponto, mesmo com defensores em campo) <b>ou 1 de dano numa tropa inimiga</b> (minion ou guerreiro sem arma; Repelir não é tropa).</li>
         <li>📯 <b>Recrutador</b> — <b>sem dado</b>, <b>1 vez por turno</b>, <b>só com acampamento em campo</b> (sem acampamento, não recruta): <b>diminui 1 ponto de uma carta de acampamento em campo</b> (a de menor valor; o número menor fica <b>visível na própria carta</b> — acampamentos <b>7,7,7 viram 7,7,6</b>, outro recruta <b>7,7,5</b>) pra recrutar um <b>soldado ⚔1/♥1 em prontidão</b> — já pode atacar no mesmo turno e <b>não ocupa acampamento</b>. O elixir total é a <b>soma das cartas como estão</b>, sem penalidade separada; <b>trocar o acampamento drenado por carta nova</b> entra com o <b>valor cheio dela</b>. Só recruta se o elixir total continuar sustentando o campo e se houver <b>vaga no campo (máx. 5 corpos no total)</b> — campo cheio, não recruta. Se perder o <b>último acampamento</b>, o soldado recrutado <b>volta pra mão</b> (guerreiro ♥1 + arma ⚔1) junto com tudo que estiver em campo, e o dono descarta até ficar com 6 no fim do turno dele.</li>
         <li>⚔️ <b>Espadachim</b> — 🎲 <b>4, 5 ou 6</b>, cooldown <b>2</b>: escolha um <b>soldado seu em campo</b> pra <b>atacar duas vezes no turno</b>, escolhendo o alvo de cada golpe. <b>Primeiro golpe não matou?</b> Pode bater <b>no mesmo de novo</b>. <b>Matou?</b> Segundo golpe <b>em outro guerreiro</b> — ou <b>direto no jogador</b>, se era o único defensor. Vale também depois que ele já atacou: a habilidade devolve o segundo golpe. Se a armadilha cancelar o primeiro golpe, o segundo ainda acontece (se o soldado sobreviver).</li>
+        <li>🔧 <b>Engenheiro</b> — 🎲 <b>4, 5 ou 6</b>, cooldown <b>2</b>: <b>funde dois minions seus em campo num só</b>, <b>somando ⚔ e ♥ com buffs e tudo</b> (⚔5/♥4 + ⚔2/♥3 = <b>⚔7/♥7</b>; +2, bola preta e fúria entram na soma). O fundido fica em <b>stand by</b> — <b>não ataca no turno da fusão</b> —, ocupa o <b>elixir dos dois juntos</b> e o dano marcado soma. Fundir pode <b>fabricar um lendário</b> (⚔9+ ou ♥9+, imune a armadilha). Desarmado pelo Bloqueio amarelo, a fusão se desfaz: armas banidas, guerreiro fundido volta pra mão. Se um dos dois era tropa revivida do Médico, o fundido desfalece junto no prazo dela.</li>
+        <li>🪓 <b>Berserker</b> — <b>passivo, sempre ativo, sem dado e sem cooldown</b>: quando um <b>guerreiro seu toma dano e sobrevive</b>, ele <b>ganha ⚔ igual ao dano sofrido</b> (fúria permanente, selo 🪓+N) e <b>contra-ataca quem bateu nele</b> com o ataque atual — mesmo em stand by, mesmo guerreiro sem arma (contra-ataca com a fúria). Flecha do Arqueiro e reflexo do Volta geram fúria, mas sem contra-ataque. <b>Dano de contra-ataque não gera fúria nem outro contra-ataque</b> (sem loop entre dois Berserkers). Repelir não é guerreiro: não gera fúria. Contra ele, a saída é <b>matar de uma vez</b> — golpe que não mata só deixa ele mais forte.</li>
+        <li>🏰 <b>Modo Campanha:</b> você <b>sem classe</b> contra inimigo <b>com classe</b>, em <b>6 fases do fácil ao difícil</b>, ordenadas da classe mais fácil de vencer pra mais difícil, com a IA subindo de nível junto: <b>1 ⚔️ Espadachim</b> (🌱 novata), <b>2 🩺 Médico</b> (🌱), <b>3 🔧 Engenheiro</b> (🧠 média), <b>4 🪓 Berserker</b> (🧠), <b>5 🏹 Arqueiro</b> (🔥 agressiva) e <b>6 📯 Recrutador</b> (🔥, o chefe final). A fase seguinte só abre vencendo a anterior; fase vencida dá pra <b>refazer</b> quando quiser. <b>Venceu a fase, desbloqueou aquela classe</b> pra usar no <b>Modo Herói</b> e no <b>multiplayer</b> — o progresso fica <b>salvo no aparelho</b>.</li>
         <li><b>Três modos de IA</b> (seletor acima da mesa e nas <b>Opções</b>, troca vale na hora, padrão <b>Médio</b>): 🌱 <b>Novato</b> convoca sempre que dá, sem segurar carta. 🧠 <b>Médio</b> defende bem: segura guerreiro que morreria, tanqueia ponto pra juntar carta, baixa 2 corpos de uma vez e usa Repelir e armadilha com critério. 🔥 <b>Agressiva</b> parte da Média mas pressiona: convoca cedo mesmo sem defesa perfeita, ataca sempre que a troca for razoável em vez de segurar com medo do Repelir, prioriza matar o defensor que abre caminho pro golpe direto, usa +2 ofensivo e a classe de forma ativa.</li>
       </ul>
     </div>
@@ -870,8 +905,10 @@ var TYPES={green:{label:"Acampamento",icon:"⛺",color:"var(--green)"},
   special:{label:"Habilidade",icon:"★",color:"#333"}};
 var SPECIALS={skip:{name:"Bloqueio",sym:"⊘"},reverse:{name:"Volta",sym:"⇄"},
   plus2:{name:"+2",sym:"+2"},wild:{name:"Bola preta",sym:"●"}};
-/* as quatro classes: dado pra ativar (Recrutador nao rola) e cooldown
-   em turnos do dono (dado sobre o icone contando pra baixo) */
+/* as seis classes: dado pra ativar (Recrutador nao rola; Berserker e
+   passivo, sempre ativo) e cooldown em turnos do dono (dado sobre o
+   icone contando pra baixo). A ordem da lista e a ordem da Campanha:
+   da mais facil de vencer pra mais dificil. */
 var CLASSES={
   medic:{icon:"🩺",name:"Médico",need:"5 ou 6",cd:3,
     desc:"Revive só a última tropa que caiu em campo (o último guerreiro+arma que foi pro cemitério como tropa), em prontidão por 3 turnos, sem ocupar elixir. Caiu de novo, pode reviver de novo. Sem tropa caída ainda, não ativa."},
@@ -880,12 +917,17 @@ var CLASSES={
   recruiter:{icon:"📯",name:"Recrutador",need:null,cd:0,
     desc:"Recruta um soldado ⚔1/♥1 em prontidão; diminui 1 ponto de um acampamento em campo (7,7,7 → 7,7,6)."},
   swordsman:{icon:"⚔️",name:"Espadachim",need:"4, 5 ou 6",cd:2,
-    desc:"Escolha um soldado seu pra atacar duas vezes no turno."}};
-var CLASS_IDS=["medic","archer","recruiter","swordsman"];
+    desc:"Escolha um soldado seu pra atacar duas vezes no turno."},
+  engineer:{icon:"🔧",name:"Engenheiro",need:"4, 5 ou 6",cd:2,
+    desc:"Funde dois minions seus em campo num só, somando ⚔ e ♥ com buffs e tudo (⚔5/♥4 + ⚔2/♥3 = ⚔7/♥7). O fundido fica em stand by e não ataca no turno da fusão; ocupa o elixir dos dois juntos."},
+  berserker:{icon:"🪓",name:"Berserker",need:null,cd:0,passive:true,
+    desc:"Passivo, sempre ativo, sem dado: quando um guerreiro seu toma dano e sobrevive, ele ganha ⚔ igual ao dano sofrido (fúria permanente) e contra-ataca quem bateu nele com o ataque atual. Dano de contra-ataque não gera fúria nem outro contra-ataque."}};
+var CLASS_IDS=["swordsman","medic","engineer","berserker","archer","recruiter"];
 function classSuccess(id,roll){
   if(id==="medic") return roll>=5;
   if(id==="archer") return roll>=5;
   if(id==="swordsman") return roll>=4;
+  if(id==="engineer") return roll>=4;
   return true;
 }
 function newClassState(id){ return id&&CLASSES[id]?{id:id,cooldown:0,attempted:false}:null; }
@@ -894,10 +936,63 @@ function randomClassId(){
 }
 function resolveAiClass(){
   if(gameMode==="classico") return null; /* classico: sem classe dos dois lados */
+  if(gameMode==="campanha"&&campaignPhase!==null&&CAMPAIGN[campaignPhase])
+    return CAMPAIGN[campaignPhase].cls; /* campanha: inimigo com a classe da fase */
   if(aiClassMode==="manual") return aiClassChoice;
   return randomClassId();
 }
 function validClassId(id){ return id&&CLASSES[id]?id:null; }
+/* ================= modo Campanha =================
+   Voce SEM classe contra inimigo COM classe, 6 fases do facil ao
+   dificil, ordenadas da classe mais facil de vencer pra mais
+   dificil (simulacoes: Espadachim < Medico < Engenheiro < Berserker
+   < Arqueiro < Recrutador). A IA sobe de nivel junto: novata nas
+   primeiras, media no meio, agressiva nas ultimas. Vencer a fase
+   DESBLOQUEIA aquela classe pro jogador usar no Modo Heroi e no
+   multiplayer; enquanto nao vence, ela aparece com cadeado na lista.
+   Progresso salvo no aparelho (localStorage). */
+var CAMPAIGN=[
+  {cls:"swordsman",ai:"novice",title:"A lâmina do vale",
+   desc:"Um espadachim novato guarda a entrada do vale. Ele bate duas vezes — mas ainda está aprendendo a segurar a espada."},
+  {cls:"medic",ai:"novice",title:"O curandeiro da ponte",
+   desc:"O médico da ponte traz de volta quem cai em campo. Derrube a tropa certa na hora certa — ou ela volta em prontidão."},
+  {cls:"engineer",ai:"medium",title:"A forja de guerra",
+   desc:"Na forja, dois soldados viram um gigante. Não deixe o engenheiro juntar as peças: quebre o campo antes da fusão."},
+  {cls:"berserker",ai:"medium",title:"A fúria do norte",
+   desc:"Bater nele só deixa ele mais forte: cada golpe que não mata vira ataque e volta na cara de quem bateu. Mate de uma vez — ou nem bata."},
+  {cls:"archer",ai:"aggressive",title:"A flecha certeira",
+   desc:"A arqueira agressiva acerta de longe, direto no seu ♥, mesmo com defensor em campo. A corrida contra o relógio começou."},
+  {cls:"recruiter",ai:"aggressive",title:"O arauto do exército",
+   desc:"O chefe final: o arauto chama um soldado novo a cada turno, sem parar. Vença o exército inteiro — e o Arauto de Cartas é seu."}];
+var campaignPhase=null; /* fase em andamento (null fora da campanha) */
+var campaignProgress={beaten:[false,false,false,false,false,false]};
+try{
+  var savedCampaign=JSON.parse(localStorage.getItem("arauto-campanha-v1")||"null");
+  if(savedCampaign&&Array.isArray(savedCampaign.beaten))
+    campaignProgress.beaten=CAMPAIGN.map(function(_,i){ return !!savedCampaign.beaten[i]; });
+}catch(e){}
+function saveCampaign(){
+  try{ localStorage.setItem("arauto-campanha-v1",JSON.stringify(campaignProgress)); }catch(e){}
+}
+function campaignBeaten(i){ return !!campaignProgress.beaten[i]; }
+function campaignPlayable(i){ return i===0||campaignBeaten(i)||campaignBeaten(i-1); }
+function campaignCurrent(){
+  for(var i=0;i<CAMPAIGN.length;i++) if(!campaignBeaten(i)) return i;
+  return -1; /* campanha zerada */
+}
+function phaseForClass(id){
+  for(var i=0;i<CAMPAIGN.length;i++) if(CAMPAIGN[i].cls===id) return i;
+  return -1;
+}
+function isClassUnlocked(id){
+  var i=phaseForClass(id);
+  return i>=0&&campaignBeaten(i);
+}
+function unlockedClassIds(){ return CLASS_IDS.filter(isClassUnlocked); }
+function randomUnlockedClassId(){
+  var ids=unlockedClassIds();
+  return ids.length?ids[Math.floor(Math.random()*ids.length)]:null;
+}
 /* tres modos de IA: novato = simples (convoca sempre que da);
    medio = esperta (defende, segura carta, criterio); agressiva =
    a media pressionando (convoca cedo, ataca na troca razoavel,
@@ -1254,7 +1349,12 @@ function startMatch(){
       " cartas (deck "+G.ai.deck.length+").");
   if(gameMode==="classico")
     log("🃏 <b>Modo Clássico</b> — sem classe dos dois lados, só as cartas decidem.");
-  else
+  else if(gameMode==="campanha"&&campaignPhase!==null&&CAMPAIGN[campaignPhase]){
+    var fase=CAMPAIGN[campaignPhase],fc=CLASSES[fase.cls];
+    log("🏰 <b>Campanha — Fase "+(campaignPhase+1)+" de "+CAMPAIGN.length+": "+esc(fase.title)+"</b>. "+
+      "Você <b>sem classe</b> × "+G.ai.name+" "+fc.icon+" <b>"+fc.name+"</b>. "+
+      esc(fase.desc)+" <b>Vença pra desbloquear "+fc.icon+" "+fc.name+"</b> pro Modo Herói e pro multiplayer.");
+  }else
     log("🎖 <b>Modo Herói</b> — classes (escolhidas depois do Iniciar): você "+
       (G.me.cls?CLASSES[G.me.cls.id].icon+" <b>"+CLASSES[G.me.cls.id].name+"</b>"+
         (playerClassRandom?" (aleatória)":""):"<b>sem classe</b>")+
@@ -1301,9 +1401,23 @@ function showMenu(view){
    com icone + nome e o (?) no canto — o efeito so aparece tocando
    no (?). act = data-menu de cada linha; randomAct = botao de
    classe aleatoria. Sem classe entra como linha no fim. */
-function classGridHTML(act,randomAct){
+function classGridHTML(act,randomAct,gate){
+  /* gate=true: escolha do JOGADOR — classe ainda nao vencida na
+     Campanha aparece com cadeado e nao pode ser escolhida (o (?)
+     explica). Escolha da IA nao tem cadeado: o inimigo usa qualquer
+     classe, inclusive as que voce ainda nao desbloqueou. */
   var rows=CLASS_IDS.map(function(id){
-    var c=CLASSES[id];
+    var c=CLASSES[id],locked=gate&&!isClassUnlocked(id);
+    if(locked)
+      return '<div class="class-row-wrap">'+
+        '<button class="class-row locked" data-menu="class-locked" data-v="'+id+
+        '" data-pick="'+act+'" aria-label="Classe '+c.name+' bloqueada — vença a fase '+
+        (phaseForClass(id)+1)+' da Campanha pra desbloquear">'+
+        '<span class="ci" aria-hidden="true">'+c.icon+'</span>'+
+        '<span class="cn">'+c.name+'<span class="csub">🔒 vença a fase '+
+        (phaseForClass(id)+1)+' da Campanha pra desbloquear</span></span></button>'+
+        '<button class="class-info-btn" data-menu="class-info" data-v="'+id+
+        '" data-pick="'+act+'" data-locked="1" aria-label="O que faz a classe '+c.name+'?">?</button></div>';
     return '<div class="class-row-wrap">'+
       '<button class="class-row" data-menu="'+act+'" data-v="'+id+'">'+
       '<span class="ci" aria-hidden="true">'+c.icon+'</span>'+
@@ -1317,7 +1431,11 @@ function classGridHTML(act,randomAct){
     '<span class="cn">Sem classe</span></button>'+
     '<button class="class-info-btn" data-menu="class-info" data-v="none'+
     '" data-pick="'+act+'" aria-label="O que é jogar sem classe?">?</button></div>';
-  return '<button class="class-random" data-menu="'+randomAct+'">🎲 Classe aleatória</button>'+
+  var noneUnlocked=gate&&!unlockedClassIds().length;
+  return '<button class="class-random" data-menu="'+randomAct+'"'+
+    (noneUnlocked?' disabled':'')+'>'+
+    (noneUnlocked?'🎲 Classe aleatória — desbloqueie na 🏰 Campanha':'🎲 Classe aleatória')+
+    '</button>'+
     '<div class="class-list" role="group" aria-label="Classes">'+rows+'</div>';
 }
 function classChosenHTML(id,random){
@@ -1343,6 +1461,10 @@ var MODES={
     info:["<b>Uma classe por jogador</b>, escolhida depois de começar — no multiplayer, depois de criar/entrar na sala (ou no botão 🎲 Classe aleatória).",
       "O ícone da classe fica ao lado do nome: no seu turno, se estiver pronto, toca pra rolar o dado e tentar ativar a habilidade."],
     chips:["🎖 1 classe","🎲 classe aleatória","dado no seu turno"]},
+  campanha:{pre:"Modo",name:"Campanha",slots:["🏰"],soon:false,
+    info:["<b>Você sem classe</b> contra um <b>inimigo com classe</b>, em <b>6 fases</b> do fácil ao difícil — da classe mais fácil de vencer até a mais difícil, com a IA subindo de nível junto.",
+      "<b>Venceu a fase, desbloqueou a classe</b>: ela libera pra você usar no <b>Modo Herói</b> e no <b>multiplayer</b>. Classe ainda não vencida aparece com <b>🔒 cadeado</b> na lista."],
+    chips:["🏰 6 fases","∅ você sem classe","🔓 vence e desbloqueia a classe"]},
   arcade:{pre:"Multiclasses",name:"Arcade",slots:["🏹","📯"],soon:true,
     info:["<b>Duas classes ao mesmo tempo</b> por jogador — por exemplo 🏹 Arqueiro + 📯 Recrutador.",
       "No seu turno dá pra <b>rolar o dado das 2 habilidades</b>, uma de cada classe, sem precisar escolher entre elas."],
@@ -1351,7 +1473,8 @@ var MODES={
     info:["<b>Três classes ao mesmo tempo</b> por jogador, com <b>dado pras 3 habilidades</b> no mesmo turno.",
       "O <b>acampamento fica fixo em ⛺30</b> pros dois lados e as <b>cartas 9/9 são liberadas</b>: minion gigante pagando ♥9 + ⚔9."],
     chips:["🎖🎖🎖 3 classes juntas","🎲 dado das 3 no mesmo turno","⛺ acampamento fixo em 30","cartas 9/9 liberadas"]}};
-var MODE_ORDER=["classico","heroi","arcade","loucura"];
+var MODE_ORDER=["classico","heroi","campanha","arcade","loucura"];
+var MP_MODE_ORDER=["classico","heroi","arcade","loucura"]; /* campanha e solo: nao cria sala */
 function modeLabel(id){
   var m=MODES[id]; if(!m) return "";
   return (m.pre?m.pre+" ":"")+m.name;
@@ -1380,7 +1503,7 @@ function openModePick(){
 function renderModePick(){
   menuView="modes"; modeScreen="modes";
   var mp=modePickContext==="mp",ov=document.getElementById("menu-overlay");
-  var cards=MODE_ORDER.map(function(id,i){
+  var cards=(mp?MP_MODE_ORDER:MODE_ORDER).map(function(id,i){
     var m=MODES[id];
     return '<div class="mode-card-wrap m-'+id+'">'+
       '<button class="mode-card m-'+id+'" data-menu="'+(mp?"mp-mode-pick":"mode-pick")+'" data-v="'+id+'">'+
@@ -1495,13 +1618,16 @@ function showModeInfo(id){
         ?'<button class="btn primary" data-menu="mode-pick" data-v="classico">▶ Jogar Clássico</button>'
         :id==="heroi"
         ?'<button class="btn primary" data-menu="mode-pick" data-v="heroi">🎖 Escolher minha classe</button>'
+        :id==="campanha"
+        ?'<button class="btn primary" data-menu="mode-pick" data-v="campanha">🏰 Ver as 6 fases</button>'
         :'<button class="btn primary" data-menu="mode-pick" data-v="'+id+'">👀 Ver como vai ficar</button>'))+
     '<button class="btn outline" data-menu="info-close">Entendi</button>'+
     '</div></div></div>');
 }
-function showClassInfo(id,pickAct){
+function showClassInfo(id,pickAct,locked){
   var none=id==="none",c=none?null:CLASSES[id];
   if(!none&&!c) return;
+  locked=!!locked; /* quem chama diz: na escolha da IA nao ha cadeado */
   showInfoModal('<div class="mode-info-backdrop" data-menu="info-close">'+
     '<div class="mode-info-panel m-heroi" role="dialog" data-menu="noop" '+
     'aria-label="O que faz '+(none?"jogar sem classe":"a classe "+c.name)+'">'+
@@ -1511,12 +1637,21 @@ function showClassInfo(id,pickAct){
     '<h3>'+(none?"Sem classe":c.name)+'</h3></div>'+
     '<p>'+(none?"Jogar só com as cartas, sem habilidade de classe — o modo Clássico, mas só do seu lado."
       :c.desc)+'</p>'+
+    (locked?'<p>🔒 <b>Classe bloqueada:</b> vença a <b>fase '+(phaseForClass(id)+1)+
+      ' da 🏰 Campanha</b> ('+c.icon+' '+c.name+') pra desbloquear e usar no Modo Herói e no multiplayer.</p>':"")+
     (none?"":'<div class="mode-chips">'+
-      '<span class="mode-chip">'+(c.need?"🎲 ativa no "+c.need:"sem dado — ativa direto")+'</span>'+
-      '<span class="mode-chip">'+(c.cd?"cooldown "+c.cd+" turnos":"1× por turno")+'</span></div>')+
+      '<span class="mode-chip">'+(c.passive?"🪓 passivo — sempre ativo, sem dado"
+        :c.need?"🎲 ativa no "+c.need:"sem dado — ativa direto")+'</span>'+
+      (c.passive?"":'<span class="mode-chip">'+(c.cd?"cooldown "+c.cd+" turnos":"1× por turno")+'</span>')+
+      (locked?'<span class="mode-chip">🔒 fase '+(phaseForClass(id)+1)+' da Campanha</span>':"")+
+      '</div>')+
     '<div class="mode-info-actions">'+
-    '<button class="btn primary" data-menu="'+pickAct+'" data-v="'+id+'">'+
-    (none?"▶ Jogar sem classe":"🎖 Escolher "+c.name)+'</button>'+
+    (locked
+      ?(pickAct==="mp-pick-class"
+        ?'<button class="btn primary" data-menu="info-close">Entendi — venço na Campanha depois</button>'
+        :'<button class="btn primary" data-menu="goto-campaign">🏰 Ir pra Campanha</button>')
+      :'<button class="btn primary" data-menu="'+pickAct+'" data-v="'+id+'">'+
+       (none?"▶ Jogar sem classe":"🎖 Escolher "+c.name)+'</button>')+
     '<button class="btn outline" data-menu="info-close">Voltar</button>'+
     '</div></div></div>');
 }
@@ -1544,8 +1679,10 @@ function renderSoloClassPick(){
     '<p class="pick-sub">'+(aiStep
       ?"Você escolheu "+(playerClass?CLASSES[playerClass].icon+" <b>"+CLASSES[playerClass].name+"</b>":"<b>sem classe</b>")+
        ". Agora a classe da <b>"+aiModeName()+"</b> — ou toca em aleatória pra sortear."
-      :"Modo Herói: toca numa classe pra começar — o <b>?</b> explica cada uma, e os dados de abertura rolam logo em seguida.")+'</p>'+
-    classGridHTML("pick-class","pick-random")+
+      :"Modo Herói: toca numa classe pra começar — o <b>?</b> explica cada uma, e os dados de abertura rolam logo em seguida."+
+       (unlockedClassIds().length<CLASS_IDS.length
+        ?" <b>🔒 Classe trancada?</b> Vença ela na <b>🏰 Campanha</b> pra desbloquear.":""))+'</p>'+
+    classGridHTML("pick-class","pick-random",!aiStep)+
     (aiStep?"":'<div class="pick-ai-row"><span class="lab">Classe da IA'+
       '<span class="sub">'+(aiClassMode==="random"
         ?"sorteada a cada partida":"você escolhe na próxima tela")+'</span></span>'+
@@ -1571,6 +1708,88 @@ function soloClassChosen(id,random){
     classPick=null; hideMenu(); startMatch();
   }
 }
+/* ---- tela da Campanha: 6 fases em lista vertical ----
+   Fase vencida da pra refazer (revanche), a atual joga, a seguinte
+   so abre vencendo a anterior. O (?) de cada fase explica o inimigo
+   e a recompensa. Progresso salvo no aparelho. */
+function openCampaign(){
+  if(MP.active) leaveMp(false);
+  hideOverlay(); showTab("partida");
+  menuOpen=true; busy=true;
+  classPick=null; modeScreen="campanha";
+  renderCampaign();
+}
+function renderCampaign(){
+  menuView="campaign"; modeScreen="campanha";
+  var ov=document.getElementById("menu-overlay"),cur=campaignCurrent();
+  var rows=CAMPAIGN.map(function(fase,i){
+    var c=CLASSES[fase.cls],done=campaignBeaten(i),playable=campaignPlayable(i);
+    var state=done?"✅":(i===cur?"▶":"🔒");
+    var sub="Fase "+(i+1)+" · "+c.icon+" "+c.name+" · "+AI_MODES[fase.ai].icon+" IA "+
+      AI_MODES[fase.ai].label+" · "+(done?"classe desbloqueada — toca pra refazer"
+        :playable?"vença e desbloqueie "+c.icon+" "+c.name
+        :"vença a fase "+i+" pra abrir");
+    return '<div class="class-row-wrap">'+
+      '<button class="phase-row'+(done?" done":i===cur?" current":playable?"":" locked")+'" '+
+      (playable?'data-menu="campaign-play" data-v="'+i+'"':'disabled aria-disabled="true"')+
+      ' aria-label="Fase '+(i+1)+': '+esc(fase.title)+' — '+c.name+
+      (done?", vencida":playable?", jogar":", bloqueada")+'">'+
+      '<span class="ci" aria-hidden="true">'+c.icon+'</span>'+
+      '<span class="cn">'+esc(fase.title)+'<span class="csub">'+sub+'</span></span>'+
+      '<span class="phase-state" aria-hidden="true">'+state+'</span></button>'+
+      '<button class="class-info-btn" data-menu="phase-info" data-v="'+i+
+      '" aria-label="O que é a fase '+(i+1)+'?">?</button></div>';
+  }).join("");
+  var unlocked=unlockedClassIds().length;
+  ov.innerHTML='<div class="menu-overlay"><div class="menu-panel campaign" role="dialog" '+
+    'aria-label="Modo Campanha — 6 fases">'+
+    '<h2>🏰 Campanha</h2>'+
+    '<p class="pick-sub">Você <b>sem classe</b> contra inimigo <b>com classe</b>, do fácil ao difícil. '+
+    '<b>Venceu a fase, desbloqueou a classe</b> pro Modo Herói e pro multiplayer. '+
+    'Progresso: <b>'+unlocked+'/'+CAMPAIGN.length+' classes</b>'+
+    (cur===-1?' — <b>campanha zerada! 🏆</b> Dá pra refazer qualquer fase.':'.')+'</p>'+
+    '<div class="phase-list" role="group" aria-label="Fases da campanha">'+rows+'</div>'+
+    '<button class="btn outline menu-back" data-menu="campaign-back">← Voltar aos modos</button>'+
+    '</div></div>';
+}
+function showPhaseInfo(i){
+  var fase=CAMPAIGN[i]; if(!fase) return;
+  var c=CLASSES[fase.cls],done=campaignBeaten(i),playable=campaignPlayable(i);
+  showInfoModal('<div class="mode-info-backdrop" data-menu="info-close">'+
+    '<div class="mode-info-panel m-campanha" role="dialog" data-menu="noop" '+
+    'aria-label="Fase '+(i+1)+' da Campanha: '+esc(fase.title)+'">'+
+    '<div class="mode-info-head"><span class="mode-slots">'+
+    '<span class="mode-slot" aria-hidden="true">'+c.icon+'</span></span>'+
+    '<h3><span class="pre">Fase '+(i+1)+' de '+CAMPAIGN.length+'</span>'+esc(fase.title)+'</h3></div>'+
+    '<p>'+esc(fase.desc)+'</p>'+
+    '<p><b>Inimigo:</b> '+c.icon+' <b>'+c.name+'</b> com IA '+AI_MODES[fase.ai].icon+' <b>'+
+    AI_MODES[fase.ai].label+'</b> ('+AI_MODES[fase.ai].desc+'). Você joga <b>sem classe</b>.</p>'+
+    '<p><b>'+c.icon+' '+c.name+':</b> '+c.desc+'</p>'+
+    '<div class="mode-chips">'+
+    '<span class="mode-chip">'+(done?'✅ fase vencida — '+c.icon+' '+c.name+' desbloqueada'
+      :'🔓 recompensa: desbloquear '+c.icon+' '+c.name)+'</span>'+
+    '<span class="mode-chip">'+(c.passive?"🪓 passivo — sempre ativo"
+      :c.need?"🎲 ativa no "+c.need:"sem dado — ativa direto")+'</span></div>'+
+    '<div class="mode-info-actions">'+
+    (playable
+      ?'<button class="btn primary" data-menu="campaign-play" data-v="'+i+'">'+
+       (done?'↺ Refazer a fase ':'▶ Jogar a fase ')+(i+1)+'</button>'
+      :'<button class="btn primary" data-menu="info-close">🔒 Vença a fase '+i+' pra abrir</button>')+
+    '<button class="btn outline" data-menu="info-close">Voltar</button>'+
+    '</div></div></div>');
+}
+function startCampaignPhase(i){
+  var fase=CAMPAIGN[i]; if(!fase||!campaignPlayable(i)) return;
+  closeInfoModal();
+  gameMode="campanha"; campaignPhase=i; modeScreen=null; classPick=null;
+  playerClass=null; playerClassRandom=false;
+  aiClassMode="manual"; aiClassChoice=fase.cls;
+  /* a IA da fase manda no seletor: novata -> media -> agressiva */
+  var seg=document.querySelector('#seg-ai button[data-v="'+fase.ai+'"]');
+  if(seg&&settings.ai!==fase.ai) seg.click();
+  settings.ai=fase.ai;
+  hideMenu(); startMatch();
+}
 function renderMenu(view){
   menuView=view;
   var ov=document.getElementById("menu-overlay");
@@ -1591,7 +1810,7 @@ function renderMenu(view){
         '<button data-menu="ai-class-mode" data-v="random" class="'+(aiClassMode==="random"?"on":"")+'">🎲 Aleatória</button>'+
         '<button data-menu="ai-class-mode" data-v="manual" class="'+(aiClassMode==="manual"?"on":"")+'">✋ Eu escolho</button>'+
       '</div></div>'+
-      '<div class="menu-row"><span class="lab">Modo de jogo<span class="sub">escolhido depois de tocar em Iniciar jogo — e, no multiplayer, por quem cria a sala: Clássico (sem classe), Herói (1 classe, com botão aleatório) e Multiclasses Arcade/Loucura em breve</span></span></div>'+
+      '<div class="menu-row"><span class="lab">Modo de jogo<span class="sub">escolhido depois de tocar em Iniciar jogo — e, no multiplayer, por quem cria a sala: Clássico (sem classe), Herói (1 classe, com botão aleatório), Campanha (6 fases sem classe contra inimigo com classe; vencer desbloqueia a classe) e Multiclasses Arcade/Loucura em breve</span></span></div>'+
       '<div class="menu-row"><span class="lab">Som<span class="sub">efeitos de cada ação</span></span>'+
         '<div class="seg"><button data-menu="sound" class="'+(soundOn?"on":"")+'">'+
         (soundOn?"🔊 Ligado":"🔇 Desligado")+'</button></div></div>'+
@@ -1651,10 +1870,16 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
     sfx("select");
     if(b.dataset.v==="classico") startClassic();
     else if(b.dataset.v==="heroi"){ gameMode="heroi"; openSoloClassPick(); }
+    else if(b.dataset.v==="campanha") openCampaign();
     else renderModePreview(b.dataset.v); /* arcade/loucura: so apresentacao */
   }
   else if(act==="mode-info"){ sfx("tick"); showModeInfo(b.dataset.v); }
-  else if(act==="class-info"){ sfx("tick"); showClassInfo(b.dataset.v,b.dataset.pick); }
+  else if(act==="class-info"){ sfx("tick"); showClassInfo(b.dataset.v,b.dataset.pick,b.dataset.locked==="1"); }
+  else if(act==="class-locked"){ sfx("tick"); showClassInfo(b.dataset.v,b.dataset.pick,true); }
+  else if(act==="goto-campaign"){ sfx("select"); closeInfoModal(); openCampaign(); }
+  else if(act==="campaign-play"){ sfx("select"); startCampaignPhase(parseInt(b.dataset.v,10)); }
+  else if(act==="phase-info"){ sfx("tick"); showPhaseInfo(parseInt(b.dataset.v,10)); }
+  else if(act==="campaign-back"){ sfx("tick"); modeScreen=null; renderModePick(); }
   else if(act==="info-close"){ sfx("tick"); closeInfoModal(); }
   else if(act==="noop"){ /* clique dentro do modal de explicacao */ }
   else if(act==="mode-back"){ sfx("tick"); modeScreen=null; showMenu("main"); }
@@ -1673,8 +1898,8 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
   }
   else if(act==="pick-random"){
     sfx("dice");
-    if(classPick&&classPick.step==="ai") aiClassMode="random";
-    soloClassChosen(randomClassId(),true);
+    if(classPick&&classPick.step==="ai"){ aiClassMode="random"; soloClassChosen(randomClassId(),true); }
+    else soloClassChosen(randomUnlockedClassId(),true); /* sua: so entre as desbloqueadas */
   }
   else if(act==="pick-ai-mode"){
     sfx("tick"); aiClassMode=b.dataset.v; renderSoloClassPick();
@@ -1693,7 +1918,7 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
   }
   else if(act==="mp-pick-random"){
     sfx("dice");
-    mpChooseClass(randomClassId(),true);
+    mpChooseClass(randomUnlockedClassId(),true); /* so entre as desbloqueadas */
   }
   else if(act==="mp-pick-change"){
     sfx("tick"); mpUnchooseClass();
@@ -1958,8 +2183,8 @@ function monsterOwner(m){
   if(G.ai.monsters.indexOf(m)>=0) return G.ai;
   return null;
 }
-function effLife(m){ return m.lifeBase+upSum(m.lifeUpCards)+(m.wildUpCards||[]).length+passiveBonus(monsterOwner(m),"red"); }
-function effAtk(m){ return m.atkBase+upSum(m.atkUpCards)+(m.wildUpCards||[]).length+passiveBonus(monsterOwner(m),"yellow"); }
+function effLife(m){ return m.lifeBase+upSum(m.lifeUpCards)+(m.wildUpCards||[]).length+(m.extraLife||0)+passiveBonus(monsterOwner(m),"red"); }
+function effAtk(m){ return m.atkBase+upSum(m.atkUpCards)+(m.wildUpCards||[]).length+(m.extraAtk||0)+(m.berserk||0)+passiveBonus(monsterOwner(m),"yellow"); }
 function monsters(side){ return side.monsters; }
 /* acampamento = elixir TOTAL da mesa: soma dos acampamentos COMO
    ESTAO em campo e o teto. Minion ocupa ♥+⚔, parcial ocupa a carta,
@@ -1974,7 +2199,11 @@ function rawElixir(side){
 function totalElixir(side){ return Math.max(0,rawElixir(side)); }
 /* tropa revivida (Medico) e soldado recrutado (Recrutador) nao
    ocupam acampamento/elixir */
-function monsterCost(m){ return m.free?0:m.redCard.value+m.yellowCard.value; }
+function monsterCost(m){
+  if(m.costOverride!==null&&m.costOverride!==undefined) return m.costOverride;
+  return m.free?0:m.redCard.value+m.yellowCard.value+
+    (m.fusedCards||[]).reduce(function(a,c){return a+(c.value||0);},0);
+}
 function usedElixir(side){
   return side.monsters.reduce(function(a,m){return a+monsterCost(m);},0)
        + side.partials.reduce(function(a,p){return a+(p.free?0:p.card.value);},0)
@@ -2031,6 +2260,7 @@ function buryMonster(side,m){
   /* cartas sinteticas do recrutado nao vao pro cemiterio */
   if(!m.redCard.recruit) toCemetery(side,m.redCard);
   if(!m.yellowCard.recruit) toCemetery(side,m.yellowCard);
+  (m.fusedCards||[]).forEach(function(c){ if(!c.recruit) toCemetery(side,c); });
   m.lifeUpCards.forEach(function(c){toCemetery(side,c);});
   m.atkUpCards.forEach(function(c){toCemetery(side,c);});
   (m.wildUpCards||[]).forEach(function(c){toCemetery(side,c);});
@@ -2080,13 +2310,38 @@ function checkWin(){
     G.over=true; var win=G.ai.hp<=0;
     sfx(win?"win":"lose");
     log(win?"<b>Vitória!</b>":"<b>Derrota.</b>","turn","");
+    /* campanha: vencer a fase desbloqueia a classe do inimigo pro
+       jogador (Heroi + multiplayer) e salva o progresso no aparelho */
+    var camp=gameMode==="campanha"&&campaignPhase!==null&&CAMPAIGN[campaignPhase]
+      ?CAMPAIGN[campaignPhase]:null,extra="",acts="";
+    if(camp){
+      var fc=CLASSES[camp.cls],firstWin=win&&!campaignBeaten(campaignPhase);
+      if(firstWin){
+        campaignProgress.beaten[campaignPhase]=true; saveCampaign();
+        log("🔓 <b>Classe desbloqueada: "+fc.icon+" "+fc.name+"!</b> Agora dá pra usar no "+
+            "<b>Modo Herói</b> e no <b>multiplayer</b>.");
+      }
+      extra='<p>🏰 <b>Fase '+(campaignPhase+1)+' de '+CAMPAIGN.length+': '+esc(camp.title)+'</b></p>'+
+        (firstWin
+          ?'<p>🔓 <b>Classe desbloqueada: '+fc.icon+' '+fc.name+'!</b><br>'+
+           'Agora dá pra usar no Modo Herói e no multiplayer.'+
+           (campaignCurrent()===-1?'<br>🏆 <b>Campanha zerada!</b>':'')+'</p>'
+          :win?'<p>'+fc.icon+' '+fc.name+' já estava desbloqueada.</p>'
+          :'<p>'+fc.icon+' '+fc.name+' continua 🔒 — vença a fase pra desbloquear.</p>');
+      acts=(win&&campaignPhase+1<CAMPAIGN.length
+          ?'<button class="btn primary" data-act="campaign-next">▶ Fase '+(campaignPhase+2)+'</button>':"")+
+        '<button class="btn '+(win&&campaignPhase+1<CAMPAIGN.length?"outline":"primary")+
+        '" data-act="campaign-retry">'+(win?"↺ Refazer a fase":"↺ Tentar de novo")+'</button>'+
+        '<button class="btn outline" data-act="campaign-list">🏰 Campanha</button>';
+    }
     document.getElementById("overlay").innerHTML=
       '<div class="overlay"><div class="box"><h2>'+(win?"🏆 Vitória!":"💀 Derrota")+'</h2>'+
-      '<p>Turnos: '+G.turn+'</p><div class="big-start" style="justify-content:center">'+
-      '<button class="btn primary" data-act="rematch">Revanche</button>'+
+      extra+'<p>Turnos: '+G.turn+'</p><div class="big-start" style="justify-content:center">'+
+      (camp?acts:'<button class="btn primary" data-act="rematch">Revanche</button>')+
       '<button class="btn outline" data-act="goto-menu">Menu</button>'+
       '<button class="btn outline" data-act="copy-log">📋 Copiar registro</button>'+
-      '<button class="btn outline" data-act="goto-deck">Ajustar deck</button></div></div></div>';
+      (camp?"":'<button class="btn outline" data-act="goto-deck">Ajustar deck</button>')+
+      '</div></div></div>';
     return true;
   }
   return false;
@@ -2298,20 +2553,30 @@ function disarmMonster(victimSide,m){
   toCemetery(victimSide,m.yellowCard);
   m.atkUpCards.forEach(function(c){toCemetery(victimSide,c);});
   victimSide.monsters=victimSide.monsters.filter(function(x){return x.id!==m.id;});
+  /* fundido desarmado: as armas fundidas sao banidas junto; os
+     guerreiros fundidos voltam pra mao (a fusao se desfaz) */
+  var fusedBack=[];
+  (m.fusedCards||[]).forEach(function(c){
+    if(c.type==="yellow"){ if(!c.recruit) toCemetery(victimSide,c); }
+    else if(!c.recruit){ victimSide.hand.push(c); fusedBack.push(c); }
+  });
   /* bola preta direta sobe os dois status: banida a arma, ela segue
      com o guerreiro valendo +1 na vida dele */
   victimSide.partials.push({id:nid(),isPartial:true,color:"red",card:m.redCard,face:m.face,
     dmg:m.dmg,upCards:m.lifeUpCards.slice(),wildUpCards:(m.wildUpCards||[]).slice(),fresh:false,
+    berserk:m.berserk||0,
     free:!!m.free,revived:!!m.revived,reviveTurnsLeft:m.reviveTurnsLeft||0,recruited:!!m.recruited});
   log("⊘ Arma ⚔ <b>"+m.yellowCard.value+"</b> de "+m.face+
       " banida pro cemitério amarelo. O guerreiro ♥"+m.redCard.value+
-      " fica em campo em <b>posição normal, de prontidão</b>: <b>impede golpe direto</b>, ocupando ⛺"+(m.free?0:m.redCard.value)+" (só a vida), esperando uma arma nova — e com arma nova <b>ataca no mesmo turno</b>.");
+      " fica em campo em <b>posição normal, de prontidão</b>: <b>impede golpe direto</b>, ocupando ⛺"+(m.free?0:m.redCard.value)+" (só a vida), esperando uma arma nova — e com arma nova <b>ataca no mesmo turno</b>."+
+      (fusedBack.length?" 🔧 A <b>fusão se desfez</b>: guerreiro fundido voltou pra mão.":""));
 }
 /* minion sem acampamento suficiente pra sustentar o elixir dele:
    guerreiro e arma voltam juntos pra mao do dono; os upgrades caem */
 function returnMonsterToHand(side,m,why){
   side.monsters=side.monsters.filter(function(x){return x.id!==m.id;});
   side.hand.push(m.redCard,m.yellowCard);
+  (m.fusedCards||[]).forEach(function(c){ side.hand.push(c); });
   m.lifeUpCards.forEach(function(c){toCemetery(side,c);});
   m.atkUpCards.forEach(function(c){toCemetery(side,c);});
   (m.wildUpCards||[]).forEach(function(c){toCemetery(side,c);});
@@ -2490,6 +2755,7 @@ function applyVoltaReflect(atkSide,m){
   log("⇄ Volta refletiu <b>"+dmg+"</b> de dano em "+m.face+
       ": ♥"+Math.max(0,effLife(m)-m.dmg)+" restante.");
   checkDeaths(atkSide);
+  berserkerGain(atkSide,m,dmg); /* furia sim; contra-ataque sem alvo, nao */
   checkWin();
   return dmg;
 }
@@ -2663,6 +2929,7 @@ function completeMonster(side,card,partial){
   m.dmg=partial.dmg||0;
   m.free=!!partial.free; m.revived=!!partial.revived;
   m.reviveTurnsLeft=partial.reviveTurnsLeft||0; m.recruited=!!partial.recruited;
+  m.berserk=partial.berserk||0; /* furia do Berserker segue com o guerreiro */
   m.wildUpCards=(partial.wildUpCards||[]).slice();
   /* guerreiro que ja estava em campo e ganha arma nova ataca no MESMO
      turno (sem stand by). So fica em stand by se ele mesmo acabou de
@@ -2699,6 +2966,39 @@ function trySummon(){
   sel={red:null,yellow:null}; G.started=true;
   render(); popFx("m-"+m.id);
 }
+/* 🪓 BERSERKER (passivo, sempre ativo): guerreiro do dono que toma
+   dano e SOBREVIVE ganha ⚔ igual ao dano sofrido (furia permanente,
+   m.berserk/part.berserk) e CONTRA-ATACA quem bateu nele com o
+   ataque atual. O dano do contra-ataque nao gera furia nem outro
+   contra-ataque (sem loop entre dois Berserkers). Flecha do
+   Arqueiro e reflexo do Volta geram furia, mas sem alvo pra
+   contra-atacar. Repelir nao e guerreiro: nao gera furia. */
+function berserkerAlive(side,defender){
+  if(!defender) return false;
+  return defender.isPartial?side.partials.indexOf(defender)>=0
+                           :side.monsters.indexOf(defender)>=0;
+}
+function berserkerGain(defSide,defender,dmg){
+  if(!defSide||!defSide.cls||defSide.cls.id!=="berserker") return 0;
+  if(!defender||!(dmg>0)||!berserkerAlive(defSide,defender)) return 0;
+  defender.berserk=(defender.berserk||0)+dmg;
+  log("🪓 <b>Berserker:</b> "+defender.face+" tomou <b>"+dmg+"</b> e sobreviveu — "+
+      "<b>fúria ⚔+"+dmg+"</b> (agora ⚔"+(defender.isPartial?defender.berserk:effAtk(defender))+").");
+  return dmg;
+}
+function berserkerCounter(atkSide,defSide,defender,attacker,dmg){
+  if(!berserkerGain(defSide,defender,dmg)) return;
+  if(!attacker||atkSide.monsters.indexOf(attacker)<0) return;
+  var counter=defender.isPartial?defender.berserk:effAtk(defender);
+  if(!(counter>0)) return;
+  attacker.dmg+=counter;
+  sfx("hit");
+  log("🪓 <b>Contra-ataque:</b> "+defender.face+" devolveu <b>⚔"+counter+"</b> em "+
+      attacker.face+" (♥"+Math.max(0,effLife(attacker)-attacker.dmg)+" restante).");
+  var el=fxEl("m-"+attacker.id);
+  if(el) floaterAt(centerOf(el),"🪓 −"+counter+" ♥");
+  checkDeaths(atkSide); /* sem furia nova: contra-ataque nao gera contra-ataque */
+}
 function resolveAttack(atkSide,defSide,monster,blocker){
   monster.attacked=true;
   /* trava da regra: tendo defensor em campo, o golpe nunca vai direto */
@@ -2716,6 +3016,8 @@ function resolveAttack(atkSide,defSide,monster,blocker){
     if(atk>remaining)
       log("Excedente de <b>"+(atk-remaining)+"</b> some — <b>não passa como golpe direto</b>.");
     checkDeaths(defSide);
+    /* sobreviveu ao golpe? Berserker ganha furia e contra-ataca */
+    berserkerCounter(atkSide,defSide,blocker,monster,atk);
   }else if(hasDefender(defSide)){
     sfx("clang");
     log(monster.face+" não passou: ainda há Repelir em campo, <b>sem dano direto</b>.");
@@ -4161,7 +4463,8 @@ function partialHTML(side,isMe,part){
     '<div class="mline"><span class="face">'+(part.face||"")+'</span>'+
     '<span class="stat life'+(part.dmg>0?" hurt":"")+'">♥'+remaining+'</span><span>sem arma</span></div>'+
     '<span class="badge wait">prontidão · ⛺'+(part.free?0:part.card.value)+
-    (part.revived?" · 🩺 "+part.reviveTurnsLeft+" turno"+(part.reviveTurnsLeft>1?"s":""):"")+'</span>';
+    (part.revived?" · 🩺 "+part.reviveTurnsLeft+" turno"+(part.reviveTurnsLeft>1?"s":""):"")+
+    (part.berserk?" · 🪓+"+part.berserk:"")+'</span>';
   /* posicao normal (sem stand by): impede golpe direto e pode ser alvo */
   var cls='minion ready'+(clickable?" targetable":"");
   var title='Guerreiro sem arma, em posição normal: impede golpe direto, ocupa ⛺'+
@@ -4178,6 +4481,8 @@ function minionHTML(side,isMe,m){
     clickable=true; act='data-act="class-archer-hit" data-mid="'+m.id+'" title="1 de dano neste minion"';
   }else if(isMe&&classPending&&classPending.kind==="swordsman"&&myTurn()&&m.ready){
     clickable=true; act='data-act="class-swordsman-pick" data-mid="'+m.id+'" title="Ataca duas vezes neste turno"';
+  }else if(isMe&&classPending&&classPending.kind==="engineer"&&myTurn()){
+    clickable=true; act='data-act="class-engineer-pick" data-mid="'+m.id+'" title="Fundir este minion"';
   }else if(!isMe&&attackSel!==null&&myTurn()&&!G.ai.repels.length){
     /* alvo do seu ataque: voce escolhe em qual guerreiro inimigo bater */
     clickable=true; act='data-act="attack-target" data-mid="'+m.id+'" title="Atacar este guerreiro"';
@@ -4188,12 +4493,14 @@ function minionHTML(side,isMe,m){
     clickable=true; act='data-act="attack" data-mid="'+m.id+'"';
   }
   var remaining=effLife(m)-m.dmg;
-  var badgeTxt=m.attacked?"já atacou"
+  var fused=m.fusedCards&&m.fusedCards.length;
+  var badgeTxt=(m.attacked?"já atacou"
     :m.doubleStrike?"⚔️×2 · ⛺"+monsterCost(m)
     :m.revived?"🩺 "+m.reviveTurnsLeft+" turno"+(m.reviveTurnsLeft>1?"s":"")+(m.ready?" · prontidão":" · stand by")
     :m.recruited?"📯 ⛺0"
-    :!m.ready?"stand by"
-    :"⛺"+monsterCost(m);
+    :!m.ready?(fused?"🔧 stand by":"stand by")
+    :(fused?"🔧 ":"")+"⛺"+monsterCost(m))+
+    (m.berserk?" · 🪓+"+m.berserk:"");
   var badge='<span class="badge'+(m.attacked?" done":(!m.ready?" wait":""))+'">'+badgeTxt+'</span>';
   /* sem dado no minion (bagunca o cenario): stats e vida restante
      ficam nos numeros da carta; dado so na vida do jogador e na
@@ -4202,9 +4509,10 @@ function minionHTML(side,isMe,m){
   var inner='<div class="pair"><span class="pc yellow'+rarityClass(effAtk(m))+'">'+effAtk(m)+'</span>'+
     '<span class="pc red'+(m.dmg>0?" hurt":"")+rarityClass(effLife(m))+'">'+effLife(m)+'</span></div>'+
     '<div class="mline"><span class="face">'+m.face+'</span>'+
-    '<span class="stat atk'+(passiveBonus(side,"yellow")||wildUp?" buffed":"")+'">⚔'+effAtk(m)+'</span>'+
+    '<span class="stat atk'+(passiveBonus(side,"yellow")||wildUp||m.berserk?" buffed":"")+'">⚔'+effAtk(m)+'</span>'+
     '<span class="stat life'+(m.dmg>0?" hurt":"")+(passiveBonus(side,"red")||wildUp?" buffed":"")+'">♥'+remaining+'</span></div>'+badge;
-  var cls='minion'+(!m.ready?" standby":"")+(m.ready&&!m.attacked?" ready":"")+(clickable?" targetable":"");
+  var cls='minion'+(!m.ready?" standby":"")+(m.ready&&!m.attacked?" ready":"")+(clickable?" targetable":"")+
+    (classPending&&classPending.kind==="engineer"&&classPending.firstId===m.id?" fuse-sel":"");
   return clickable?'<button class="'+cls+'" data-fx="m-'+m.id+'" '+act+'>'+inner+'</button>'
                   :'<div class="'+cls+'" data-fx="m-'+m.id+'">'+inner+'</div>';
 }
@@ -4321,6 +4629,13 @@ function bannerHTML(){
       return '<div class="banner">🏹 Toque na <b>tropa inimiga</b> que leva 1 de dano.</div>';
     if(classPending.kind==="swordsman")
       return '<div class="banner">⚔️ Toque no <b>soldado seu</b> que ataca duas vezes.</div>';
+    if(classPending.kind==="engineer"){
+      var first=classPending.firstId!==null&&classPending.firstId!==undefined
+        ?(findMonster(G.me,classPending.firstId)||{}).monster:null;
+      return '<div class="banner">🔧 '+(first
+        ?'Fundir '+first.face+' ⚔'+effAtk(first)+'/♥'+effLife(first)+' com quem? Toque no <b>segundo minion</b> (toque nele de novo pra trocar).'
+        :'Toque nos <b>dois minions seus</b> que vão fundir num só — soma ⚔ e ♥, fica em stand by.')+'</div>';
+    }
   }
   if(attackSel!==null){
     return '<div class="banner">⚔ Toque no alvo.'+
@@ -4548,6 +4863,7 @@ function showTab(name){
      (ou a tela de modos / escolha de classe / sala, se estava nela) */
   if(name==="partida"&&menuOpen){
     if(classPick) renderSoloClassPick();
+    else if(modeScreen==="campanha") renderCampaign();
     else if(modeScreen==="modes") renderModePick();
     else if(modeScreen) renderModePreview(modeScreen);
     else if(MP.active&&MP.classPhase) renderMpRoomPanel();
@@ -4623,8 +4939,12 @@ document.body.addEventListener("click",function(e){
   if(menuOpen||diceStageActive) return;
   if(act==="rematch"){
     if(MP.active){ mpRematch(); return; }
+    if(gameMode==="campanha"&&campaignPhase!==null){ startCampaignPhase(campaignPhase); return; }
     openModePick(); return;
   }
+  if(act==="campaign-next"){ hideOverlay(); startCampaignPhase(campaignPhase+1); return; }
+  if(act==="campaign-retry"){ hideOverlay(); startCampaignPhase(campaignPhase); return; }
+  if(act==="campaign-list"){ hideOverlay(); openCampaign(); return; }
   if(act==="goto-menu"){
     hideOverlay();
     if(MP.active) leaveMp(false);
@@ -4643,6 +4963,21 @@ document.body.addEventListener("click",function(e){
     classPending=null;
     if(alvo) archerHit(G.me,G.ai,alvo);
     render(); return;
+  }
+  if(act==="class-engineer-pick"&&classPending&&classPending.kind==="engineer"){
+    var em=(findMonster(G.me,parseInt(b.dataset.mid,10))||{}).monster;
+    if(!em) return;
+    if(classPending.firstId===null||classPending.firstId===undefined){
+      sfx("select"); classPending.firstId=em.id; render(); return;
+    }
+    if(classPending.firstId===em.id){
+      sfx("tick"); classPending.firstId=null; render(); return;
+    }
+    var firstM=(findMonster(G.me,classPending.firstId)||{}).monster;
+    classPending=null;
+    var fusedM=firstM?fuseMonsters(G.me,firstM,em):null;
+    render(); if(fusedM) popFx("m-"+fusedM.id);
+    return;
   }
   if(act==="class-swordsman-pick"&&classPending&&classPending.kind==="swordsman"){
     var sm=(findMonster(G.me,parseInt(b.dataset.mid,10))||{}).monster;
@@ -4825,13 +5160,15 @@ function myDisplayName(){ return MP.active?MP.myName:"Você"; }
 function classIconHTML(side,isMe){
   if(!side.cls||!CLASSES[side.cls.id]) return "";
   var def=CLASSES[side.cls.id];
-  var ready=isMe&&myTurn()&&side.cls.cooldown===0&&!side.cls.attempted&&!classPending;
-  var spent=side.cls.cooldown>0||side.cls.attempted;
-  var title=def.icon+" "+def.name+(def.need?" · 🎲 "+def.need
+  var ready=isMe&&myTurn()&&!def.passive&&side.cls.cooldown===0&&!side.cls.attempted&&!classPending;
+  var spent=!def.passive&&(side.cls.cooldown>0||side.cls.attempted);
+  var title=def.icon+" "+def.name+(def.passive?" · passivo, sempre ativo, sem dado"
+    :def.need?" · 🎲 "+def.need
     :side.cls.id==="recruiter"?" · sem dado, 1×/turno, só com acampamento em campo"
     :" · sem dado, 1×/turno")+
     (def.cd?" · cooldown "+def.cd:"")+
-    (side.cls.cooldown>0?" · volta em "+side.cls.cooldown+" turno"+(side.cls.cooldown>1?"s":"")
+    (def.passive?" · tomou dano e sobreviveu: ganha ⚔ e contra-ataca"
+      :side.cls.cooldown>0?" · volta em "+side.cls.cooldown+" turno"+(side.cls.cooldown>1?"s":"")
       :side.cls.attempted?" · já tentou neste turno"
       :isMe?" · toque pra usar":" · pronta")+
     (side.cls.id==="medic"
@@ -4927,6 +5264,8 @@ function classPrereq(side){
     return "📯 Diminuir 1 do acampamento ("+campList(side)+") deixaria o campo sem sustento (elixir "+usedElixir(side)+"/"+totalElixir(side)+").";
   if(id==="swordsman"&&!monsters(side).some(function(m){return m.ready;}))
     return "⚔️ Nenhum soldado pronto em campo pra atacar duas vezes.";
+  if(id==="engineer"&&monsters(side).length<2)
+    return "🔧 Engenheiro funde <b>dois minions seus em campo</b> — convoque outro guerreiro com arma primeiro.";
   return null;
 }
 /* Medico: revive SOMENTE a ultima tropa que caiu em campo como par
@@ -4982,6 +5321,51 @@ function archerHit(side,foe,target){
   sfx("hit");
   log("🏹 <b>"+side.name+"</b>: flecha em "+target.face+" — <b>1 de dano</b>.");
   checkDeaths(foe);
+  berserkerGain(foe,target,1); /* sobreviveu: furia, sem contra-ataque */
+}
+/* 🔧 ENGENHEIRO: funde dois minions proprios num so, somando os
+   status COM buffs (base + +2 + bola preta + furia + passiva da
+   hora). O fundido fica em STAND BY (nao ataca no turno da fusao),
+   ocupa o elixir dos dois juntos e o dano marcado soma. As cartas
+   do segundo minion ficam guardadas em fusedCards: morrendo, vao
+   pro cemiterio; voltando pra mao, voltam junto; desarmado pelo
+   Bloqueio amarelo, a fusao se desfaz. Se um dos dois era tropa
+   revivida, o fundido desfalece junto no prazo dela. */
+function fuseMonsters(side,a,b){
+  if(!a||!b||a===b) return null;
+  if(side.monsters.indexOf(a)<0||side.monsters.indexOf(b)<0) return null;
+  var atkBefore=[effAtk(a),effAtk(b)],lifeBefore=[effLife(a),effLife(b)];
+  var cost=monsterCost(a)+monsterCost(b);
+  var m=makeMonster(a.redCard,a.yellowCard,
+    a.lifeUpCards.concat(b.lifeUpCards),a.atkUpCards.concat(b.atkUpCards));
+  m.face=a.face;
+  m.lifeBase=a.lifeBase+b.lifeBase;
+  m.atkBase=a.atkBase+b.atkBase;
+  m.wildUpCards=(a.wildUpCards||[]).concat(b.wildUpCards||[]);
+  m.berserk=(a.berserk||0)+(b.berserk||0);
+  /* a passiva contava nos dois: a segunda copia fica baked na fusao,
+     pra soma exibida bater exata (⚔5/♥4 + ⚔2/♥3 = ⚔7/♥7) */
+  m.extraAtk=(a.extraAtk||0)+(b.extraAtk||0)+passiveBonus(side,"yellow");
+  m.extraLife=(a.extraLife||0)+(b.extraLife||0)+passiveBonus(side,"red");
+  m.fusedCards=[b.redCard,b.yellowCard].concat(a.fusedCards||[],b.fusedCards||[]);
+  m.dmg=a.dmg+b.dmg;
+  m.ready=false; m.attacked=false; m.doubleStrike=false;
+  m.costOverride=cost; m.free=cost===0;
+  m.recruited=!!(a.recruited&&b.recruited);
+  var revived=[a,b].filter(function(x){return x.revived;});
+  if(revived.length){
+    m.revived=true;
+    m.reviveTurnsLeft=Math.min.apply(null,revived.map(function(x){return x.reviveTurnsLeft||1;}));
+  }
+  side.monsters=side.monsters.filter(function(x){return x.id!==a.id&&x.id!==b.id;});
+  side.monsters.push(m);
+  sfx("upgrade");
+  log("🔧 <b>"+side.name+"</b> fundiu "+a.face+" ⚔"+atkBefore[0]+"/♥"+lifeBefore[0]+
+      " + "+b.face+" ⚔"+atkBefore[1]+"/♥"+lifeBefore[1]+" num só: "+m.face+
+      " <b>⚔"+effAtk(m)+"/♥"+effLife(m)+"</b>, ocupando ⛺"+cost+
+      " — <b>stand by</b>, não ataca neste turno."+
+      (isLegendaryMonster(m)?" 👑 <b>Lendário: imune a armadilha!</b>":""));
+  return m;
 }
 function swordsmanPick(side,m){
   m.doubleStrike=true;
@@ -5059,6 +5443,11 @@ async function useMyClass(){
     warnOnce(def.icon+" <b>"+def.name+"</b> já tentou neste turno — só no próximo.");
     return;
   }
+  if(def.passive){
+    warnOnce(def.icon+" <b>"+def.name+"</b> é <b>passivo, sempre ativo</b> — sem dado: "+
+      "guerreiro seu que toma dano e sobrevive ganha ⚔ igual ao dano e contra-ataca quem bateu.");
+    return;
+  }
   var pre=classPrereq(G.me);
   if(pre){ warnOnce(pre); return; }
   cls.attempted=true; G.started=true;
@@ -5086,12 +5475,14 @@ async function useMyClass(){
   }
   else if(cls.id==="archer") classPending={kind:"archer-choice"};
   else if(cls.id==="swordsman") classPending={kind:"swordsman"};
+  else if(cls.id==="engineer") classPending={kind:"engineer",firstId:null};
   render();
 }
 /* IA usando a classe dela: mesma regra, decisao simples */
 async function aiUseClass(mid){
   var cls=G.ai.cls;
   if(!cls||cls.cooldown>0||cls.attempted||G.over) return true;
+  if(CLASSES[cls.id].passive) return true; /* Berserker: sempre ativo, nada a rolar */
   if(classPrereq(G.ai)) return true;
   var def=CLASSES[cls.id];
   if(cls.id==="recruiter"&&!aiAggressive()&&
@@ -5131,6 +5522,36 @@ async function aiUseClass(mid){
     var best=monsters(G.ai).filter(function(m){return m.ready;})
       .sort(function(a,b){return effAtk(b)-effAtk(a);})[0];
     if(best){ swordsmanPick(G.ai,best); render(); popFx("m-"+best.id); }
+  }else if(cls.id==="engineer"){
+    /* funde preferindo quem esta em stand by ou machucado (nao perde
+       ataque do turno); agressiva funde os dois maiores e faz o
+       gigante; novata funde os dois menores. Media so funde com
+       3+ corpos, par em stand by/machucado ou resultado lendario. */
+    var ms=monsters(G.ai).slice(),pair=null;
+    if(ms.length>=2){
+      var pairs=[];
+      for(var i=0;i<ms.length;i++) for(var j=i+1;j<ms.length;j++)
+        pairs.push([ms[i],ms[j]]);
+      function pairScore(pr){
+        var standby=(pr[0].ready?0:1)+(pr[1].ready?0:1);
+        var hurt=(pr[0].dmg>0?1:0)+(pr[1].dmg>0?1:0);
+        var total=effAtk(pr[0])+effAtk(pr[1])+effLife(pr[0])+effLife(pr[1]);
+        return aiAggressive()?total+standby*2
+          :aiNovice()?-total:standby*10+hurt*4+total*0.1;
+      }
+      pairs.sort(function(x,y){return pairScore(y)-pairScore(x);});
+      pair=pairs[0];
+      if(aiSmart()&&!aiAggressive()){
+        var legendary=effAtk(pair[0])+effAtk(pair[1])>=9||
+                      effLife(pair[0])+effLife(pair[1])>=9;
+        var cheap=(!pair[0].ready||pair[0].dmg>0)&&(!pair[1].ready||pair[1].dmg>0);
+        if(!(ms.length>=3||legendary||cheap)) pair=null;
+      }
+    }
+    if(pair){
+      var fm=fuseMonsters(G.ai,pair[0],pair[1]);
+      if(fm){ render(); popFx("m-"+fm.id); fxToast("🔧 IA fundiu: ⚔"+effAtk(fm)+"/♥"+effLife(fm)); }
+    }
   }
   await sleep(650);
   return G.id===mid;
@@ -5485,7 +5906,7 @@ function renderMpRoomPanel(note){
   }else if(hero){
     if(!MP.myClassReady){
       html+='<h2 style="font-size:23px;margin-top:6px">Escolha sua classe</h2>'+
-        classGridHTML("mp-pick-class","mp-pick-random");
+        classGridHTML("mp-pick-class","mp-pick-random",true);
     }else{
       html+=classChosenHTML(playerClass,MP.myClassRandom);
       if(MP.myClassReady&&MP.foeClassReady&&MP.connected)
@@ -6327,7 +6748,13 @@ function mpSanitizeSide(side,isFoe){
         wildUpCards:mpSanitizeCards(m.wildUpCards),dmg:mpNum(m.dmg,0),
         ready:!!m.ready,attacked:!!m.attacked,free:!!m.free,revived:!!m.revived,
         recruited:!!m.recruited,doubleStrike:!!m.doubleStrike,
-        reviveTurnsLeft:mpNum(m.reviveTurnsLeft,0)};
+        reviveTurnsLeft:mpNum(m.reviveTurnsLeft,0),
+        berserk:Math.max(0,Math.min(99,mpNum(m.berserk,0))),
+        extraAtk:Math.max(0,Math.min(99,mpNum(m.extraAtk,0))),
+        extraLife:Math.max(0,Math.min(99,mpNum(m.extraLife,0))),
+        costOverride:(m.costOverride===null||m.costOverride===undefined)
+          ?null:Math.max(0,Math.min(99,mpNum(m.costOverride,0))),
+        fusedCards:mpSanitizeCards(m.fusedCards)};
     }),
     partials:(Array.isArray(side.partials)?side.partials.slice(0,30):[]).map(function(part){
       part=part&&typeof part==="object"?part:{};
@@ -6336,7 +6763,8 @@ function mpSanitizeSide(side,isFoe){
         face:face(part.face),dmg:mpNum(part.dmg,0),
         upCards:mpSanitizeCards(part.upCards),wildUpCards:mpSanitizeCards(part.wildUpCards),
         fresh:!!part.fresh,free:!!part.free,revived:!!part.revived,
-        recruited:!!part.recruited,reviveTurnsLeft:mpNum(part.reviveTurnsLeft,0)};
+        recruited:!!part.recruited,reviveTurnsLeft:mpNum(part.reviveTurnsLeft,0),
+        berserk:Math.max(0,Math.min(99,mpNum(part.berserk,0)))};
     }),
     cls:side.cls&&CLASSES[side.cls.id]
       ?{id:side.cls.id,cooldown:mpNum(side.cls.cooldown,0),attempted:!!side.cls.attempted}:null,
