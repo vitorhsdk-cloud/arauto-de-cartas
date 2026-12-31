@@ -611,6 +611,7 @@
   .mode-cascade>.class-info-btn{top:33px}
   .mode-cascade-list{display:flex;flex-direction:column;gap:9px;margin-top:9px;
     animation:cascadeIn .28s cubic-bezier(.2,1.3,.4,1)}
+  .mode-cascade-list .class-random{margin-bottom:0}
   @keyframes cascadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion: reduce){ .mode-cascade-list{animation:none} }
   .diff-row.on{border-color:var(--gold);background:rgba(245,179,1,.15)}
@@ -924,6 +925,12 @@
   .auth-panel{background:var(--panel);color:var(--ink);border-radius:20px;padding:20px;
     width:100%;box-shadow:0 18px 44px rgba(0,0,0,.5);text-align:left}
   .auth-panel h2{font-family:Fredoka,sans-serif;margin:0 0 4px;font-size:24px}
+  /* abertura limpa: so logo, convidado e o formulario; a diferenca
+     convidado x conta fica atras do (?) ao lado do titulo */
+  .auth-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .auth-head h2{margin:0}
+  .auth-head .class-info-btn{position:static;flex:none;transform:none}
+  .auth-head .class-info-btn:active{transform:scale(.92)}
   .auth-panel .sub{color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.45;margin:0 0 12px}
   .auth-err{display:none;background:rgba(217,35,35,.12);border:1.5px solid rgba(217,35,35,.55);
     border-radius:11px;padding:9px 12px;font-weight:800;font-size:14px;margin:10px 0}
@@ -1176,10 +1183,9 @@
   .mp-copy{width:100%;padding:13px;font-size:16px;margin-top:6px}
   .mp-relay{margin-top:12px}
   .mp-relay.on{background:var(--gold);border-color:var(--gold);color:#3a2a00}
-  /* painel do multiplayer: curto e direto — nome, modos visiveis
-     (tocar num modo ja cria a sala nele), entrar com codigo,
-     ranking numa linha e Mesmo Wi-Fi pequeno. Sem paredao de
-     texto: a explicacao de cada modo fica atras do (?). */
+  /* painel do multiplayer: uma coisa so — criar sala (tocar num
+     modo ja cria nele) ou entrar com codigo. Ranking tem tela
+     propria (botao 🏆 Ranking); explicacao atras do (?). */
   .menu-panel.mp{width:min(460px,96vw);padding:18px}
   .menu-panel.mp h2{margin-bottom:8px;font-size:25px}
   .menu-panel.mp .mp-lab{margin-top:0}
@@ -1196,8 +1202,8 @@
   .mp-join-row .mp-input.code{flex:1;min-width:0;margin:0;padding:11px 6px;
     font-size:19px;letter-spacing:.22em;text-indent:.22em}
   .mp-join-row .btn{flex:none;padding:11px 18px;font-size:16.5px}
-  .mp-rank-line{text-align:center;color:var(--muted);font-weight:900;
-    font-size:13.5px;margin:12px 0 0}
+  .mp-ranking-btn{width:100%;margin-top:14px;padding:13px;font-size:17px}
+  .menu-panel.ranking{width:min(520px,96vw)}
   .mp-wifi{display:block;margin:8px auto 0;padding:7px 14px;font-size:13.5px;
     border-radius:999px}
   .menu-panel.mp .mp-status:empty{display:none}
@@ -1317,10 +1323,10 @@
     <div class="panel">
       <h2>👥 Multiplayer online</h2>
       <ul class="rules">
-        <li><b>Como jogar:</b> no menu, <b>Multiplayer online</b> → toque em <b>🏆 Ranqueado</b> (só conta, classe desbloqueada, vale pontos) ou <b>🎮 Arcade</b> e escolha 1 classe / Multiclasses / Loucura — a sala abre com <b>código de 6 letras</b> pra mandar pro outro, que entra com o código embaixo. Seu nome vem da conta (ou Convidado). Cada um escolhe a(s) classe(s) na sala e a partida começa quando os dois escolheram. O deck de cada um vem da <b>config do Perfil</b> pra classe escolhida — <b>deck otimizado da classe, deck padrão ou deck personalizado</b> de Meus decks (em Multiclasses/Loucura vale o da primeira classe; na Loucura a receita é adaptada, sem verde e cartas até 9). Revanche mantém o modo.</li>
+        <li><b>Como jogar:</b> no menu, <b>Multiplayer online</b> → toque em <b>🏆 Ranqueado</b> (só conta, classe desbloqueada, vale pontos) ou <b>🎮 Arcade</b> e escolha 1 classe / Multiclasses / Loucura — a sala abre com <b>código de 6 letras</b> pra mandar pro outro, que entra com o código embaixo. Seu nome vem da conta (ou Convidado). Cada um escolhe a(s) classe(s) na sala, no botão em cascata (toca e as classes descem), e a partida começa quando os dois escolheram. O deck de cada um vem da <b>config do Perfil</b> pra classe escolhida — <b>deck otimizado da classe, deck padrão ou deck personalizado</b> de Meus decks (em Multiclasses/Loucura vale o da primeira classe; na Loucura a receita é adaptada, sem verde e cartas até 9). Revanche mantém o modo.</li>
         <li><b>Como funciona por baixo:</b> o jogo continua <b>100% estático</b> — os dois navegadores conversam <b>via WebRTC</b> (biblioteca PeerJS; o broker público gratuito só apresenta um ao outro). Se a rede de um dos dois bloquear a ligação direta — comum no <b>4G/CGNAT</b> e em Wi-Fi fechado — a partida passa por um <b>relay TURN público gratuito</b> (OpenRelay, portas 80/443), com o tráfego criptografado. Se os dois estão no <b>mesmo Wi-Fi</b> e não conecta — roteador com <b>isolamento de clientes</b> bloqueia a rota local entre os aparelhos — as <b>tentativas finais de quem entra já forçam só o relay</b> automaticamente, e o botão <b>📶 Mesmo Wi-Fi</b> na tela do multiplayer força isso desde o início, <b>nos dois celulares</b>: o tráfego sai pra internet e volta pelo relay, ignorando a rede local. Quem entra <b>tenta automaticamente algumas vezes</b> antes de mostrar erro, e o anfitrião <b>mantém a sala aberta e se reconecta sozinho</b> se a ligação com o servidor de salas cair — mas precisa <b>deixar a tela do jogo aberta</b> até o outro entrar. Quem está no turno transmite a <b>mesa completa a cada ação, com versão</b>, e o outro lado espelha e confirma; um <b>heartbeat</b> confere as versões dos dois lados e quem ficou pra trás recebe a mesa atual, então mão, campo e stand by batem nos dois aparelhos mesmo se a rede travar no meio. <b>Mão, deck e armadilha virada nunca são enviados</b> — só as contagens. Ativar armadilha e escolher quem volta pra mão são pedidos <b>reenviados até o defensor confirmar que viu</b>; sem resposta em <b>30 segundos</b>, o ataque resolve sem armadilha e os dois são avisados, em vez de congelar.</li>
         <li><b>Publicar (GitHub + Vercel):</b> suba este <code>index.html</code> num repositório e importe na Vercel como site estático — <b>sem build, sem variáveis de ambiente, sem backend</b>. O multiplayer já funciona assim, de graça, inclusive só pelo celular.</li>
-        <li><b>Limites:</b> os dois precisam estar <b>online ao mesmo tempo</b> (se um sair ou cair, a partida encerra). Se não conectar, o erro diz o motivo: <b>sala não encontrada</b> = código errado ou anfitrião sem a sala aberta; <b>falha de rede/conexão não fechou</b> = a rede de um dos lados está bloqueando mesmo com relay — se estão no mesmo Wi-Fi, ativem o <b>📶 Mesmo Wi-Fi</b> nos dois celulares e tentem de novo; se ainda não fechar, troquem um dos lados de rede (Wi-Fi ⇄ 4G/5G). A <b>tabela do ranking lista todas as contas do jogo</b> (servidor na nuvem) (mesmo com 0 pts, sem nunca ter jogado ranqueado) — nome, pontos totais (<b>🏆 Ranqueado: vitória +25, derrota −15</b>, mínimo 0; <b>🏰 Campanha: Veterano +5 e Lenda +10 por fase vencida</b>, uma única vez por fase — Aprendiz/Casual não pontuam e refazer não farma), a origem dos pontos (🏰 campanha · 🏆 ranqueado), vitórias/derrotas e patente, ordenada por pontos — e aparece no <b>👤 Perfil do jogador</b> (com sua posição, pontos, vitórias/derrotas e patente), no <b>painel do multiplayer</b> e <b>dentro do 🏆 Ranqueado</b> (no (?) do modo e na sala). A conta e o ranking moram na nuvem: o mesmo usuário entra em qualquer aparelho, o progresso sincroniza fora da partida (sem lag durante o jogo) e, sem internet, tudo segue salvo no aparelho e sincroniza depois.</li>
+        <li><b>Limites:</b> os dois precisam estar <b>online ao mesmo tempo</b> (se um sair ou cair, a partida encerra). Se não conectar, o erro diz o motivo: <b>sala não encontrada</b> = código errado ou anfitrião sem a sala aberta; <b>falha de rede/conexão não fechou</b> = a rede de um dos lados está bloqueando mesmo com relay — se estão no mesmo Wi-Fi, ativem o <b>📶 Mesmo Wi-Fi</b> nos dois celulares e tentem de novo; se ainda não fechar, troquem um dos lados de rede (Wi-Fi ⇄ 4G/5G). A <b>tabela do ranking lista todas as contas do jogo</b> (servidor na nuvem) (mesmo com 0 pts, sem nunca ter jogado ranqueado) — nome, pontos totais (<b>🏆 Ranqueado: vitória +25, derrota −15</b>, mínimo 0; <b>🏰 Campanha: Veterano +5 e Lenda +10 por fase vencida</b>, uma única vez por fase — Aprendiz/Casual não pontuam e refazer não farma), a origem dos pontos (🏰 campanha · 🏆 ranqueado), vitórias/derrotas e patente, ordenada por pontos — e fica em <b>tela própria</b>: botão <b>🏆 Ranking</b> no multiplayer e no <b>👤 Perfil do jogador</b> (que mostra sua posição, pontos, vitórias/derrotas e patente). A conta e o ranking moram na nuvem: o mesmo usuário entra em qualquer aparelho, o progresso sincroniza fora da partida (sem lag durante o jogo) e, sem internet, tudo segue salvo no aparelho e sincroniza depois.</li>
       </ul>
     </div>
   </section>
@@ -1367,6 +1373,8 @@ var pendingBlock=null, pendingFit=null, busy=false, matchSeq=0, logHistory=[], d
 /* menu inicial: o jogo NAO comeca ao abrir o artefato — a mesa fica
    desfocada atras do menu ate tocar em Iniciar jogo */
 var menuOpen=true, diceStageActive=false, diceSkip=false, menuView="auth";
+var rankingReturn="mp"; /* tela propria do ranking: voltar pra onde veio */
+var mpClassCascadeOpen=false; /* cascata de classe na sala online (fechada por padrao) */
 /* abertura: convidado (tudo liberado, nao salva) ou conta local */
 var account=null, guestMode=false;
 /* classes: NADA listado antes do play. Contra a IA, a escolha abre
@@ -2825,14 +2833,8 @@ function rankBadgeHTML(){
     (next?' · faltam '+(next.min-total)+' pts pra '+next.icon+' '+next.name
          :' · patente máxima')+'</span></span></div>';
 }
-/* ranking numa linha curta, pro painel do multiplayer (o badge
-   grande com detalhes fica na sala do Ranqueado) */
-function rankLineHTML(){
-  var total=myTotalRankPoints(),tier=rankTier(total);
-  return '<p class="mp-rank-line">🏆 '+tier.icon+' '+tier.name+' · '+
-    total+' pts (🏰 '+myCampaignRankPoints()+' · 🏆 '+rankedProgress.points+
-    ') · '+rankedProgress.wins+'V–'+rankedProgress.losses+'D</p>';
-}
+/* o ranking global mora em tela propria (renderMenu "ranking",
+   botao 🏆 Ranking) — nunca embutido no lobby, na sala ou no Perfil */
 /* nuvem (Supabase): estado do ranking global; o bloco completo
    fica junto das contas, mais abaixo */
 var cloudRows=null,cloudState="idle",cloudConflict=false,
@@ -3100,7 +3102,7 @@ function refreshCloudRanking(force){
         if(!cloudConflict) cloudState="ok";
         var ae=document.activeElement;
         if(changed&&menuOpen&&!inMatch()&&
-           (menuView==="profile"||menuView==="mp")&&
+           (menuView==="profile"||menuView==="ranking")&&
            !document.getElementById("info-modal")&&
            !(ae&&/INPUT|TEXTAREA/.test(ae.tagName))){
           var code=document.getElementById("mp-code-input");
@@ -4368,7 +4370,7 @@ function showMenu(view){
   setInGame(false);
   syncMusicMode(); /* voltou pro menu: sai da fadiga, volta a taverna */
   modeScreen=null; classPick=null; campaignClassPick=null;
-  campaignDeckPick=null; campaignDiffOpen=false;
+  campaignDeckPick=null; campaignDiffOpen=false; mpClassCascadeOpen=false;
   if(!G){
     /* mesa de vitrine atras do desfoque: mao inicial baixada, sem
        dado rolado e sem turno comecado */
@@ -4387,7 +4389,7 @@ function showMenu(view){
    com icone + nome e o (?) no canto — o efeito so aparece tocando
    no (?). act = data-menu de cada linha; randomAct = botao de
    classe aleatoria. Sem classe entra como linha no fim. */
-function classGridHTML(act,randomAct,gate,opts){
+function classRowsHTML(act,gate,opts){
   opts=opts||{};
   /* gate=true: escolha do JOGADOR — classe ainda nao vencida na
      Campanha aparece com cadeado e nao pode ser escolhida (o (?)
@@ -4421,13 +4423,20 @@ function classGridHTML(act,randomAct,gate,opts){
       '<span class="cn">Sem classe</span></button>'+
       '<button class="class-info-btn" data-menu="class-info" data-v="none'+
       '" data-pick="'+act+'" aria-label="O que é jogar sem classe?">?</button></div>';
+  return rows;
+}
+/* aleatoria + lista aberta (solo/Campanha). Na sala online as
+   mesmas linhas moram dentro da cascata (mpClassCascadeHTML, §29) */
+function classGridHTML(act,randomAct,gate,opts){
+  opts=opts||{};
   var noneUnlocked=gate&&!unlockedClassIds().length;
   return '<button class="class-random" data-menu="'+randomAct+'"'+
     (noneUnlocked?' disabled':'')+'>'+
     (noneUnlocked?'🎲 Classe aleatória — desbloqueie na 🏰 Campanha'
       :(opts.randomLabel||'🎲 Classe aleatória'))+
     '</button>'+
-    '<div class="class-list" role="group" aria-label="Classes">'+rows+'</div>';
+    '<div class="class-list" role="group" aria-label="Classes">'+
+    classRowsHTML(act,gate,opts)+'</div>';
 }
 function classesChosenHTML(ids,random){
   ids=sanitizeClassIds(ids,3);
@@ -4640,11 +4649,12 @@ function showModeInfo(id){
     '<h3>'+(m.pre?'<span class="pre">'+m.pre+'</span>':"")+m.name+
     (m.soon?' <span class="preview-soon">em breve</span>':"")+'</h3></div>'+
     m.info.map(function(p){ return "<p>"+p+"</p>"; }).join("")+
-    (id==="ranqueado"?'<p class="mp-sec">🏆 Ranking do Ranqueado</p>'+rankingTableHTML():"")+
     '<div class="mode-chips">'+m.chips.map(function(c){
       return '<span class="mode-chip">'+c+'</span>'; }).join("")+'</div>'+
     '<div class="mode-info-actions">'+
-    (modePickContext==="mp"
+    (menuView==="mp-room"
+      ?'<button class="btn primary" data-menu="info-close">Entendi</button>'
+      :modePickContext==="mp"
       ?(id==="arcade"&&menuView==="mp"
         ?'<button class="btn primary" data-menu="mp-arcade-open">🎮 Ver os modos do Arcade</button>'
         :'<button class="btn primary" data-menu="mp-mode-pick" data-v="'+id+'">🏠 Criar sala '+modeLabel(id)+'</button>')
@@ -5139,6 +5149,24 @@ function beginCampaignPhase(i,cls,random,deckKind){
   if(soundOn&&musicOn&&campaignTrackFor(i))
     showMusicToast("♪ "+campaignTrackFor(i).name);
 }
+/* (?) da abertura: a diferenca convidado x conta, fora da tela */
+function showAuthInfo(){
+  showInfoModal('<div class="mode-info-backdrop" data-menu="info-close">'+
+    '<div class="mode-info-panel m-heroi" role="dialog" data-menu="noop" '+
+    'aria-label="Convidado ou conta?">'+
+    '<div class="mode-info-head"><span class="mode-slots">'+
+    '<span class="mode-slot" aria-hidden="true">👤</span></span>'+
+    '<h3>Como entrar</h3></div>'+
+    '<p>🎭 <b>Convidado:</b> tudo liberado, sem salvar — e não pontua '+
+    'no 🏆 Ranqueado.</p>'+
+    '<p>👤 <b>Conta:</b> usuário e senha que <b>você cria</b>. Salva '+
+    'Campanha, classes, ranking, emblema/aura/título, Meus decks e '+
+    'histórico <b>na nuvem</b> — vale em qualquer aparelho e entra no '+
+    'ranking global. Sem internet, salva neste aparelho e sincroniza depois.</p>'+
+    '<div class="mode-info-actions">'+
+    '<button class="btn primary" data-menu="info-close">Entendi</button>'+
+    '</div></div></div>');
+}
 function renderMenu(view){
   if(!account&&!guestMode) view="auth";
   menuView=view;
@@ -5149,9 +5177,9 @@ function renderMenu(view){
       '<span class="mf-yellow">⚔</span><span class="mf-green">⛺</span></div>'+
       '<h1 class="menu-title">Arauto<span>de Cartas</span></h1>'+
       '<button class="menu-btn start" data-menu="auth-guest">🎭 Jogar como convidado</button>'+
-      '<p class="menu-hint">Convidado: <b>tudo liberado</b>, sem salvar.</p>'+
-      '<div class="auth-panel"><h2>👤 Entrar com conta</h2>'+
-      '<p class="sub">Usuário e senha que <b>você cria</b> — salva Campanha, classes, ranking, emblema/aura/título, Meus decks e histórico <b>na nuvem</b> — a conta vale em qualquer aparelho e entra no ranking global. Sem internet, salva neste aparelho e sincroniza depois.</p>'+
+      '<div class="auth-panel"><div class="auth-head"><h2>👤 Entrar com conta</h2>'+
+      '<button class="class-info-btn" data-menu="auth-info" '+
+      'aria-label="Convidado ou conta: qual a diferença?">?</button></div>'+
       '<label class="mp-lab" for="auth-user">Usuário</label>'+
       '<input class="mp-input" id="auth-user" maxlength="16" placeholder="Ex.: Vitor" autocomplete="username">'+
       '<label class="mp-lab" for="auth-pass">Senha</label>'+
@@ -5269,7 +5297,8 @@ function renderMenu(view){
           ' pts pra '+next.icon+' '+next.name+'.</p>'
         :'<p class="rank-note">👑 Patente máxima.</p>')
         :'<p class="rank-note">Convidado não pontua — cria uma conta pra entrar no ranking.</p>')+
-      rankingTableHTML()+
+      '<button type="button" class="btn outline mp-ranking-btn" '+
+      'data-menu="ranking-open" data-v="profile">🏆 Ranking</button>'+
       '<div class="user-sec">🃏 Deck no multiplayer'+
       '<span class="sub">Toca numa classe e escolhe: <b>deck da classe</b>, '+
       '<b>deck padrão</b> ou <b>deck personalizado</b> de Meus decks. Vale ao '+
@@ -5338,6 +5367,18 @@ function renderMenu(view){
       '</div></div>';
     return;
   }
+  if(view==="ranking"){
+    ov.innerHTML='<div class="menu-overlay"><div class="menu-panel ranking" '+
+      'role="dialog" aria-label="Ranking do Ranqueado">'+
+      '<h2>🏆 Ranking</h2>'+
+      (account?rankBadgeHTML()
+        :'<p class="pick-sub">🎭 Convidado não pontua — cria uma conta '+
+         'pra entrar no ranking.</p>')+
+      rankingTableHTML()+
+      '<button class="btn outline menu-back" data-menu="ranking-back">← Voltar</button>'+
+      '</div></div>';
+    return;
+  }
   if(view==="mp"||view==="mp-arcade"){
     modePickContext="mp"; modeScreen=null;
     var arcadeView=view==="mp-arcade";
@@ -5346,7 +5387,7 @@ function renderMenu(view){
       '<p class="pick-sub"><span class="rank-player">'+myAvatarHTML("xs")+
       '<span class="rp-name"><b>'+whoLabel()+'</b>'+
       (myTitle()?'<span class="rp-title">'+esc(myTitle())+'</span>':"")+
-      '</span></span> · escolhe o modo e a sala abre.</p>'+
+      '</span></span></p>'+
       '<p class="mp-sec">🏠 Criar sala</p>'+
       '<div class="mode-list mp-mode-list">'+
       (arcadeView
@@ -5363,8 +5404,8 @@ function renderMenu(view){
          '<div class="mp-join-row">'+
          '<input class="mp-input code" id="mp-code-input" maxlength="6" placeholder="CÓDIGO" value="'+esc(MP.joinCode)+'" autocomplete="off" autocapitalize="characters">'+
          '<button class="btn dark" data-menu="mp-join">Entrar</button></div>'+
-         (account?rankLineHTML():'<p class="mp-rank-line">🏆 Ranqueado é só pra conta — convidado joga no 🎮 Arcade.</p>')+
-         '<p class="mp-sec">🏆 Ranking do Ranqueado</p>'+rankingTableHTML()+
+         '<button type="button" class="btn outline mp-ranking-btn" '+
+         'data-menu="ranking-open" data-v="mp">🏆 Ranking</button>'+
          '<button type="button" class="btn outline mp-relay mp-wifi'+(MP.relayOnly?" on":"")+
          '" data-menu="mp-relay" aria-pressed="'+(MP.relayOnly?"true":"false")+'">'+
          (MP.relayOnly?"📶 Mesmo Wi-Fi: ligado ✓":"📶 Mesmo Wi-Fi: desligado")+'</button>')+
@@ -5396,6 +5437,7 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
     audioUnlocked=true; ensureAudio(); sfx("select");
     enterAsGuest(); showMenu(MP.joinCode?"mp":"main");
   }
+  else if(act==="auth-info"){ sfx("tick"); showAuthInfo(); }
   else if(act==="auth-login"){ audioUnlocked=true; ensureAudio(); authSubmit(false); }
   else if(act==="auth-create"){ audioUnlocked=true; ensureAudio(); authSubmit(true); }
   else if(act==="logout"){ sfx("tick"); logoutAccount(); }
@@ -5624,6 +5666,15 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
     sfx("tick"); mpUnchooseClass();
   }
   else if(act==="mp"){ sfx("tick"); renderMenu("mp"); }
+  else if(act==="ranking-open"){
+    sfx("tick"); mpReadLobby(); /* nao perde o codigo digitado */
+    rankingReturn=b.dataset.v==="profile"?"profile":"mp";
+    renderMenu("ranking");
+  }
+  else if(act==="ranking-back"){ sfx("tick"); renderMenu(rankingReturn); }
+  else if(act==="mp-class-toggle"){
+    sfx("tick"); mpClassCascadeOpen=!mpClassCascadeOpen; renderMpRoomPanel();
+  }
   else if(act==="mp-back"){
     sfx("tick");
     if(MP.active) leaveMp(false);
@@ -10254,6 +10305,7 @@ function mpOnMode(msg){
   }
   MP.foeModePickId=msg.pickId;
   MP.mode=msg.mode; gameMode=msg.mode;
+  mpClassCascadeOpen=false;
   playerClass=null; playerClasses=[]; MP.myClassReady=false;
   if(msg.name&&!MP.foeName){
     MP.foeName=mpCleanName(msg.name,"Jogador 1");
@@ -10280,6 +10332,7 @@ function mpClearClassResend(){
   MP.classResendTimer=null;
 }
 function mpResetClassPhase(){
+  mpClassCascadeOpen=false;
   mpClearClassResend();
   MP.myClassReady=false; MP.foeClassReady=false;
   MP.myClassRandom=false; MP.foeClassRandom=false;
@@ -10345,6 +10398,7 @@ function mpUnchooseClass(){
   if(!MP.active||!MP.classPhase) return;
   if(!MP.myClassReady&&!playerClasses.length) return;
   MP.myClassReady=false; MP.myClassRandom=false;
+  mpClassCascadeOpen=true; /* trocar/recomecar ja abre a cascata */
   playerClasses=[]; playerClass=null;
   MP.classPickId++; /* avisa que voltou a escolher: o outro espera */
   mpSendClassPick();
@@ -10397,6 +10451,37 @@ function mpMaybeStartMatch(){
   mpClearClassResend(); mpClearModeResend();
   mpHostStartMatch();
 }
+/* escolha de classe na sala em cascata, igual ao Modo de jogo da
+   Campanha: um botao so; tocou, as classes descem. Fechada por
+   padrao — a sala nao vira uma lista ocupando a tela toda */
+function mpClassCascadeHTML(ranked,need){
+  var title=need>1?"Suas "+need+" classes":"Sua classe";
+  var sub=playerClasses.length
+    ?"já escolhida(s): "+classIdsLabel(playerClasses)+
+     " · "+playerClasses.length+"/"+need
+    :ranked?"🏆 desbloqueada na Campanha · vale ranking"
+    :need>1?"🎖 "+need+" juntas · todas liberadas"
+    :"🎮 todas liberadas";
+  var html='<div class="mode-cascade">'+
+    '<button type="button" class="mode-cascade-head" data-menu="mp-class-toggle"'+
+    ' aria-expanded="'+(mpClassCascadeOpen?"true":"false")+'"'+
+    ' aria-label="'+title+'. Toca pra '+
+    (mpClassCascadeOpen?"fechar":"ver as classes")+'">'+
+    '<span><span class="mc-title">'+title+'</span>'+
+    '<span class="mc-cur">'+sub+'</span></span>'+
+    '<span class="mc-chev" aria-hidden="true">'+
+    (mpClassCascadeOpen?"▴":"▾")+'</span></button>'+
+    '<button class="class-info-btn" data-menu="mode-info" data-v="'+MP.mode+
+    '" aria-label="Como funciona o modo '+modeLabel(MP.mode)+'?">?</button>';
+  if(mpClassCascadeOpen)
+    html+='<div class="mode-cascade-list" role="group" aria-label="Classes">'+
+      '<button class="class-random" data-menu="mp-pick-random">'+
+      (need>1&&playerClasses.length?"🎲 Completar com aleatórias"
+        :"🎲 Classe aleatória")+'</button>'+
+      classRowsHTML("mp-pick-class",ranked,{noNone:true,exclude:playerClasses})+
+      '</div>';
+  return html+'</div>';
+}
 function renderMpRoomPanel(note){
   if(!MP.active) return;
   menuOpen=true; busy=true; menuView="mp-room";
@@ -10412,28 +10497,20 @@ function renderMpRoomPanel(note){
   /* modo da sala visivel pros dois: anfitriao escolheu ao criar,
      convidado ve assim que entra (antes disso, aguardando) */
   if(MP.mode) html+=modeBadgeHTML(MP.mode,mpModeSub(MP.mode));
-  if(ranked) html+=rankBadgeHTML();
-  else if(!MP.mode)
+  else
     html+='<p class="pick-waiting">⏳ Conectado — aguardando o modo da sala…</p>';
   if(MP.role==="host"&&!MP.connected&&!rematch){
     html+='<div class="mp-code" aria-label="Código da sala">'+esc(MP.code||"")+'</div>'+
-      '<p class="mp-hint">Manda esse código pro outro jogador: ele abre o jogo, toca em '+
-      '<b>Multiplayer online</b> e entra com o código'+
-      ". Enquanto espera, já escolhe "+classWord+"."+'</p>'+
       '<button class="btn primary mp-copy" data-menu="mp-copy">📋 Copiar convite</button>'+
       '<button type="button" class="btn outline mp-copy mp-relay'+(MP.relayOnly?" on":"")+
       '" data-menu="mp-relay" aria-pressed="'+(MP.relayOnly?"true":"false")+'">'+
       (MP.relayOnly?"📶 Mesmo Wi-Fi: ligado ✓":"📶 Mesmo Wi-Fi: desligado")+'</button>'+
-      (MP.relayOnly?'<p class="mp-hint">📶 <b>Modo Mesmo Wi-Fi ligado</b> (só pelo relay) — '+
-        'pede pro outro jogador ativar também antes de entrar.</p>':"")+
-      '<p class="mp-hint">Deixa esta tela aberta até o outro entrar — se fechar ou trocar de app por muito tempo, a sala cai.</p>';
+      '<p class="mp-hint">⏳ Deixa esta tela aberta até o outro entrar.</p>';
   }else if(MP.connected){
-    html+='<p class="pick-sub">✅ Conectado com <b>'+foeLabel+'</b> · sala <b>'+esc(MP.code||"")+
-      '</b>. A partida começa quando os dois escolherem '+classWord+'.</p>';
+    html+='<p class="pick-sub">✅ Conectado com <b>'+foeLabel+'</b> · sala <b>'+
+      esc(MP.code||"")+'</b></p>';
   }else{
-    html+='<p class="pick-sub">🔄 Reconectando na sala <b>'+esc(MP.code||"")+'</b>… '+
-      (hasClass?"sua escolha fica guardada e é enviada ao reconectar."
-        :"a partida começa ao reconectar.")+'</p>';
+    html+='<p class="pick-sub">🔄 Reconectando na sala <b>'+esc(MP.code||"")+'</b>…</p>';
   }
   if(note) html+='<p class="pick-waiting">'+note+'</p>';
   if(hasClass){
@@ -10449,21 +10526,13 @@ function renderMpRoomPanel(note){
         '<button class="btn primary mp-copy" data-menu="goto-campaign">'+
         '🏰 Jogar a Campanha (sair da sala)</button>';
     }else if(!MP.myClassReady){
-      html+='<h2 style="font-size:23px;margin-top:6px">'+
-        (ranked?"Escolha sua classe desbloqueada"
-          :need>1?"Escolha suas "+need+" classes ("+playerClasses.length+"/"+need+")"
-          :"Escolha sua classe")+'</h2>'+
-        '<p class="pick-sub">'+mpModeSub(MP.mode)+
-        (playerClasses.length?"<br>Já escolhida(s): "+classIdsLabel(playerClasses):"")+'</p>'+
-        classGridHTML("mp-pick-class","mp-pick-random",ranked,
-          {noNone:true,exclude:playerClasses,
-           randomLabel:need>1?"🎲 Completar com aleatórias":"🎲 Classe aleatória"});
+      html+=mpClassCascadeHTML(ranked,need);
       if(playerClasses.length)
         html+='<button class="btn outline mp-copy" data-menu="mp-pick-change">⇄ Recomeçar a escolha</button>';
     }else{
       html+=classesChosenHTML(playerClasses,MP.myClassRandom);
-      html+='<p class="mp-hint">🃏 Seu deck: '+deckRecipeLabel(mpDeckRecipe().kind,mpDeckRecipe().cls)+
-        ' — troca a config no <b>👤 Perfil</b> (deck da classe, padrão ou personalizado).</p>';
+      html+='<p class="mp-hint">🃏 Seu deck: '+
+        deckRecipeLabel(mpDeckRecipe().kind,mpDeckRecipe().cls)+'</p>';
       if(MP.myClassReady&&MP.foeClassReady&&MP.connected)
         html+='<p class="pick-waiting">✅ Os dois escolheram — começando a partida…</p>';
       else if(!MP.connected&&MP.role==="host"&&!rematch)
@@ -10481,8 +10550,6 @@ function renderMpRoomPanel(note){
         ?"🎖 <b>"+foeLabel+"</b> já escolheu (revela quando a partida começar)."
         :"🎖 <b>"+foeLabel+"</b> ainda está escolhendo…")+'</p>';
   }
-  if(ranked)
-    html+='<p class="mp-sec">🏆 Ranking do Ranqueado</p>'+rankingTableHTML();
   html+='<div class="mp-status" id="mp-status-box" aria-live="polite"></div>'+
     '<button class="btn outline menu-back" data-menu="mp-back">← Sair da sala</button>'+
     '</div></div>';
