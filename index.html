@@ -1396,6 +1396,10 @@ var MP={active:false,role:null,peer:null,conn:null,code:null,joinCode:"",
   mode:null,modePickId:0,modeAckedId:0,foeModePickId:0,modeResendTimer:null,
   helloReceived:false,setupSent:false,
   seq:0,lastSeq:-1,ackSeq:-1,pendingState:null,lastPassId:null,appliedPassId:null,
+  /* anti-flicker: hash da ultima mesa enviada/aplicada — mesa igual
+     nao e retransmitida nem redesenhada (reenvio de heartbeat nao
+     faz a tela do outro piscar) */
+  lastSentHash:null,lastAppliedHash:null,
   req:0,applying:false,sendTimer:null,sendScheduledAt:0,trapWait:null,fitWait:null,
   hbTimer:null,lastHeardAt:0,staleWarned:false,lastTrapAnswer:null,lastFitAnswer:null,
   suppressLogSync:false,deferRemoteFit:false,retries:0,connectTimer:null,leaving:false,
@@ -6849,7 +6853,11 @@ function bigReveal(card,title,ms,detail,cap){
   },ms||1250);
 }
 function popFx(sel){
-  var el=fxEl(sel); if(el) el.classList.add("fx-pop");
+  var el=fxEl(sel); if(!el) return;
+  /* remove+reflow: com o render sem recriar o DOM quando nada muda,
+     a classe pode ter ficado da vez anterior e o pop nao tocaria */
+  el.classList.remove("fx-pop"); void el.offsetWidth;
+  el.classList.add("fx-pop");
 }
 
 /* ==========================================================================
@@ -9030,7 +9038,7 @@ function render(){
     :"✨ Preparação";
   var canAct=myTurn();
   var readyCount=monsters(G.me).filter(function(m){return m.ready&&!m.attacked;}).length;
-  document.getElementById("table").innerHTML=
+  var tableHTML=
     sideHead(G.ai,false)+backRowHTML(G.ai,false)+frontRowHTML(G.ai,false)+
     '<div class="divider" aria-label="Turno '+G.turn+'"><span class="turn-num" aria-hidden="true">'+G.turn+'</span></div>'+
     frontRowHTML(G.me,true)+backRowHTML(G.me,true)+sideHead(G.me,true)+
@@ -9051,13 +9059,30 @@ function render(){
     (G.me.hand.length?G.me.hand.map(function(c,i){ return cardHTML(c,i,G.me.hand.length); }).join("")
                      :'<span style="font-weight:800">Mão vazia</span>')+
     '</div></div>';
+  /* anti-flicker: HTML igual ao da tela nao recria o DOM — recriar
+     reiniciava as animacoes das cartas e a mesa "piscava", sobretudo
+     no multiplayer (reenvio/heartbeat/render repetido sem mudanca).
+     So limpa as marcas de fx do passo anterior, como a recriacao
+     fazia, e mantem scroll/animacao de quem ja esta na tela. */
+  var tableEl=document.getElementById("table");
+  if(tableHTML!==render._lastHTML){
+    render._lastHTML=tableHTML;
+    tableEl.innerHTML=tableHTML;
+  }else{
+    tableEl.querySelectorAll(".fx-attacker,.fx-target,.fx-pop,.fx-shake,.fx-slot-flash")
+      .forEach(function(el){
+        el.classList.remove("fx-attacker","fx-target","fx-pop","fx-shake","fx-slot-flash");
+      });
+  }
   /* durante a defesa, mantem atacante e alvo acesos com seta */
   if(pendingBlock){
     var defTarget=pendingBlock.repelId?"r-"+pendingBlock.repelId
       :pendingBlock.targetId?(pendingBlock.targetPartial?"p-":"m-")+pendingBlock.targetId
       :"face-me";
     markFx("m-"+pendingBlock.monsterId,defTarget);
-    drawArrow("m-"+pendingBlock.monsterId,defTarget);
+    /* seta uma so: render repetido durante a defesa nao empilha svg */
+    if(!document.querySelector("#fx svg"))
+      drawArrow("m-"+pendingBlock.monsterId,defTarget);
   }
   if(attackSel!==null) markFx("m-"+attackSel,null);
   /* multiplayer: quem esta no turno transmite a mesa apos cada acao */
@@ -10047,6 +10072,12 @@ function aiMaybeSecondStrike(m,attackers,i){
    cada poucos segundos carrega as versoes dos dois lados: quem ficou
    pra tras pede a mesa atual e quem nao recebeu ack reenvia — rede
    de celular que trava sem fechar a conexao nao congela a partida.
+   Anti-flicker: mesa publica identica nao e retransmitida
+   (mpBroadcast compara hash), reenvio identico nao e reaplicado nem
+   redesenhado (mpApplyState), render()/painel da sala nao recriam o
+   DOM se o HTML nao mudou, e reenvio de modo/classe com o mesmo
+   pickId so confirma o ack. Sem isso a tela piscava na sala e a
+   cada render do outro lado, mesmo sem nada mudar.
    Mao, deck e armadilha virada nunca viajam (so contagens) e cada
    cliente preserva as proprias cartas escondidas ao espelhar.
    Decisoes do defensor (ativar armadilha, escolher quem volta pra
@@ -10157,9 +10188,11 @@ function mpOnHeartbeat(msg){
     MP.trapWait.acked=true;
 }
 function mpResendState(){
+  /* resend:true fura a deduplicacao — aqui o outro lado pediu a mesa
+     (ou nao confirmou), entao ela vai mesmo se nada mudou */
   if(MP.pendingState&&MP.ackSeq<MP.pendingState.seq)
-    mpBroadcast(MP.pendingState.turnPassed,true,{passId:MP.pendingState.passId});
-  else mpBroadcast(false,true);
+    mpBroadcast(MP.pendingState.turnPassed,true,{passId:MP.pendingState.passId,resend:true});
+  else mpBroadcast(false,true,{resend:true});
 }
 function mpSetStatus(html){
   var el=document.getElementById("mp-status-box");
@@ -10212,16 +10245,21 @@ function mpOnMode(msg){
   if(MP.role!=="guest"||!msg||typeof msg.pickId!=="number") return;
   /* classico/heroi/arcade/ranqueado criam sala; desconhecido ignora */
   if(!mpModeValid(msg.mode)) return;
-  if(msg.pickId>=MP.foeModePickId){
-    MP.foeModePickId=msg.pickId;
-    MP.mode=msg.mode; gameMode=msg.mode;
-    playerClass=null; playerClasses=[]; MP.myClassReady=false;
-    if(msg.name&&!MP.foeName){
-      MP.foeName=mpCleanName(msg.name,"Jogador 1");
-      MP.foeDeckTotal=msg.deckTotal||34;
-    }
-    mpApplyFoeProfile(msg.profile);
+  if(msg.pickId<=MP.foeModePickId){
+    /* reenvio do mesmo modo (timer/heartbeat ate o ack): so confirma.
+       Antes reaplicava e redesenhava a sala a cada reenvio — e ainda
+       apagava a classe que o convidado ja tinha escolhido. */
+    mpSend({t:"mode-ack",pickId:msg.pickId});
+    return;
   }
+  MP.foeModePickId=msg.pickId;
+  MP.mode=msg.mode; gameMode=msg.mode;
+  playerClass=null; playerClasses=[]; MP.myClassReady=false;
+  if(msg.name&&!MP.foeName){
+    MP.foeName=mpCleanName(msg.name,"Jogador 1");
+    MP.foeDeckTotal=msg.deckTotal||34;
+  }
+  mpApplyFoeProfile(msg.profile);
   mpSend({t:"mode-ack",pickId:msg.pickId});
   if(MP.mode==="ranqueado"&&!account){
     /* convidado nao joga ranqueado nem entrando com codigo */
@@ -10314,13 +10352,15 @@ function mpUnchooseClass(){
 }
 function mpOnClassPick(msg){
   if(!msg||typeof msg.pickId!=="number") return;
+  var prevName=MP.foeName;
   if(MP.role==="host"&&msg.name){
     MP.foeName=mpCleanName(msg.name,"Jogador 2");
     MP.foeDeckTotal=msg.deckTotal||34;
     MP.helloReceived=true;
   }
   mpApplyFoeProfile(msg.profile);
-  if(msg.pickId>=MP.foeClassPickId){
+  var changed=msg.pickId>MP.foeClassPickId;
+  if(changed){
     MP.foeClassPickId=msg.pickId;
     MP.foeClassReady=!!msg.ready;
     MP.foeClasses=sanitizeClassIds(Array.isArray(msg.classes)&&msg.classes.length
@@ -10329,7 +10369,9 @@ function mpOnClassPick(msg){
     MP.foeClassRandom=!!msg.random;
   }
   mpSend({t:"class-ack",pickId:msg.pickId});
-  if(MP.classPhase) renderMpRoomPanel();
+  /* reenvio da mesma escolha (timer/heartbeat ate o ack) nao
+     redesenha a sala — era o flicker ao entrar na sala */
+  if(MP.classPhase&&(changed||MP.foeName!==prevName)) renderMpRoomPanel();
   mpMaybeStartMatch();
 }
 function mpOnClassAck(msg){
@@ -10363,7 +10405,7 @@ function renderMpRoomPanel(note){
   var ranked=MP.mode==="ranqueado",hasClass=mpModeHasClass(MP.mode);
   var need=mpClassCount(MP.mode);
   var classWord=need>1?"suas "+need+" classes":"sua classe";
-  var html='<div class="menu-overlay"><div class="menu-panel pick" role="dialog" '+
+  var html='<div class="menu-overlay"><div class="menu-panel pick" data-mp-room="1" role="dialog" '+
     'aria-label="'+(rematch?"Revanche online":"Sala online")+
     (MP.mode?" — modo "+modeLabel(MP.mode):"")+'">'+
     '<h2>'+(rematch?"↺ Revanche online":"👥 Sala "+esc(MP.code||""))+'</h2>';
@@ -10444,7 +10486,16 @@ function renderMpRoomPanel(note){
   html+='<div class="mp-status" id="mp-status-box" aria-live="polite"></div>'+
     '<button class="btn outline menu-back" data-menu="mp-back">← Sair da sala</button>'+
     '</div></div>';
-  document.getElementById("menu-overlay").innerHTML=html;
+  /* anti-flicker: painel igual ao que ja esta na tela nao e recriado
+     (reenvio de modo/classe e heartbeat chamam isto a cada ~2s;
+     recriar fazia a sala piscar e o scroll pular). O marcador
+     data-mp-room garante que o painel da sala ainda e o que esta
+     aberto — outra tela no overlay forca o desenho. */
+  var ov=document.getElementById("menu-overlay");
+  if(html!==renderMpRoomPanel._lastHTML||!ov.querySelector('[data-mp-room="1"]')){
+    renderMpRoomPanel._lastHTML=html;
+    ov.innerHTML=html;
+  }
   renderMpBar();
 }
 function renderMpBar(){
@@ -11090,6 +11141,7 @@ function mpSetupMatch(dice,matchId){
   mpResolveTrapWait({activate:false});
   mpResolveFitWait(null);
   MP.seq=0; MP.lastSeq=-1; MP.ackSeq=-1; MP.pendingState=null;
+  MP.lastSentHash=null; MP.lastAppliedHash=null;
   MP.lastPassId=null; MP.appliedPassId=null;
   MP.lastTrapAnswer=null; MP.lastFitAnswer=null;
   MP.staleWarned=false; MP.lastHeardAt=Date.now();
@@ -11212,16 +11264,29 @@ function mpBroadcast(turnPassed,force,opts){
     }
   });
   logs=logs.slice(-14);
+  var owner=turnPassed?"you":(G.phase==="ai"?"you":"me");
+  var turnOwner=G.phase==="ai"?"you":"me";
+  var g={turn:G.turn,over:G.over,started:G.started,attackedThisTurn:G.attackedThisTurn,
+       sender:mpSidePayload(G.me,true),
+       receiver:mpSidePayload(G.ai,false)};
+  /* anti-flicker: mesa publica identica a ultima enviada nao viaja de
+     novo. render() repetido (selecionar carta, animacao, toast)
+     agendava broadcast e o outro lado redesenhava tudo — a tela
+     piscava sem nada ter mudado. Passe de turno sempre vai; se um
+     envio se perder, o heartbeat reenvia (resend fura a deduplicacao
+     e o outro lado ignora mesa repetida sem redesenhar). */
+  var hash=null;
+  try{ hash=JSON.stringify({o:owner,to:turnOwner,logs:logs,g:g}); }catch(e){}
+  if(!turnPassed&&!(opts&&opts.resend)&&hash&&hash===MP.lastSentHash) return;
+  MP.lastSentHash=hash;
   var seq=++MP.seq;
   MP.pendingState={seq:seq,turnPassed:!!turnPassed,passId:passId,at:Date.now()};
   mpSend({t:"state",seq:seq,matchId:G.mpMatchId,turnPassed:!!turnPassed,
     passId:passId,lastPassId:MP.lastPassId,
-    owner:turnPassed?"you":(G.phase==="ai"?"you":"me"),
-    turnOwner:G.phase==="ai"?"you":"me",
+    owner:owner,
+    turnOwner:turnOwner,
     logs:logs,
-    g:{turn:G.turn,over:G.over,started:G.started,attackedThisTurn:G.attackedThisTurn,
-       sender:mpSidePayload(G.me,true),
-       receiver:mpSidePayload(G.ai,false)}});
+    g:g});
 }
 function mpNum(v,d){ v=Number(v); return isFinite(v)?v:(d||0); }
 function mpSanitizeCard(c){
@@ -11377,6 +11442,19 @@ function mpApplyState(msg){
     return;
   }
   MP.lastSeq=msg.seq;
+  /* anti-flicker: mesa publica identica a ultima aplicada (reenvio de
+     heartbeat/ressincronia com seq novo) so confirma — nao reaplica
+     nem redesenha, senao a tela pisca sem nada ter mudado. Passe de
+     turno nunca e deduplicado. */
+  var stateHash=null;
+  try{ stateHash=JSON.stringify({tp:!!msg.turnPassed,p:msg.passId||null,
+    lp:msg.lastPassId||null,to:msg.turnOwner||msg.owner||null,
+    logs:msg.logs||[],g:msg.g}); }catch(e){}
+  if(!msg.turnPassed&&stateHash&&stateHash===MP.lastAppliedHash){
+    mpSend({t:"state-ack",matchId:msg.matchId,seq:msg.seq});
+    return;
+  }
+  MP.lastAppliedHash=stateHash;
   MP.applying=true;
   var myHand=G.me.hand,myDeck=G.me.deck,myTrap=G.me.trap,mySide=G.me;
   G.ai=mpSanitizeSide(msg.g.sender,true);
@@ -11400,7 +11478,10 @@ function mpApplyState(msg){
   G.attackedThisTurn=!!msg.g.attackedThisTurn;
   G.showDice=false;
   var turnOwner=msg.turnOwner||(msg.owner==="you"?"you":"me");
-  if(turnOwner==="me"||msg.turnPassed){
+  /* so limpa a selecao quando o dono do turno muda de verdade —
+     estado forcado/reenvio no meio do turno nao desfaz o toque */
+  if(msg.turnPassed||(turnOwner==="you"&&G.phase==="ai")||
+     (turnOwner==="me"&&G.phase!=="ai")){
     sel={red:null,yellow:null}; targeting=null; attackSel=null;
   }
   var freshLogs=(Array.isArray(msg.logs)?msg.logs:[])
@@ -11416,7 +11497,9 @@ function mpApplyState(msg){
   }
   var passId=msg.passId||msg.lastPassId||null;
   if(msg.turnPassed){
-    if(passId&&passId===MP.appliedPassId){ render(); return; } /* reenvio do mesmo passe */
+    if(passId&&passId===MP.appliedPassId){
+      MP.applying=true; render(); MP.applying=false; return;
+    } /* reenvio do mesmo passe */
     if(passId) MP.appliedPassId=passId;
     busy=false;
     startMyTurn(); /* compra, expira passiva, tick de classe/revive */
@@ -11431,11 +11514,13 @@ function mpApplyState(msg){
       return;
     }
     if(passId&&G.phase!=="ai") MP.appliedPassId=passId;
-    render(); /* troca inicial ou reenvio: meu turno continua */
+    /* applying durante o render: espelhar a mesa do outro nao
+       retransmite a mesma mesa de volta (vai-e-volta = flicker) */
+    MP.applying=true; render(); MP.applying=false;
   }else{
     G.phase="ai";
     if(!pendingBlock&&!pendingFit) busy=false;
-    render();
+    MP.applying=true; render(); MP.applying=false;
   }
 }
 /* defesa online: atacante pergunta, defensor decide na tela dele.

@@ -15,13 +15,6 @@ No topo do `index.html` há o mesmo mapa resumido.
 > do topo do `index.html` e a tabela abaixo — na mesma edição.
 > Este guia vive em dois lugares iguais (raiz do projeto e `assets/`);
 > ao atualizar, atualize os dois.
->
-> **Antes de qualquer edição, consulte os documentos do projeto e
-> atualize os que a edição tocar, na mesma edição:**
-> `IDENTIDADE.md` (design/som/texto/animação), `REGRAS.md` (regras e
-> classes — o código segue o documento), `DECKS.md` (receitas) e
-> `BALANCEAMENTO.md` (histórico de testes). Instrução de Vitor em
-> 2026-12-31.
 
 ---
 
@@ -105,8 +98,10 @@ Não há §09 de propósito: §01–§08 é a parte "que se vê" (visual/telas) 
   deck, cemitério por cor, acampamentos, minions, guerreiros sem arma,
   Repelir, armadilha, passiva, vida e classe(s).
 - **Render:** qualquer mudança chama `render()` (§26), que redesenha a mesa
-  inteira do zero a partir de `G`. Não se edita a tela na mão: muda-se o
-  estado e chama-se `render()`.
+  inteira a partir de `G`. Não se edita a tela na mão: muda-se o estado e
+  chama-se `render()`. Se o HTML gerado for igual ao que já está na tela,
+  o DOM **não** é recriado (anti-flicker: recriar reinicia animação e a
+  mesa pisca) — o mesmo vale pro painel da sala online.
 - **Turno:** preparação (§23: acampamento, convocação, armadilha, +2) →
   ataques (§24, um por minion pronto) → fim de turno (§23 `endMyTurn`:
   descarte até 6, fadiga, passiva gira o dado). A IA faz o mesmo caminho
@@ -120,8 +115,11 @@ Não há §09 de propósito: §01–§08 é a parte "que se vê" (visual/telas) 
   não aparece durante a partida; é copiado na tela de fim.
 - **Multiplayer:** quem está no turno é dono do estado e transmite a mesa
   completa após cada ação, com versão e ack; heartbeat detecta atraso e
-  pede reenvio (§29). Log vindo do oponente é texto não confiável e passa
-  por `sanitizeLogHtml`.
+  pede reenvio (§29). Mesa pública idêntica à última não é retransmitida
+  nem reaplicada/redesenhada (hash em `mpBroadcast`/`mpApplyState`), e
+  reenvio de modo/classe com o mesmo `pickId` só confirma o ack — sem
+  isso a tela piscava na sala e durante a partida. Log vindo do oponente
+  é texto não confiável e passa por `sanitizeLogHtml`.
 - **Persistência:** conta local, campanha e ranqueado salvam no aparelho
   (`localStorage`: `arauto-contas-v1`, `arauto-campanha-v1`,
   `arauto-ranqueado-v1`) e sincronizam com a nuvem Supabase (§14).
