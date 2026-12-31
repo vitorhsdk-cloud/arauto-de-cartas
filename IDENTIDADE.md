@@ -26,7 +26,7 @@ Consultar junto com o `GUIA-DO-CODIGO.md` (mapa dos setores do código).
 - Registro da partida cronológico e copiável no fim.
 
 ## Som
-- Efeitos temáticos por classe: Espadachim "xwim" na ativação e em cada golpe do ataque duplo; Berserker correntes atacando e rugido na fúria; Médico sino de cura; Arqueiro zunido de flecha; Recrutador corneta; Engenheiro martelo de forja e estalo na perfuração.
+- Efeitos temáticos só em quatro classes: Médico sino de cura; Arqueiro swoosh grave bem rápido (~0,18s) + "pah" no fim (aprovado por Vitor em 2026-12-31); Recrutador corneta; Engenheiro martelo de forja e estalo na perfuração. **Espadachim e Berserker não têm efeito temático** (decidido por Vitor em 2026-12-31, após testar "xwim", correntes e rugido e não aprovar): os dois golpes do Espadachim e o ataque/contra-ataque do Berserker usam o som de ataque padrão, e a fúria não ruge — não recolocar.
 - Balão de fala do chefe abre com beep profundo e grave.
 - Trilha por fase da campanha; no Veterano/Lenda, versão mais intensa por luta.
 - Efeitos acima da trilha; som e trilha ligáveis/desligáveis no menu ☰ sem sair da partida.
