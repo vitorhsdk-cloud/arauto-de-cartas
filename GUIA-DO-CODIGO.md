@@ -16,9 +16,12 @@ No topo do `index.html` há o mesmo mapa resumido.
 > Este guia vive em dois lugares iguais (raiz do projeto e `assets/`);
 > ao atualizar, atualize os dois.
 >
-> **Antes de qualquer edição de design, som, texto ou animação, consulte
-> também o `IDENTIDADE.md`** (padrão do jogo decidido por Vitor). Pediu
-> algo novo de game design, atualize o `IDENTIDADE.md` na mesma edição.
+> **Antes de qualquer edição, consulte os documentos do projeto e
+> atualize os que a edição tocar, na mesma edição:**
+> `IDENTIDADE.md` (design/som/texto/animação), `REGRAS.md` (regras e
+> classes — o código segue o documento), `DECKS.md` (receitas) e
+> `BALANCEAMENTO.md` (histórico de testes). Instrução de Vitor em
+> 2026-12-31.
 
 ---
 
