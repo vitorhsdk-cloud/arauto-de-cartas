@@ -562,7 +562,7 @@
   .pick-waiting{font-weight:900;font-size:15.5px;line-height:1.45;margin:10px 0}
   /* ---------- tela de modos (depois do Iniciar) ----------
      4 cards grandes em progressao Clássico -> Herói -> Arcade ->
-     Loucura: cor esquenta, slots de classe 0/1/2/3. Card limpo:
+     Loucura: cor esquenta, slots de classe 0/1/1/3. Card limpo:
      so icone + nome + selo; a explicacao fica atras do botao (?).
      Arcade e Ranqueado jogaveis no multiplayer; Loucura so design. */
   .menu-panel.modes{width:min(520px,96vw)}
@@ -839,7 +839,7 @@
       <ul class="rules">
         <li><span class="dot" style="background:var(--red)"></span> <b>Vermelho = o guerreiro</b> (a vida dele ♥) · <span class="dot" style="background:var(--yellow)"></span> <b>amarelo = a arma</b> que ele usa (⚔) · <span class="dot" style="background:var(--green)"></span> <b>verde = acampamento</b> (elixir total ⛺). Azul fora por enquanto. As cartas de efeito são <b>habilidades</b>: Bloqueio, Volta, +2 e a bola preta.</li>
         <li>✨ <b>Aura de raridade:</b> carta de valor <b>7</b> é <b>Rara</b> (aura <b>dourada</b>), <b>8</b> é <b>Épica</b> (aura <b>azul diamante</b>) e <b>9 ou mais</b> é <b>Lendária</b> (aura <b>roxa forte pulsando</b>). Vale pelo <b>valor atual, já com buff</b> — guerreiro, arma e acampamento, na mão e no campo: um <b>6 com +2 vira 8 e ganha aura épica</b>, outro +2 e vira <b>lendário</b>; bola preta e passiva contam enquanto durarem. Dá pra <b>fabricar carta rara durante a partida</b> empilhando buff. <b>Exceção: Repelir virado não brilha</b> (entregaria o valor) — a aura dele só aparece depois de revelado. No baralho, guerreiro/arma vão até 6 e acampamento 8/9 só aparece no <b>Pesado</b> (ou personalizado com muitos verdes). 👑 <b>Lendário é imune a armadilha:</b> minion com <b>arma ⚔9+ ou guerreiro ♥9+</b> (valor atual, já com buff) <b>não dispara nem pode ser alvo de Bloqueio/Volta</b> — o defensor nem recebe a opção de ativar, o ataque resolve direto e a armadilha fica armada, com aviso no registro. <b>Acampamento lendário ⛺9+ também não pode ser banido</b>: o Bloqueio verde bane o <b>maior acampamento não-lendário</b> do atacante; se ele só tiver acampamento lendário, a armadilha <b>não ativa</b> contra esse ataque. Vale pros dois lados, contra a IA e no multiplayer.</li>
-        <li>🎲 <b>Início da partida:</b> o jogo abre no <b>menu</b> (mesa desfocada atrás, <b>sem classes listadas</b>) e só começa ao tocar em <b>Iniciar jogo</b> — aí abre a <b>tela de modos</b>, em lista vertical: <b>Clássico</b> (sem classe, entra direto), <b>Modo Herói</b> (1 classe por jogador, escolhida na tela seguinte, com <b>🎲 Classe aleatória</b>), <b>Modo Campanha</b> (6 fases: você sem classe contra inimigo com classe; vencer desbloqueia a classe), <b>Arcade</b> (2 classes juntas, <b>no multiplayer e tudo liberado</b>) e <b>Multiclasses · Loucura</b> (3 classes juntas, ainda <b>em breve</b>: o card só mostra a apresentação). Cada card mostra só ícone e nome; o <b>?</b> no canto abre a explicação. No <b>multiplayer</b>, os modos ficam <b>visíveis no painel</b> e <b>tocar num deles já cria a sala naquele modo</b> — <b>Clássico, Herói, 🎮 Arcade e 🏆 Ranqueado</b> jogáveis (Loucura em breve, só apresentação) — e quem entra vê o modo da sala ao entrar; o convite copiado cita o modo e a <b>revanche mantém o modo da sala</b>. Escolhido o modo (e a classe, quando tem), <b>os dados giram no centro da tela, um pra cada jogador</b>: <b>quem tirar o maior número é o primeiro jogador</b>. Empate, lança de novo até desempatar. O primeiro jogador <b>não compra no turno 1</b> (joga com a mão inicial de 6); <b>quem joga em segundo compra 3 cartas no turno 1 dele</b> (compensação pela vantagem do primeiro jogador) e 2 nos turnos seguintes.</li>
+        <li>🎲 <b>Início da partida:</b> o jogo abre no <b>menu</b> (mesa desfocada atrás, <b>sem classes listadas</b>) e só começa ao tocar em <b>Iniciar jogo</b> — aí abre a <b>tela de modos</b>, em lista vertical: <b>Clássico</b> (sem classe, entra direto), <b>Modo Herói</b> (1 classe por jogador, escolhida na tela seguinte, com <b>🎲 Classe aleatória</b>), <b>Modo Campanha</b> (6 fases: você sem classe contra inimigo com classe; vencer desbloqueia a classe), <b>Arcade</b> (1 classe por jogador, <b>no multiplayer e com todas as classes liberadas</b>, sem cadeado da Campanha) e <b>Multiclasses · Loucura</b> (3 classes juntas, ainda <b>em breve</b>: o card só mostra a apresentação). Cada card mostra só ícone e nome; o <b>?</b> no canto abre a explicação. No <b>multiplayer</b>, os modos ficam <b>visíveis no painel</b> e <b>tocar num deles já cria a sala naquele modo</b> — <b>Clássico, Herói, 🎮 Arcade e 🏆 Ranqueado</b> jogáveis (Loucura em breve, só apresentação) — e quem entra vê o modo da sala ao entrar; o convite copiado cita o modo e a <b>revanche mantém o modo da sala</b>. Escolhido o modo (e a classe, quando tem), <b>os dados giram no centro da tela, um pra cada jogador</b>: <b>quem tirar o maior número é o primeiro jogador</b>. Empate, lança de novo até desempatar. O primeiro jogador <b>não compra no turno 1</b> (joga com a mão inicial de 6); <b>quem joga em segundo compra 3 cartas no turno 1 dele</b> (compensação pela vantagem do primeiro jogador) e 2 nos turnos seguintes.</li>
         <li>🎲 <b>Dado 3D só em duas contagens</b>, pra não bagunçar o cenário: a <b>vida do jogador</b> e <b>quantos turnos a carta passiva ainda fica em campo</b>. <b>Minion e Repelir não têm dado</b> — a vida deles fica nos números da própria carta. Perdeu PV ou passou o turno, o dado <b>gira pra face de número inferior</b>. A passiva +2 entra com o dado no <b>2</b>, gira pra <b>1</b> no turno do oponente e sai no início do seu próximo turno; a <b>bola preta</b> na passiva entra com o dado no <b>6</b> e gira pra baixo a cada turno do dono.</li>
         <li><b>Acampamento = elixir total da mesa.</b> Máx. 3 em campo, até 3 por turno (toque no verde e baixa direto). A <b>soma dos acampamentos</b> é o teto: acampamentos 9+8 = ⛺17 de elixir. São passivos, ficam atrás separados dos minions e continuam quando algo morre. <b>Substituir só com os 3 em campo</b> (velho vai pro cemitério verde) e o total novo não pode ficar abaixo do elixir já usado. O elixir total é a soma dos acampamentos <b>como estão em campo</b>: carta <b>drenada pelo Recrutador</b> vale o número menor que ela mostra (7 vira 6, depois 5…), e <b>substituir por carta nova entra com o valor cheio dela</b>. <b>Sem nenhum acampamento em campo, tudo volta pra mão do dono</b> — minions, guerreiros sem arma, Repelir e soldados recrutados — e ele <b>descarta até ficar com 6</b> no fim do turno dele.</li>
         <li><b>Minion</b> = guerreiro vermelho + arma amarela, e <b>custa ♥+⚔ do elixir total</b> enquanto estiver em campo (ex.: guerreiro 5 com arma 5 ocupa ⛺10). Quantos couberem no elixir livre, até o <b>limite de campo: máximo 5 corpos por lado no total</b>, contando <b>tudo</b> — minion com arma, guerreiro sem arma, Repelir e soldado recrutado (revivido também). O contador <b>⚔ campo X/5</b> fica ao lado do nome dos dois lados. Com <b>5 em campo não convoca, não recruta, não arma Repelir nem revive</b> até abrir vaga (completar um guerreiro sem arma com arma nova não aumenta a contagem e continua permitido). Vale pra você, pra IA e no multiplayer. Nasce em <b>stand by</b>: já pode ser alvo e impede golpe direto, mas ataca só no próximo turno do dono. Quando morre, o elixir libera. <b>Dá pra convocar o guerreiro sozinho, sem arma, de propósito</b> — ele vira uma <b>barreira humana</b> em posição normal: <b>impede golpe direto</b> e ocupa só o ♥ dele no elixir, esperando uma arma. <b>Quando ganha arma nova, ataca no mesmo turno</b> (sem stand by — só fica em stand by se ele mesmo acabou de ser convocado sozinho naquele turno).</li>
@@ -856,13 +856,13 @@
         <li><b>Deck não reembaralha:</b> cemitério não volta pro deck. A <b>contagem de cartas do deck dos dois lados fica visível na mesa</b> (🂠 deck N, ao lado do nome — solo e multiplayer), pra antecipar a fadiga: deck baixo acende em amarelo e zerado em vermelho. Se o <b>deck zerar</b>, o jogador <b>perde 1 ponto de vida a cada turno que encerrar</b> com o deck vazio — vale pra você e pra IA, até alguém cair ou fechar a partida antes de encerrar.</li>
         <li><b>Compra de 2 cartas por turno</b> (em teste), você e a IA, no início do turno de cada um — menos o <b>primeiro jogador no turno 1</b>, que abre com a mão inicial de 6 sem comprar (o dado decide quem é), e <b>quem joga em segundo, que compra 3 cartas no turno 1 dele</b> pra compensar a vantagem do primeiro jogador (depois volta pra 2). Vale solo, contra a IA e no multiplayer. Com o limite de 6 na mão, segurar carta demais força gasto ou descarte — e o deck acaba em metade do tempo, então a fadiga vira relógio mais cedo.</li>
         <li><b>Limite de 6 cartas na mão.</b> Comprou a sétima, um minion voltou pra mão ou <b>ficou sem acampamento e tudo voltou pra mão</b> (ex.: <b>Bloqueio verde</b> baniu o único acampamento), ninguém descarta na hora: o excesso se resolve <b>no fim do turno do dono da mão</b> — gastando as cartas em jogo ou <b>descartando pro cemitério até ficar com 6</b>. Não dá pra encerrar o turno com mais de 6. Vale pra você e pra IA.</li>
-        <li>🎖 <b>Classes (6, opcionais):</b> elas <b>não ficam listadas no menu inicial</b> — a escolha só abre <b>depois do play</b>: contra a IA, no <b>Modo Herói</b> da tela que abre ao tocar em <b>Iniciar jogo</b> (vale pra revanche e pra <b>Jogar com este deck</b>; no <b>Clássico</b> ninguém tem classe), numa <b>lista vertical rolável</b> de classes — cada linha só com ícone e nome, o efeito fica atrás do <b>?</b> no canto —, com botão <b>🎲 Classe aleatória</b> (sorteia só entre as desbloqueadas) e opção <b>Sem classe</b>; escolhida a classe, aí sim rolam os dados de abertura. <b>Classe se desbloqueia vencendo ela na 🏰 Campanha</b> — enquanto não vence, aparece com <b>🔒 cadeado</b> na lista (vale pro Herói e pro multiplayer; a IA inimiga usa qualquer classe). No <b>🎮 Arcade</b> (multiplayer), são <b>2 classes simultâneas</b> por jogador (ex.: Arqueiro + Recrutador), <b>tudo liberado sem cadeado da Campanha</b>: cada um escolhe <b>2 classes diferentes</b> ao entrar na sala, os dois ícones ficam ao lado do nome com <b>dado e cooldown independentes</b> e dá pra usar as 2 no mesmo turno (🪓 Berserker passivo + outra classe funciona). No <b>🏆 Ranqueado</b> (multiplayer), é <b>1 classe, só as desbloqueadas na Campanha</b> (trancada com 🔒; sem nenhuma desbloqueada, joga a Campanha primeiro) e <b>vitória/derrota conta no ranking salvo no aparelho</b>: <b>+25 pts</b> por vitória, <b>−15</b> por derrota, patente de 🥉 Bronze a 🥈 Prata, 🥇 Ouro, 💠 Platina, 💎 Diamante, 🔮 Mestre e 👑 Lenda — mostrado no painel do multiplayer e no fim da partida. A <b>Loucura</b> (em breve) junta <b>3 classes</b>, com dado pras 3 no mesmo turno, <b>acampamento fixo em ⛺30</b> e <b>cartas 9/9 liberadas</b>. Na mesma tela dá pra alternar a classe da IA entre <b>🎲 aleatória</b> e <b>✋ você escolhe</b> (aí você escolhe a dela logo em seguida, também com aleatória/sem classe). No <b>multiplayer</b>, o modo é do <b>anfitrião</b>: os modos ficam <b>visíveis no painel</b> e <b>tocar num deles já cria a sala nele</b> — <b>Clássico</b> (ninguém escolhe classe, a partida começa quando o outro entrar), <b>Modo Herói</b> (1 classe), <b>🎮 Arcade</b> (2 classes diferentes, tudo liberado) ou <b>🏆 Ranqueado</b> (1 classe desbloqueada na Campanha, vale ranking); a escolha de classe só aparece <b>depois de criar a sala ou entrar nela</b>: cada um escolhe a própria (com botão aleatório) e a <b>partida só começa quando os dois escolheram</b> — quem já escolheu vê <b>“aguardando o outro escolher”</b> e pode trocar enquanto espera. A <b>Loucura</b> aparece com selo <b>em breve</b>, ainda sem criar sala. Quem entra vê o <b>modo da sala</b> ao entrar (sincronizado com ack + reenvio, igual à classe), o <b>convite copiado cita o modo</b> e a <b>revanche mantém o modo</b>. O ícone fica <b>ao lado do nome</b>: no seu turno, se a habilidade estiver pronta, ele <b>acende e você toca pra rolar o dado 3D</b> no centro da tela — <b>acertou o número, ativa; errou, nada acontece</b> e só tenta de novo no próximo turno (1 tentativa por turno). Em <b>cooldown</b>, o dado fica <b>sobre o ícone contando pra baixo</b> a cada turno seu: cooldown 2 volta 2 turnos depois, cooldown 3 volta 3 turnos depois.</li>
+        <li>🎖 <b>Classes (6, opcionais):</b> elas <b>não ficam listadas no menu inicial</b> — a escolha só abre <b>depois do play</b>: contra a IA, no <b>Modo Herói</b> da tela que abre ao tocar em <b>Iniciar jogo</b> (vale pra revanche e pra <b>Jogar com este deck</b>; no <b>Clássico</b> ninguém tem classe), numa <b>lista vertical rolável</b> de classes — cada linha só com ícone e nome, o efeito fica atrás do <b>?</b> no canto —, com botão <b>🎲 Classe aleatória</b> (sorteia só entre as desbloqueadas) e opção <b>Sem classe</b>; escolhida a classe, aí sim rolam os dados de abertura. <b>Classe se desbloqueia vencendo ela na 🏰 Campanha</b> — enquanto não vence, aparece com <b>🔒 cadeado</b> na lista (vale pro Herói e pro multiplayer; a IA inimiga usa qualquer classe). No <b>🎮 Arcade</b> (multiplayer), é <b>1 classe só por jogador</b> — nunca duas ao mesmo tempo —, mas com <b>todas as classes liberadas, sem cadeado da Campanha</b>: cada um escolhe a sua ao entrar na sala, mesmo sem ter vencido ela na Campanha (multiclasses fica só pro futuro <b>Loucura</b>). No <b>🏆 Ranqueado</b> (multiplayer), é <b>1 classe, só as desbloqueadas na Campanha</b> (trancada com 🔒; sem nenhuma desbloqueada, joga a Campanha primeiro) e <b>vitória/derrota conta no ranking salvo no aparelho</b>: <b>+25 pts</b> por vitória, <b>−15</b> por derrota, patente de 🥉 Bronze a 🥈 Prata, 🥇 Ouro, 💠 Platina, 💎 Diamante, 🔮 Mestre e 👑 Lenda — mostrado no painel do multiplayer e no fim da partida. A <b>Loucura</b> (em breve) junta <b>3 classes</b>, com dado pras 3 no mesmo turno, <b>acampamento fixo em ⛺30</b> e <b>cartas 9/9 liberadas</b>. Na mesma tela dá pra alternar a classe da IA entre <b>🎲 aleatória</b> e <b>✋ você escolhe</b> (aí você escolhe a dela logo em seguida, também com aleatória/sem classe). No <b>multiplayer</b>, o modo é do <b>anfitrião</b>: os modos ficam <b>visíveis no painel</b> e <b>tocar num deles já cria a sala nele</b> — <b>Clássico</b> (ninguém escolhe classe, a partida começa quando o outro entrar), <b>Modo Herói</b> (1 classe), <b>🎮 Arcade</b> (1 classe, todas liberadas sem cadeado) ou <b>🏆 Ranqueado</b> (1 classe desbloqueada na Campanha, vale ranking); a escolha de classe só aparece <b>depois de criar a sala ou entrar nela</b>: cada um escolhe a própria (com botão aleatório) e a <b>partida só começa quando os dois escolheram</b> — quem já escolheu vê <b>“aguardando o outro escolher”</b> e pode trocar enquanto espera. A <b>Loucura</b> aparece com selo <b>em breve</b>, ainda sem criar sala. Quem entra vê o <b>modo da sala</b> ao entrar (sincronizado com ack + reenvio, igual à classe), o <b>convite copiado cita o modo</b> e a <b>revanche mantém o modo</b>. O ícone fica <b>ao lado do nome</b>: no seu turno, se a habilidade estiver pronta, ele <b>acende e você toca pra rolar o dado 3D</b> no centro da tela — <b>acertou o número, ativa; errou, nada acontece</b> e só tenta de novo no próximo turno (1 tentativa por turno). Em <b>cooldown</b>, o dado fica <b>sobre o ícone contando pra baixo</b> a cada turno seu: cooldown 2 volta 2 turnos depois, cooldown 3 volta 3 turnos depois.</li>
         <li>🩺 <b>Médico</b> — 🎲 <b>5 ou 6</b>, cooldown <b>3</b>: revive <b>só a última tropa que caiu em campo</b> (o último guerreiro+arma que foi pro cemitério como tropa — o histórico fica registrado na partida e no registro; <b>não escolhe a melhor</b> e <b>carta descartada da mão não conta</b>), <b>sem ocupar acampamento/elixir</b>. Se <b>nenhum par caiu ainda, não ativa</b> (nem gasta a tentativa). Volta <b>em prontidão</b> — <b>ataca já no turno em que revive</b> —, dura <b>3 turnos seus</b> (contados no selo dela) e depois <b>desfalece</b>, voltando ao cemitério. <b>O histórico não zera:</b> se a tropa revivida <b>cair de novo</b> (morta em combate ou desfalecida), ela volta pro cemitério e <b>pode ser revivida outra vez</b>, repetidas vezes — cada queda vira o novo histórico. Com o <b>campo cheio (5/5)</b>, também não revive até abrir vaga.</li>
         <li>🏹 <b>Arqueiro</b> — 🎲 <b>5 ou 6</b>, cooldown <b>2</b>: <b>1 de dano direto no jogador inimigo</b> (tira 1 ponto, mesmo com defensores em campo) <b>ou 1 de dano numa tropa inimiga</b> (minion ou guerreiro sem arma; Repelir não é tropa).</li>
         <li>📯 <b>Recrutador</b> — <b>sem dado</b>, <b>1 vez por turno</b>, <b>só com acampamento em campo</b> (sem acampamento, não recruta): <b>diminui 1 ponto de uma carta de acampamento em campo</b> (a de menor valor; o número menor fica <b>visível na própria carta</b> — acampamentos <b>7,7,7 viram 7,7,6</b>, outro recruta <b>7,7,5</b>) pra recrutar um <b>soldado ⚔1/♥1 em prontidão</b> — já pode atacar no mesmo turno e <b>não ocupa acampamento</b>. O elixir total é a <b>soma das cartas como estão</b>, sem penalidade separada; <b>trocar o acampamento drenado por carta nova</b> entra com o <b>valor cheio dela</b>. Só recruta se o elixir total continuar sustentando o campo e se houver <b>vaga no campo (máx. 5 corpos no total)</b> — campo cheio, não recruta. Se perder o <b>último acampamento</b>, o soldado recrutado <b>volta pra mão</b> (guerreiro ♥1 + arma ⚔1) junto com tudo que estiver em campo, e o dono descarta até ficar com 6 no fim do turno dele.</li>
         <li>⚔️ <b>Espadachim</b> — 🎲 <b>4, 5 ou 6</b>, cooldown <b>2</b>: escolha um <b>soldado seu em campo</b> pra <b>atacar duas vezes no turno</b>, escolhendo o alvo de cada golpe. <b>Primeiro golpe não matou?</b> Pode bater <b>no mesmo de novo</b>. <b>Matou?</b> Segundo golpe <b>em outro guerreiro</b> — ou <b>direto no jogador</b>, se era o único defensor. Vale também depois que ele já atacou: a habilidade devolve o segundo golpe. Se a armadilha cancelar o primeiro golpe, o segundo ainda acontece (se o soldado sobreviver).</li>
         <li>🔧 <b>Engenheiro</b> — 🎲 <b>4, 5 ou 6</b>, cooldown <b>2</b>: <b>funde dois minions seus em campo num só</b>, <b>somando ⚔ e ♥ com buffs e tudo</b> (⚔5/♥4 + ⚔2/♥3 = <b>⚔7/♥7</b>; +2, bola preta e fúria entram na soma). O fundido fica em <b>stand by</b> — <b>não ataca no turno da fusão</b> —, ocupa o <b>elixir dos dois juntos</b> e o dano marcado soma. Fundir pode <b>fabricar um lendário</b> (⚔9+ ou ♥9+, imune a armadilha). Desarmado pelo Bloqueio amarelo, a fusão se desfaz: armas banidas, guerreiro fundido volta pra mão. Se um dos dois era tropa revivida do Médico, o fundido desfalece junto no prazo dela.</li>
-        <li>🪓 <b>Berserker</b> — <b>passivo, sempre ativo, sem dado e sem cooldown</b>: quando um <b>guerreiro seu toma dano e sobrevive</b>, ele <b>ganha ⚔ igual ao dano sofrido</b> (fúria permanente, selo 🪓+N) e <b>contra-ataca quem bateu nele</b> com o ataque atual — mesmo em stand by, mesmo guerreiro sem arma (contra-ataca com a fúria). Flecha do Arqueiro e reflexo do Volta geram fúria, mas sem contra-ataque. <b>Dano de contra-ataque não gera fúria nem outro contra-ataque</b> (sem loop entre dois Berserkers). Repelir não é guerreiro: não gera fúria. Contra ele, a saída é <b>matar de uma vez</b> — golpe que não mata só deixa ele mais forte.</li>
+        <li>🪓 <b>Berserker</b> — <b>passivo, sempre ativo, sem dado e sem cooldown</b>: o guerreiro <b>recebe o dano normalmente: subtrai da vida dele</b> (♥ cai de verdade, dano marcado na carta) e, <b>se sobreviver, o valor subtraído aumenta o ataque dele</b> — <b>−X ♥ vira +X ⚔</b> (fúria permanente, selo 🪓+N) e <b>contra-ataca quem bateu nele</b> com o ataque atual — mesmo em stand by, mesmo guerreiro sem arma (contra-ataca com a fúria). Flecha do Arqueiro e reflexo do Volta geram fúria, mas sem contra-ataque. <b>Dano de contra-ataque não gera fúria nem outro contra-ataque</b> (sem loop entre dois Berserkers). Repelir não é guerreiro: não gera fúria. Contra ele, a saída é <b>matar de uma vez</b> — golpe que não mata só deixa ele mais forte.</li>
         <li>🏰 <b>Modo Campanha:</b> você <b>sem classe</b> contra inimigo <b>com classe</b>, em <b>6 fases do fácil ao difícil</b>, ordenadas da classe mais fácil de vencer pra mais difícil, com a IA subindo de nível junto: <b>1 ⚔️ Espadachim</b> (🌱 novata), <b>2 🩺 Médico</b> (🌱), <b>3 🔧 Engenheiro</b> (🧠 média), <b>4 🪓 Berserker</b> (🧠), <b>5 🏹 Arqueiro</b> (🔥 agressiva) e <b>6 📯 Recrutador</b> (🔥, o chefe final). A fase seguinte só abre vencendo a anterior; fase vencida dá pra <b>refazer</b> quando quiser. <b>Venceu a fase, desbloqueou aquela classe</b> pra usar no <b>Modo Herói</b> e no <b>multiplayer</b> — o progresso fica <b>salvo no aparelho</b>.</li>
         <li><b>Três modos de IA</b> (seletor acima da mesa e nas <b>Opções</b>, troca vale na hora, padrão <b>Médio</b>): 🌱 <b>Novato</b> convoca sempre que dá, sem segurar carta. 🧠 <b>Médio</b> defende bem: segura guerreiro que morreria, tanqueia ponto pra juntar carta, baixa 2 corpos de uma vez e usa Repelir e armadilha com critério. 🔥 <b>Agressiva</b> parte da Média mas pressiona: convoca cedo mesmo sem defesa perfeita, ataca sempre que a troca for razoável em vez de segurar com medo do Repelir, prioriza matar o defensor que abre caminho pro golpe direto, usa +2 ofensivo e a classe de forma ativa.</li>
       </ul>
@@ -870,7 +870,7 @@
     <div class="panel">
       <h2>👥 Multiplayer online</h2>
       <ul class="rules">
-        <li><b>Como jogar:</b> no menu, toque em <b>Multiplayer online</b>. Um jogador <b>toca num modo no painel</b> (Clássico, Modo Herói, 🎮 Arcade com 2 classes tudo liberado, ou 🏆 Ranqueado com 1 classe desbloqueada na Campanha valendo pontos no ranking local; Loucura em breve) e a sala já abre naquele modo, com um <b>código de 6 letras</b> (dá pra copiar o convite — ele <b>cita o modo</b> — e mandar no WhatsApp); o outro abre o jogo, toca em Multiplayer online e <b>entra com o código</b>, vendo o <b>modo da sala</b> ao entrar. Sem conta e sem cadastro. Cada um joga com o <b>deck da própria aba Deck</b>. No <b>Clássico</b> ninguém escolhe classe e a <b>partida começa quando o outro entrar</b>; nos outros modos, a <b>classe cada um escolhe depois de criar/entrar na sala</b> (lista vertical de classes com <b>?</b> de explicação e <b>🎲 Classe aleatória</b>; no Herói dá pra ir <b>Sem classe</b>, no Arcade são <b>2 diferentes sem cadeado</b> e no Ranqueado <b>só desbloqueada</b>) e a <b>partida só começa quando os dois escolheram</b> — quem escolheu primeiro fica <b>aguardando o outro escolher</b>, podendo trocar a sua enquanto espera. Modo e escolha de classe são <b>reenviados até o outro confirmar que recebeu</b> (ack + heartbeat, igual ao pedido de defesa), então rede oscilando não trava a largada. A <b>revanche</b> online <b>mantém o modo da sala</b> (os dois escolhem a classe de novo; no Ranqueado, cada partida conta no ranking). As regras em teste (dano marcado, cartas 1 e 2) valem as do <b>anfitrião</b> (quem criou a sala).</li>
+        <li><b>Como jogar:</b> no menu, toque em <b>Multiplayer online</b>. Um jogador <b>toca num modo no painel</b> (Clássico, Modo Herói, 🎮 Arcade com 1 classe e todas liberadas, ou 🏆 Ranqueado com 1 classe desbloqueada na Campanha valendo pontos no ranking local; Loucura em breve) e a sala já abre naquele modo, com um <b>código de 6 letras</b> (dá pra copiar o convite — ele <b>cita o modo</b> — e mandar no WhatsApp); o outro abre o jogo, toca em Multiplayer online e <b>entra com o código</b>, vendo o <b>modo da sala</b> ao entrar. Sem conta e sem cadastro. Cada um joga com o <b>deck da própria aba Deck</b>. No <b>Clássico</b> ninguém escolhe classe e a <b>partida começa quando o outro entrar</b>; nos outros modos, a <b>classe cada um escolhe depois de criar/entrar na sala</b> (lista vertical de classes com <b>?</b> de explicação e <b>🎲 Classe aleatória</b>; no Herói dá pra ir <b>Sem classe</b>, no Arcade é <b>1 classe, qualquer uma sem cadeado</b> e no Ranqueado <b>só desbloqueada</b>) e a <b>partida só começa quando os dois escolheram</b> — quem escolheu primeiro fica <b>aguardando o outro escolher</b>, podendo trocar a sua enquanto espera. Modo e escolha de classe são <b>reenviados até o outro confirmar que recebeu</b> (ack + heartbeat, igual ao pedido de defesa), então rede oscilando não trava a largada. A <b>revanche</b> online <b>mantém o modo da sala</b> (os dois escolhem a classe de novo; no Ranqueado, cada partida conta no ranking). As regras em teste (dano marcado, cartas 1 e 2) valem as do <b>anfitrião</b> (quem criou a sala).</li>
         <li><b>Como funciona por baixo:</b> o jogo continua <b>100% estático</b> — os dois navegadores conversam <b>via WebRTC</b> (biblioteca PeerJS; o broker público gratuito só apresenta um ao outro). Se a rede de um dos dois bloquear a ligação direta — comum no <b>4G/CGNAT</b> e em Wi-Fi fechado — a partida passa por um <b>relay TURN público gratuito</b> (OpenRelay, portas 80/443), com o tráfego criptografado. Se os dois estão no <b>mesmo Wi-Fi</b> e não conecta — roteador com <b>isolamento de clientes</b> bloqueia a rota local entre os aparelhos — as <b>tentativas finais de quem entra já forçam só o relay</b> automaticamente, e o botão <b>📶 Mesmo Wi-Fi</b> na tela do multiplayer força isso desde o início, <b>nos dois celulares</b>: o tráfego sai pra internet e volta pelo relay, ignorando a rede local. Quem entra <b>tenta automaticamente algumas vezes</b> antes de mostrar erro, e o anfitrião <b>mantém a sala aberta e se reconecta sozinho</b> se a ligação com o servidor de salas cair — mas precisa <b>deixar a tela do jogo aberta</b> até o outro entrar. Quem está no turno transmite a <b>mesa completa a cada ação, com versão</b>, e o outro lado espelha e confirma; um <b>heartbeat</b> confere as versões dos dois lados e quem ficou pra trás recebe a mesa atual, então mão, campo e stand by batem nos dois aparelhos mesmo se a rede travar no meio. <b>Mão, deck e armadilha virada nunca são enviados</b> — só as contagens. Ativar armadilha e escolher quem volta pra mão são pedidos <b>reenviados até o defensor confirmar que viu</b>; sem resposta em <b>30 segundos</b>, o ataque resolve sem armadilha e os dois são avisados, em vez de congelar.</li>
         <li><b>Publicar (GitHub + Vercel):</b> suba este <code>index.html</code> num repositório e importe na Vercel como site estático — <b>sem build, sem variáveis de ambiente, sem backend</b>. O multiplayer já funciona assim, de graça, inclusive só pelo celular.</li>
         <li><b>Limites:</b> os dois precisam estar <b>online ao mesmo tempo</b> (se um sair ou cair, a partida encerra). Se não conectar, o erro diz o motivo: <b>sala não encontrada</b> = código errado ou anfitrião sem a sala aberta; <b>falha de rede/conexão não fechou</b> = a rede de um dos lados está bloqueando mesmo com relay — se estão no mesmo Wi-Fi, ativem o <b>📶 Mesmo Wi-Fi</b> nos dois celulares e tentem de novo; se ainda não fechar, troquem um dos lados de rede (Wi-Fi ⇄ 4G/5G). Sem contas nem ranking online: o <b>ranking do 🏆 Ranqueado é local, salvo no aparelho</b> (pontos, vitórias, derrotas e patente de cada jogador no próprio celular). Ranking online compartilhado um dia pediria um backend (ex.: Supabase) mantendo as mesmas regras.</li>
@@ -959,7 +959,7 @@ var CLASSES={
   engineer:{icon:"🔧",name:"Engenheiro",need:"4, 5 ou 6",cd:2,
     desc:"Funde dois minions seus em campo num só, somando ⚔ e ♥ com buffs e tudo (⚔5/♥4 + ⚔2/♥3 = ⚔7/♥7). O fundido fica em stand by e não ataca no turno da fusão; ocupa o elixir dos dois juntos."},
   berserker:{icon:"🪓",name:"Berserker",need:null,cd:0,passive:true,
-    desc:"Passivo, sempre ativo, sem dado: quando um guerreiro seu toma dano e sobrevive, ele ganha ⚔ igual ao dano sofrido (fúria permanente) e contra-ataca quem bateu nele com o ataque atual. Dano de contra-ataque não gera fúria nem outro contra-ataque."}};
+    desc:"Passivo, sempre ativo, sem dado: o guerreiro RECEBE o dano normalmente — subtrai da vida dele — e, se sobreviver, o valor subtraído aumenta o ataque dele (fúria permanente) e ele contra-ataca quem bateu nele com o ataque atual. Dano de contra-ataque não gera fúria nem outro contra-ataque."}};
 var CLASS_IDS=["swordsman","medic","engineer","berserker","archer","recruiter"];
 function classSuccess(id,roll){
   if(id==="medic") return roll>=5;
@@ -969,9 +969,10 @@ function classSuccess(id,roll){
   return true;
 }
 function newClassState(id){ return id&&CLASSES[id]?{id:id,cooldown:0,attempted:false}:null; }
-/* um lado pode ter 2 classes (Arcade multiplayer): side.classes e a
-   lista de estados (dado/cooldown independentes) e side.cls aponta
-   pra primeira, por compatibilidade com o resto do jogo */
+/* side.classes e a lista de estados de classe do lado e side.cls
+   aponta pra primeira, por compatibilidade. Hoje todo modo jogavel
+   e 1 classe por jogador (Arcade inclusive: 1, com todas liberadas);
+   a lista fica pronta pro futuro multiclasses (Loucura) */
 function sideClassStates(side){
   if(!side) return [];
   if(Array.isArray(side.classes)&&side.classes.length) return side.classes;
@@ -1599,10 +1600,10 @@ var MODES={
     info:["<b>Você sem classe</b> contra um <b>inimigo com classe</b>, em <b>6 fases</b> do fácil ao difícil — da classe mais fácil de vencer até a mais difícil, com a IA subindo de nível junto.",
       "<b>Venceu a fase, desbloqueou a classe</b>: ela libera pra você usar no <b>Modo Herói</b> e no <b>multiplayer</b>. Classe ainda não vencida aparece com <b>🔒 cadeado</b> na lista."],
     chips:["🏰 6 fases","∅ você sem classe","🔓 vence e desbloqueia a classe"]},
-  arcade:{pre:"Multiplayer",name:"Arcade",slots:["🏹","📯"],soon:false,
-    info:["<b>Duas classes ao mesmo tempo</b> por jogador no multiplayer — por exemplo 🏹 Arqueiro + 📯 Recrutador. <b>Tudo liberado</b>: sem cadeado da Campanha, qualquer classe vale.",
-      "Cada um escolhe <b>2 classes diferentes</b> ao entrar na sala (ou no 🎲 aleatória). Os dois ícones ficam ao lado do nome, com <b>dado e cooldown independentes</b>: dá pra usar as 2 no mesmo turno. 🪓 Berserker passivo + outra classe funciona."],
-    chips:["🎮 2 classes juntas","🔓 tudo liberado, sem cadeado","🎲 dado das 2 no mesmo turno"]},
+  arcade:{pre:"Multiplayer",name:"Arcade",slots:["🎮"],soon:false,
+    info:["<b>Uma classe por jogador</b> no multiplayer — só uma de cada vez, nunca duas ao mesmo tempo. A diferença pro Herói: <b>todas as classes liberadas</b>, sem cadeado da Campanha, qualquer classe vale.",
+      "Cada um escolhe <b>1 classe</b> ao entrar na sala (ou no 🎲 aleatória, que sorteia entre todas). Multiclasses fica só pro futuro modo <b>Loucura</b>."],
+    chips:["🎮 1 classe por jogador","🔓 todas liberadas, sem cadeado","🎲 aleatória entre todas"]},
   ranqueado:{pre:"Multiplayer",name:"Ranqueado",slots:["🏆"],soon:false,
     info:["<b>Uma classe por jogador</b>, mas só as <b>desbloqueadas na 🏰 Campanha</b> — classe ainda não vencida aparece com <b>🔒 cadeado</b> na escolha.",
       "<b>Vitória e derrota contam no seu ranking</b>, salvo no aparelho: <b>+25 pts</b> por vitória, <b>−15</b> por derrota, subindo de patente de 🥉 Bronze até 👑 Lenda. Sem nenhuma classe desbloqueada, joga a <b>Campanha</b> primeiro."],
@@ -1686,13 +1687,13 @@ function renderModePreview(id){
   menuView="preview"; modeScreen=id;
   var m=MODES[id],ov=document.getElementById("menu-overlay");
   var examples=id==="arcade"
-    ?[{icon:"🏹",name:"Arqueiro"},{icon:"📯",name:"Recrutador"}]
+    ?[{icon:"🪓",name:"Berserker"}]
     :[{icon:"🏹",name:"Arqueiro"},{icon:"📯",name:"Recrutador"},{icon:"⚔️",name:"Espadachim"}];
   var rules=id==="arcade"
-    ?["<b>2 classes simultâneas</b> por jogador no <b>multiplayer</b> — ex.: 🏹 Arqueiro + 📯 Recrutador.",
-      "<b>Tudo liberado</b>: sem cadeado da Campanha, qualquer classe vale — escolhe 2 diferentes ao entrar na sala.",
-      "Os <b>2 ícones</b> ficam ao lado do nome, cada um com <b>dado e cooldown independentes</b>.",
-      "No seu turno, <b>usa as 2 habilidades</b> — uma tentativa pra cada classe. 🪓 Berserker passivo + outra funciona.",
+    ?["<b>1 classe só</b> por jogador no <b>multiplayer</b> — nunca duas ao mesmo tempo.",
+      "<b>Todas liberadas</b>: sem cadeado da Campanha, qualquer classe vale — escolhe 1 ao entrar na sala.",
+      "O <b>ícone</b> fica ao lado do nome, com o dado/cooldown da habilidade.",
+      "Multiclasses (várias juntas) fica só pro futuro modo <b>Loucura</b>.",
       "Acampamento, elixir e cartas: <b>regras de sempre</b>."]
     :["<b>3 classes simultâneas</b> por jogador — ex.: 🏹 Arqueiro + 📯 Recrutador + ⚔️ Espadachim.",
       "Os <b>3 ícones</b> ficam ao lado do nome, cada um com seu cooldown.",
@@ -1704,7 +1705,7 @@ function renderModePreview(id){
     '<div class="preview-head"><h2>'+(m.pre?m.pre+" · ":"")+m.name+'</h2>'+
     '<span class="preview-soon">'+(id==="arcade"?"multiplayer":"em breve")+'</span></div>'+
     '<p class="pick-sub">'+(id==="arcade"
-      ?"🎮 O Arcade já é jogável no <b>multiplayer</b>, com <b>tudo liberado</b> — olha como ele fica na mesa:"
+      ?"🎮 O Arcade já é jogável no <b>multiplayer</b>: <b>1 classe por jogador, todas liberadas</b> — olha como ele fica na mesa:"
       :"Esse modo ainda está no forno — olha como ele vai ficar:")+'</p>'+
     '<p class="mock-lab">Na mesa</p>'+
     '<div class="mock-head" aria-hidden="true"><span class="avatar">V</span>'+
@@ -1724,10 +1725,10 @@ function renderModePreview(id){
     examples.map(function(c,i){
       return '<div class="mock-pick-slot filled"><span class="ci">'+c.icon+'</span>'+
         '<span class="cn">'+c.name+'</span>'+
-        '<span class="cs">classe '+(i+1)+' de '+examples.length+'</span></div>';
+        '<span class="cs">'+(examples.length>1?"classe "+(i+1)+" de "+examples.length:"1 classe, todas liberadas")+'</span></div>';
     }).join("")+
     '</div>'+
-    '<div class="mock-random" aria-hidden="true">🎲 Classes aleatórias</div>'+
+    '<div class="mock-random" aria-hidden="true">🎲 Classe aleatória</div>'+
     '<p class="mock-lab">As regras do modo</p>'+
     '<ul class="mock-rules">'+rules.map(function(r){ return "<li>"+r+"</li>"; }).join("")+'</ul>'+
     '<div class="preview-play">'+
@@ -1973,7 +1974,7 @@ function renderMenu(view){
         '<button data-menu="ai-class-mode" data-v="random" class="'+(aiClassMode==="random"?"on":"")+'">🎲 Aleatória</button>'+
         '<button data-menu="ai-class-mode" data-v="manual" class="'+(aiClassMode==="manual"?"on":"")+'">✋ Eu escolho</button>'+
       '</div></div>'+
-      '<div class="menu-row"><span class="lab">Modo de jogo<span class="sub">escolhido depois de tocar em Iniciar jogo — e, no multiplayer, tocando no modo no painel: Clássico (sem classe), Herói (1 classe, com botão aleatório), Campanha (6 fases sem classe contra inimigo com classe; vencer desbloqueia a classe), Arcade multiplayer (2 classes, tudo liberado), Ranqueado multiplayer (1 classe desbloqueada, vale pontos) e Loucura em breve</span></span></div>'+
+      '<div class="menu-row"><span class="lab">Modo de jogo<span class="sub">escolhido depois de tocar em Iniciar jogo — e, no multiplayer, tocando no modo no painel: Clássico (sem classe), Herói (1 classe, com botão aleatório), Campanha (6 fases sem classe contra inimigo com classe; vencer desbloqueia a classe), Arcade multiplayer (1 classe, todas liberadas sem cadeado), Ranqueado multiplayer (1 classe desbloqueada, vale pontos) e Loucura em breve</span></span></div>'+
       '<div class="menu-row"><span class="lab">Som<span class="sub">efeitos de cada ação</span></span>'+
         '<div class="seg"><button data-menu="sound" class="'+(soundOn?"on":"")+'">'+
         (soundOn?"🔊 Ligado":"🔇 Desligado")+'</button></div></div>'+
@@ -2089,11 +2090,9 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
   }
   else if(act==="mp-pick-random"){
     sfx("dice");
-    if(MP.mode==="arcade"){
-      /* arcade: tudo liberado, sorteia entre todas menos a ja escolhida */
-      var pool=CLASS_IDS.filter(function(id){ return playerClasses.indexOf(id)<0; });
-      mpChooseClass(pool[Math.floor(Math.random()*pool.length)],true);
-    }else mpChooseClass(randomUnlockedClassId(),true); /* heroi/ranqueado: so desbloqueadas */
+    if(MP.mode==="arcade")
+      mpChooseClass(randomClassId(),true); /* arcade: 1 classe, sorteia entre TODAS (sem cadeado) */
+    else mpChooseClass(randomUnlockedClassId(),true); /* heroi/ranqueado: so desbloqueadas */
   }
   else if(act==="mp-pick-change"){
     sfx("tick"); mpUnchooseClass();
@@ -3154,13 +3153,16 @@ function trySummon(){
   sel={red:null,yellow:null}; G.started=true;
   render(); popFx("m-"+m.id);
 }
-/* 🪓 BERSERKER (passivo, sempre ativo): guerreiro do dono que toma
-   dano e SOBREVIVE ganha ⚔ igual ao dano sofrido (furia permanente,
-   m.berserk/part.berserk) e CONTRA-ATACA quem bateu nele com o
-   ataque atual. O dano do contra-ataque nao gera furia nem outro
-   contra-ataque (sem loop entre dois Berserkers). Flecha do
-   Arqueiro e reflexo do Volta geram furia, mas sem alvo pra
-   contra-atacar. Repelir nao e guerreiro: nao gera furia. */
+/* 🪓 BERSERKER (passivo, sempre ativo): o guerreiro RECEBE o dano
+   normalmente — o dano ja foi subtraido da vida dele (dmg marcado,
+   vida restante cai) ANTES de chegar aqui, em todos os caminhos
+   (resolveAttack, Volta, flecha do Arqueiro). Se SOBREVIVEU a essa
+   subtracao, o valor subtraido aumenta o ataque (furia permanente,
+   m.berserk/part.berserk) e ele CONTRA-ATACA quem bateu nele com o
+   ataque atual. Morreu no golpe: sem furia. O dano do contra-ataque
+   nao gera furia nem outro contra-ataque (sem loop entre dois
+   Berserkers). Flecha e Volta geram furia, mas sem contra-ataque.
+   Repelir nao e guerreiro: nao gera furia. */
 function berserkerAlive(side,defender){
   if(!defender) return false;
   return defender.isPartial?side.partials.indexOf(defender)>=0
@@ -3169,9 +3171,15 @@ function berserkerAlive(side,defender){
 function berserkerGain(defSide,defender,dmg){
   if(!sideHasClass(defSide,"berserker")) return 0;
   if(!defender||!(dmg>0)||!berserkerAlive(defSide,defender)) return 0;
+  /* o dano JA subtraiu da vida (dmg marcado por quem chamou): a vida
+     restante e o depois; antes = restante + dano */
+  var lifeAfter=defender.isPartial?partialRemaining(defSide,defender)
+                                   :effLife(defender)-defender.dmg;
   defender.berserk=(defender.berserk||0)+dmg;
-  log("🪓 <b>Berserker:</b> "+defender.face+" tomou <b>"+dmg+"</b> e sobreviveu — "+
-      "<b>fúria ⚔+"+dmg+"</b> (agora ⚔"+(defender.isPartial?defender.berserk:effAtk(defender))+").");
+  log("🪓 <b>Berserker:</b> "+defender.face+" <b>recebeu o dano</b>: "+
+      "<b>−"+dmg+" ♥</b> (vida ♥"+(lifeAfter+dmg)+" → ♥"+lifeAfter+") e sobreviveu — "+
+      "o valor subtraído virou ataque: <b>+"+dmg+" ⚔</b> de fúria "+
+      "(agora ⚔"+(defender.isPartial?defender.berserk:effAtk(defender))+"/♥"+lifeAfter+").");
   return dmg;
 }
 function berserkerCounter(atkSide,defSide,defender,attacker,dmg){
@@ -3199,7 +3207,8 @@ function resolveAttack(atkSide,defSide,monster,blocker){
     sfx("hit");
     log(monster.face+" bateu em "+blocker.face+
         (blocker.isPartial?" (guerreiro sem arma)":"")+
-        ": <b>"+atk+" só no alvo</b>.");
+        ": <b>−"+atk+" ♥</b> no alvo (vida ♥"+remaining+" → ♥"+
+        Math.max(0,remaining-atk)+"), só nele.");
     /* excedente simplesmente some: nao vira golpe direto */
     if(atk>remaining)
       log("Excedente de <b>"+(atk-remaining)+"</b> some — <b>não passa como golpe direto</b>.");
@@ -4647,7 +4656,7 @@ function partialHTML(side,isMe,part){
      voce ja escolheu o atacante (e nao ha Repelir obrigando o golpe) */
   var archerTarget=!isMe&&classPending&&classPending.kind==="archer-target"&&myTurn();
   var clickable=!!((!isMe&&attackSel!==null&&myTurn()&&!G.ai.repels.length)||archerTarget);
-  var inner='<div class="pair"><span class="pc solo '+part.color+(part.dmg>0?" hurt":"")+rarityClass(partialLife(side,part))+'">'+partialLife(side,part)+'</span></div>'+
+  var inner='<div class="pair"><span class="pc solo '+part.color+(part.dmg>0?" hurt":"")+rarityClass(partialLife(side,part))+'" title="Vida restante: ♥'+remaining+' de '+partialLife(side,part)+' (dano subtraído da vida)">'+remaining+'</span></div>'+
     '<div class="mline"><span class="face">'+(part.face||"")+'</span>'+
     '<span class="stat life'+(part.dmg>0?" hurt":"")+'">♥'+remaining+'</span><span>sem arma</span></div>'+
     '<span class="badge wait">prontidão · ⛺'+(part.free?0:part.card.value)+
@@ -4695,7 +4704,7 @@ function minionHTML(side,isMe,m){
      duracao da passiva */
   var wildUp=(m.wildUpCards||[]).length>0;
   var inner='<div class="pair"><span class="pc yellow'+rarityClass(effAtk(m))+'">'+effAtk(m)+'</span>'+
-    '<span class="pc red'+(m.dmg>0?" hurt":"")+rarityClass(effLife(m))+'">'+effLife(m)+'</span></div>'+
+    '<span class="pc red'+(m.dmg>0?" hurt":"")+rarityClass(effLife(m))+'" title="Vida restante: ♥'+remaining+' de '+effLife(m)+' (dano subtraído da vida)">'+remaining+'</span></div>'+
     '<div class="mline"><span class="face">'+m.face+'</span>'+
     '<span class="stat atk'+(passiveBonus(side,"yellow")||wildUp||m.berserk?" buffed":"")+'">⚔'+effAtk(m)+'</span>'+
     '<span class="stat life'+(m.dmg>0?" hurt":"")+(passiveBonus(side,"red")||wildUp?" buffed":"")+'">♥'+remaining+'</span></div>'+badge;
@@ -5346,8 +5355,8 @@ document.body.addEventListener("click",function(e){
 function foeName(){ return MP.active?MP.foeName:(G?G.ai.name:"IA"); }
 function myDisplayName(){ return MP.active?MP.myName:"Você"; }
 function classIconHTML(side,isMe){
-  /* arcade: 2 icones ao lado do nome, cada classe com seu dado e
-     cooldown — toca num deles pra usar aquela habilidade */
+  /* icone(s) de classe ao lado do nome (hoje 1 por jogador em todo
+     modo jogavel) — toca pra usar a habilidade */
   return sideClassStates(side).map(function(st){
     if(!CLASSES[st.id]) return "";
     var def=CLASSES[st.id];
@@ -5513,7 +5522,7 @@ function archerHit(side,foe,target){
   }
   target.dmg=(target.dmg||0)+1;
   sfx("hit");
-  log("🏹 <b>"+side.name+"</b>: flecha em "+target.face+" — <b>1 de dano</b>.");
+  log("🏹 <b>"+side.name+"</b>: flecha em "+target.face+" — <b>−1 ♥</b> (dano subtraído da vida dele).");
   checkDeaths(foe);
   berserkerGain(foe,target,1); /* sobreviveu: furia, sem contra-ataque */
 }
@@ -5907,7 +5916,7 @@ function mpSetStatus(html){
    comecar (sem counterpick). */
 /* ---- modo da sala ----
    Anfitriao toca num modo no painel e a sala ja abre nele;
-   Arcade (2 classes, tudo liberado) e Ranqueado (1 desbloqueada,
+   Arcade (1 classe, todas liberadas) e Ranqueado (1 desbloqueada,
    vale ranking local) criam sala; Loucura segue em breve.
    O modo viaja pro convidado com pickId, reenviado (timer +
    heartbeat) ate ele confirmar com ack — igual a escolha de classe.
@@ -5986,7 +5995,7 @@ function mpEnterClassPhase(note){
 function mpClassPickMsg(){
   return {t:"class-pick",pickId:MP.classPickId,ready:MP.myClassReady,
     cls:MP.myClassReady?playerClass:null,
-    classes:MP.myClassReady?sanitizeClassIds(playerClasses,2):[],
+    classes:MP.myClassReady?sanitizeClassIds(playerClasses,1):[],
     random:MP.myClassRandom,
     name:MP.myName,deckTotal:totalCounts()};
 }
@@ -6005,13 +6014,13 @@ function mpSendClassPick(){
 function mpChooseClass(id,random){
   if(!MP.active||!MP.classPhase) return;
   if(MP.mode==="arcade"){
-    /* arcade: 2 classes diferentes, tudo liberado (sem cadeado) */
+    /* arcade: 1 classe so por jogador, mas TODAS liberadas (sem
+       cadeado da Campanha) — nunca duas ao mesmo tempo */
     id=validClassId(id);
-    if(!id||playerClasses.indexOf(id)>=0||playerClasses.length>=2) return;
-    playerClasses.push(id);
-    playerClass=playerClasses[0];
-    MP.myClassRandom=!!random;
-    MP.myClassReady=playerClasses.length>=2;
+    if(!id) return;
+    playerClass=id;
+    playerClasses=[id];
+    MP.myClassRandom=!!random; MP.myClassReady=true;
   }else{
     if(MP.mode==="ranqueado"&&!(id&&isClassUnlocked(id))) return;
     playerClass=id;
@@ -6044,7 +6053,7 @@ function mpOnClassPick(msg){
     MP.foeClassReady=!!msg.ready;
     MP.foeClasses=msg.ready
       ?sanitizeClassIds(Array.isArray(msg.classes)&&msg.classes.length
-          ?msg.classes:[msg.cls],2):[];
+          ?msg.classes:[msg.cls],1):[]; /* 1 classe: cliente velho mandando 2 e cortado */
     MP.foeClass=MP.foeClasses[0]||null;
     MP.foeClassRandom=!!msg.random;
   }
@@ -6082,7 +6091,7 @@ function renderMpRoomPanel(note){
   var foeLabel=MP.foeName?esc(MP.foeName):"o outro jogador";
   var classic=MP.mode==="classico",arcade=MP.mode==="arcade",
       ranked=MP.mode==="ranqueado",hasClass=mpModeHasClass(MP.mode);
-  var classWord=arcade?"suas 2 classes":"sua classe";
+  var classWord="sua classe";
   var html='<div class="menu-overlay"><div class="menu-panel pick" role="dialog" '+
     'aria-label="'+(rematch?"Revanche online":"Sala online")+
     (MP.mode?" — modo "+modeLabel(MP.mode):"")+'">'+
@@ -6092,11 +6101,11 @@ function renderMpRoomPanel(note){
   if(MP.mode)
     html+=modeBadgeHTML(MP.mode,classic
       ?"sem classe dos dois lados — só as cartas decidem"
-      :arcade?"🎮 2 classes por jogador, tudo liberado — sem cadeado da Campanha"
+      :arcade?"🎮 1 classe por jogador, todas liberadas — sem cadeado da Campanha"
       :ranked?"🏆 1 classe desbloqueada na Campanha — vitória/derrota conta no ranking"
       :"1 classe por jogador, escolhida aqui na sala");
   if(ranked) html+=rankBadgeHTML();
-  else
+  else if(!MP.mode)
     html+='<p class="pick-waiting">⏳ Conectado — aguardando o modo da sala…</p>';
   if(MP.role==="host"&&!MP.connected&&!rematch){
     html+='<div class="mp-code" aria-label="Código da sala">'+esc(MP.code||"")+'</div>'+
@@ -6115,7 +6124,7 @@ function renderMpRoomPanel(note){
     html+='<p class="pick-sub">✅ Conectado com <b>'+foeLabel+'</b> · sala <b>'+esc(MP.code||"")+
       '</b>.'+(classic?" Começando a partida…"
         :hasClass?" A partida começa quando os dois escolherem "+
-          (arcade?"as 2 classes.":"a classe."):"")+'</p>';
+          "a classe.":"")+'</p>';
   }else{
     html+='<p class="pick-sub">🔄 Reconectando na sala <b>'+esc(MP.code||"")+'</b>… '+
       (hasClass?"sua escolha fica guardada e é enviada ao reconectar."
@@ -6143,50 +6152,41 @@ function renderMpRoomPanel(note){
         '<button class="btn primary mp-copy" data-menu="goto-campaign">'+
         '🏰 Jogar a Campanha (sair da sala)</button>';
     }else if(!MP.myClassReady){
-      if(arcade&&playerClasses.length===1)
-        html+=classesChosenHTML(playerClasses,MP.myClassRandom);
       html+='<h2 style="font-size:23px;margin-top:6px">'+
-        (arcade?"Escolha suas 2 classes ("+(playerClasses.length+1)+" de 2)"
-          :ranked?"Escolha sua classe desbloqueada":"Escolha sua classe")+'</h2>'+
-        (arcade?'<p class="pick-sub">🎮 <b>Tudo liberado</b> — sem cadeado da Campanha. '+
-          'Escolhe <b>2 classes diferentes</b>; dado e cooldown de cada uma são '+
-          'independentes e dá pra usar as 2 no mesmo turno.</p>'
+        (ranked?"Escolha sua classe desbloqueada":"Escolha sua classe")+'</h2>'+
+        (arcade?'<p class="pick-sub">🎮 <b>1 classe só</b> — e <b>todas liberadas</b>, '+
+          'sem cadeado da Campanha: qualquer classe vale, mesmo sem ter vencido ela.</p>'
           :ranked?'<p class="pick-sub">🏆 Só classe <b>desbloqueada na Campanha</b> — '+
           'a trancada aparece com 🔒. Vitória <b>+25 pts</b>, derrota <b>−15 pts</b>.</p>':"")+
         classGridHTML("mp-pick-class","mp-pick-random",!arcade,
-          arcade?{noNone:true,exclude:playerClasses.slice(),
-                  randomLabel:"🎲 Classe aleatória (tudo liberado)"}
-            :ranked?{noNone:true}:null)+
-        (arcade&&playerClasses.length===1
-          ?'<button class="btn outline mp-copy" data-menu="mp-pick-change">'+
-           '⇄ Recomeçar a escolha</button>':"");
+          arcade?{noNone:true,randomLabel:"🎲 Classe aleatória (todas liberadas)"}
+            :ranked?{noNone:true}:null);
     }else{
-      html+=arcade?classesChosenHTML(playerClasses,MP.myClassRandom)
-                  :classChosenHTML(playerClass,MP.myClassRandom);
+      html+=classChosenHTML(playerClass,MP.myClassRandom);
       if(MP.myClassReady&&MP.foeClassReady&&MP.connected)
         html+='<p class="pick-waiting">✅ Os dois escolheram '+
-          (arcade?"as 2 classes":"a classe")+' — começando a partida…</p>';
+          "a classe"+' — começando a partida…</p>';
       else if(!MP.connected&&MP.role==="host"&&!rematch)
         html+='<p class="pick-waiting">⏳ Aguardando o outro jogador entrar na sala… '+
-          'depois ele escolhe '+(arcade?"as 2 classes dele":"a classe dele")+
+          'depois ele escolhe '+"a classe dele"+
           ' e a partida começa.</p>';
       else if(!MP.connected)
         html+='<p class="pick-waiting">⏳ Aguardando reconectar pra confirmar '+
           classWord+'…</p>';
       else
         html+='<p class="pick-waiting">⏳ Aguardando <b>'+foeLabel+'</b> escolher '+
-          (arcade?"as 2 classes dele":"a classe")+'…</p>';
+          "a classe"+'…</p>';
       if(!(MP.foeClassReady&&MP.connected))
         html+='<button class="btn outline mp-copy" data-menu="mp-pick-change">⇄ Trocar '+
-          (arcade?"classes":"classe")+'</button>';
+          "classe"+'</button>';
     }
     if(MP.connected&&MP.foeName)
       html+='<p class="mp-hint">'+(MP.foeClassReady
         ?"🎖 <b>"+foeLabel+"</b> já escolheu "+
-          (arcade?"as 2 classes dele":"a classe dele")+
+          "a classe dele"+
           " (revela quando a partida começar)."
         :"🎖 <b>"+foeLabel+"</b> ainda está escolhendo "+
-          (arcade?"as 2 classes…":"a classe…"))+'</p>';
+          "a classe…")+'</p>';
   }
   html+='<div class="mp-status" id="mp-status-box" aria-live="polite"></div>'+
     '<button class="btn outline menu-back" data-menu="mp-back">← Sair da sala</button>'+
@@ -6702,7 +6702,7 @@ function mpCopyInvite(btn){
     "e entra com o código da sala: "+MP.code+
     (MP.mode?" — modo "+modeLabel(MP.mode)+
       (MP.mode==="classico"?" (sem classe)"
-        :MP.mode==="arcade"?" (2 classes cada um, tudo liberado)"
+        :MP.mode==="arcade"?" (1 classe cada um, todas liberadas)"
         :MP.mode==="ranqueado"?" (1 classe desbloqueada na Campanha, vale ranking)"
         :" (1 classe cada um)"):"")+
     (MP.relayOnly?". Ativa o 📶 Mesmo Wi-Fi na tela do multiplayer antes de entrar.":"");
@@ -6762,7 +6762,7 @@ function mpOnMessage(msg){
     if(mpModeValid(msg.mode)){ MP.mode=msg.mode; gameMode=msg.mode; }
     MP.foeClasses=MP.mode==="classico"?[]
       :sanitizeClassIds(Array.isArray(msg.hostClasses)&&msg.hostClasses.length
-          ?msg.hostClasses:[msg.hostClass],2);
+          ?msg.hostClasses:[msg.hostClass],1);
     MP.foeClass=MP.foeClasses[0]||null;
     MP.foeClassRandom=!!msg.hostClassRandom;
     if(MP.mode==="classico"){ playerClass=null; playerClasses=[]; }
@@ -6821,7 +6821,7 @@ function mpHostStartMatch(){
   MP.setupMsg={t:"setup",matchId:matchId,dice:guestDice,hostName:MP.myName,
     mode:MP.mode,
     hostDeckTotal:totalCounts(),hostClass:playerClass,
-    hostClasses:sanitizeClassIds(playerClasses,2),
+    hostClasses:sanitizeClassIds(playerClasses,1),
     hostClassRandom:MP.myClassRandom,
     settings:{regen:settings.regen,low:settings.low}};
   MP.setupAcked=false;
@@ -6856,7 +6856,7 @@ function mpSetupMatch(dice,matchId){
      myTurnStarted:dice.first==="me",skipAiDraw:false,
      firstIsMe:dice.first==="me",turnsPlayed:dice.first==="me"?1:0};
   openingHand(G.me);
-  setSideClasses(G.me,MP.mode==="classico"?[]:sanitizeClassIds(playerClasses,2));
+  setSideClasses(G.me,MP.mode==="classico"?[]:sanitizeClassIds(playerClasses,1));
   sel={red:null,yellow:null}; targeting=null; attackSel=null; classPending=null;
   busy=true; discarding=false; clearFx(); diePrev={}; dieRolls={};
   if(pendingBlock){ var r=pendingBlock.resolve; pendingBlock=null; r(null); }
@@ -6868,7 +6868,7 @@ function mpSetupMatch(dice,matchId){
       (MP.mode==="classico"
         ?" — <b>sem classe dos dois lados</b>, só as cartas decidem"
         :(MP.mode==="arcade"
-          ?" e <b>2 classes cada um, tudo liberado</b> (sem cadeado da Campanha), escolhidas depois de entrar na sala: você "
+          ?" e <b>1 classe cada um, todas liberadas</b> (sem cadeado da Campanha), escolhida depois de entrar na sala: você "
           :MP.mode==="ranqueado"
           ?" e a própria classe <b>desbloqueada na Campanha</b>, escolhida depois de entrar na sala — <b>vitória/derrota conta no ranking</b> ("+
             rankTier(rankedProgress.points).icon+" "+rankTier(rankedProgress.points).name+
@@ -6914,7 +6914,7 @@ function mpRematch(){
   log(MP.mode==="classico"
     ?"↺ Revanche no modo <b>Clássico</b> — começando…"
     :"↺ Revanche no modo <b>"+modeLabel(MP.mode)+"</b>: "+
-      (MP.mode==="arcade"?"escolha suas <b>2 classes</b> (tudo liberado)"
+      (MP.mode==="arcade"?"escolha sua <b>classe</b> (todas liberadas)"
         :"escolha sua classe")+
       " — a partida começa quando <b>"+esc(MP.foeName)+"</b> também escolher.",null,"");
 }
@@ -7064,13 +7064,13 @@ function mpSanitizeSide(side,isFoe){
         face:face(side.lastFallen.face),
         inCemetery:side.lastFallen.inCemetery!==false}:null
   };
-  /* classes do lado (arcade: 2, dado/cooldown independentes) */
+  /* classes do lado (1 por jogador em todo modo jogavel) */
   var rawClasses=Array.isArray(side.classes)&&side.classes.length
     ?side.classes:(side.cls?[side.cls]:[]);
   var seenCls={};
   out.classes=rawClasses.filter(function(c){
     return c&&CLASSES[c.id]&&!seenCls[c.id]&&(seenCls[c.id]=true);
-  }).slice(0,3).map(function(c){
+  }).slice(0,1).map(function(c){
     return {id:c.id,cooldown:Math.max(0,Math.min(9,mpNum(c.cooldown,0))),
       attempted:!!c.attempted};
   });
