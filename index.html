@@ -391,6 +391,8 @@
   .rank-table td.pos{font-family:Fredoka,sans-serif;font-weight:700;color:var(--muted)}
   .rank-table td.pts{font-family:Fredoka,sans-serif;font-weight:700;font-size:16px}
   .rank-table td.wl{color:var(--muted)}
+  .rank-player .rp-src{display:block;font-size:11px;font-weight:800;
+    color:var(--muted);white-space:nowrap}
   .rank-table tr.me td{background:rgba(245,179,1,.16)}
   .rank-empty{padding:12px 14px;font-weight:700;color:var(--muted);font-size:13.5px;
     line-height:1.45}
@@ -1182,7 +1184,7 @@
         <li>⚔️ <b>Espadachim</b> — 🎲 <b>4, 5 ou 6</b>, cooldown <b>2</b>: escolha um <b>soldado seu em campo</b> pra <b>atacar duas vezes no turno</b>, escolhendo o alvo de cada golpe. <b>Primeiro golpe não matou?</b> Pode bater <b>no mesmo de novo</b>. <b>Matou?</b> Segundo golpe <b>em outro guerreiro</b> — ou <b>direto no jogador</b>, se era o único defensor. Vale também depois que ele já atacou: a habilidade devolve o segundo golpe. Se a armadilha cancelar o primeiro golpe, o segundo ainda acontece (se o soldado sobreviver).</li>
         <li>🔧 <b>Engenheiro</b> — 🎲 <b>4, 5 ou 6</b>, cooldown <b>2</b>: <b>funde dois minions seus em campo num só</b>, <b>somando ⚔ e ♥ com buffs e tudo</b> (⚔5/♥4 + ⚔2/♥3 = <b>⚔7/♥7</b>; +2, bola preta e fúria entram na soma). O fundido fica em <b>stand by</b> — <b>não ataca no turno da fusão</b> —, ocupa o <b>espaço dos dois juntos</b> e o dano marcado soma. Fundir pode <b>fabricar um lendário</b> (⚔9+ ou ♥9+, imune a armadilha). O fundido ganha <b>🔧 perfuração</b> (espadão gigante varrendo a fileira): atacando um <b>guerreiro</b> — minion ou sem arma, <b>nunca o Repelir</b> —, o <b>dano excedente além da vida restante do alvo atinge a carta vizinha</b> na fileira inimiga (⚔10 em ♥6 → <b>4 na vizinha</b>; vizinha é a adjacente, a da <b>direita</b> ou, sem direita, a da <b>esquerda</b>; Repelir não conta como vizinha). <b>Sem vizinha, o excedente some</b> — não vira golpe direto — e a perfuração é <b>um salto só</b>: o que sobrar depois da vizinha também some. Desarmado pelo Bloqueio amarelo, a fusão se desfaz: armas banidas, guerreiro fundido volta pra mão. Se um dos dois era tropa revivida do Médico, o fundido desfalece junto no prazo dela.</li>
         <li>🪓 <b>Berserker</b> — <b>passivo, sempre ativo, sem dado e sem cooldown</b>: o guerreiro <b>recebe o dano normalmente: subtrai da vida dele</b> (♥ cai de verdade, dano marcado na carta) e, <b>se sobreviver, o valor subtraído aumenta o ataque dele</b> — <b>−X ♥ vira +X ⚔</b> (fúria permanente, selo 🪓+N) e <b>contra-ataca quem bateu nele</b> com o ataque atual — mesmo em stand by, mesmo guerreiro sem arma (contra-ataca com a fúria). Flecha do Arqueiro e o espinho do Volta geram fúria, mas sem contra-ataque. <b>Dano de contra-ataque não gera fúria nem outro contra-ataque</b> (sem loop entre dois Berserkers). Repelir não é guerreiro: não gera fúria. Contra ele, a saída é <b>matar de uma vez</b> — golpe que não mata só deixa ele mais forte.</li>
-        <li>🏰 <b>Modo Campanha:</b> antes de cada luta você <b>escolhe a sua classe</b> entre as já desbloqueadas vencendo fases anteriores (na primeira luta, sem nada desbloqueado, a tela mostra tudo 🔒 e você vai de <b>Sem classe</b>; dá pra ir sem classe ou de aleatória entre as desbloqueadas, e vale refazendo fase e na Lenda) e em seguida <b>escolhe o seu deck</b>: o <b>deck otimizado da classe</b>, o <b>deck padrão</b> (receita equilibrada, 31 cartas) ou um <b>deck personalizado</b> de Meus decks (sem classe, padrão ou personalizado) — cada opção tem <b>(?)</b> com funcionamento e receita, e no personalizado dá pra criar um deck ou colar uma receita na hora. O inimigo mantém a <b>classe da fase</b>, em <b>6 fases do fácil ao difícil</b>: <b>1 ⚔️ Espadachim</b>, <b>2 🩺 Médico</b>, <b>3 🔧 Engenheiro</b>, <b>4 🪓 Berserker</b>, <b>5 🏹 Arqueiro</b> e <b>6 📯 Recrutador</b> (o chefe final). A fase seguinte só abre vencendo a anterior; fase vencida dá pra <b>refazer</b> quando quiser. <b>Modo de jogo</b> em cascata no topo da Campanha (toca no título e as opções descem): 🌱 <b>Aprendiz</b> (IA novata), 🧠 <b>Casual</b> (IA média), 🔥 <b>Veterano</b> (IA agressiva, ♥6 × ♥6) e 💀 <b>Lenda</b> (IA agressiva, você com <b>1 ♥</b>, chefe com <b>6 ♥</b>: <b>tomou um golpe direto, acabou</b>). <b>Veterano e Lenda ficam bloqueados até zerar a campanha no Casual.</b> No <b>Aprendiz</b> o inimigo usa o <b>deck padrão</b> (equilibrado, pra aprender); do <b>Casual</b> pra cima (<b>Casual/Veterano/Lenda</b>) ele já usa o <b>deck otimizado da classe dele</b>. Zerar as 6 fases num modo rende o <b>título dele</b> (<b>Aprendiz/Casual/Veterano/Lenda</b>) — no Perfil você escolhe qual título conquistado mostrar embaixo do nome (ou nenhum), no ranking e na partida online. <b>Venceu a fase, desbloqueou aquela classe</b> pra usar já na <b>próxima luta da Campanha</b>, no <b>Modo Herói</b> e no <b>multiplayer</b> e <b>ganhou o emblema do inimigo vencido</b> 🎖 pra usar como ícone no <b>Perfil</b> — lá um card compacto reúne <b>emblema</b>, <b>cor da aura</b> e <b>título</b> (toca, escolhe no popup, salva e fecha), você configura o <b>deck de cada classe pro multiplayer</b> (deck da classe, padrão ou personalizado, com (?) e receita) e monta seus decks em <b>Meus decks</b>. O progresso fica <b>salvo no aparelho</b>.</li>
+        <li>🏰 <b>Modo Campanha:</b> antes de cada luta você <b>escolhe a sua classe</b> entre as já desbloqueadas vencendo fases anteriores (na primeira luta, sem nada desbloqueado, a tela mostra tudo 🔒 e você vai de <b>Sem classe</b>; dá pra ir sem classe ou de aleatória entre as desbloqueadas, e vale refazendo fase e na Lenda) e em seguida <b>escolhe o seu deck</b>: o <b>deck otimizado da classe</b>, o <b>deck padrão</b> (receita equilibrada, 31 cartas) ou um <b>deck personalizado</b> de Meus decks (sem classe, padrão ou personalizado) — cada opção tem <b>(?)</b> com funcionamento e receita, e no personalizado dá pra criar um deck ou colar uma receita na hora. O inimigo mantém a <b>classe da fase</b>, em <b>6 fases do fácil ao difícil</b>: <b>1 ⚔️ Espadachim</b>, <b>2 🩺 Médico</b>, <b>3 🔧 Engenheiro</b>, <b>4 🪓 Berserker</b>, <b>5 🏹 Arqueiro</b> e <b>6 📯 Recrutador</b> (o chefe final). A fase seguinte só abre vencendo a anterior; fase vencida dá pra <b>refazer</b> quando quiser. <b>Modo de jogo</b> em cascata no topo da Campanha (toca no título e as opções descem): 🌱 <b>Aprendiz</b> (IA novata), 🧠 <b>Casual</b> (IA média), 🔥 <b>Veterano</b> (IA agressiva, ♥6 × ♥6) e 💀 <b>Lenda</b> (IA agressiva, você com <b>1 ♥</b>, chefe com <b>6 ♥</b>: <b>tomou um golpe direto, acabou</b>). <b>Veterano e Lenda ficam bloqueados até zerar a campanha no Casual.</b> Vencer fase no <b>Veterano</b> soma <b>+5 pts</b> e na <b>Lenda +10 pts</b> no ranking, uma única vez por fase (Aprendiz/Casual não pontuam; refazer não farma). No <b>Aprendiz</b> o inimigo usa o <b>deck padrão</b> (equilibrado, pra aprender); do <b>Casual</b> pra cima (<b>Casual/Veterano/Lenda</b>) ele já usa o <b>deck otimizado da classe dele</b>. Zerar as 6 fases num modo rende o <b>título dele</b> (<b>Aprendiz/Casual/Veterano/Lenda</b>) — no Perfil você escolhe qual título conquistado mostrar embaixo do nome (ou nenhum), no ranking e na partida online. <b>Venceu a fase, desbloqueou aquela classe</b> pra usar já na <b>próxima luta da Campanha</b>, no <b>Modo Herói</b> e no <b>multiplayer</b> e <b>ganhou o emblema do inimigo vencido</b> 🎖 pra usar como ícone no <b>Perfil</b> — lá um card compacto reúne <b>emblema</b>, <b>cor da aura</b> e <b>título</b> (toca, escolhe no popup, salva e fecha), você configura o <b>deck de cada classe pro multiplayer</b> (deck da classe, padrão ou personalizado, com (?) e receita) e monta seus decks em <b>Meus decks</b>. O progresso fica <b>salvo no aparelho</b>.</li>
         <li><b>Três modos de IA</b> (nas <b>Opções</b> do menu inicial — durante a partida a mesa fica limpa, sem menus no topo; só o botão ☰ no canto pra <b>ligar/desligar o som e a trilha</b>, continuar, reiniciar ou sair — sem sair da partida. Padrão <b>Médio</b>): 🌱 <b>Novato</b> convoca sempre que dá, sem segurar carta. 🧠 <b>Médio</b> defende bem: segura guerreiro que morreria, tanqueia ponto pra juntar carta, baixa 2 corpos de uma vez e usa Repelir e armadilha com critério. 🔥 <b>Agressiva</b> parte da Média mas pressiona: convoca cedo mesmo sem defesa perfeita, ataca sempre que a troca for razoável em vez de segurar com medo do Repelir, prioriza matar o defensor que abre caminho pro golpe direto, usa +2 ofensivo e a classe de forma ativa.</li>
       </ul>
     </div>
@@ -1192,7 +1194,7 @@
         <li><b>Como jogar:</b> no menu, <b>Multiplayer online</b> → toque em <b>🏆 Ranqueado</b> (só conta, classe desbloqueada, vale pontos) ou <b>🎮 Arcade</b> e escolha 1 classe / Multiclasses / Loucura — a sala abre com <b>código de 6 letras</b> pra mandar pro outro, que entra com o código embaixo. Seu nome vem da conta (ou Convidado). Cada um escolhe a(s) classe(s) na sala e a partida começa quando os dois escolheram. O deck de cada um vem da <b>config do Perfil</b> pra classe escolhida — <b>deck otimizado da classe, deck padrão ou deck personalizado</b> de Meus decks (em Multiclasses/Loucura vale o da primeira classe; na Loucura a receita é adaptada, sem verde e cartas até 9). Revanche mantém o modo.</li>
         <li><b>Como funciona por baixo:</b> o jogo continua <b>100% estático</b> — os dois navegadores conversam <b>via WebRTC</b> (biblioteca PeerJS; o broker público gratuito só apresenta um ao outro). Se a rede de um dos dois bloquear a ligação direta — comum no <b>4G/CGNAT</b> e em Wi-Fi fechado — a partida passa por um <b>relay TURN público gratuito</b> (OpenRelay, portas 80/443), com o tráfego criptografado. Se os dois estão no <b>mesmo Wi-Fi</b> e não conecta — roteador com <b>isolamento de clientes</b> bloqueia a rota local entre os aparelhos — as <b>tentativas finais de quem entra já forçam só o relay</b> automaticamente, e o botão <b>📶 Mesmo Wi-Fi</b> na tela do multiplayer força isso desde o início, <b>nos dois celulares</b>: o tráfego sai pra internet e volta pelo relay, ignorando a rede local. Quem entra <b>tenta automaticamente algumas vezes</b> antes de mostrar erro, e o anfitrião <b>mantém a sala aberta e se reconecta sozinho</b> se a ligação com o servidor de salas cair — mas precisa <b>deixar a tela do jogo aberta</b> até o outro entrar. Quem está no turno transmite a <b>mesa completa a cada ação, com versão</b>, e o outro lado espelha e confirma; um <b>heartbeat</b> confere as versões dos dois lados e quem ficou pra trás recebe a mesa atual, então mão, campo e stand by batem nos dois aparelhos mesmo se a rede travar no meio. <b>Mão, deck e armadilha virada nunca são enviados</b> — só as contagens. Ativar armadilha e escolher quem volta pra mão são pedidos <b>reenviados até o defensor confirmar que viu</b>; sem resposta em <b>30 segundos</b>, o ataque resolve sem armadilha e os dois são avisados, em vez de congelar.</li>
         <li><b>Publicar (GitHub + Vercel):</b> suba este <code>index.html</code> num repositório e importe na Vercel como site estático — <b>sem build, sem variáveis de ambiente, sem backend</b>. O multiplayer já funciona assim, de graça, inclusive só pelo celular.</li>
-        <li><b>Limites:</b> os dois precisam estar <b>online ao mesmo tempo</b> (se um sair ou cair, a partida encerra). Se não conectar, o erro diz o motivo: <b>sala não encontrada</b> = código errado ou anfitrião sem a sala aberta; <b>falha de rede/conexão não fechou</b> = a rede de um dos lados está bloqueando mesmo com relay — se estão no mesmo Wi-Fi, ativem o <b>📶 Mesmo Wi-Fi</b> nos dois celulares e tentem de novo; se ainda não fechar, troquem um dos lados de rede (Wi-Fi ⇄ 4G/5G). Sem ranking online ainda: a <b>tabela do 🏆 Ranqueado junta as contas salvas neste aparelho</b> — nome, pontos (<b>vitória +25, derrota −15</b>, mínimo 0), vitórias/derrotas e patente, ordenada por pontos — e aparece no <b>👤 Perfil do jogador</b> (com sua posição, pontos, vitórias/derrotas e patente), no <b>painel do multiplayer</b> e <b>dentro do 🏆 Ranqueado</b> (no (?) do modo e na sala). Ranking online compartilhado um dia pediria um backend (ex.: Supabase) mantendo as mesmas regras.</li>
+        <li><b>Limites:</b> os dois precisam estar <b>online ao mesmo tempo</b> (se um sair ou cair, a partida encerra). Se não conectar, o erro diz o motivo: <b>sala não encontrada</b> = código errado ou anfitrião sem a sala aberta; <b>falha de rede/conexão não fechou</b> = a rede de um dos lados está bloqueando mesmo com relay — se estão no mesmo Wi-Fi, ativem o <b>📶 Mesmo Wi-Fi</b> nos dois celulares e tentem de novo; se ainda não fechar, troquem um dos lados de rede (Wi-Fi ⇄ 4G/5G). Sem ranking online ainda: a <b>tabela do ranking lista todas as contas salvas neste aparelho</b> (mesmo com 0 pts, sem nunca ter jogado ranqueado) — nome, pontos totais (<b>🏆 Ranqueado: vitória +25, derrota −15</b>, mínimo 0; <b>🏰 Campanha: Veterano +5 e Lenda +10 por fase vencida</b>, uma única vez por fase — Aprendiz/Casual não pontuam e refazer não farma), a origem dos pontos (🏰 campanha · 🏆 ranqueado), vitórias/derrotas e patente, ordenada por pontos — e aparece no <b>👤 Perfil do jogador</b> (com sua posição, pontos, vitórias/derrotas e patente), no <b>painel do multiplayer</b> e <b>dentro do 🏆 Ranqueado</b> (no (?) do modo e na sala). Ranking online compartilhado um dia pediria um backend (ex.: Supabase) mantendo as mesmas regras.</li>
       </ul>
     </div>
   </section>
@@ -1464,9 +1466,9 @@ var CAMPAIGN_DIFFS=[
   {id:"medium",icon:"🧠",label:"Casual",ai:"medium",hp:6,title:"Casual",
    sub:"IA média · você ♥6 × chefe ♥6 · inimigo de deck da classe"},
   {id:"aggressive",icon:"🔥",label:"Veterano",ai:"aggressive",hp:6,title:"Veterano",
-   sub:"IA agressiva · você ♥6 × chefe ♥6 · inimigo de deck da classe"},
+   sub:"IA agressiva · você ♥6 × chefe ♥6 · inimigo de deck da classe · +5 pts/fase no ranking"},
   {id:"survivor",icon:"💀",label:"Lenda",ai:"aggressive",hp:1,title:"Lenda",
-   sub:"IA agressiva · você ♥1 × chefe ♥6 · inimigo de deck da classe"}];
+   sub:"IA agressiva · você ♥1 × chefe ♥6 · inimigo de deck da classe · +10 pts/fase no ranking"}];
 function campaignDiff(id){
   for(var i=0;i<CAMPAIGN_DIFFS.length;i++)
     if(CAMPAIGN_DIFFS[i].id===id) return CAMPAIGN_DIFFS[i];
@@ -2372,10 +2374,14 @@ function submitDeckImport(){
   deckImportState=null;
   saveCustomDeck(deck,ctx);
 }
-/* ================= ranking local (Ranqueado multiplayer) =================
-   Vitoria/derrota no modo Ranqueado conta aqui: pontos, vitorias,
-   derrotas e patente simples Bronze -> Lenda, salvo no aparelho.
-   +25 por vitoria, -15 por derrota (nunca abaixo de 0). */
+/* ================= ranking local (contas deste aparelho) =================
+   Pontos TOTAIS = 🏆 Ranqueado multiplayer (+25 vitoria / -15 derrota,
+   nunca abaixo de 0, salvo na conta) + 🏰 Campanha (Veterano +5 e
+   Lenda +10 por fase vencida; Aprendiz/Casual nao pontuam). Os pontos
+   da campanha sao DERIVADOS das fases ja vencidas (diffBeaten), entao
+   valem retroativo e refazer a mesma fase nunca farma de novo.
+   Patente simples Bronze -> Lenda pelo total. Toda conta criada neste
+   aparelho aparece na tabela, mesmo com 0 pts e sem ranqueado. */
 var RANK_TIERS=[
   {min:1500,icon:"👑",name:"Lenda"},{min:1000,icon:"🔮",name:"Mestre"},
   {min:700,icon:"💎",name:"Diamante"},{min:450,icon:"💠",name:"Platina"},
@@ -2391,6 +2397,18 @@ try{
   }
 }catch(e){}
 function saveRanked(){ persistProgress(); }
+var CAMPAIGN_RANK_POINTS={aggressive:5,survivor:10}; /* Veterano/Lenda */
+function campaignRankPoints(camp){
+  var c=normalizeCampaign(camp),pts=0;
+  Object.keys(CAMPAIGN_RANK_POINTS).forEach(function(id){
+    pts+=c.diffBeaten[id].filter(Boolean).length*CAMPAIGN_RANK_POINTS[id];
+  });
+  return pts;
+}
+function myCampaignRankPoints(){
+  return account?campaignRankPoints(campaignProgress):0; /* convidado nao pontua */
+}
+function myTotalRankPoints(){ return rankedProgress.points+myCampaignRankPoints(); }
 function rankTier(points){
   for(var i=0;i<RANK_TIERS.length;i++)
     if(points>=RANK_TIERS[i].min) return RANK_TIERS[i];
@@ -2402,38 +2420,42 @@ function rankNextTier(points){
   return next;
 }
 function rankBadgeHTML(){
-  var tier=rankTier(rankedProgress.points),next=rankNextTier(rankedProgress.points);
+  var total=myTotalRankPoints(),tier=rankTier(total),next=rankNextTier(total);
   return '<div class="rank-badge"><span class="ri" aria-hidden="true">'+tier.icon+'</span>'+
-    '<span class="rn">Ranqueado · '+tier.name+' · '+rankedProgress.points+' pts'+
-    '<span class="rs">'+rankedProgress.wins+' vitória'+(rankedProgress.wins===1?"":"s")+
+    '<span class="rn">Ranking · '+tier.name+' · '+total+' pts'+
+    '<span class="rs">🏰 '+myCampaignRankPoints()+' campanha · 🏆 '+
+    rankedProgress.points+' ranqueado · '+rankedProgress.wins+' vitória'+
+    (rankedProgress.wins===1?"":"s")+
     ' · '+rankedProgress.losses+' derrota'+(rankedProgress.losses===1?"":"s")+
-    (next?' · faltam '+(next.min-rankedProgress.points)+' pts pra '+next.icon+' '+next.name
+    (next?' · faltam '+(next.min-total)+' pts pra '+next.icon+' '+next.name
          :' · patente máxima')+'</span></span></div>';
 }
 /* ranking numa linha curta, pro painel do multiplayer (o badge
    grande com detalhes fica na sala do Ranqueado) */
 function rankLineHTML(){
-  var tier=rankTier(rankedProgress.points);
+  var total=myTotalRankPoints(),tier=rankTier(total);
   return '<p class="mp-rank-line">🏆 '+tier.icon+' '+tier.name+' · '+
-    rankedProgress.points+' pts · '+rankedProgress.wins+'V–'+
-    rankedProgress.losses+'D</p>';
+    total+' pts (🏰 '+myCampaignRankPoints()+' · 🏆 '+rankedProgress.points+
+    ') · '+rankedProgress.wins+'V–'+rankedProgress.losses+'D</p>';
 }
-/* tabela do Ranqueado: nome, pontos, vitorias/derrotas e patente,
-   ordenada por pontos (vitoria +25, derrota -15, minimo 0 — ver
-   applyRankedResult). Sem servidor por enquanto, a fonte sao as
-   contas salvas NESTE aparelho; quando houver backend, e so trocar
-   o corpo de rankingRows() pela resposta dele — a tabela e o resto
-   do jogo consomem sempre este formato:
-   [{name,points,wins,losses,me}] ja ordenado. */
+/* tabela do ranking: TODAS as contas salvas NESTE aparelho (mesmo
+   0 pts, sem nunca ter jogado ranqueado), ordenadas pelo total
+   (🏰 campanha + 🏆 ranqueado). Sem servidor por enquanto; quando
+   houver backend, e so trocar o corpo de rankingRows() pela
+   resposta dele — a tabela e o resto do jogo consomem sempre este
+   formato: [{name,points,campaignPoints,rankedPoints,wins,losses,me}]
+   ja ordenado. */
 function rankingRows(){
   var all=loadAccounts(),rows=Object.keys(all).map(function(key){
-    var rec=all[key]||{},r=rec.ranked||{};
+    var rec=all[key]||{},r=rec.ranked||{},camp=rec.campaign;
     /* conta logada: vale o progresso em memoria, o mais fresco */
-    if(account&&account.key===key) r=rankedProgress;
+    if(account&&account.key===key){ r=rankedProgress; camp=campaignProgress; }
     var prof=(account&&account.key===key)?myProfilePayload()
       :sanitizeProfile(rec.profile);
+    var rankedPts=Math.max(0,Math.floor(Number(r.points)||0)),
+        campPts=campaignRankPoints(camp);
     return {name:rec.name||key,
-      points:Math.max(0,Math.floor(Number(r.points)||0)),
+      points:rankedPts+campPts,campaignPoints:campPts,rankedPoints:rankedPts,
       wins:Math.max(0,Math.floor(Number(r.wins)||0)),
       losses:Math.max(0,Math.floor(Number(r.losses)||0)),
       emblem:prof.emblem,aura:prof.aura,
@@ -2451,9 +2473,10 @@ function rankingTableHTML(){
   var head='<div class="rank-table-wrap">';
   if(!rows.length)
     return head+'<div class="rank-empty">Nenhuma conta neste aparelho ainda — '+
-      'cria uma conta e joga o 🏆 Ranqueado pra aparecer aqui.</div></div>'+
-      '<p class="rank-note">Vitória +25 pts · derrota −15 pts (mínimo 0). '+
-      'Sem servidor por enquanto: a tabela junta as contas salvas neste aparelho.</p>';
+      'cria uma conta pra aparecer aqui (mesmo com 0 pts).</div></div>'+
+      '<p class="rank-note">🏰 Campanha: Veterano +5/fase · Lenda +10/fase '+
+      '(uma vez por fase). 🏆 Ranqueado: vitória +25 · derrota −15 (mínimo 0). '+
+      'Sem servidor por enquanto: a tabela lista as contas salvas neste aparelho.</p>';
   return head+'<table class="rank-table" aria-label="Ranking do Ranqueado">'+
     '<thead><tr><th>#</th><th>Jogador</th><th>Pts</th><th>V–D</th><th>Patente</th></tr></thead>'+
     '<tbody>'+rows.map(function(r,i){
@@ -2463,13 +2486,16 @@ function rankingTableHTML(){
         profileAvatarHTML(r.emblem,r.aura,r.name,"xs")+
         '<span class="rp-name">'+esc(r.name)+(r.me?" (você)":"")+
         (r.title?'<span class="rp-title">'+esc(r.title)+'</span>':"")+
+        '<span class="rp-src">🏰 '+r.campaignPoints+' · 🏆 '+r.rankedPoints+'</span>'+
         '</span></span></td>'+
         '<td class="pts">'+r.points+'</td>'+
         '<td class="wl">'+r.wins+'V–'+r.losses+'D</td>'+
         '<td>'+tier.icon+' '+tier.name+'</td></tr>';
     }).join("")+'</tbody></table></div>'+
-    '<p class="rank-note">Vitória +25 pts · derrota −15 pts (mínimo 0). '+
-    'Sem servidor por enquanto: a tabela junta as contas salvas neste aparelho.</p>';
+    '<p class="rank-note">Total = 🏰 Campanha (Veterano +5/fase · Lenda +10/fase, '+
+    'uma vez por fase; Aprendiz/Casual não pontuam) + 🏆 Ranqueado '+
+    '(vitória +25 · derrota −15, mínimo 0). Toda conta criada neste aparelho '+
+    'aparece aqui, mesmo com 0 pts.</p>';
 }
 function myRankPosition(){
   if(!account) return null;
@@ -2482,7 +2508,8 @@ function applyRankedResult(win){
   if(win){ rankedProgress.wins++; rankedProgress.points+=25; }
   else{ rankedProgress.losses++; rankedProgress.points=Math.max(0,rankedProgress.points-15); }
   saveRanked();
-  return {delta:rankedProgress.points-before,tier:rankTier(rankedProgress.points)};
+  return {delta:rankedProgress.points-before,tier:rankTier(myTotalRankPoints()),
+    total:myTotalRankPoints()};
 }
 /* ================= contas locais =================
    Usuario + senha criados pelo jogador, guardados so neste aparelho
@@ -3657,7 +3684,7 @@ var MODES={
   campanha:{pre:"Modo",name:"Campanha",slots:["🏰"],soon:false,
     info:["<b>Antes de cada luta, você escolhe a sua classe</b> entre as que já desbloqueou vencendo fases anteriores — na primeira luta, sem nada desbloqueado, a tela mostra tudo 🔒 e você vai de <b>Sem classe</b>. O inimigo mantém a classe da fase, em <b>6 fases</b> do fácil ao difícil, com a IA subindo de nível junto.",
       "<b>Venceu a fase, desbloqueou a classe do inimigo</b>: ela libera pra você usar já na <b>próxima luta da Campanha</b> (e refazendo fase, e na Lenda), no <b>Modo Herói</b> e no <b>multiplayer</b> — e você <b>ganha o emblema</b> dela pro Perfil, com aura neon customizável. Classe ainda não vencida aparece com <b>🔒 cadeado</b> na lista.",
-      "<b>Modo de jogo</b> em cascata no topo: 🌱 <b>Aprendiz</b>, 🧠 <b>Casual</b>, 🔥 <b>Veterano</b> e 💀 <b>Lenda</b> (você ♥1 × chefe ♥6) — Veterano e Lenda só abrem <b>zerando no Casual</b>, e zerar num modo rende o <b>título dele</b>. No Aprendiz o inimigo usa o <b>Deck padrão</b>; do Casual pra cima, o <b>deck otimizado da classe dele</b>. Antes de cada luta você escolhe <b>sua classe e seu deck</b> (deck da classe, padrão ou personalizado)."],
+      "<b>Modo de jogo</b> em cascata no topo: 🌱 <b>Aprendiz</b>, 🧠 <b>Casual</b>, 🔥 <b>Veterano</b> e 💀 <b>Lenda</b> (você ♥1 × chefe ♥6) — Veterano e Lenda só abrem <b>zerando no Casual</b>, e zerar num modo rende o <b>título dele</b>. No Aprendiz o inimigo usa o <b>Deck padrão</b>; do Casual pra cima, o <b>deck otimizado da classe dele</b>. Antes de cada luta você escolhe <b>sua classe e seu deck</b> (deck da classe, padrão ou personalizado). Vencer fase no <b>Veterano</b> soma <b>+5 pts</b> e na <b>Lenda +10 pts</b> no ranking, uma vez por fase (Aprendiz/Casual não pontuam)."],
     chips:["🏰 6 fases","🎖 sua classe desbloqueada","🔓 vence e desbloqueia a classe"]},
   arcade:{pre:"Arcade",name:"1 classe",slots:["🎮"],soon:false,
     info:["<b>Uma classe por jogador</b>, com <b>todas liberadas</b> — sem cadeado da Campanha, qualquer classe vale.",
@@ -3669,7 +3696,7 @@ var MODES={
     chips:["🎖🎖 2 classes juntas","🔓 todas liberadas","🎲 dado/cooldown independentes"]},
   ranqueado:{pre:"Multiplayer",name:"Ranqueado",slots:["🏆"],soon:false,
     info:["<b>Uma classe por jogador</b>, só as <b>desbloqueadas na 🏰 Campanha</b> da sua conta.",
-      "<b>Vitória +25 pts, derrota −15</b>, patente de 🥉 Bronze até 👑 Lenda, salvo na conta. <b>Convidado não joga ranqueado</b> — cria uma conta e vence na Campanha."],
+      "<b>Vitória +25 pts, derrota −15</b> — e a 🏰 Campanha também soma no ranking: <b>Veterano +5/fase, Lenda +10/fase</b> (uma vez por fase; Aprendiz/Casual não pontuam). Patente de 🥉 Bronze até 👑 Lenda, salvo na conta. <b>Toda conta criada neste aparelho aparece no ranking</b>, mesmo com 0 pts. <b>Convidado não joga ranqueado</b> — cria uma conta e vence na Campanha."],
     chips:["🏆 1 classe desbloqueada","👤 precisa de conta","📈 pontos e patente"]},
   loucura:{pre:"Arcade",name:"Loucura",slots:["🏹","📯","⚔️"],soon:false,
     info:["<b>Três classes ao mesmo tempo</b> por jogador, com <b>dado pras 3 habilidades</b> no mesmo turno.",
@@ -4124,6 +4151,10 @@ function showCampaignModeInfo(id){
         ' · '+diffBeatenCount(x.id)+'/'+CAMPAIGN.length+
         (campaignDiffUnlocked(x.id)?"":" 🔒")+'</span>';
     }).join("")+'</div>'+
+    '<p>🏆 <b>Pontos no ranking:</b> <b>Aprendiz</b> e <b>Casual</b> não '+
+    'pontuam; vencer uma fase no <b>🔥 Veterano</b> soma <b>+5 pts</b> e na '+
+    '<b>💀 Lenda +10 pts</b>, <b>uma única vez por fase</b> (refazer não '+
+    'farma) — somando com o 🏆 Ranqueado do multiplayer (+25/−15).</p>'+
     '<p><b>Deck do inimigo:</b> só no <b>Aprendiz</b> ele usa o '+
     '<b>Deck padrão</b> (a receita equilibrada, pra aprender); do <b>Casual</b> '+
     'pra cima (<b>Casual/Veterano/Lenda</b>) ele já usa o '+
@@ -4340,7 +4371,8 @@ function renderMenu(view){
     return;
   }
   if(view==="profile"){
-    var tier=rankTier(rankedProgress.points),next=rankNextTier(rankedProgress.points);
+    var campPts=myCampaignRankPoints(),totalPts=myTotalRankPoints();
+    var tier=rankTier(totalPts),next=rankNextTier(totalPts);
     var pos=myRankPosition(),unlocked=unlockedClassIds();
     var emblemNow=effectiveEmblem();
     var titleNow=myTitle();
@@ -4431,14 +4463,16 @@ function renderMenu(view){
         :"🎭 Convidado: emblemas e classes liberados nesta sessão — nada é salvo e não pontua no Ranqueado.")+
       '</span></div>'+editCard+
       '<div class="user-sec">🏆 Meu ranking'+
-      '<span class="sub">Ranqueado do multiplayer · vitória +25 pts, derrota −15 pts (mínimo 0)</span></div>'+
+      '<span class="sub">🏰 Campanha (Veterano +5/fase · Lenda +10/fase) + 🏆 Ranqueado (vitória +25 · derrota −15)</span></div>'+
       '<div class="profile-rank">'+
       '<div class="pr"><b>'+(pos?pos+'º':"—")+'</b><span>posição</span></div>'+
       '<div class="pr"><b>'+tier.icon+' '+tier.name+'</b><span>patente</span></div>'+
-      '<div class="pr"><b>'+rankedProgress.points+' pts</b><span>pontos</span></div>'+
+      '<div class="pr"><b>'+totalPts+' pts</b><span>pontos</span></div>'+
       '<div class="pr"><b>'+rankedProgress.wins+'V–'+rankedProgress.losses+'D</b><span>vitórias–derrotas</span></div>'+
       '</div>'+
-      (account?(next?'<p class="rank-note">Faltam '+(next.min-rankedProgress.points)+
+      (account?'<p class="rank-note">🏰 '+campPts+' pts da Campanha · 🏆 '+
+          rankedProgress.points+' pts do Ranqueado.</p>':"")+
+      (account?(next?'<p class="rank-note">Faltam '+(next.min-totalPts)+
           ' pts pra '+next.icon+' '+next.name+'.</p>'
         :'<p class="rank-note">👑 Patente máxima.</p>')
         :'<p class="rank-note">Convidado não pontua — cria uma conta pra entrar no ranking.</p>')+
@@ -5281,11 +5315,21 @@ function checkWin(){
       var fc=CLASSES[camp.cls],firstWin=win&&!campaignBeaten(campaignPhase);
       var diff=campaignDiff(campaignRunDiff),
           titleBefore=campaignTitleFor(campaignProgress),titleEarned=null;
+      var campPtsEarned=(win&&account&&CAMPAIGN_RANK_POINTS[diff.id]&&
+            !campaignProgress.diffBeaten[diff.id][campaignPhase])
+            ?CAMPAIGN_RANK_POINTS[diff.id]:0;
+      var campPtsAlready=!!(win&&account&&CAMPAIGN_RANK_POINTS[diff.id]&&
+            campaignProgress.diffBeaten[diff.id][campaignPhase]);
       if(win&&!campaignProgress.diffBeaten[diff.id][campaignPhase]){
         campaignProgress.diffBeaten[diff.id][campaignPhase]=true;
         if(campaignTitleFor(campaignProgress)!==titleBefore)
           titleEarned=campaignTitleFor(campaignProgress);
         persistProgress();
+        if(campPtsEarned)
+          log("🏆 <b>+"+campPtsEarned+" pts no ranking</b> ("+diff.label+
+              ", fase "+(campaignPhase+1)+") — total <b>"+
+              myTotalRankPoints()+" pts</b> (🏰 "+myCampaignRankPoints()+
+              " campanha · 🏆 "+rankedProgress.points+" ranqueado).",null,"");
       }
       if(!G.historyCounted){ G.historyCounted=true;
         recordHistory("🏰 Campanha fase "+(campaignPhase+1)+" ("+fc.name+", "+diff.label+"): "+
@@ -5306,6 +5350,12 @@ function checkWin(){
       }
       extra='<p>🏰 <b>Fase '+(campaignPhase+1)+' de '+CAMPAIGN.length+': '+esc(camp.title)+'</b> '+
         '('+diff.icon+' '+diff.label+' · '+diffBeatenCount(diff.id)+'/'+CAMPAIGN.length+' fases)</p>'+
+        (campPtsEarned?'<p>🏆 <b>+'+campPtsEarned+' pts no ranking</b> ('+
+           diff.label+', fase '+(campaignPhase+1)+') — total <b>'+
+           myTotalRankPoints()+' pts</b> (🏰 '+myCampaignRankPoints()+
+           ' campanha · 🏆 '+rankedProgress.points+' ranqueado).</p>'
+          :campPtsAlready?'<p>🏆 Essa fase no '+diff.label+
+           ' já contou pro ranking — refazer não soma de novo.</p>':"")+
         (win&&diff.id==="medium"&&diffBeatenCount("medium")>=CAMPAIGN.length
           ?'<p>🔓 <b>Campanha zerada no Casual!</b> Os modos <b>🔥 Veterano</b> e '+
            '<b>💀 Lenda</b> estão abertos — IA agressiva e o chefe de '+
@@ -5335,10 +5385,14 @@ function checkWin(){
       G.rankedCounted=true;
       var rr=applyRankedResult(win);
       log("🏆 <b>Ranqueado:</b> "+(rr.delta>=0?"+":"")+rr.delta+" pts — agora "+
-          rr.tier.icon+" <b>"+rr.tier.name+" · "+rankedProgress.points+" pts</b> ("+
-          rankedProgress.wins+"V / "+rankedProgress.losses+"D, salvo no aparelho).",null,"");
+          rr.tier.icon+" <b>"+rr.tier.name+" · "+rr.total+" pts</b> (🏰 "+
+          myCampaignRankPoints()+" campanha · 🏆 "+rankedProgress.points+
+          " ranqueado · "+rankedProgress.wins+"V / "+rankedProgress.losses+
+          "D, salvo no aparelho).",null,"");
       extra+='<p>🏆 <b>Ranqueado:</b> '+(rr.delta>=0?"+":"")+rr.delta+' pts → <b>'+
-        rr.tier.icon+' '+rr.tier.name+' · '+rankedProgress.points+' pts</b><br>'+
+        rr.tier.icon+' '+rr.tier.name+' · '+rr.total+' pts</b> (🏰 '+
+        myCampaignRankPoints()+' campanha · 🏆 '+rankedProgress.points+
+        ' ranqueado)<br>'+
         rankedProgress.wins+' vitória'+(rankedProgress.wins===1?"":"s")+' · '+
         rankedProgress.losses+' derrota'+(rankedProgress.losses===1?"":"s")+
         ' (ranking salvo no aparelho)</p>';
