@@ -119,23 +119,26 @@
     -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
   body.in-game .pause-btn{display:grid}
   /* perigo na mesa (decisao do Vitor): deck zerado (fadiga) ou 2 PV =
-     as cores perdem vibracao e voltam em ritmo de coracao (~2,6s,
-     bem discreto); 1 PV = perda maior e fixa. A entrada/saida e
-     gradual (transicao de 3s) pra ninguem perceber um corte seco.
-     So a mesa dessatura — menus e overlays ficam normais. Quem
-     liga/desliga as classes e syncDangerFx() (§19), a cada render. */
+     as cores perdem vibracao e voltam em ritmo de coracao (~2,6s),
+     com amplitude BEM perceptivel (a versao discreta, dip de .86,
+     ele quase nao viu: agora a mesa nunca volta a cor cheia e o
+     batimento derruba pra ~.35); 1 PV = quase cinza, fixo, um
+     pouco mais escuro. A entrada/saida e gradual (transicao de 3s)
+     pra ninguem perceber um corte seco. So a mesa dessatura —
+     menus e overlays ficam normais. Quem liga/desliga as classes
+     e syncDangerFx() (§19), a cada render. */
   body.in-game .table{transition:filter 3s ease}
   body.in-game.danger-pulse .table{animation:dangerPulse 2.6s ease-in-out infinite}
-  body.in-game.danger-low .table{filter:saturate(.7)}
+  body.in-game.danger-low .table{filter:saturate(.18) brightness(.88)}
   @keyframes dangerPulse{
-    0%,100%{filter:saturate(1)}
-    18%{filter:saturate(.86)}
-    32%{filter:saturate(.94)}
-    46%{filter:saturate(.87)}
-    70%{filter:saturate(.98)}
+    0%,100%{filter:saturate(.8) brightness(.97)}
+    18%{filter:saturate(.35) brightness(.9)}
+    32%{filter:saturate(.6) brightness(.94)}
+    46%{filter:saturate(.4) brightness(.91)}
+    70%{filter:saturate(.72) brightness(.96)}
   }
   @media (prefers-reduced-motion: reduce){
-    body.in-game.danger-pulse .table{animation:none;filter:saturate(.88)}
+    body.in-game.danger-pulse .table{animation:none;filter:saturate(.5) brightness(.93)}
   }
   /* com menu/dado/fim de partida na tela, o botao some de vez */
   body:has(.menu-overlay) .pause-btn,body:has(.dice-overlay) .pause-btn,
@@ -4382,7 +4385,7 @@ function setInGame(on){
 }
 /* saturacao da mesa conforme o perigo do JOGADOR (decisao do
    Vitor): deck proprio zerado (fadiga, fora da Loucura) ou 2 PV =
-   pulso discreto de coracao; 1 PV = dessaturacao maior e fixa.
+   pulso de coracao bem perceptivel; 1 PV = quase cinza, fixo.
    So durante a partida — menu, fim de jogo e o deck do oponente
    zerado nao mexem na tela. Chamado a cada render(), igual a
    trilha da fadiga (syncMusicMode); o CSS (§02) cuida da

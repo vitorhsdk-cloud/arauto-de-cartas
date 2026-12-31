@@ -37,7 +37,7 @@ Consultar junto com o `GUIA-DO-CODIGO.md` (mapa dos setores do código).
 - Ataque é seta + destaque de quem ataca/alvo + número de dano flutuante (ícone + número, sem palavra). Convocação, acampamento, +2 e Repelir virado: pop na carta que entrou. IA armando armadilha: flash no slot. Dado de classe da IA: ícone + número do dado.
 - Animações em fila curta, sem travar a partida além do necessário.
 - O jogador nunca deve ficar perdido sobre o que acabou de acontecer — mas quem conta é a animação e a mesa, não uma frase saltitando.
-- Perigo dessatura a mesa, bem discreto e gradual: deck do jogador zerado (fadiga) ou 2 PV = cores perdem vibração e voltam em ritmo de coração (~2,6s); 1 PV = perda de saturação maior e fixa. Transição lenta (~3s) pra nunca parecer corte seco, só na partida (menu e overlays normais) e sem atrapalhar a leitura das cartas.
+- Perigo dessatura a mesa, **bem perceptível** e gradual: deck do jogador zerado (fadiga) ou 2 PV = cores perdem vibração e voltam em ritmo de coração (~2,6s, amplitude forte — a mesa nunca volta à cor cheia e o batimento derruba a saturação pra ~35%); 1 PV = mesa quase cinza (saturação ~18%, um pouco mais escura), fixa. Transição lenta (~3s) pra nunca parecer corte seco, só na partida (menu e overlays normais) e sem atrapalhar a leitura das cartas. (A versão discreta original foi rejeitada pelo Vitor: "quase não vi diferença".)
 
 ## Regras de ouro do design
 - Uma decisão por vez com Vitor; correções dele valem exatamente, sem recolocar o que ele removeu.
