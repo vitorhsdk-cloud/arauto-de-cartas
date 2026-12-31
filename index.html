@@ -179,7 +179,6 @@
     color:rgba(255,255,255,.7);font-weight:800;font-size:12px;text-align:center}
   .minion.fits{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,179,1,.55)}
   .minion.standby{border-style:dashed;border-color:rgba(255,233,168,.9)}
-  .minion.standby .face{filter:grayscale(.5);opacity:.8}
   .minion.ready{border-color:#b7ffc9}
   .pair{display:flex;justify-content:center}
   .pair .pc{width:38px;height:52px;border-radius:8px;border:2.5px solid #fff;display:grid;place-items:center;
@@ -189,7 +188,6 @@
   .pair .pc.red.hurt{background:#7a1010}
   .pair .pc.solo{margin-left:0}
   .mline{display:flex;align-items:center;gap:5px;font-weight:900;font-size:14px}
-  .face{font-size:21px;line-height:1}
   .stat{border-radius:7px;padding:1px 6px;font-size:13.5px}
   .stat.atk{background:var(--yellow);color:#3a2a00}
   .stat.life{background:var(--red);color:#fff}
@@ -821,7 +819,7 @@
         <button data-v="aggressive">🔥 Agressiva</button>
       </div>
       <span class="ai-note" id="ai-note">🧠 defende bem, segura carta e usa Repelir/armadilha com critério</span>
-      <button type="button" class="sound-btn" id="sound-toggle" aria-pressed="true" title="Efeitos sonoros">🔊 Som</button>
+      <button type="button" class="sound-btn" id="sound-toggle" aria-pressed="true" title="Som: efeitos e trilha sonora">🔊 Som</button>
     </div>
     <div class="table-wrap" id="table-wrap">
       <div class="table" id="table"></div>
@@ -867,31 +865,31 @@
     <div class="panel">
       <h2>Regras</h2>
       <ul class="rules">
-        <li><span class="dot" style="background:var(--red)"></span> <b>Vermelho = o guerreiro</b> (a vida dele ♥) · <span class="dot" style="background:var(--yellow)"></span> <b>amarelo = a arma</b> que ele usa (⚔) · <span class="dot" style="background:var(--green)"></span> <b>verde = acampamento</b> (elixir total ⛺). Azul fora por enquanto. As cartas de efeito são <b>habilidades</b>: Bloqueio, Volta, +2 e a bola preta.</li>
+        <li><span class="dot" style="background:var(--red)"></span> <b>Vermelho = o guerreiro</b> (a vida dele ♥) · <span class="dot" style="background:var(--yellow)"></span> <b>amarelo = a arma</b> que ele usa (⚔) · <span class="dot" style="background:var(--green)"></span> <b>verde = acampamento</b> (espaço total ⛺). Azul fora por enquanto. As cartas de efeito são <b>habilidades</b>: Bloqueio, Volta, +2 e a bola preta.</li>
         <li>✨ <b>Aura de raridade:</b> carta de valor <b>7</b> é <b>Rara</b> (aura <b>dourada</b>), <b>8</b> é <b>Épica</b> (aura <b>azul diamante</b>) e <b>9 ou mais</b> é <b>Lendária</b> (aura <b>roxa forte pulsando</b>). Vale pelo <b>valor atual, já com buff</b> — guerreiro, arma e acampamento, na mão e no campo: um <b>6 com +2 vira 8 e ganha aura épica</b>, outro +2 e vira <b>lendário</b>; bola preta e passiva contam enquanto durarem. Dá pra <b>fabricar carta rara durante a partida</b> empilhando buff. <b>Exceção: Repelir virado não brilha</b> (entregaria o valor) — a aura dele só aparece depois de revelado. No baralho, guerreiro/arma vão até 6 e acampamento 8/9 só aparece no <b>Pesado</b> (ou personalizado com muitos verdes). 👑 <b>Lendário é imune a armadilha:</b> minion com <b>arma ⚔9+ ou guerreiro ♥9+</b> (valor atual, já com buff) <b>não dispara nem pode ser alvo de Bloqueio/Volta</b> — o defensor nem recebe a opção de ativar, o ataque resolve direto e a armadilha fica armada, com aviso no registro. <b>Acampamento lendário ⛺9+ também não pode ser banido</b>: o Bloqueio verde bane o <b>maior acampamento não-lendário</b> do atacante; se ele só tiver acampamento lendário, a armadilha <b>não ativa</b> contra esse ataque. Vale pros dois lados, contra a IA e no multiplayer.</li>
         <li>🎲 <b>Início da partida:</b> ao abrir, escolha <b>🎭 Jogar como convidado</b> (tudo liberado, sem salvar) ou <b>👤 Entrar com conta</b> (usuário + senha que você cria; salva Campanha, classes, ranking e histórico neste aparelho). Solo: <b>Clássico</b>, <b>Herói</b> (1 classe) e <b>Campanha</b> (6 fases, vencer desbloqueia a classe). Multiplayer: só <b>🏆 Ranqueado</b> e <b>🎮 Arcade</b> — dentro do Arcade, <b>1 classe</b>, <b>Multiclasses</b> (2 juntas) ou <b>Loucura</b> (3 juntas, ⛺ fixo 30, cartas até 9/9). Escolheu o modo, a sala abre. <b>Maior dado começa</b>; quem joga em segundo compra 3 no turno 1.</li>
         <li>🎲 <b>Dado 3D só em duas contagens</b>, pra não bagunçar o cenário: a <b>vida do jogador</b> e <b>quantos turnos a carta passiva ainda fica em campo</b>. <b>Minion e Repelir não têm dado</b> — a vida deles fica nos números da própria carta. Perdeu PV ou passou o turno, o dado <b>gira pra face de número inferior</b>. A passiva +2 entra com o dado no <b>2</b>, gira pra <b>1</b> no turno do oponente e sai no início do seu próximo turno; a <b>bola preta</b> na passiva entra com o dado no <b>6</b> e gira pra baixo a cada turno do dono.</li>
-        <li><b>Acampamento = elixir total da mesa.</b> Máx. 3 em campo, até 3 por turno (toque no verde e baixa direto). A <b>soma dos acampamentos</b> é o teto: acampamentos 9+8 = ⛺17 de elixir. São passivos, ficam atrás separados dos minions e continuam quando algo morre. <b>Substituir só com os 3 em campo</b> (velho vai pro cemitério verde) e o total novo não pode ficar abaixo do elixir já usado. O elixir total é a soma dos acampamentos <b>como estão em campo</b>: carta <b>drenada pelo Recrutador</b> vale o número menor que ela mostra (7 vira 6, depois 5…), e <b>substituir por carta nova entra com o valor cheio dela</b>. <b>Sem nenhum acampamento em campo, tudo volta pra mão do dono</b> — minions, guerreiros sem arma, Repelir e soldados recrutados — e ele <b>descarta até ficar com 6</b> no fim do turno dele.</li>
-        <li><b>Minion</b> = guerreiro vermelho + arma amarela, e <b>custa ♥+⚔ do elixir total</b> enquanto estiver em campo (ex.: guerreiro 5 com arma 5 ocupa ⛺10). Quantos couberem no elixir livre, até o <b>limite de campo: máximo 5 corpos por lado no total</b>, contando <b>tudo</b> — minion com arma, guerreiro sem arma, Repelir e soldado recrutado (revivido também). O contador <b>⚔ campo X/5</b> fica ao lado do nome dos dois lados. Com <b>5 em campo não convoca, não recruta, não arma Repelir nem revive</b> até abrir vaga (completar um guerreiro sem arma com arma nova não aumenta a contagem e continua permitido). Vale pra você, pra IA e no multiplayer. Nasce em <b>stand by</b>: já pode ser alvo e impede golpe direto, mas ataca só no próximo turno do dono. Quando morre, o elixir libera. <b>Dá pra convocar o guerreiro sozinho, sem arma, de propósito</b> — ele vira uma <b>barreira humana</b> em posição normal: <b>impede golpe direto</b> e ocupa só o ♥ dele no elixir, esperando uma arma. <b>Quando ganha arma nova, ataca no mesmo turno</b> (sem stand by — só fica em stand by se ele mesmo acabou de ser convocado sozinho naquele turno).</li>
-        <li><b>Repelir</b> = vermelho sozinho, virado na horizontal na fileira dos minions. <b>No máximo 2 Repelir em campo por jogador</b> — com os 2 armados, vermelho novo só convoca minion ou espera um cair. E <b>cada um ocupa o ♥ dele no elixir</b> enquanto estiver em campo (Repelir ♥6 ocupa ⛺6): sem elixir livre, não arma Repelir nem convoca outro minion. O inimigo é obrigado a atacar um Repelir primeiro. Ele <b>repele só no golpe que o revela</b>: ♥ maior que o ⚔, só o atacante morre e o Repelir não perde nada de vida; ♥ igual ao ⚔, os dois morrem; ♥ menor, a defesa cai. <b>Depois de revelado, não repele mais — vira só uma carta de defesa</b> (a etiqueta muda pra 🛡 Defesa): o dano dos golpes seguintes <b>subtrai do ♥ dele</b> e <b>não devolve nada no atacante</b>, que sai intacto; se o dano zerar o ♥, a defesa cai e o atacante continua em campo.</li>
+        <li><b>Acampamento = espaço total da mesa.</b> Máx. 3 em campo, até 3 por turno (toque no verde e baixa direto). A <b>soma dos acampamentos</b> é o teto: acampamentos 9+8 = ⛺17 de espaço. São passivos, ficam atrás separados dos minions e continuam quando algo morre. <b>Substituir só com os 3 em campo</b> (velho vai pro cemitério verde) e o total novo não pode ficar abaixo do espaço já usado. O espaço total é a soma dos acampamentos <b>como estão em campo</b>: carta <b>drenada pelo Recrutador</b> vale o número menor que ela mostra (7 vira 6, depois 5…), e <b>substituir por carta nova entra com o valor cheio dela</b>. <b>Sem nenhum acampamento em campo, tudo volta pra mão do dono</b> — minions, guerreiros sem arma, Repelir e soldados recrutados — e ele <b>descarta até ficar com 6</b> no fim do turno dele.</li>
+        <li><b>Minion</b> = guerreiro vermelho + arma amarela, e <b>custa ♥+⚔ do espaço total</b> enquanto estiver em campo (ex.: guerreiro 5 com arma 5 ocupa ⛺10). Quantos couberem no espaço livre, até o <b>limite de campo: máximo 5 corpos por lado no total</b>, contando <b>tudo</b> — minion com arma, guerreiro sem arma, Repelir e soldado recrutado (revivido também). O contador <b>⚔ campo X/5</b> fica ao lado do nome dos dois lados. Com <b>5 em campo não convoca, não recruta, não arma Repelir nem revive</b> até abrir vaga (completar um guerreiro sem arma com arma nova não aumenta a contagem e continua permitido). Vale pra você, pra IA e no multiplayer. Nasce em <b>stand by</b>: já pode ser alvo e impede golpe direto, mas ataca só no próximo turno do dono. Quando morre, o espaço libera. <b>Dá pra convocar o guerreiro sozinho, sem arma, de propósito</b> — ele vira uma <b>barreira humana</b> em posição normal: <b>impede golpe direto</b> e ocupa só o ♥ dele no espaço, esperando uma arma. <b>Quando ganha arma nova, ataca no mesmo turno</b> (sem stand by — só fica em stand by se ele mesmo acabou de ser convocado sozinho naquele turno).</li>
+        <li><b>Repelir</b> = vermelho sozinho, virado na horizontal na fileira dos minions. <b>No máximo 2 Repelir em campo por jogador</b> — com os 2 armados, vermelho novo só convoca minion ou espera um cair. E <b>cada um ocupa o ♥ dele no espaço</b> enquanto estiver em campo (Repelir ♥6 ocupa ⛺6): sem espaço livre, não arma Repelir nem convoca outro minion. O inimigo é obrigado a atacar um Repelir primeiro. Ele <b>repele só no golpe que o revela</b>: ♥ maior que o ⚔, só o atacante morre e o Repelir não perde nada de vida; ♥ igual ao ⚔, os dois morrem; ♥ menor, a defesa cai. <b>Depois de revelado, não repele mais — vira só uma carta de defesa</b> (a etiqueta muda pra 🛡 Defesa): o dano dos golpes seguintes <b>subtrai do ♥ dele</b> e <b>não devolve nada no atacante</b>, que sai intacto; se o dano zerar o ♥, a defesa cai e o atacante continua em campo.</li>
         <li><b>Preparação antes de atacar:</b> na fase de preparação do seu turno você baixa acampamento, convoca minion, arma a armadilha e usa <b>+2 / bola preta</b> (passiva ou direto). <b>Bloqueio e Volta não ativam da mão</b> — habilidade de resposta só existe armada no slot da armadilha. Entrou na fase de ataque sem atacar ainda, dá pra voltar pra preparação.</li>
-        <li><b>Bloqueio ⊘: só como armadilha</b> (só 1 armada atrás), nunca direto da mão. Quando o oponente ataca e você ativa, o <b>ataque é cancelado</b> (o atacante gasta o ataque do turno) e o efeito é pela cor: <b>verde</b> bane o <b>maior acampamento não-lendário do atacante</b> (automático; <b>acampamento lendário ⛺9+ é imune</b> — se o atacante só tiver acampamento lendário, o Bloqueio verde <b>não ativa</b> contra esse ataque) — se sobrar acampamento mas ele não sustentar o elixir em campo, <b>o dono escolhe quem volta pra mão dele</b> até caber (bônus +2/bola preta de quem voltar são removidos); <b>se era o único acampamento, sem acampamento tudo volta pra mão automaticamente</b> — minions, guerreiros sem arma, Repelir e soldados recrutados 1/1 (como guerreiro ♥1 + arma ⚔1) — e o dono <b>descarta até ficar com 6</b> no fim do turno dele; <b>amarelo</b> bane <b>a arma</b> do atacante — o <b>guerreiro fica em campo em posição normal, de prontidão</b>: impede golpe direto, ocupa só a vida dele no elixir e, com arma nova, <b>ataca no mesmo turno</b>; <b>vermelho</b> mata o <b>minion por completo</b> — o guerreiro é a carta vermelha, então ele e a arma vão juntos pro cemitério. <b>Contra atacante lendário (⚔9+ ou ♥9+), nenhum Bloqueio ativa</b> — lendário é imune a armadilha.</li>
+        <li><b>Bloqueio ⊘: só como armadilha</b> (só 1 armada atrás), nunca direto da mão. Quando o oponente ataca e você ativa, o <b>ataque é cancelado</b> (o atacante gasta o ataque do turno) e o efeito é pela cor: <b>verde</b> bane o <b>maior acampamento não-lendário do atacante</b> (automático; <b>acampamento lendário ⛺9+ é imune</b> — se o atacante só tiver acampamento lendário, o Bloqueio verde <b>não ativa</b> contra esse ataque) — se sobrar acampamento mas ele não sustentar o espaço em campo, <b>o dono escolhe quem volta pra mão dele</b> até caber (bônus +2/bola preta de quem voltar são removidos); <b>se era o único acampamento, sem acampamento tudo volta pra mão automaticamente</b> — minions, guerreiros sem arma, Repelir e soldados recrutados 1/1 (como guerreiro ♥1 + arma ⚔1) — e o dono <b>descarta até ficar com 6</b> no fim do turno dele; <b>amarelo</b> bane <b>a arma</b> do atacante — o <b>guerreiro fica em campo em posição normal, de prontidão</b>: impede golpe direto, ocupa só a vida dele no espaço e, com arma nova, <b>ataca no mesmo turno</b>; <b>vermelho</b> mata o <b>minion por completo</b> — o guerreiro é a carta vermelha, então ele e a arma vão juntos pro cemitério. <b>Contra atacante lendário (⚔9+ ou ♥9+), nenhum Bloqueio ativa</b> — lendário é imune a armadilha.</li>
         <li><b>Volta ⇄: só existe o amarelo, e só como armadilha</b> (só 1 armadilha virada atrás). Quando ativa, o dano é <b>totalmente refletido</b>: quem ia receber o golpe <b>não toma nada</b> (nem o alvo, nem golpe direto) e o valor inteiro <b>volta no atacante</b>, subtraindo a vida dele. A armadilha é descartada. <b>Volta não ativa quando o golpe vai no Repelir</b>: o Repelir já é a defesa desse golpe (e no primeiro golpe nem perde vida), então nada de gastar duas defesas contra um atacante só — o Volta fica guardado pro golpe em minion ou direto. <b>Contra atacante lendário (⚔9+ ou ♥9+), o Volta também não ativa</b> — lendário é imune a armadilha.</li>
-        <li><b>+2 continua passiva e direto</b> na preparação: <b>direto</b> num minion/acampamento (permanente) ou no <b>slot de habilidade passiva 🌟</b>, ao lado da armadilha (só 1 por lado). <b>O bônus do +2 direto não conta no elixir</b>: guerreiro ♥4 com +2 vermelho vira ♥6 ocupando só ⛺4 (vale igual pra bola preta direta). <b>+2 verde empilhando no acampamento não tem limite</b>.</li>
-        <li><b>Habilidade passiva:</b> o +2 no slot vale pra <b>todos os seus minions</b> — amarelo ⚔+2, vermelho ♥+2 — ou, se for <b>verde, elixir total ⛺+2</b>. Dura <b>2 turnos</b>: o seu e o do oponente. No <b>início do seu próximo turno</b> a carta é descartada e o efeito desfaz (minion machucado pode cair sem o ♥ extra; elixir extra já gasto devolve pra mão o que não couber). Repelir não recebe o bônus. Habilidades em dobro, <b>duas cópias de cada tipo</b>: <b>+2 amarelo, Bloqueio vermelho, +2 verde, Volta amarelo, Bloqueio amarelo, +2 vermelho e Bloqueio verde</b> — sem trocar nenhum.</li>
-        <li><b>Bola preta colorida ●: só 1 por deck</b> (uma das 15 habilidades dos presets, dos dois lados) — o jogo é baseado no <b>6</b>: 6 vidas, 6 cartas na mão, dado até 6. Como o +2, ela é <b>passiva ou direto</b>: no <b>slot de habilidade passiva</b>, aumenta <b>1 de status em tudo</b>: todos os seus minions <b>⚔+1 e ♥+1</b> e o <b>elixir total ⛺+1</b> (Repelir não recebe), por <b>6 turnos do dono</b>: o dado de duração entra no <b>6</b>, gira pra baixo ao fim de cada turno de quem colocou (6→5→4→3→2→1) e ela sai no início do <b>7º turno do dono</b>, desfazendo o efeito. <b>Ninguém consegue remover ela antes</b> — a única exceção: se o oponente tiver uma <b>bola preta na mão, ele pode sacrificar a dele pra derrubar a do inimigo</b> (as duas vão pro cemitério). Do contrário, não tem outra forma de tirar. <b>Direto num minion, é permanente</b> e sobe os dois status de uma vez: <b>⚔+1 e ♥+1</b> (direto num acampamento, ⛺+1 permanente). Ao sair da passiva, minion machucado pode cair sem o ♥ extra e o que não couber no elixir volta pra mão — <b>o dono escolhe quem volta</b>.</li>
+        <li><b>+2 continua passiva e direto</b> na preparação: <b>direto</b> num minion/acampamento (permanente) ou no <b>slot de habilidade passiva 🌟</b>, ao lado da armadilha (só 1 por lado). <b>O bônus do +2 direto não conta no espaço</b>: guerreiro ♥4 com +2 vermelho vira ♥6 ocupando só ⛺4 (vale igual pra bola preta direta). <b>+2 verde empilhando no acampamento não tem limite</b>.</li>
+        <li><b>Habilidade passiva:</b> o +2 no slot vale pra <b>todos os seus minions</b> — amarelo ⚔+2, vermelho ♥+2 — ou, se for <b>verde, espaço total ⛺+2</b>. Dura <b>2 turnos</b>: o seu e o do oponente. No <b>início do seu próximo turno</b> a carta é descartada e o efeito desfaz (minion machucado pode cair sem o ♥ extra; espaço extra já gasto devolve pra mão o que não couber). Repelir não recebe o bônus. Habilidades em dobro, <b>duas cópias de cada tipo</b>: <b>+2 amarelo, Bloqueio vermelho, +2 verde, Volta amarelo, Bloqueio amarelo, +2 vermelho e Bloqueio verde</b> — sem trocar nenhum.</li>
+        <li><b>Bola preta colorida ●: só 1 por deck</b> (uma das 15 habilidades dos presets, dos dois lados) — o jogo é baseado no <b>6</b>: 6 vidas, 6 cartas na mão, dado até 6. Como o +2, ela é <b>passiva ou direto</b>: no <b>slot de habilidade passiva</b>, aumenta <b>1 de status em tudo</b>: todos os seus minions <b>⚔+1 e ♥+1</b> e o <b>espaço total ⛺+1</b> (Repelir não recebe), por <b>6 turnos do dono</b>: o dado de duração entra no <b>6</b>, gira pra baixo ao fim de cada turno de quem colocou (6→5→4→3→2→1) e ela sai no início do <b>7º turno do dono</b>, desfazendo o efeito. <b>Ninguém consegue remover ela antes</b> — a única exceção: se o oponente tiver uma <b>bola preta na mão, ele pode sacrificar a dele pra derrubar a do inimigo</b> (as duas vão pro cemitério). Do contrário, não tem outra forma de tirar. <b>Direto num minion, é permanente</b> e sobe os dois status de uma vez: <b>⚔+1 e ♥+1</b> (direto num acampamento, ⛺+1 permanente). Ao sair da passiva, minion machucado pode cair sem o ♥ extra e o que não couber no espaço volta pra mão — <b>o dono escolhe quem volta</b>.</li>
         <li><b>Quem ataca escolhe o alvo</b>: toque no seu guerreiro pronto e depois <b>no guerreiro inimigo em que quer bater</b> — minion ou guerreiro sem arma, quem escolhe é o atacante, nunca o defensor (vale pra IA também: ela escolhe em qual guerreiro seu bater). <b>Com Repelir em campo, o golpe é obrigado nele</b> primeiro. <b>Quem ataca não perde vida</b> — só quem recebe. <b>Com defensor em campo — minion, guerreiro sem arma ou Repelir — nada de dano direto</b>: tem que derrotar os defensores primeiro. Golpe direto só com o campo vazio. <b>Excedente some</b>: se o ataque mata o alvo sobrando dano, o que sobrou <b>simplesmente some, não vira golpe direto</b>. Dano no minion fica marcado (regenera 1 por turno no modo em teste).</li>
         <li><b>Vida do jogador: 6 pontos ♥♥♥♥♥♥.</b> Cada golpe direto tira <b>só 1 ponto</b>, seja ⚔1, ⚔5 ou ⚔9. Perde no <b>sexto</b> golpe direto.</li>
-        <li>Deck de <b>20–40 cartas</b> montado por você, 1×1 contra a IA. <b>Decks balanceados:</b> a IA usa a <b>mesma receita</b> do seu deck (quantidades e curva de valores idênticas, só embaralha diferente) e os valores são de <b>curva fixa</b> por estilo, não sorteados carta a carta — ninguém perde porque rolou só carta baixa. Os presets têm ♥ = ⚔ e <b>habilidades dobradas</b> (duas cópias de cada um dos sete tipos, <b>incluindo o Bloqueio verde ×2</b>): <b>Leve 31</b> (4/6/6/15, elixir máx ⛺19), <b>Equilibrado 34</b> (5/7/7/15, ⛺21) e <b>Pesado 39</b> (6/9/9/15, ⛺25) — as sete habilidades em dobro em todos <b>mais a bola preta ×1</b>, sem tirar nenhuma carta pra caber. Comprando 2 por turno e com fadiga no deck vazio, deck maior cabe sem travar a partida.</li>
+        <li>Deck de <b>20–40 cartas</b> montado por você, 1×1 contra a IA. <b>Decks balanceados:</b> a IA usa a <b>mesma receita</b> do seu deck (quantidades e curva de valores idênticas, só embaralha diferente) e os valores são de <b>curva fixa</b> por estilo, não sorteados carta a carta — ninguém perde porque rolou só carta baixa. Os presets têm ♥ = ⚔ e <b>habilidades dobradas</b> (duas cópias de cada um dos sete tipos, <b>incluindo o Bloqueio verde ×2</b>): <b>Leve 31</b> (4/6/6/15, espaço máx ⛺19), <b>Equilibrado 34</b> (5/7/7/15, ⛺21) e <b>Pesado 39</b> (6/9/9/15, ⛺25) — as sete habilidades em dobro em todos <b>mais a bola preta ×1</b>, sem tirar nenhuma carta pra caber. Comprando 2 por turno e com fadiga no deck vazio, deck maior cabe sem travar a partida.</li>
         <li><b>Deck não reembaralha:</b> cemitério não volta pro deck. A <b>contagem de cartas do deck dos dois lados fica visível na mesa</b> (🂠 deck N, ao lado do nome — solo e multiplayer), pra antecipar a fadiga: deck baixo acende em amarelo e zerado em vermelho. Se o <b>deck zerar</b>, o jogador <b>perde 1 ponto de vida a cada turno que encerrar</b> com o deck vazio — vale pra você e pra IA, até alguém cair ou fechar a partida antes de encerrar.</li>
         <li><b>Compra de 2 cartas por turno</b> (em teste), você e a IA, no início do turno de cada um — menos o <b>primeiro jogador no turno 1</b>, que abre com a mão inicial de 6 sem comprar (o dado decide quem é), e <b>quem joga em segundo, que compra 3 cartas no turno 1 dele</b> pra compensar a vantagem do primeiro jogador (depois volta pra 2). Vale solo, contra a IA e no multiplayer. Com o limite de 6 na mão, segurar carta demais força gasto ou descarte — e o deck acaba em metade do tempo, então a fadiga vira relógio mais cedo.</li>
         <li><b>Limite de 6 cartas na mão.</b> Comprou a sétima, um minion voltou pra mão ou <b>ficou sem acampamento e tudo voltou pra mão</b> (ex.: <b>Bloqueio verde</b> baniu o único acampamento), ninguém descarta na hora: o excesso se resolve <b>no fim do turno do dono da mão</b> — gastando as cartas em jogo ou <b>descartando pro cemitério até ficar com 6</b>. Não dá pra encerrar o turno com mais de 6. Vale pra você e pra IA.</li>
         <li>🎖 <b>Classes (6):</b> Médico, Arqueiro, Recrutador, Espadachim, Engenheiro e Berserker — ícone ao lado do nome, toque no seu turno pra usar (dado/cooldown próprios por classe). <b>Convidado: todas liberadas.</b> Na conta, classe se desbloqueia vencendo ela na 🏰 Campanha (🔒 enquanto não vence) — vale pro Herói e pro 🏆 Ranqueado. No 🎮 Arcade tudo é liberado: 1 classe, Multiclasses (2) ou Loucura (3, ⛺ fixo 30, cartas até 9/9).</li>
-        <li>🩺 <b>Médico</b> — 🎲 <b>5 ou 6</b>, cooldown <b>3</b>: revive <b>só a última tropa que caiu em campo</b> (o último guerreiro+arma que foi pro cemitério como tropa — o histórico fica registrado na partida e no registro; <b>não escolhe a melhor</b> e <b>carta descartada da mão não conta</b>), <b>sem ocupar acampamento/elixir</b>. Se <b>nenhum par caiu ainda, não ativa</b> (nem gasta a tentativa). Volta <b>em prontidão</b> — <b>ataca já no turno em que revive</b> —, dura <b>3 turnos seus</b> (contados no selo dela) e depois <b>desfalece</b>, voltando ao cemitério. <b>O histórico não zera:</b> se a tropa revivida <b>cair de novo</b> (morta em combate ou desfalecida), ela volta pro cemitério e <b>pode ser revivida outra vez</b>, repetidas vezes — cada queda vira o novo histórico. Com o <b>campo cheio (5/5)</b>, também não revive até abrir vaga.</li>
+        <li>🩺 <b>Médico</b> — 🎲 <b>5 ou 6</b>, cooldown <b>3</b>: revive <b>só a última tropa que caiu em campo</b> (o último guerreiro+arma que foi pro cemitério como tropa — o histórico fica registrado na partida e no registro; <b>não escolhe a melhor</b> e <b>carta descartada da mão não conta</b>), <b>sem ocupar acampamento</b>. Se <b>nenhum par caiu ainda, não ativa</b> (nem gasta a tentativa). Volta <b>em prontidão</b> — <b>ataca já no turno em que revive</b> —, dura <b>3 turnos seus</b> (contados no selo dela) e depois <b>desfalece</b>, voltando ao cemitério. <b>O histórico não zera:</b> se a tropa revivida <b>cair de novo</b> (morta em combate ou desfalecida), ela volta pro cemitério e <b>pode ser revivida outra vez</b>, repetidas vezes — cada queda vira o novo histórico. Com o <b>campo cheio (5/5)</b>, também não revive até abrir vaga.</li>
         <li>🏹 <b>Arqueiro</b> — 🎲 <b>5 ou 6</b>, cooldown <b>2</b>: <b>1 de dano direto no jogador inimigo</b> (tira 1 ponto, mesmo com defensores em campo) <b>ou 1 de dano numa tropa inimiga</b> (minion ou guerreiro sem arma; Repelir não é tropa).</li>
-        <li>📯 <b>Recrutador</b> — <b>sem dado</b>, <b>1 vez por turno</b>, <b>só com acampamento em campo</b> (sem acampamento, não recruta): <b>diminui 1 ponto de uma carta de acampamento em campo</b> (a de menor valor; o número menor fica <b>visível na própria carta</b> — acampamentos <b>7,7,7 viram 7,7,6</b>, outro recruta <b>7,7,5</b>) pra recrutar um <b>soldado ⚔1/♥1 em prontidão</b> — já pode atacar no mesmo turno e <b>não ocupa acampamento</b>. O elixir total é a <b>soma das cartas como estão</b>, sem penalidade separada; <b>trocar o acampamento drenado por carta nova</b> entra com o <b>valor cheio dela</b>. Só recruta se o elixir total continuar sustentando o campo e se houver <b>vaga no campo (máx. 5 corpos no total)</b> — campo cheio, não recruta. Se perder o <b>último acampamento</b>, o soldado recrutado <b>volta pra mão</b> (guerreiro ♥1 + arma ⚔1) junto com tudo que estiver em campo, e o dono descarta até ficar com 6 no fim do turno dele.</li>
+        <li>📯 <b>Recrutador</b> — <b>sem dado</b>, <b>1 vez por turno</b>, <b>só com acampamento em campo</b> (sem acampamento, não recruta): <b>diminui 1 ponto de uma carta de acampamento em campo</b> (a de menor valor; o número menor fica <b>visível na própria carta</b> — acampamentos <b>7,7,7 viram 7,7,6</b>, outro recruta <b>7,7,5</b>) pra recrutar um <b>soldado ⚔1/♥1 em prontidão</b> — já pode atacar no mesmo turno e <b>não ocupa acampamento</b>. O espaço total é a <b>soma das cartas como estão</b>, sem penalidade separada; <b>trocar o acampamento drenado por carta nova</b> entra com o <b>valor cheio dela</b>. Só recruta se o espaço total continuar sustentando o campo e se houver <b>vaga no campo (máx. 5 corpos no total)</b> — campo cheio, não recruta. Se perder o <b>último acampamento</b>, o soldado recrutado <b>volta pra mão</b> (guerreiro ♥1 + arma ⚔1) junto com tudo que estiver em campo, e o dono descarta até ficar com 6 no fim do turno dele.</li>
         <li>⚔️ <b>Espadachim</b> — 🎲 <b>4, 5 ou 6</b>, cooldown <b>2</b>: escolha um <b>soldado seu em campo</b> pra <b>atacar duas vezes no turno</b>, escolhendo o alvo de cada golpe. <b>Primeiro golpe não matou?</b> Pode bater <b>no mesmo de novo</b>. <b>Matou?</b> Segundo golpe <b>em outro guerreiro</b> — ou <b>direto no jogador</b>, se era o único defensor. Vale também depois que ele já atacou: a habilidade devolve o segundo golpe. Se a armadilha cancelar o primeiro golpe, o segundo ainda acontece (se o soldado sobreviver).</li>
-        <li>🔧 <b>Engenheiro</b> — 🎲 <b>4, 5 ou 6</b>, cooldown <b>2</b>: <b>funde dois minions seus em campo num só</b>, <b>somando ⚔ e ♥ com buffs e tudo</b> (⚔5/♥4 + ⚔2/♥3 = <b>⚔7/♥7</b>; +2, bola preta e fúria entram na soma). O fundido fica em <b>stand by</b> — <b>não ataca no turno da fusão</b> —, ocupa o <b>elixir dos dois juntos</b> e o dano marcado soma. Fundir pode <b>fabricar um lendário</b> (⚔9+ ou ♥9+, imune a armadilha). Desarmado pelo Bloqueio amarelo, a fusão se desfaz: armas banidas, guerreiro fundido volta pra mão. Se um dos dois era tropa revivida do Médico, o fundido desfalece junto no prazo dela.</li>
+        <li>🔧 <b>Engenheiro</b> — 🎲 <b>4, 5 ou 6</b>, cooldown <b>2</b>: <b>funde dois minions seus em campo num só</b>, <b>somando ⚔ e ♥ com buffs e tudo</b> (⚔5/♥4 + ⚔2/♥3 = <b>⚔7/♥7</b>; +2, bola preta e fúria entram na soma). O fundido fica em <b>stand by</b> — <b>não ataca no turno da fusão</b> —, ocupa o <b>espaço dos dois juntos</b> e o dano marcado soma. Fundir pode <b>fabricar um lendário</b> (⚔9+ ou ♥9+, imune a armadilha). Desarmado pelo Bloqueio amarelo, a fusão se desfaz: armas banidas, guerreiro fundido volta pra mão. Se um dos dois era tropa revivida do Médico, o fundido desfalece junto no prazo dela.</li>
         <li>🪓 <b>Berserker</b> — <b>passivo, sempre ativo, sem dado e sem cooldown</b>: o guerreiro <b>recebe o dano normalmente: subtrai da vida dele</b> (♥ cai de verdade, dano marcado na carta) e, <b>se sobreviver, o valor subtraído aumenta o ataque dele</b> — <b>−X ♥ vira +X ⚔</b> (fúria permanente, selo 🪓+N) e <b>contra-ataca quem bateu nele</b> com o ataque atual — mesmo em stand by, mesmo guerreiro sem arma (contra-ataca com a fúria). Flecha do Arqueiro e reflexo do Volta geram fúria, mas sem contra-ataque. <b>Dano de contra-ataque não gera fúria nem outro contra-ataque</b> (sem loop entre dois Berserkers). Repelir não é guerreiro: não gera fúria. Contra ele, a saída é <b>matar de uma vez</b> — golpe que não mata só deixa ele mais forte.</li>
         <li>🏰 <b>Modo Campanha:</b> você <b>sem classe</b> contra inimigo <b>com classe</b>, em <b>6 fases do fácil ao difícil</b>, ordenadas da classe mais fácil de vencer pra mais difícil, com a IA subindo de nível junto: <b>1 ⚔️ Espadachim</b> (🌱 novata), <b>2 🩺 Médico</b> (🌱), <b>3 🔧 Engenheiro</b> (🧠 média), <b>4 🪓 Berserker</b> (🧠), <b>5 🏹 Arqueiro</b> (🔥 agressiva) e <b>6 📯 Recrutador</b> (🔥, o chefe final). A fase seguinte só abre vencendo a anterior; fase vencida dá pra <b>refazer</b> quando quiser. <b>Venceu a fase, desbloqueou aquela classe</b> pra usar no <b>Modo Herói</b> e no <b>multiplayer</b> — o progresso fica <b>salvo no aparelho</b>.</li>
         <li><b>Três modos de IA</b> (seletor acima da mesa e nas <b>Opções</b>, troca vale na hora, padrão <b>Médio</b>): 🌱 <b>Novato</b> convoca sempre que dá, sem segurar carta. 🧠 <b>Médio</b> defende bem: segura guerreiro que morreria, tanqueia ponto pra juntar carta, baixa 2 corpos de uma vez e usa Repelir e armadilha com critério. 🔥 <b>Agressiva</b> parte da Média mas pressiona: convoca cedo mesmo sem defesa perfeita, ataca sempre que a troca for razoável em vez de segurar com medo do Repelir, prioriza matar o defensor que abre caminho pro golpe direto, usa +2 ofensivo e a classe de forma ativa.</li>
@@ -968,7 +966,7 @@ var MP={active:false,role:null,peer:null,conn:null,code:null,joinCode:"",
    de 30s pra ataque nunca travar esperando resposta que nao vem */
 var MP_HB_MS=2000, MP_ASK_RESEND_MS=2000, MP_ASK_TIMEOUT_MS=30000, MP_STALE_MS=12000;
 /* leitura das cores: vermelho = o guerreiro (a vida dele), amarelo =
-   a arma que ele usa, verde = o acampamento (elixir total) */
+   a arma que ele usa, verde = o acampamento (espaço total) */
 var TYPES={green:{label:"Acampamento",icon:"⛺",color:"var(--green)"},
   red:{label:"Guerreiro",icon:"♥",color:"var(--red)"},
   yellow:{label:"Arma",icon:"⚔",color:"var(--yellow)"},
@@ -981,7 +979,7 @@ var SPECIALS={skip:{name:"Bloqueio",sym:"⊘"},reverse:{name:"Volta",sym:"⇄"},
    da mais facil de vencer pra mais dificil. */
 var CLASSES={
   medic:{icon:"🩺",name:"Médico",need:"5 ou 6",cd:3,
-    desc:"Revive só a última tropa que caiu em campo (o último guerreiro+arma que foi pro cemitério como tropa), em prontidão por 3 turnos, sem ocupar elixir. Caiu de novo, pode reviver de novo. Sem tropa caída ainda, não ativa."},
+    desc:"Revive só a última tropa que caiu em campo (o último guerreiro+arma que foi pro cemitério como tropa), em prontidão por 3 turnos, sem ocupar espaço. Caiu de novo, pode reviver de novo. Sem tropa caída ainda, não ativa."},
   archer:{icon:"🏹",name:"Arqueiro",need:"5 ou 6",cd:2,
     desc:"1 de dano direto no jogador inimigo ou numa tropa dele."},
   recruiter:{icon:"📯",name:"Recrutador",need:null,cd:0,
@@ -989,7 +987,7 @@ var CLASSES={
   swordsman:{icon:"⚔️",name:"Espadachim",need:"4, 5 ou 6",cd:2,
     desc:"Escolha um soldado seu pra atacar duas vezes no turno."},
   engineer:{icon:"🔧",name:"Engenheiro",need:"4, 5 ou 6",cd:2,
-    desc:"Funde dois minions seus em campo num só, somando ⚔ e ♥ com buffs e tudo (⚔5/♥4 + ⚔2/♥3 = ⚔7/♥7). O fundido fica em stand by e não ataca no turno da fusão; ocupa o elixir dos dois juntos."},
+    desc:"Funde dois minions seus em campo num só, somando ⚔ e ♥ com buffs e tudo (⚔5/♥4 + ⚔2/♥3 = ⚔7/♥7). O fundido fica em stand by e não ataca no turno da fusão; ocupa o espaço dos dois juntos."},
   berserker:{icon:"🪓",name:"Berserker",need:null,cd:0,passive:true,
     desc:"Passivo, sempre ativo, sem dado: o guerreiro RECEBE o dano normalmente — subtrai da vida dele — e, se sobreviver, o valor subtraído aumenta o ataque dele (fúria permanente) e ele contra-ataca quem bateu nele com o ataque atual. Dano de contra-ataque não gera fúria nem outro contra-ataque."}};
 var CLASS_IDS=["swordsman","medic","engineer","berserker","archer","recruiter"];
@@ -1275,7 +1273,7 @@ function aiAggressive(){ return aiMode()==="aggressive"; }
    muda os pesos e os limiares (ver aiPointValue/aiSmartEvaluate) */
 function aiSmart(){ return !aiNovice(); }
 var COLOR_NAME={red:"vermelho",yellow:"amarelo",green:"verde"};
-var FACES=["👹","👺","🐲","🦖","🐙","🦂","🐺","🦁","🐗","🦄","👾","🤖"];
+var FACES=[""]; /* sem emoji nos minions: convocacao limpa na mesa e no registro */
 function isTrap(c){ return c.type==="special"&&(c.special==="skip"||c.special==="reverse"); }
 function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
 function sleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
@@ -1285,7 +1283,7 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
    Sintetizados via WebAudio, sem arquivo: pops, thuds e arpejos curtos
    em cada acao dos dois lados. So comeca apos o primeiro toque (regra
    do navegador) e tem botao de mudo ao lado do seletor da IA. */
-var soundOn=true,audioCtx=null,audioUnlocked=false,masterGain=null;
+var soundOn=true,audioCtx=null,audioUnlocked=false,masterGain=null,sfxGain=null;
 function ensureAudio(){
   if(!soundOn) return null;
   try{
@@ -1294,15 +1292,22 @@ function ensureAudio(){
       if(!AC) return null;
       audioCtx=new AC();
       masterGain=audioCtx.createGain();
-      masterGain.gain.value=.55;
+      masterGain.gain.value=.9;
       masterGain.connect(audioCtx.destination);
+      /* efeitos num canal proprio, bem acima da trilha sonora */
+      sfxGain=audioCtx.createGain();
+      sfxGain.gain.value=1;
+      sfxGain.connect(masterGain);
+      musicGain=audioCtx.createGain();
+      musicGain.gain.value=0;
+      musicGain.connect(masterGain);
     }
     if(audioCtx.state==="suspended") audioCtx.resume();
     return audioCtx;
   }catch(e){ return null; }
 }
 document.addEventListener("pointerdown",function(){
-  audioUnlocked=true; ensureAudio();
+  audioUnlocked=true; ensureAudio(); startMusic();
 });
 function tone(freq,dur,type,vol,slideTo,delay){
   if(!audioCtx) return;
@@ -1314,7 +1319,7 @@ function tone(freq,dur,type,vol,slideTo,delay){
   g.gain.setValueAtTime(.0001,t);
   g.gain.exponentialRampToValueAtTime(vol||.15,t+.012);
   g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  o.connect(g); g.connect(masterGain);
+  o.connect(g); g.connect(sfxGain||masterGain);
   o.start(t); o.stop(t+dur+.05);
 }
 function noiseHit(dur,vol,fromFreq,toFreq,delay,type){
@@ -1331,7 +1336,7 @@ function noiseHit(dur,vol,fromFreq,toFreq,delay,type){
   var g=audioCtx.createGain();
   g.gain.setValueAtTime(vol||.2,t);
   g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  src.connect(f); f.connect(g); g.connect(masterGain);
+  src.connect(f); f.connect(g); g.connect(sfxGain||masterGain);
   src.start(t);
 }
 function arp(notes,step,type,vol,dur,delay){
@@ -1410,6 +1415,157 @@ function sfx(name){
   }
 }
 
+
+/* ================= trilha sonora de taverna =================
+   Tres trilhas 8-bit sintetizadas (sem arquivo), no mesmo espirito
+   dos efeitos: onda quadrada na melodia, triangulo no baixo, ruido
+   na percussao, tudo em Re dorico. Tocam sozinhas, uma apos a outra,
+   com FADE IN ao entrar, FADE OUT ao sair e PAUSA de silencio entre
+   elas. Volume bem abaixo dos efeitos. Comeca no primeiro toque
+   (regra do navegador). O botao de som controla tudo; nas Opcoes da
+   pra desligar so a musica.
+   Nota = [midi, duracao em colcheias]; frase = 2 compassos (16). */
+var musicOn=true,musicGain=null,musicPlaying=false,musicTimer=null,
+    musicSources=[],musicTrackIdx=0,musicGen=0,musicNowName="";
+var MUSIC_PAUSE_MS=4000,MUSIC_FADE=2.5;
+var TRACKS=[
+ {name:"Hidromel e Cartas",bpm:112,leadType:"square",leadVol:.042,
+  bassVol:.055,bassStyle:"bounce",drum:"k.h.s.h.k.h.s.h.",drumVol:.6,
+  phrases:{
+   A:[[62,1],[65,1],[69,1],[74,2],[72,1],[69,1],[65,1],
+      [67,1],[69,1],[71,1],[72,2],[71,1],[69,1],[67,1]],
+   B:[[69,1],[72,1],[74,1],[77,2],[76,1],[74,1],[72,1],
+      [71,1],[69,1],[67,1],[65,2],[64,1],[65,1],[0,1]],
+   C:[[74,2],[72,1],[71,1],[69,2],[67,1],[65,1],
+      [64,1],[65,1],[67,1],[69,2],[62,3]]},
+  seq:["A","A","B","A","C","B","A","A"],
+  roots:[50,50,53,50,55,53,50,45]},
+ {name:"Noite na Estalagem",bpm:76,leadType:"triangle",leadVol:.075,
+  bassVol:.05,bassStyle:"long",drum:null,drumVol:0,
+  phrases:{
+   A:[[69,3],[65,1],[67,2],[65,2],[64,3],[62,1],[60,2],[62,2]],
+   B:[[65,3],[69,1],[72,2],[71,2],[69,3],[67,1],[65,2],[64,2]],
+   C:[[74,4],[72,2],[71,2],[69,4],[65,2],[62,2]]},
+  seq:["A","B","A","C","B","A"],
+  roots:[50,53,50,55,53,50]},
+ {name:"Briga na Taverna",bpm:152,leadType:"square",leadVol:.045,
+  bassVol:.065,bassStyle:"drive",drum:"k.hks.h.k.hks.h.",drumVol:1,
+  phrases:{
+   A:[[62,1],[62,1],[65,1],[62,1],[69,1],[62,1],[71,1],[69,1],
+      [67,1],[65,1],[64,1],[65,1],[62,2],[0,2]],
+   B:[[74,1],[72,1],[71,1],[69,1],[71,1],[72,1],[74,1],[76,1],
+      [77,2],[76,1],[74,1],[72,2],[71,2]],
+   C:[[69,1],[69,1],[72,1],[69,1],[74,1],[72,1],[71,1],[69,1],
+      [67,1],[69,1],[71,1],[72,1],[74,4]]},
+  seq:["A","A","B","A","C","B","A","A"],
+  roots:[50,50,53,50,55,53,50,45]}
+];
+function midiHz(m){ return 440*Math.pow(2,(m-69)/12); }
+function musicTone(midi,start,dur,type,vol){
+  var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type; o.frequency.setValueAtTime(midiHz(midi),start);
+  g.gain.setValueAtTime(.0001,start);
+  g.gain.exponentialRampToValueAtTime(vol,start+.015);
+  g.gain.exponentialRampToValueAtTime(.0001,start+dur);
+  o.connect(g); g.connect(musicGain);
+  o.start(start); o.stop(start+dur+.05);
+  musicSources.push(o);
+}
+function musicDrum(kind,start,scale){
+  var dur=kind==="h"?.035:(kind==="s"?.11:.16);
+  var len=Math.max(1,Math.floor(audioCtx.sampleRate*dur));
+  var buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),d=buf.getChannelData(0);
+  for(var i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+  var src=audioCtx.createBufferSource(); src.buffer=buf;
+  var f=audioCtx.createBiquadFilter(); f.Q.value=.8;
+  if(kind==="k"){ f.type="lowpass";
+    f.frequency.setValueAtTime(320,start);
+    f.frequency.exponentialRampToValueAtTime(60,start+dur); }
+  else if(kind==="s"){ f.type="bandpass"; f.frequency.setValueAtTime(1800,start); }
+  else { f.type="highpass"; f.frequency.setValueAtTime(7000,start); }
+  var g=audioCtx.createGain();
+  var vol=(kind==="k"?.12:(kind==="s"?.05:.025))*scale;
+  g.gain.setValueAtTime(vol,start);
+  g.gain.exponentialRampToValueAtTime(.0001,start+dur);
+  src.connect(f); f.connect(g); g.connect(musicGain);
+  src.start(start);
+  musicSources.push(src);
+}
+function playTrack(idx){
+  var tr=TRACKS[idx],stepDur=60/tr.bpm/2;
+  var start=audioCtx.currentTime+.1,step=0;
+  musicSources=[];
+  tr.seq.forEach(function(key,pi){
+    var phraseStart=step;
+    tr.phrases[key].forEach(function(n){
+      if(n[0]>0)
+        musicTone(n[0],start+step*stepDur,n[1]*stepDur*.92,tr.leadType,tr.leadVol);
+      step+=n[1];
+    });
+    /* baixo: padrao por estilo sobre a raiz da frase (2 compassos) */
+    var root=tr.roots[pi%tr.roots.length],bar,b;
+    for(bar=0;bar<2;bar++){
+      b=phraseStart+bar*8;
+      if(tr.bassStyle==="long"){
+        musicTone(root,start+b*stepDur,4*stepDur*.95,"triangle",tr.bassVol);
+        musicTone(root+7,start+(b+4)*stepDur,4*stepDur*.95,"triangle",tr.bassVol*.85);
+      }else if(tr.bassStyle==="drive"){
+        [0,0,7,0,0,0,7,0].forEach(function(off,i){
+          musicTone(root+off,start+(b+i)*stepDur,stepDur*.9,"triangle",tr.bassVol);
+        });
+      }else{
+        [0,7,0,7].forEach(function(off,i){
+          musicTone(root+off,start+(b+i*2)*stepDur,2*stepDur*.9,"triangle",tr.bassVol);
+        });
+      }
+    }
+    if(tr.drum)
+      for(var i=0;i<16;i++){
+        var kind=tr.drum.charAt(i);
+        if(kind!==".")
+          musicDrum(kind,start+(phraseStart+i)*stepDur,tr.drumVol);
+      }
+  });
+  var totalDur=step*stepDur,end=start+totalDur;
+  /* fade in ao entrar, fade out ao sair */
+  var gp=musicGain.gain;
+  gp.cancelScheduledValues(start);
+  gp.setValueAtTime(0,start);
+  gp.linearRampToValueAtTime(1,start+MUSIC_FADE);
+  gp.setValueAtTime(1,Math.max(start+MUSIC_FADE,end-MUSIC_FADE));
+  gp.linearRampToValueAtTime(0,end);
+  musicPlaying=true; musicNowName=tr.name;
+  var gen=++musicGen;
+  /* pausa de silencio entre uma trilha e outra */
+  musicTimer=setTimeout(function(){
+    if(gen!==musicGen) return;
+    musicPlaying=false; musicSources=[];
+    musicTrackIdx=(idx+1)%TRACKS.length;
+    startMusic();
+  },(totalDur+.1)*1000+MUSIC_PAUSE_MS);
+}
+function startMusic(){
+  if(musicPlaying||!soundOn||!musicOn||!audioUnlocked) return;
+  if(!ensureAudio()) return;
+  playTrack(musicTrackIdx);
+}
+function stopMusic(){
+  musicGen++;
+  if(musicTimer){ clearTimeout(musicTimer); musicTimer=null; }
+  var was=musicPlaying;
+  musicPlaying=false; musicNowName="";
+  if(audioCtx&&musicGain&&was){
+    var t=audioCtx.currentTime,gp=musicGain.gain;
+    if(gp.cancelAndHoldAtTime) gp.cancelAndHoldAtTime(t);
+    else { gp.cancelScheduledValues(t); gp.setValueAtTime(gp.value,t); }
+    gp.linearRampToValueAtTime(0,t+.7);
+  }
+  var srcs=musicSources; musicSources=[];
+  setTimeout(function(){
+    srcs.forEach(function(src){ try{ src.stop(); }catch(e){} });
+  },750);
+}
+
 /* ================= deck balanceado =================
    Antes os valores eram sorteados carta a carta (verde 6-9, corpo 3-6):
    um deck podia rolar so carta alta e o outro so baixa, e a IA sempre
@@ -1418,8 +1574,8 @@ function sfx(name){
    - a IA espelha a receita do jogador (quantidades + estilo);
    - presets com vermelho = amarelo e habilidades dobradas (duas copias
      de cada tipo), mudando tamanho e altura das cartas:
-     leve 31 elixir max 19, equilibrado 34 elixir 21, pesado 39 elixir 25,
-     todos cabendo ~2 minions + 1 Repelir no elixir cheio;
+     leve 31 espaço max 19, equilibrado 34 espaço 21, pesado 39 espaço 25,
+     todos cabendo ~2 minions + 1 Repelir no espaço cheio;
    - habilidades em ordem fixa com as respostas anti-Repelir primeiro e
      cor fixa (nada de Bloqueio verde sorteado contra parede de Repelir). */
 var CURVES={
@@ -1602,7 +1758,7 @@ function startMatch(){
   if(pendingBlock){ var r=pendingBlock.resolve; pendingBlock=null; r(null); }
   if(pendingFit){ var rf=pendingFit.resolve; pendingFit=null; if(rf) rf(); }
   document.getElementById("log").innerHTML=""; logHistory=[];
-  log("Partida nova contra a <b>"+aiModeName()+"</b> ("+AI_MODES[aiMode()].desc+") — 🎲 <b>dado decide quem começa: maior número é o primeiro jogador</b> (empate, lança de novo). Decks espelhados: mesma receita dos dois lados ("+totalCounts()+" cartas), só o embaralhamento muda. Vermelho é o <b>guerreiro</b> ♥, amarelo é a <b>arma</b> ⚔, verde é o <b>acampamento</b> ⛺ (elixir total): minion custa ♥+⚔ e Repelir custa o ♥ dele (<b>máx. 2 Repelir em campo por lado</b>). Na preparação: baixe acampamentos (até 3), convoque, arme a armadilha e use +2/bola preta antes de atacar. <b>Quem ataca escolhe em qual guerreiro inimigo bater</b> (com Repelir em campo, o golpe é obrigado nele). <b>Bloqueio e Volta não ativam da mão — só na armadilha</b>, respondendo a um ataque: <b>verde</b> bane o maior acampamento não-lendário do atacante (automático; se sobrar acampamento mas não sustentar o campo, <b>o dono escolhe quem volta pra mão</b>, bônus removidos; <b>sem acampamento, tudo volta pra mão</b> — minions, guerreiros sem arma, Repelir e soldados recrutados — e o dono descarta até 6 no fim do turno dele), <b>amarelo</b> bane a arma e o guerreiro fica em posição normal, de prontidão — <b>impede golpe direto</b>, ocupa só a vida no elixir e com arma nova <b>ataca no mesmo turno</b>. <b>Volta amarelo reflete tudo</b>: o defensor não toma nada e o dano inteiro volta no atacante. <b>Dá pra convocar guerreiro sozinho, sem arma</b> (barreira humana). <b>+2 direto não conta no elixir</b> e +2 verde empilha sem limite. <b>Excedente some</b>: matar o alvo sobrando dano não vira golpe direto, <b>vermelho</b> mata o minion por completo (guerreiro + arma pro cemitério). <b>Limite de campo: máximo 5 corpos por lado no total</b> (minion, guerreiro sem arma, Repelir e recrutado contam; contador <b>⚔ campo X/5</b> ao lado do nome) — com 5 em campo não convoca, não recruta, não arma Repelir nem revive. <b>Compra de 2 cartas por turno</b> (em teste), pros dois lados — <b>o primeiro jogador não compra no turno 1</b> e <b>quem joga em segundo compra 3 no turno 1 dele</b>. <b>Deck não reembaralha</b>: zerou, perde 1 ♥ a cada turno encerrado — a <b>contagem do deck dos dois lados (🂠 deck N)</b> fica visível na mesa pra antecipar a fadiga. <b>Limite de 6 cartas na mão</b>: excesso se gasta ou descarta no fim do seu turno. <b>+2 continua passiva e direto</b>: no slot 🌟 ao lado da armadilha vira passiva pra todos os minions (ou +2 de elixir se verde) por 2 turnos, ou direto permanente num minion/acampamento. <b>Bola preta colorida ● ×1 por deck</b> (também passiva ou direto): no slot passivo dá <b>+1 em tudo</b> (⚔/♥/⛺) por <b>6 turnos do dono</b> (dado 6→1) e <b>ninguém remove</b> — só o oponente sacrificando a bola preta dele da mão pra derrubar a sua; direto num minion é <b>permanente ⚔+1/♥+1</b>. <b>Habilidades em dobro:</b> duas cópias de cada um dos sete tipos nos dois decks — <b>incluindo Bloqueio verde ×2</b> — mais a bola preta. <b>Recrutador só recruta com acampamento em campo</b> e vaga no campo, <b>diminuindo 1 ponto de uma carta de acampamento</b> (7,7,7 → 7,7,6 → 7,7,5; elixir total é a soma das cartas como estão). <b>Médico revive só a última tropa que caiu em campo</b>, <b>em prontidão por 3 turnos</b> (histórico não zera: caiu de novo, revive de novo; sem par caído, não ativa). ✨ <b>Aura de raridade pelo valor atual com buff</b>: <b>7 raro</b> dourado, <b>8 épico</b> azul diamante, <b>9+ lendário</b> roxo pulsando — 6 com +2 vira épico na hora (Repelir virado não brilha, só revelado). 👑 <b>Lendário é imune a armadilha</b>: atacante com <b>⚔9+ ou ♥9+</b> não dispara Bloqueio/Volta (defensor nem recebe a opção, ataque resolve direto), e <b>acampamento ⛺9+ não é banido</b> pelo Bloqueio verde — ele bane o maior não-lendário; só tendo lendário, nem ativa. 🎲 <b>Dado 3D só na vida do jogador e na duração da passiva</b> (minion/Repelir sem dado, pra não bagunçar): perdeu PV ou passou o turno, o dado gira pro número menor.","turn");
+  log("Partida nova contra a <b>"+aiModeName()+"</b> ("+AI_MODES[aiMode()].desc+") — 🎲 <b>dado decide quem começa: maior número é o primeiro jogador</b> (empate, lança de novo). Decks espelhados: mesma receita dos dois lados ("+totalCounts()+" cartas), só o embaralhamento muda. Vermelho é o <b>guerreiro</b> ♥, amarelo é a <b>arma</b> ⚔, verde é o <b>acampamento</b> ⛺ (espaço total): minion custa ♥+⚔ e Repelir custa o ♥ dele (<b>máx. 2 Repelir em campo por lado</b>). Na preparação: baixe acampamentos (até 3), convoque, arme a armadilha e use +2/bola preta antes de atacar. <b>Quem ataca escolhe em qual guerreiro inimigo bater</b> (com Repelir em campo, o golpe é obrigado nele). <b>Bloqueio e Volta não ativam da mão — só na armadilha</b>, respondendo a um ataque: <b>verde</b> bane o maior acampamento não-lendário do atacante (automático; se sobrar acampamento mas não sustentar o campo, <b>o dono escolhe quem volta pra mão</b>, bônus removidos; <b>sem acampamento, tudo volta pra mão</b> — minions, guerreiros sem arma, Repelir e soldados recrutados — e o dono descarta até 6 no fim do turno dele), <b>amarelo</b> bane a arma e o guerreiro fica em posição normal, de prontidão — <b>impede golpe direto</b>, ocupa só a vida no espaço e com arma nova <b>ataca no mesmo turno</b>. <b>Volta amarelo reflete tudo</b>: o defensor não toma nada e o dano inteiro volta no atacante. <b>Dá pra convocar guerreiro sozinho, sem arma</b> (barreira humana). <b>+2 direto não conta no espaço</b> e +2 verde empilha sem limite. <b>Excedente some</b>: matar o alvo sobrando dano não vira golpe direto, <b>vermelho</b> mata o minion por completo (guerreiro + arma pro cemitério). <b>Limite de campo: máximo 5 corpos por lado no total</b> (minion, guerreiro sem arma, Repelir e recrutado contam; contador <b>⚔ campo X/5</b> ao lado do nome) — com 5 em campo não convoca, não recruta, não arma Repelir nem revive. <b>Compra de 2 cartas por turno</b> (em teste), pros dois lados — <b>o primeiro jogador não compra no turno 1</b> e <b>quem joga em segundo compra 3 no turno 1 dele</b>. <b>Deck não reembaralha</b>: zerou, perde 1 ♥ a cada turno encerrado — a <b>contagem do deck dos dois lados (🂠 deck N)</b> fica visível na mesa pra antecipar a fadiga. <b>Limite de 6 cartas na mão</b>: excesso se gasta ou descarta no fim do seu turno. <b>+2 continua passiva e direto</b>: no slot 🌟 ao lado da armadilha vira passiva pra todos os minions (ou +2 de espaço se verde) por 2 turnos, ou direto permanente num minion/acampamento. <b>Bola preta colorida ● ×1 por deck</b> (também passiva ou direto): no slot passivo dá <b>+1 em tudo</b> (⚔/♥/⛺) por <b>6 turnos do dono</b> (dado 6→1) e <b>ninguém remove</b> — só o oponente sacrificando a bola preta dele da mão pra derrubar a sua; direto num minion é <b>permanente ⚔+1/♥+1</b>. <b>Habilidades em dobro:</b> duas cópias de cada um dos sete tipos nos dois decks — <b>incluindo Bloqueio verde ×2</b> — mais a bola preta. <b>Recrutador só recruta com acampamento em campo</b> e vaga no campo, <b>diminuindo 1 ponto de uma carta de acampamento</b> (7,7,7 → 7,7,6 → 7,7,5; espaço total é a soma das cartas como estão). <b>Médico revive só a última tropa que caiu em campo</b>, <b>em prontidão por 3 turnos</b> (histórico não zera: caiu de novo, revive de novo; sem par caído, não ativa). ✨ <b>Aura de raridade pelo valor atual com buff</b>: <b>7 raro</b> dourado, <b>8 épico</b> azul diamante, <b>9+ lendário</b> roxo pulsando — 6 com +2 vira épico na hora (Repelir virado não brilha, só revelado). 👑 <b>Lendário é imune a armadilha</b>: atacante com <b>⚔9+ ou ♥9+</b> não dispara Bloqueio/Volta (defensor nem recebe a opção, ataque resolve direto), e <b>acampamento ⛺9+ não é banido</b> pelo Bloqueio verde — ele bane o maior não-lendário; só tendo lendário, nem ativa. 🎲 <b>Dado 3D só na vida do jogador e na duração da passiva</b> (minion/Repelir sem dado, pra não bagunçar): perdeu PV ou passou o turno, o dado gira pro número menor.","turn");
   dice.attempts.forEach(function(a,i){
     log("🎲 Dado"+(dice.attempts.length>1?" ("+(i+1)+"º lançamento)":"")+": você tirou <b>"+
         DIE_FACES[a.me-1]+" "+a.me+"</b> × <b>"+G.ai.name+"</b> tirou <b>"+
@@ -1849,7 +2005,7 @@ function renderModePreview(id){
       "<b>Todas liberadas</b>: sem cadeado da Campanha, qualquer classe vale — escolhe 1 ao entrar na sala.",
       "O <b>ícone</b> fica ao lado do nome, com o dado/cooldown da habilidade.",
       "Multiclasses (várias juntas) fica só pro futuro modo <b>Loucura</b>.",
-      "Acampamento, elixir e cartas: <b>regras de sempre</b>."]
+      "Acampamento, espaço e cartas: <b>regras de sempre</b>."]
     :["<b>3 classes simultâneas</b> por jogador — ex.: 🏹 Arqueiro + 📯 Recrutador + ⚔️ Espadachim.",
       "Os <b>3 ícones</b> ficam ao lado do nome, cada um com seu cooldown.",
       "No seu turno, <b>rola o dado das 3 habilidades</b> — uma tentativa pra cada classe.",
@@ -2156,9 +2312,13 @@ function renderMenu(view){
         '<button data-menu="ai-class-mode" data-v="manual" class="'+(aiClassMode==="manual"?"on":"")+'">✋ Eu escolho</button>'+
       '</div></div>'+
       '<div class="menu-row"><span class="lab">Modo de jogo<span class="sub">solo: Clássico, Herói e Campanha (vencer desbloqueia a classe). Multiplayer: 🏆 Ranqueado (classe desbloqueada) e 🎮 Arcade (1 classe, Multiclasses ou Loucura — tudo liberado)</span></span></div>'+
-      '<div class="menu-row"><span class="lab">Som<span class="sub">efeitos de cada ação</span></span>'+
+      '<div class="menu-row"><span class="lab">Som<span class="sub">efeitos de cada ação, mais altos que a trilha — desliga tudo</span></span>'+
         '<div class="seg"><button data-menu="sound" class="'+(soundOn?"on":"")+'">'+
         (soundOn?"🔊 Ligado":"🔇 Desligado")+'</button></div></div>'+
+      '<div class="menu-row"><span class="lab">Trilha sonora<span class="sub">Hidromel e Cartas · Noite na Estalagem · Briga na Taverna — tocam sozinhas, com fade e pausa entre elas'+
+        (musicOn&&musicNowName?" · agora: "+musicNowName:"")+
+        '</span></span><div class="seg"><button data-menu="music" class="'+(musicOn?"on":"")+'">'+
+        (musicOn?"🎵 Ligada":"🔇 Desligada")+'</button></div></div>'+
       '<div class="menu-links">'+
         '<button class="btn dark" data-menu="deck">🂠 Deck</button>'+
         '<button class="btn outline" data-menu="regras">📖 Regras</button>'+
@@ -2316,6 +2476,12 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
   }
   else if(act==="sound"){
     document.getElementById("sound-toggle").click();
+    renderMenu("options");
+  }
+  else if(act==="music"){
+    musicOn=!musicOn;
+    if(musicOn){ audioUnlocked=true; ensureAudio(); startMusic(); sfx("copy"); }
+    else { stopMusic(); sfx("tick"); }
     renderMenu("options");
   }
   else if(act==="deck"||act==="regras"){
@@ -2540,9 +2706,9 @@ function logLegendaryCampImmune(){
   log("👑 <b>Acampamento lendário imune a armadilha</b>: o Bloqueio verde não tem acampamento não-lendário pra banir — não ativa contra esse ataque e fica armado.",null,"");
 }
 /* habilidade passiva no slot ao lado da armadilha:
-   - +2: aura de uma cor (amarelo ⚔ / vermelho ♥ / verde elixir ⛺) por
+   - +2: aura de uma cor (amarelo ⚔ / vermelho ♥ / verde espaço ⛺) por
      2 turnos, expira no inicio do proximo turno do dono;
-   - bola preta colorida: +1 em TUDO (⚔, ♥ e elixir ⛺) por 6 turnos
+   - bola preta colorida: +1 em TUDO (⚔, ♥ e espaço ⛺) por 6 turnos
      DO DONO (jogo baseado no 6): dado entra no 6, gira pra baixo ao
      fim de cada turno de quem colocou e sai no inicio do 7o turno
      dele.
@@ -2565,7 +2731,7 @@ function monsterOwner(m){
 function effLife(m){ return m.lifeBase+upSum(m.lifeUpCards)+(m.wildUpCards||[]).length+(m.extraLife||0)+passiveBonus(monsterOwner(m),"red"); }
 function effAtk(m){ return m.atkBase+upSum(m.atkUpCards)+(m.wildUpCards||[]).length+(m.extraAtk||0)+(m.berserk||0)+passiveBonus(monsterOwner(m),"yellow"); }
 function monsters(side){ return side.monsters; }
-/* acampamento = elixir TOTAL da mesa: soma dos acampamentos COMO
+/* acampamento = espaço TOTAL da mesa: soma dos acampamentos COMO
    ESTAO em campo e o teto. Minion ocupa ♥+⚔, parcial ocupa a carta,
    Repelir ocupa o ♥ dele. Recrutador drena -1 de uma carta de
    acampamento (7,7,7 -> 7,7,6): nao ha penalidade abstrata separada
@@ -2598,7 +2764,7 @@ function buildLoucuraDeck(){
 }
 function totalElixir(side){ return Math.max(0,rawElixir(side)); }
 /* tropa revivida (Medico) e soldado recrutado (Recrutador) nao
-   ocupam acampamento/elixir */
+   ocupam acampamento */
 function monsterCost(m){
   if(m.costOverride!==null&&m.costOverride!==undefined) return m.costOverride;
   return m.free?0:m.redCard.value+m.yellowCard.value+
@@ -2612,7 +2778,7 @@ function usedElixir(side){
 function freeElixir(side){ return totalElixir(side)-usedElixir(side); }
 function canAfford(side,cost){ return cost<=freeElixir(side); }
 /* guerreiro sem arma (parcial vermelho): posicao normal em campo,
-   bloqueia e impede golpe direto, ocupando so o ♥ dele no elixir */
+   bloqueia e impede golpe direto, ocupando so o ♥ dele no espaço */
 function partialLife(side,part){
   return part.card.value+upSum(part.upCards)+(part.wildUpCards||[]).length
        + passiveBonus(side,"red");
@@ -2691,7 +2857,7 @@ function checkDeaths(side){
       sfx("death");
       log("💀 Guerreiro sem arma "+(part.face||"")+" de <b>"+side.name+
           "</b> caiu bloqueando"+(part.free?"":" e liberou ⛺"+part.card.value)+
-          " (elixir "+usedElixir(side)+"/"+totalElixir(side)+").");
+          " (espaço "+usedElixir(side)+"/"+totalElixir(side)+").");
     }
   });
   side.monsters.slice().forEach(function(m){
@@ -2700,7 +2866,7 @@ function checkDeaths(side){
       buryMonster(side,m);
       sfx("death");
       log("💀 "+m.face+" de <b>"+side.name+"</b> caiu"+(freed?" e liberou ⛺"+freed:"")+
-          " (elixir "+usedElixir(side)+"/"+totalElixir(side)+").");
+          " (espaço "+usedElixir(side)+"/"+totalElixir(side)+").");
     }
   });
 }
@@ -2787,9 +2953,9 @@ function setRepel(side,card){
       " em campo</b> — esse vermelho só convoca minion ou espera um Repelir cair.",null,""); }
     return false;
   }
-  /* repelir ocupa elixir: sem elixir livre, nao arma */
+  /* repelir ocupa espaço: sem espaço livre, nao arma */
   if(!canAfford(side,card.value)){
-    if(side===G.me){ sfx("error"); log("🛡 Sem elixir pro Repelir ♥"+card.value+": usado "+usedElixir(side)+"/"+totalElixir(side)+
+    if(side===G.me){ sfx("error"); log("🛡 Sem acampamento livre pro Repelir ♥"+card.value+": usado "+usedElixir(side)+"/"+totalElixir(side)+
       " (livre "+Math.max(0,freeElixir(side))+").",null,""); }
     return false;
   }
@@ -2798,7 +2964,7 @@ function setRepel(side,card){
   side.repels.push(r);
   sfx("repel");
   if(side===G.me){ G.started=true; sel={red:null,yellow:null};
-    log("🛡 Você colocou um <b>Repelir</b> ♥"+card.value+" virado ("+side.repels.length+"/"+settings.maxRepels+" em campo), ocupando ⛺"+card.value+" (elixir "+usedElixir(side)+"/"+totalElixir(side)+").",
+    log("🛡 Você colocou um <b>Repelir</b> ♥"+card.value+" virado ("+side.repels.length+"/"+settings.maxRepels+" em campo), ocupando ⛺"+card.value+" (espaço "+usedElixir(side)+"/"+totalElixir(side)+").",
         null,"🛡 <b>"+esc(myDisplayName())+"</b> colocou um <b>Repelir</b> virado ("+side.repels.length+"/"+settings.maxRepels+" em campo).");
   }else log("🛡 <b>"+side.name+"</b> colocou um <b>Repelir</b> virado. Total: "+side.repels.length+"/"+settings.maxRepels+".");
   return r;
@@ -2859,7 +3025,7 @@ function resolveRepel(atkSide,defSide,m,repel,wasHidden){
    - verde: bane o MAIOR acampamento NAO-lendario do atacante
      (automatico; acampamento lendario ⛺9+ e imune — so tendo
      lendario, a armadilha nem ativa contra esse ataque); se
-     sobrar acampamento mas nao sustentar o elixir, o DONO escolhe
+     sobrar acampamento mas nao sustentar o espaço, o DONO escolhe
      quem volta pra mao dele ate caber (bonus removidos); se era o
      unico, sem acampamento TUDO volta pra mao (minions, sem arma,
      Repelir e recrutados) e o dono descarta ate 6 no fim do turno;
@@ -2945,7 +3111,7 @@ function tickPassive(side){
   }
 }
 /* expira no inicio do proximo turno do dono, antes da compra: descarta e
-   desfaz — sem o ♥ extra minion machucado pode cair; sem o elixir extra,
+   desfaz — sem o ♥ extra minion machucado pode cair; sem o espaço extra,
    o que nao couber volta pra mao (igual ao Bloqueio verde) */
 function expirePassive(side){
   if(!side||!side.passive) return false;
@@ -2967,7 +3133,7 @@ function expirePassive(side){
 }
 /* Bloqueio amarelo (armadilha): bane a ARMA do atacante. O guerreiro
    (carta vermelha, com a vida e o dano ja marcado) fica em campo, de
-   prontidao, ocupando o elixir dele e esperando uma arma nova pra
+   prontidao, ocupando o espaço dele e esperando uma arma nova pra
    completar o minion de novo. */
 function disarmMonster(victimSide,m){
   toCemetery(victimSide,m.yellowCard);
@@ -2991,7 +3157,7 @@ function disarmMonster(victimSide,m){
       " fica em campo em <b>posição normal, de prontidão</b>: <b>impede golpe direto</b>, ocupando ⛺"+(m.free?0:m.redCard.value)+" (só a vida), esperando uma arma nova — e com arma nova <b>ataca no mesmo turno</b>."+
       (fusedBack.length?" 🔧 A <b>fusão se desfez</b>: guerreiro fundido voltou pra mão.":""));
 }
-/* minion sem acampamento suficiente pra sustentar o elixir dele:
+/* minion sem acampamento suficiente pra sustentar o espaço dele:
    guerreiro e arma voltam juntos pra mao do dono; os upgrades caem */
 function returnMonsterToHand(side,m,why){
   side.monsters=side.monsters.filter(function(x){return x.id!==m.id;});
@@ -3003,7 +3169,7 @@ function returnMonsterToHand(side,m,why){
   log("⛺ "+(why||"Sem acampamento suficiente")+", "+m.face+
       (m.recruited?" <b>soldado recrutado</b>":"")+
       " voltou pra mão de <b>"+side.name+"</b> (guerreiro ♥"+m.redCard.value+
-      " + arma ⚔"+m.yellowCard.value+"; bônus removidos). Elixir: "+usedElixir(side)+"/"+totalElixir(side)+".");
+      " + arma ⚔"+m.yellowCard.value+"; bônus removidos). Espaço: "+usedElixir(side)+"/"+totalElixir(side)+".");
 }
 function returnRepelToHand(side,r,why){
   side.repels=side.repels.filter(function(x){return x.id!==r.id;});
@@ -3022,7 +3188,7 @@ function returnPartialToHand(side,part,why){
 /* perdeu o ULTIMO acampamento: sem acampamento em campo, TUDO volta
    pra mao do dono — minions, guerreiros sem arma, Repelir e soldados
    recrutados 1/1 (como guerreiro ♥1 + arma ⚔1), inclusive tropa
-   revivida. Sem escolha: nao e o ajuste de elixir, e o campo inteiro.
+   revivida. Sem escolha: nao e o ajuste de espaço, e o campo inteiro.
    Mao acima de 6 se resolve no fim do turno do dono (gasta ou
    descarta ate ficar com 6) — jogador no modo descarte, IA descarta
    as piores, online quem descarta e o dono na tela dele. */
@@ -3032,7 +3198,7 @@ function returnAllToHand(side){
   }
   log("⛺ <b>Sem acampamento em campo</b>: <b>tudo</b> de <b>"+side.name+
       "</b> volta pra mão — minions, guerreiros sem arma, Repelir e soldados recrutados (bônus removidos). "+
-      "Elixir total <b>"+totalElixir(side)+"</b>.");
+      "Espaço total <b>"+totalElixir(side)+"</b>.");
   side.monsters.slice().forEach(function(m){
     returnMonsterToHand(side,m,"Sem acampamento em campo"); });
   side.partials.slice().forEach(function(part){
@@ -3067,7 +3233,7 @@ function applyFitReturn(side,cand){
     if(r) returnRepelToHand(side,r);
   }
 }
-/* elixir total caiu abaixo do usado COM acampamento sobrando: quem
+/* espaço total caiu abaixo do usado COM acampamento sobrando: quem
    escolhe o que volta pra mao e o DONO. Jogador escolhe tocando num
    candidato (bonus +2/bola preta do que voltar sao removidos); a IA
    escolhe o menor que resolve. Sem nenhum acampamento nao ha escolha:
@@ -3083,9 +3249,9 @@ function fitElixir(side){
     var resolveFn;
     var promise=new Promise(function(r){ resolveFn=r; });
     pendingFit={side:side,resolve:resolveFn,promise:promise};
-    log("⛺ Elixir <b>"+usedElixir(side)+"/"+totalElixir(side)+
+    log("⛺ Espaço <b>"+usedElixir(side)+"/"+totalElixir(side)+
         "</b>: <b>você escolhe</b> quem volta pra sua mão até caber (bônus de quem voltar são removidos).",
-        null,"⛺ Elixir de <b>"+esc(myDisplayName())+"</b> estourou: escolhendo quem volta pra mão.");
+        null,"⛺ Espaço de <b>"+esc(myDisplayName())+"</b> estourou: escolhendo quem volta pra mão.");
     render();
     return promise;
   }
@@ -3106,7 +3272,7 @@ function banishTerrain(victimSide,terr,fit){
   toCemetery(victimSide,terr.card);
   terr.upCards.forEach(function(c){toCemetery(victimSide,c);});
   victimSide.terrains.splice(victimSide.terrains.indexOf(terr),1);
-  log("⊘ Acampamento <b>"+cap+"</b> banido pro cemitério verde. Elixir de <b>"+
+  log("⊘ Acampamento <b>"+cap+"</b> banido pro cemitério verde. Espaço de <b>"+
       victimSide.name+"</b>: "+usedElixir(victimSide)+"/"+totalElixir(victimSide)+".");
   /* era o unico: sem acampamento, tudo volta pra mao (sem escolha) */
   if(!victimSide.terrains.length) returnAllToHand(victimSide);
@@ -3280,10 +3446,10 @@ function playTerrain(card){
   var t={id:nid(),value:card.value,card:card,upCards:[],drained:0};
   G.me.terrains.push(t); G.me.terrainsPlayedThisTurn++; G.started=true;
   sfx("terrain");
-  log("⛺ Você baixou acampamento <b>"+card.value+"</b> ("+G.me.terrains.length+"/3). Elixir total: <b>"+totalElixir(G.me)+"</b> (usado "+usedElixir(G.me)+").");
+  log("⛺ Você baixou acampamento <b>"+card.value+"</b> ("+G.me.terrains.length+"/3). Espaço total: <b>"+totalElixir(G.me)+"</b> (usado "+usedElixir(G.me)+").");
   render(); popFx("t-"+t.id);
 }
-/* trocar nao pode deixar o elixir total abaixo do que ja esta em campo */
+/* trocar nao pode deixar o espaço total abaixo do que ja esta em campo */
 function canSwapTerrain(side,card,t){
   return Math.max(0,rawElixir(side)-capacity(t)+card.value)>=usedElixir(side);
 }
@@ -3292,7 +3458,7 @@ function swapTerrain(side,card,terrain){
     if(side===G.me){ sfx("error"); log("Já foram 3 acampamentos neste turno.",null,""); } return false;
   }
   if(!canSwapTerrain(side,card,terrain)){
-    if(side===G.me){ sfx("error"); log("Verde "+card.value+" deixaria o elixir total abaixo do usado ("+usedElixir(side)+").",null,""); }
+    if(side===G.me){ sfx("error"); log("Verde "+card.value+" deixaria o espaço total abaixo do usado ("+usedElixir(side)+").",null,""); }
     return false;
   }
   removeFromHand(side,card.id);
@@ -3307,7 +3473,7 @@ function swapTerrain(side,card,terrain){
   if(side===G.me){ G.started=true; targeting=null; }
   log("⛺ <b>"+side.name+"</b> trocou o acampamento "+oldCap+" pelo <b>"+card.value+"</b>"+
       (wasDrained?" (o velho estava drenado −"+wasDrained+" 📯; a carta nova entra com o <b>valor cheio</b>)":"")+
-      ". Velho → cemitério verde. Elixir total: <b>"+totalElixir(side)+"</b>.");
+      ". Velho → cemitério verde. Espaço total: <b>"+totalElixir(side)+"</b>.");
   return true;
 }
 function makeMonster(red,yellow,redUps,yellowUps){
@@ -3322,12 +3488,12 @@ function summon(side,red,yellow){
   side.monsters.push(m);
   sfx("summon");
   log("<b>"+side.name+"</b> convocou "+m.face+" ⚔"+effAtk(m)+"/♥"+effLife(m)+
-      " ocupando ⛺"+(red.value+yellow.value)+" (elixir "+usedElixir(side)+"/"+totalElixir(side)+", stand by).");
+      " ocupando ⛺"+(red.value+yellow.value)+" (espaço "+usedElixir(side)+"/"+totalElixir(side)+", stand by).");
   return m;
 }
 /* convocar guerreiro SOZINHO, sem arma, de proposito: vira barreira
    humana em posicao normal — bloqueia, impede golpe direto e ocupa
-   so o ♥ dele no elixir, esperando uma arma */
+   so o ♥ dele no espaço, esperando uma arma */
 function summonSolo(side,red){
   if(fieldFull(side)) return null; /* limite de campo: 5 corpos no total */
   removeFromHand(side,red.id);
@@ -3337,7 +3503,7 @@ function summonSolo(side,red){
   side.partials.push(part);
   sfx("summon");
   log("<b>"+side.name+"</b> convocou "+part.face+" <b>guerreiro sozinho, sem arma</b> ♥"+red.value+
-      " ocupando ⛺"+red.value+" (elixir "+usedElixir(side)+"/"+totalElixir(side)+
+      " ocupando ⛺"+red.value+" (espaço "+usedElixir(side)+"/"+totalElixir(side)+
       ") — barreira humana: impede golpe direto, esperando uma arma.");
   return part;
 }
@@ -3361,7 +3527,7 @@ function completeMonster(side,card,partial){
   side.monsters.push(m);
   sfx("summon");
   log("<b>"+side.name+"</b> deu arma nova pro guerreiro: "+m.face+" ⚔"+effAtk(m)+"/♥"+effLife(m)+
-      " ocupando ⛺"+monsterCost(m)+" (elixir "+usedElixir(side)+"/"+totalElixir(side)+
+      " ocupando ⛺"+monsterCost(m)+" (espaço "+usedElixir(side)+"/"+totalElixir(side)+
       (m.ready?", <b>pronto pra atacar neste turno</b>":", stand by")+").");
   return m;
 }
@@ -3381,7 +3547,7 @@ function trySummon(){
   var cost=red.value+yellow.value;
   if(!canAfford(G.me,cost)){
     sfx("error");
-    log("⛺ Sem elixir: minion custa "+cost+", livre só "+Math.max(0,freeElixir(G.me))+
+    log("⛺ Sem acampamento livre: minion custa "+cost+", livre só "+Math.max(0,freeElixir(G.me))+
         " (usado "+usedElixir(G.me)+"/"+totalElixir(G.me)+").",null,"");
     return;
   }
@@ -3535,7 +3701,7 @@ function applyUpgrade(card,target,stat){
   var nome=card.special==="wild"?"Bola preta":"+2 "+COLOR_NAME[card.color];
   if(card.special==="wild"&&stat==="green"||card.special==="plus2"&&card.color==="green"){
     target.upCards.push(card);
-    log("✨ Você usou <b>"+nome+"</b>: elixir total agora <b>"+totalElixir(G.me)+"</b> (usado "+usedElixir(G.me)+").");
+    log("✨ Você usou <b>"+nome+"</b>: espaço total agora <b>"+totalElixir(G.me)+"</b> (usado "+usedElixir(G.me)+").");
     render(); popFx("t-"+target.id);
   }else if(card.special==="wild"){
     /* direto no minion e permanente e sobe os DOIS status */
@@ -3763,7 +3929,7 @@ function aiShouldActivateTrap(attacker){
   return atk>=3&&aiGreenTrapGood(attacker);
 }
 /* Bloqueio verde vale quando o maior acampamento NAO-lendario do
-   atacante e grande ou banir ele derruba o elixir e devolve minion
+   atacante e grande ou banir ele derruba o espaço e devolve minion
    pra mao. Acampamento lendario e imune: so tendo lendario, o
    verde nem ativa. */
 function aiGreenTrapGood(attacker){
@@ -4204,7 +4370,7 @@ function aiSmartReason(plan){
         return c.type==="red"&&canAfford(G.ai,c.value); }));
       return hasDefense
         ?(aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+" segurou as cartas: guerreiro morreria pro ⚔"+maxThreat+" — tanqueia e junta mão."
-        :(aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+" sem defesa na mão/elixir pro ⚔"+maxThreat+".";
+        :(aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+" sem defesa na mão/espaço pro ⚔"+maxThreat+".";
     }
     return (aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+" guardou as cartas.";
   }
@@ -4225,7 +4391,7 @@ function aiSmartReason(plan){
   return (aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+" convocou corpo que aguenta seu turno.";
 }
 async function aiSmartDeploy(mid){
-  /* +2 verde vira elixir antes de planejar */
+  /* +2 verde vira espaço antes de planejar */
   var greenUps=G.ai.hand.filter(function(c){
     return c.type==="special"&&c.special==="plus2"&&c.color==="green"; });
   for(var gi=0;gi<greenUps.length&&G.ai.terrains.length;gi++){
@@ -4233,12 +4399,12 @@ async function aiSmartDeploy(mid){
     var gt=G.ai.terrains.slice().sort(function(a,b){return capacity(b)-capacity(a);})[0];
     removeFromHand(G.ai,gc.id); gt.upCards.push(gc);
     sfx("upgrade");
-    log(G.ai.name+": <b>+2 verde</b>, elixir total dela agora "+totalElixir(G.ai)+".");
-    render(); popFx("t-"+gt.id); fxToast(G.ai.name+": +2 verde (elixir "+totalElixir(G.ai)+")");
+    log(G.ai.name+": <b>+2 verde</b>, espaço total dela agora "+totalElixir(G.ai)+".");
+    render(); popFx("t-"+gt.id); fxToast(G.ai.name+": +2 verde (espaço "+totalElixir(G.ai)+")");
     await sleep(700); if(G.id!==mid) return false;
   }
   /* bola preta: slot livre ja entrou na passiva de 6 turnos em
-     aiMaybePassive (+1 em tudo, inclusive elixir); slot ocupado, segura */
+     aiMaybePassive (+1 em tudo, inclusive espaço); slot ocupado, segura */
   var plan=aiSmartChoosePlan();
   log(aiSmartReason(plan));
   if(!plan.deploys.length&&plan.threats.length){
@@ -4391,7 +4557,7 @@ function aiDiscardExcess(){
 async function aiMaybePassive(mid){
   var wild=G.ai.hand.find(function(c){return c.special==="wild";});
   /* unica forma de tirar a bola preta do jogador: sacrificar a dela.
-     Vale quando derruba minion que so vive pelo +1, estoura o elixir
+     Vale quando derruba minion que so vive pelo +1, estoura o espaço
      dele ou o slot dela esta ocupado (nao da pra colocar a propria). */
   if(wild&&isWildPassive(G.me)){
     var wouldKill=monsters(G.me).some(function(m){return m.dmg>=effLife(m)-1;})||
@@ -4519,8 +4685,8 @@ async function aiTurnInner(mid){
     var t={id:nid(),value:g.value,card:g,upCards:[],drained:0};
     G.ai.terrains.push(t); G.ai.terrainsPlayedThisTurn++;
     sfx("terrain");
-    log("⛺ "+G.ai.name+" baixou acampamento <b>"+g.value+"</b> ("+G.ai.terrains.length+"/3). Elixir total dela: <b>"+totalElixir(G.ai)+"</b>.");
-    render(); popFx("t-"+t.id); fxToast("⛺ IA: acampamento "+g.value+" (elixir "+totalElixir(G.ai)+")");
+    log("⛺ "+G.ai.name+" baixou acampamento <b>"+g.value+"</b> ("+G.ai.terrains.length+"/3). Espaço total dela: <b>"+totalElixir(G.ai)+"</b>.");
+    render(); popFx("t-"+t.id); fxToast("⛺ IA: acampamento "+g.value+" (espaço "+totalElixir(G.ai)+")");
     await sleep(750); if(G.id!==mid) return;
   }
   while(G.ai.terrainsPlayedThisTurn<settings.maxTerrainPerTurn&&G.ai.terrains.length>=settings.maxTerr){
@@ -4529,7 +4695,7 @@ async function aiTurnInner(mid){
     var cand=G.ai.terrains.filter(function(t){return greensUp[0].value>capacity(t)&&canSwapTerrain(G.ai,greensUp[0],t);})
       .sort(function(a,b){return capacity(a)-capacity(b);})[0];
     if(!cand||!swapTerrain(G.ai,greensUp[0],cand)) break;
-    render(); popFx("t-"+cand.id); fxToast("⛺ IA trocou o acampamento (elixir "+totalElixir(G.ai)+")");
+    render(); popFx("t-"+cand.id); fxToast("⛺ IA trocou o acampamento (espaço "+totalElixir(G.ai)+")");
     await sleep(750); if(G.id!==mid) return;
   }
   await aiMaybePassive(mid); if(G.id!==mid) return;
@@ -4737,7 +4903,7 @@ function aiApplyUpgrade(c){
     var t=G.ai.terrains.slice().sort(function(a,b){return capacity(b)-capacity(a);})[0];
     removeFromHand(G.ai,c.id); t.upCards.push(c);
     sfx("upgrade");
-    log(G.ai.name+": <b>+2 verde</b>, elixir total dela agora "+totalElixir(G.ai)+".");
+    log(G.ai.name+": <b>+2 verde</b>, espaço total dela agora "+totalElixir(G.ai)+".");
     var combo; while((combo=aiBestCombo())!==null){ if(!aiSummonStep(combo)) break; }
     return true;
   }
@@ -4830,12 +4996,12 @@ function terrainHTML(side,isMe,t){
 function elixirHTML(side,isMe){
   var total=totalElixir(side);
   if(!isMe) /* nao vaza o valor do repelir virado do oponente */
-    return '<div class="elixir" title="Elixir total de '+esc(foeName())+' (soma dos acampamentos como estão em campo'+
+    return '<div class="elixir" title="Acampamento total de '+esc(foeName())+' (soma dos acampamentos como estão em campo'+
       (passiveBonus(side,"green")?" + passiva":"")+')"><b>⛺'+total+'</b><span>'+
       (passiveBonus(side,"green")?(isWildPassive(side)?"●+1 passiva":"🌟+2 passiva")
-        :"elixir total")+'</span></div>';
+        :"total")+'</span></div>';
   var used=usedElixir(side),free=Math.max(0,total-used);
-  return '<div class="elixir'+(free===0&&total>0?" full":"")+'" title="Elixir usado/total — soma dos acampamentos como estão em campo; minion e Repelir ocupam">'+
+  return '<div class="elixir'+(free===0&&total>0?" full":"")+'" title="Acampamento usado/total — soma dos acampamentos como estão em campo; minion e Repelir ocupam">'+
     '<b>⛺'+used+'/'+total+'</b><span>livre '+free+
     (passiveBonus(side,"green")?" · "+(isWildPassive(side)?"●+1":"🌟+2"):"")+
     '</span></div>';
@@ -4874,7 +5040,7 @@ function passiveHTML(side,isMe){
          label:"Turnos restantes da passiva: "+(side.passive.turnsLeft||2)})+'</div>';
   }
   return '<div class="passive-slot empty" data-fx="passive-'+key+
-    '" title="Habilidade passiva (só 1): +2 aqui buffa todos os minions (ou +2 de elixir se verde) por 2 turnos; a bola preta ● dá +1 em tudo por 6 turnos do dono">🌟</div>';
+    '" title="Habilidade passiva (só 1): +2 aqui buffa todos os minions (ou +2 de espaço se verde) por 2 turnos; a bola preta ● dá +1 em tudo por 6 turnos do dono">🌟</div>';
 }
 function backRowHTML(side,isMe){
   var cells=[];
@@ -4898,7 +5064,7 @@ function partialHTML(side,isMe,part){
   var archerTarget=!isMe&&classPending&&classPending.kind==="archer-target"&&myTurn();
   var clickable=!!((!isMe&&attackSel!==null&&myTurn()&&!G.ai.repels.length)||archerTarget);
   var inner='<div class="pair"><span class="pc solo '+part.color+(part.dmg>0?" hurt":"")+rarityClass(partialLife(side,part))+'" title="Vida restante: ♥'+remaining+' de '+partialLife(side,part)+' (dano subtraído da vida)">'+remaining+'</span></div>'+
-    '<div class="mline"><span class="face">'+(part.face||"")+'</span>'+
+    '<div class="mline">'+
     '<span class="stat life'+(part.dmg>0?" hurt":"")+'">♥'+remaining+'</span><span>sem arma</span></div>'+
     '<span class="badge wait">prontidão · ⛺'+(part.free?0:part.card.value)+
     (part.revived?" · 🩺 "+part.reviveTurnsLeft+" turno"+(part.reviveTurnsLeft>1?"s":""):"")+
@@ -4946,7 +5112,7 @@ function minionHTML(side,isMe,m){
   var wildUp=(m.wildUpCards||[]).length>0;
   var inner='<div class="pair"><span class="pc yellow'+rarityClass(effAtk(m))+'">'+effAtk(m)+'</span>'+
     '<span class="pc red'+(m.dmg>0?" hurt":"")+rarityClass(effLife(m))+'" title="Vida restante: ♥'+remaining+' de '+effLife(m)+' (dano subtraído da vida)">'+remaining+'</span></div>'+
-    '<div class="mline"><span class="face">'+m.face+'</span>'+
+    '<div class="mline">'+
     '<span class="stat atk'+(passiveBonus(side,"yellow")||wildUp||m.berserk?" buffed":"")+'">⚔'+effAtk(m)+'</span>'+
     '<span class="stat life'+(m.dmg>0?" hurt":"")+(passiveBonus(side,"red")||wildUp?" buffed":"")+'">♥'+remaining+'</span></div>'+badge;
   var cls='minion'+(!m.ready?" standby":"")+(m.ready&&!m.attacked?" ready":"")+(clickable?" targetable":"")+
@@ -5035,7 +5201,7 @@ function bannerHTML(){
           :'<button class="btn primary" data-act="activate-trap">🪤 Ativar '+esc(cardName(G.me.trap))+'</button>';
     }
     var atkTxt='⚔ '+esc(foeName())+' atacou com '+
-      (a?a.face:esc(pendingBlock.atkFace||"um minion"))+(atkAtk?" ("+atkAtk+")":"");
+      "um minion"+(atkAtk?" ("+atkAtk+")":"");
     if(pendingBlock.repelId)
       return '<div class="banner">'+atkTxt+' → seu <b>Repelir</b>.'+
         '<div class="acts">'+trapBtn+'<button class="btn danger" data-act="no-block">Repelir intercepta</button></div></div>';
@@ -5043,7 +5209,7 @@ function bannerHTML(){
       var tgt=pendingBlock.targetPartial
         ?G.me.partials.find(function(x){return x.id===pendingBlock.targetId;})
         :(findMonster(G.me,pendingBlock.targetId)||{}).monster;
-      return '<div class="banner">'+atkTxt+' → seu '+(tgt?tgt.face:"guerreiro")+'.'+
+      return '<div class="banner">'+atkTxt+' → seu <b>guerreiro</b>.'+
         '<div class="acts">'+trapBtn+'<button class="btn danger" data-act="no-block">Levar o golpe</button></div></div>';
     }
     return '<div class="banner">'+atkTxt+'. Direto: −1 ♥.'+
@@ -5051,7 +5217,7 @@ function bannerHTML(){
   }
   if(pendingFit){
     var cands=fitCandidates(G.me);
-    return '<div class="banner">⛺ Elixir '+usedElixir(G.me)+'/'+totalElixir(G.me)+' — quem volta pra mão?'+
+    return '<div class="banner">⛺ Espaço '+usedElixir(G.me)+'/'+totalElixir(G.me)+' — quem volta pra mão?'+
       '<div class="acts">'+cands.map(function(c){
         return '<button class="btn" data-act="fit-return" data-kind="'+c.kind+'" data-id="'+c.id+'">↩ '+esc(c.label)+'</button>';
       }).join("")+'</div></div>';
@@ -5135,7 +5301,7 @@ function bannerHTML(){
       var okRepel=canSetRepel(G.me,r), repelCheio=repelFull(G.me);
       return '<div class="banner">⚔'+y.value+'/♥'+r.value+' · ⛺'+cost+' · livre '+free+
         (campoCheio?' — <b>campo cheio ('+fieldCount(G.me)+'/'+settings.maxField+')</b>'
-          :canAfford(G.me,cost)?'':' — <b>sem elixir</b>')+
+          :canAfford(G.me,cost)?'':' — <b>sem acampamento livre</b>')+
         '<div class="acts"><button class="btn primary" data-act="summon" '+(ok?"":"disabled")+'>Convocar (⛺'+cost+')</button>'+
         '<button class="btn" data-act="set-repel" '+(okRepel?"":"disabled")+'>🛡 Repelir '+(repelCheio?"("+G.me.repels.length+"/"+settings.maxRepels+")":"(⛺"+r.value+")")+'</button>'+
         '<button class="btn ghost" data-act="clear-sel">Limpar</button></div></div>';
@@ -5156,7 +5322,7 @@ function bannerHTML(){
     return '<div class="banner">'+(r?'♥'+r.value+' — arma ⚔, sozinho ou Repelir.'+
         (fieldFull(G.me)?' <b>Campo cheio ('+fieldCount(G.me)+'/'+settings.maxField+')</b> — só completar guerreiro sem arma.'
           :repelFull(G.me)?' Repelir cheio ('+G.me.repels.length+'/'+settings.maxRepels+').'
-          :canAfford(G.me,r.value)?'':' Sem elixir ('+usedElixir(G.me)+'/'+totalElixir(G.me)+').')
+          :canAfford(G.me,r.value)?'':' Sem acampamento livre ('+usedElixir(G.me)+'/'+totalElixir(G.me)+').')
                                      :'⚔'+y.value+' — escolha um guerreiro ♥.')+
       '<div class="acts">'+soloBtn+repelBtn+'<button class="btn ghost" data-act="clear-sel">Limpar</button></div></div>';
   }
@@ -5222,9 +5388,9 @@ function render(){
    Construtor aceita ate 40 cartas: comprando
    2 por turno e com fadiga no deck vazio, cabe deck maior. */
 var PRESETS={
-  fast:{name:"Leve · 31",desc:"4⛺ 6♥ 6⚔ 15★ c/ ●×1 e ⊘verde×2 · elixir máx ⛺19",style:"fast",counts:{green:4,red:6,yellow:6,special:15}},
-  eq:{name:"Equilibrado · 34",desc:"5⛺ 7♥ 7⚔ 15★ c/ ●×1 e ⊘verde×2 · elixir máx ⛺21",style:"eq",counts:{green:5,red:7,yellow:7,special:15}},
-  heavy:{name:"Pesado · 39",desc:"6⛺ 9♥ 9⚔ 15★ c/ ●×1 e ⊘verde×2 · elixir máx ⛺25",style:"heavy",counts:{green:6,red:9,yellow:9,special:15}}
+  fast:{name:"Leve · 31",desc:"4⛺ 6♥ 6⚔ 15★ c/ ●×1 e ⊘verde×2 · espaço máx ⛺19",style:"fast",counts:{green:4,red:6,yellow:6,special:15}},
+  eq:{name:"Equilibrado · 34",desc:"5⛺ 7♥ 7⚔ 15★ c/ ●×1 e ⊘verde×2 · espaço máx ⛺21",style:"eq",counts:{green:5,red:7,yellow:7,special:15}},
+  heavy:{name:"Pesado · 39",desc:"6⛺ 9♥ 9⚔ 15★ c/ ●×1 e ⊘verde×2 · espaço máx ⛺25",style:"heavy",counts:{green:6,red:9,yellow:9,special:15}}
 };
 var STEPPER_INFO=[["green","⛺ Verde · acampamento"],["red","♥ Vermelho · guerreiro/Repelir"],
   ["yellow","⚔ Amarelo · arma"],["special","★ Habilidades"]];
@@ -5255,7 +5421,7 @@ function renderDeck(){
   }
   var pairAvg=avgOf("red")+avgOf("yellow");
   document.getElementById("deck-stats").textContent=
-    "Elixir máx ⛺"+elixirMax+" (3 maiores acampamentos) · minion médio custa ⛺"+
+    "Espaço máx ⛺"+elixirMax+" (3 maiores acampamentos) · minion médio custa ⛺"+
     pairAvg.toFixed(1).replace(".",",")+" · +2 amarelo anti-Repelir: "+
     antiRepelCount(playerDeckCards)+" · armadilhas ⊘: vermelho ×"+
     playerDeckCards.filter(function(x){return x.special==="skip"&&x.color==="red";}).length+
@@ -5316,7 +5482,8 @@ document.getElementById("sound-toggle").addEventListener("click",function(){
   this.textContent=soundOn?"🔊 Som":"🔇 Som";
   this.classList.toggle("off",!soundOn);
   this.setAttribute("aria-pressed",soundOn?"true":"false");
-  if(soundOn){ audioUnlocked=true; ensureAudio(); sfx("copy"); }
+  if(soundOn){ audioUnlocked=true; ensureAudio(); startMusic(); sfx("copy"); }
+  else stopMusic();
 });
 document.getElementById("copy-log").addEventListener("click",function(e){
   e.preventDefault(); e.stopPropagation(); copyLog(this);
@@ -5434,7 +5601,7 @@ document.body.addEventListener("click",function(e){
     if(usedElixir(G.me)<=totalElixir(G.me)){
       var pf=pendingFit; pendingFit=null;
       handLimitNote(G.me);
-      log("⛺ Elixir ajustado: <b>"+usedElixir(G.me)+"/"+totalElixir(G.me)+"</b>.");
+      log("⛺ Espaço ajustado: <b>"+usedElixir(G.me)+"/"+totalElixir(G.me)+"</b>.");
       render();
       if(pf.resolve) pf.resolve();
     }else render();
@@ -5710,7 +5877,7 @@ function classPrereq(side,st){
   if(id==="recruiter"&&!drainTarget(side)&&!(side.fixedCamp>0))
     return "📯 Acampamentos zerados ("+campList(side)+") — sem ponto pra diminuir, não recruta.";
   if(id==="recruiter"&&totalElixir(side)-1<usedElixir(side))
-    return "📯 Diminuir 1 do acampamento ("+campList(side)+") deixaria o campo sem sustento (elixir "+usedElixir(side)+"/"+totalElixir(side)+").";
+    return "📯 Diminuir 1 do acampamento ("+campList(side)+") deixaria o campo sem sustento (espaço "+usedElixir(side)+"/"+totalElixir(side)+").";
   if(id==="swordsman"&&!monsters(side).some(function(m){return m.ready;}))
     return "⚔️ Nenhum soldado pronto em campo pra atacar duas vezes.";
   if(id==="engineer"&&monsters(side).length<2)
@@ -5755,7 +5922,7 @@ function recruitSoldier(side){
   sfx("summon");
   log("📯 <b>"+side.name+"</b> recrutou "+m.face+" <b>⚔1/♥1 em prontidão</b>, sem ocupar acampamento — "+
       "diminuiu <b>1 ponto do acampamento</b>: <b>"+before+" → "+campList(side)+"</b> "+
-      "(elixir total agora "+totalElixir(side)+").");
+      "(espaço total agora "+totalElixir(side)+").");
   return m;
 }
 function archerHit(side,foe,target){
@@ -5776,7 +5943,7 @@ function archerHit(side,foe,target){
 /* 🔧 ENGENHEIRO: funde dois minions proprios num so, somando os
    status COM buffs (base + +2 + bola preta + furia + passiva da
    hora). O fundido fica em STAND BY (nao ataca no turno da fusao),
-   ocupa o elixir dos dois juntos e o dano marcado soma. As cartas
+   ocupa o espaço dos dois juntos e o dano marcado soma. As cartas
    do segundo minion ficam guardadas em fusedCards: morrendo, vao
    pro cemiterio; voltando pra mao, voltam junto; desarmado pelo
    Bloqueio amarelo, a fusao se desfaz. Se um dos dois era tropa
@@ -5946,7 +6113,7 @@ async function aiUseOneClass(cls,mid){
   var def=CLASSES[cls.id];
   if(cls.id==="recruiter"&&!aiAggressive()&&
      !(G.ai.monsters.length===0||freeElixir(G.ai)>=3||G.ai.hp<=2))
-    return true; /* media/novata nao cava o proprio elixir sem necessidade;
+    return true; /* media/novata nao cava o proprio espaço sem necessidade;
                     agressiva recruta sempre que da: soldado pronto pressiona */
   cls.attempted=true;
   if(cls.id==="recruiter"){
@@ -7217,7 +7384,7 @@ function mpSanitizeCards(list){
 function mpSanitizeSide(side,isFoe){
   side=side&&typeof side==="object"?side:{};
   var cem=side.cemetery&&typeof side.cemetery==="object"?side.cemetery:{};
-  function face(f){ return FACES.indexOf(f)>=0?f:"👹"; }
+  function face(f){ return FACES.indexOf(f)>=0?f:""; }
   var out={
     name:isFoe?mpCleanName(side.name,MP.foeName):MP.myName,
     hp:mpNum(side.hp,6),
@@ -7450,7 +7617,7 @@ function mpOnTrapAsk(msg){
   },MP_ASK_TIMEOUT_MS);
   pendingBlock={askId:msg.id,monsterId:msg.attackerId,
     /* snapshot vem do oponente: so aceita face conhecida e numero */
-    atkFace:FACES.indexOf(msg.attackerFace)>=0?msg.attackerFace:"👹",
+    atkFace:FACES.indexOf(msg.attackerFace)>=0?msg.attackerFace:"",
     atkValue:mpNum(msg.attackerAtk,0),
     repelId:msg.repelId||null,
     targetId:msg.targetId||null,targetPartial:!!msg.targetPartial,
@@ -7535,7 +7702,7 @@ function mpOnFitAsk(msg){
     clearTimeout(timer);
     answer(picksArr);
   }};
-  log("⛺ Elixir <b>"+usedElixir(G.me)+"/"+totalElixir(G.me)+
+  log("⛺ Espaço <b>"+usedElixir(G.me)+"/"+totalElixir(G.me)+
       "</b>: <b>você escolhe</b> quem volta pra sua mão até caber (bônus de quem voltar são removidos).",null,"");
   ack();
   render();
