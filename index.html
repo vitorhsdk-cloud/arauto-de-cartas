@@ -30,7 +30,15 @@
     :root{ --bg:#0c130f; --panel:#16201a; --ink:#eef5ef; --muted:#a7b8ac; --line:#2a3a30;
       --felt:#14532d; --felt2:#0b3a1f; }
   }
-  *{box-sizing:border-box}
+  /* jogo inteiro sem selecao de texto: toque longo em carta/mesa nao
+     abre menu Copiar nem lupa. So campo de digitacao seleciona. */
+  *{box-sizing:border-box;-webkit-user-select:none;user-select:none;
+    -webkit-touch-callout:none}
+  input,textarea,[contenteditable="true"],[contenteditable=""]{
+    -webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+  ::selection{background:transparent}
+  input::selection,textarea::selection{background:rgba(245,179,1,.45)}
+  img{-webkit-user-drag:none}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
   button{font:inherit;min-height:2.25rem}
@@ -906,6 +914,20 @@
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 "use strict";
+/* sem selecao de texto nem menu de toque longo (Copiar/lupa) no jogo
+   inteiro — atrapalhava a gameplay. Excecao: campos de digitacao
+   (usuario/senha/codigo), onde selecionar continua normal. Copiar o
+   registro/convite segue pelos botoes, que usam a area de transferencia. */
+(function(){
+  function editable(t){
+    return !!(t&&t.closest&&t.closest('input,textarea,[contenteditable="true"],[contenteditable=""]'));
+  }
+  ["contextmenu","selectstart","dragstart"].forEach(function(ev){
+    document.addEventListener(ev,function(e){
+      if(!editable(e.target)) e.preventDefault();
+    },true);
+  });
+})();
 /* ================= estado ================= */
 var uid=1;
 /* ids com namespace por lado no multiplayer: cada cliente cria as
