@@ -1,0 +1,44 @@
+# Arauto de Cartas — Regras gerais e das classes
+
+Documento-fonte das regras, decidido por Vitor. **O código segue este documento**: mudou uma regra aqui, o código é atualizado a partir daqui. Vitor pode editar este documento e pedir a atualização do código com base nele.
+Consultar junto com `GUIA-DO-CODIGO.md` (setores do código) e `IDENTIDADE.md` (padrão de design/som/animação).
+
+## Base
+- Cartas de Uno: vermelho = guerreiro ♥, amarelo = arma ⚔, verde = acampamento ⛺. Azuis fora por enquanto; +4 sem função.
+- Minion = guerreiro + arma; guerreiro pode existir sem arma (barreira). Vida do jogador: 6. Golpe direto tira 1 (fundido tira 2).
+- Campo: 3 slots de acampamento, 1 armadilha, 1 passiva 🌟. Máx. 5 corpos por lado, máx. 2 Repelir.
+- Acampamento é capacidade total (soma das cartas), não é gasto. Minion custa ♥+⚔, guerreiro sem arma só ♥, Repelir o ♥ dele, recruta não ocupa, fundido ocupa a soma dos dois.
+- Até 3 acampamentos por turno; substituição só com 3 slots ocupados.
+- Minion convocado com arma entra em standby e ataca no próximo turno, mas bloqueia. Guerreiro já em campo ganhando arma ataca no mesmo turno.
+- Compra 2 por turno; primeiro não compra no turno 1, segundo compra 3 no turno 1. Mão máx. 6 no fim do próprio turno.
+- Deck zerado: −1 ♥ a cada turno encerrado (fadiga). Não reembaralha, exceto Loucura.
+- Dano fica marcado. Regeneração 1 ♥/turno só na Campanha (e opção de teste).
+
+## Combate
+- Atacante escolhe o alvo; com corpo inimigo em campo não há golpe direto. Repelir obriga o golpe nele.
+- Atacante não perde vida no combate normal. Excedente some, não vira direto (exceção: perfuração do fundido).
+- Repelir: vermelho virado, provoca. Na revelação compara ♥ com ⚔: menor morre, maior mata o atacante, igual os dois morrem, sem dano marcado. Revelado vira só defesa: dano subtrai, não devolve.
+- Aura pelo valor atual com buff: 7 raro, 8 épico, 9+ lendário. Lendário ⚔9+/♥9+ imune a armadilha; acampamento ⛺9+ imune a Bloqueio verde.
+
+## Habilidades (12 por deck)
+- +2 amarelo/vermelho/verde ×2, Bloqueio vermelho/amarelo/verde ×1 cada, Volta amarelo ×2, bola preta ×1.
+- Bloqueio/Volta só na armadilha, nunca da mão. Trocar armadilha devolve a antiga pra mão.
+- Bloqueio verde: bane maior acampamento não-lendário; se não sustentar o campo, dono escolhe quem volta; sem acampamento tudo volta pra mão.
+- Bloqueio amarelo: bane só a arma. Bloqueio vermelho: mata o minion completo.
+- Volta amarelo: espinho — alvo sofre normalmente, atacante sofre o mesmo valor. Não ativa contra Repelir nem lendário.
+- +2 passiva: 2 turnos pra todos (verde = +2 espaço). +2 direto: permanente, máx. 1 por minion (ataque OU vida), não conta no espaço. +2 verde direto empilha sem limite.
+- Bola preta: passiva +1 em tudo por 6 turnos do dono (inclui Repelir), irremovível exceto oponente sacrificar a própria bola da mão. Direto: ⚔+1/♥+1 permanente, ou ⛺+1 em acampamento.
+
+## Classes
+- ⚔️ **Espadachim** — dado 4–6, cooldown 2: soldado escolhido ataca duas vezes.
+- 🩺 **Médico** — dado 5–6, cooldown 3: revive a última tropa que caiu, arma cheia, só ♥1, prontidão, sem ocupar acampamento, dura 3 turnos. Descarte da mão não conta.
+- 🔧 **Engenheiro** — sem dado, cooldown 2: funde dois minions somando ⚔/♥ com buffs, fusão cura (vida cheia da soma). Fundido perfura: excedente bate na vizinha, sem vizinha vaza 1 ponto no PV, contra Repelir não perfura. Direto do fundido tira 2.
+- 🪓 **Berserker** — passivo: guerreiro completo (com arma) que toma dano e sobrevive ganha ⚔ igual ao dano e devolve 1 de dano em quem bateu. Sem arma não ganha fúria nem devolve. Golpe letal não gera fúria.
+- 🏹 **Arqueiro** — dado 5–6, cooldown 2: 1 de dano direto no jogador ou numa tropa inimiga.
+- 📯 **Recrutador** — sem dado, 1×/turno, só com acampamento e vaga: drena 1 ponto de um acampamento e recruta soldado ⚔1/♥1 temporário em prontidão, que sai de campo no fim do turno.
+
+## Modos
+- Solo: Clássico sem classe, Herói 1 classe, Campanha.
+- Campanha: 6 fases (Espadachim → Médico → Engenheiro → Berserker → Arqueiro → Recrutador), vencer desbloqueia classe e emblema. Dificuldades: 🌱 Aprendiz, 🧠 Casual, 🔥 Veterano, 💀 Lenda (jogador ♥1). Veterano/Lenda são a campanha principal: chefes com nome, diálogos e trilha intensa.
+- Multiplayer: Ranqueado (só conta, classe desbloqueada) e Arcade (tudo liberado; Multiclasses 2, Loucura 3 com acampamento fixo 30, cartas 9/9, deck infinito sem fadiga).
+- Ranking global na nuvem: Ranqueado +25/−15; Campanha Veterano +5/fase, Lenda +10/fase, uma vez por fase+dificuldade.
