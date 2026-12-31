@@ -3317,8 +3317,11 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
    duplo, Berserker ataca arrastando correntes e ruge na furia, flecha
    do Arqueiro zune, corneta do Recrutador, sino de cura do Medico,
    martelo de forja e estalo de perfuracao do Engenheiro) e um beep
-   grave e profundo quando o balao de fala do chefe abre. Volumes na
-   mesma faixa dos efeitos de sempre, acima da trilha. So comeca apos
+   grave e profundo quando o balao de fala do chefe abre. Os de
+   classe sao os mais altos e marcantes do jogo (pedido de Vitor:
+   no convidado passavam despercebidos), com compressor no master
+   pra nao estourar nem cobrir a trilha por completo. Valem em
+   todos os modos, nao so na Campanha. So comeca apos
    o primeiro toque (regra do navegador); liga/desliga nas Opcoes do
    menu inicial e no menu da partida. */
 var soundOn=true,audioCtx=null,audioUnlocked=false,masterGain=null,sfxGain=null;
@@ -3343,7 +3346,14 @@ function ensureAudio(){
       audioCtx=new AC();
       masterGain=audioCtx.createGain();
       masterGain.gain.value=.9;
-      masterGain.connect(audioCtx.destination);
+      /* compressor de seguranca: os efeitos de classe subiram de
+         volume e presenca; ele segura os picos pra nao estourar
+         nem cobrir a trilha por completo */
+      var comp=audioCtx.createDynamicsCompressor();
+      comp.threshold.value=-14; comp.knee.value=18;
+      comp.ratio.value=6; comp.attack.value=.003;
+      comp.release.value=.18;
+      masterGain.connect(comp); comp.connect(audioCtx.destination);
       /* efeitos num canal proprio, bem acima da trilha sonora */
       sfxGain=audioCtx.createGain();
       sfxGain.gain.value=1;
@@ -3402,11 +3412,12 @@ function metalRing(freq,vol,delay){
    grave por baixo — o ataque e o contra-ataque do Berserker */
 function chainRattle(delay){
   var d=delay||0;
-  noiseHit(.42,.09,850,280,d,"bandpass");
-  for(var i=0;i<8;i++)
-    noiseHit(.045,.085,6200+Math.random()*2600,3600,
+  noiseHit(.48,.18,850,280,d,"bandpass");
+  for(var i=0;i<10;i++)
+    noiseHit(.05,.17,6200+Math.random()*2600,3600,
       d+i*.045+Math.random()*.016,"highpass");
-  tone(112,.2,"sine",.15,68,d+.04);
+  tone(112,.26,"sine",.3,62,d+.04);
+  tone(224,.18,"triangle",.1,140,d+.04);
 }
 function sfx(name){
   if(!soundOn||!audioUnlocked||!ensureAudio()) return;
@@ -3479,41 +3490,47 @@ function sfx(name){
       arp([523,659,784,1047],.01,"sine",.09,.7,.46); break;
     case "lose": arp([392,330,262,196],.16,"triangle",.15,.4); break;
     /* ---- tematicos por classe ---- */
-    case "sword": /* Espadachim: corte de espada, o "xwim" */
-      noiseHit(.22,.2,850,5400,0,"bandpass");
-      noiseHit(.17,.11,5400,1300,.07,"bandpass");
-      tone(2349,.2,"sine",.04,1568,.06); break;
+    case "sword": /* Espadachim: corte de espada, o "xwim" bem presente */
+      noiseHit(.26,.4,850,5800,0,"bandpass");
+      noiseHit(.2,.24,5800,1300,.07,"bandpass");
+      tone(2349,.26,"sine",.1,1568,.06);
+      tone(3136,.18,"sine",.05,2093,.08); break;
     case "chains": chainRattle(0); break; /* Berserker atacando */
-    case "berserkRoar": /* furia: rugido grave */
-      tone(82,.52,"sawtooth",.15,54,.03);
-      tone(123,.46,"sawtooth",.09,82,.06);
-      tone(65,.52,"sine",.22,45,.03);
-      noiseHit(.46,.13,520,140,.03); break;
-    case "medicRevive": /* sino/cura suave subindo */
-      noiseHit(.38,.05,750,2700,0,"bandpass");
-      arp([784,1047,1319],.09,"sine",.1,.52);
-      metalRing(1568,.05,.2); break;
-    case "horn": /* Recrutador: corneta, chamada curta + longa */
-      tone(440,.15,"sawtooth",.06,466); tone(880,.15,"sine",.025);
-      tone(659,.36,"sawtooth",.07,698,.17);
-      tone(988,.34,"triangle",.04,null,.17);
-      tone(1319,.3,"sine",.028,null,.17); break;
-    case "arrow": /* Arqueiro: corda do arco + zunido da flecha */
-      tone(196,.13,"triangle",.1,98);
-      noiseHit(.24,.14,1400,5400,0,"bandpass");
-      noiseHit(.13,.05,7000,4200,.11,"highpass"); break;
-    case "forge": /* Engenheiro fundindo: martelo na bigorna */
-      metalRing(1175,.11,0); tone(132,.2,"sine",.2,66);
-      noiseHit(.08,.08,1900,420,0);
-      metalRing(880,.11,.17); tone(124,.2,"sine",.2,62,.17);
-      noiseHit(.08,.08,1700,380,.17);
-      metalRing(1568,.12,.34); tone(147,.24,"sine",.22,73,.34);
-      arp([523,659,784],.06,"triangle",.06,.3,.4); break;
-    case "pierce": /* perfuracao do fundido: estalo metalico */
-      noiseHit(.18,.16,7200,2400,0,"highpass");
-      noiseHit(.1,.14,3300,850,0,"bandpass");
-      metalRing(2093,.06,.01);
-      tone(182,.24,"sine",.24,70,.02); break;
+    case "berserkRoar": /* furia: rugido grave e marcante */
+      tone(82,.6,"sawtooth",.27,54,.03);
+      tone(123,.52,"sawtooth",.17,82,.06);
+      tone(65,.6,"sine",.38,45,.03);
+      tone(164,.4,"sawtooth",.07,110,.08);
+      noiseHit(.52,.24,520,140,.03); break;
+    case "medicRevive": /* sino de cura claro, subindo */
+      noiseHit(.42,.1,750,2700,0,"bandpass");
+      arp([784,1047,1319],.09,"sine",.19,.56);
+      arp([1568,2093],.09,"triangle",.06,.4,.09);
+      metalRing(1568,.11,.2); break;
+    case "horn": /* Recrutador: corneta cheia, chamada curta + longa */
+      tone(440,.16,"sawtooth",.14,466); tone(880,.16,"sine",.06);
+      tone(659,.42,"sawtooth",.16,698,.17);
+      tone(988,.4,"triangle",.09,null,.17);
+      tone(1319,.36,"sine",.06,null,.17);
+      tone(330,.42,"triangle",.07,349,.17); break;
+    case "arrow": /* Arqueiro: corda do arco + zunido cortante */
+      tone(196,.15,"triangle",.19,98);
+      noiseHit(.28,.28,1400,5800,0,"bandpass");
+      noiseHit(.16,.11,7000,4200,.11,"highpass");
+      tone(1760,.16,"sine",.045,2637,.05); break;
+    case "forge": /* Engenheiro fundindo: martelo pesado na bigorna */
+      metalRing(1175,.21,0); tone(132,.24,"sine",.35,66);
+      noiseHit(.09,.16,1900,420,0);
+      metalRing(880,.21,.17); tone(124,.24,"sine",.35,62,.17);
+      noiseHit(.09,.16,1700,380,.17);
+      metalRing(1568,.23,.34); tone(147,.28,"sine",.38,73,.34);
+      noiseHit(.1,.17,2100,460,.34);
+      arp([523,659,784],.06,"triangle",.11,.32,.4); break;
+    case "pierce": /* perfuracao do fundido: estalo metalico forte */
+      noiseHit(.2,.29,7200,2400,0,"highpass");
+      noiseHit(.12,.25,3300,850,0,"bandpass");
+      metalRing(2093,.12,.01);
+      tone(182,.28,"sine",.4,70,.02); break;
     case "bossVoice": /* balao do chefe abre: beep profundo e grave */
       tone(87,.38,"sine",.24,58);
       tone(131,.24,"triangle",.09,98,.02);
