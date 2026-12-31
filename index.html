@@ -330,6 +330,16 @@
   @keyframes pop{from{transform:translate(-50%,-50%) scale(.6);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
   .fx-toast{animation-name:popT}
   @keyframes popT{from{transform:translateX(-50%) scale(.7);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+  /* aviso da trilha que entrou (batalha da Campanha): confirma na
+     tela que a musica trocou do ciclo da taverna pra tematica da
+     fase. Nao bloqueia toque e some sozinho. */
+  .music-toast{position:fixed;left:50%;transform:translateX(-50%);z-index:75;
+    top:calc(10px + env(safe-area-inset-top,0px));pointer-events:none;
+    background:rgba(0,0,0,.82);color:#fff;font-weight:900;font-size:14.5px;
+    border:2px solid var(--gold);border-radius:999px;padding:6px 16px;
+    white-space:nowrap;max-width:calc(100vw - 130px);overflow:hidden;
+    text-overflow:ellipsis;box-shadow:0 8px 22px rgba(0,0,0,.45);
+    animation:popT .25s ease}
   .fx-attacker{outline:4px solid var(--gold)!important;outline-offset:2px;transform:scale(1.1) translateY(-4px);
     z-index:3;transition:transform .25s}
   .fx-target{outline:4px solid var(--red)!important;outline-offset:2px;animation:targetPulse .5s infinite alternate;z-index:3}
@@ -362,7 +372,7 @@
     text-shadow:0 3px 12px rgba(0,0,0,.7)}
   @media (prefers-reduced-motion: reduce){
     .targetable,.fx-target,#fx .arrow-line,.hand.discarding .card{animation:none}
-    .fx-label,.fx-toast,.big-reveal,.fx-pop,.fx-shake{animation:none}
+    .fx-label,.fx-toast,.music-toast,.big-reveal,.fx-pop,.fx-shake{animation:none}
     .floater{animation-duration:.01s}
   }
 
@@ -1749,8 +1759,12 @@ var musicOn=true,musicGain=null,musicPlaying=false,musicTimer=null,
     musicSources=[],musicTrackIdx=0,musicGen=0,musicNowName="",
     fatigueMusicActive=false,fatigueTrackIdx=0,
     campaignMusicPhase=-1,musicFading=false;
+/* troca taverna <-> fase RAPIDA (.35s de fade + .5s de entrada):
+   com o fade longo de antes a tematica entrava tao devagar (e no
+   meio do som dos dados) que parecia que a musica do menu nao
+   tinha trocado. */
 var MUSIC_PAUSE_MS=4000,MUSIC_FADE=2.5,FATIGUE_BEAT=.17,
-    MUSIC_CROSSFADE=.8,CAMPAIGN_FADE_IN=1.2;
+    MUSIC_CROSSFADE=.35,CAMPAIGN_FADE_IN=.5;
 var FATIGUE_TRACKS=[
  {name:"Fadiga 1 — Arcade",base:36,
   melody:[60,61,60,58,56,58,60,61,63,61,60,58,60,56,58,60,
@@ -1795,25 +1809,33 @@ var TRACKS=[
   roots:[50,50,53,50,55,53,50,45]}
 ];
 /* trilhas tematicas da Campanha, na ordem das fases: 16 notas em
-   loop, baixo a cada 2 notas durando 2 beats. Volume abaixo dos
-   efeitos, como o resto da trilha. */
+   loop, baixo a cada 2 notas durando 2 beats e percussao propria
+   por fase (e ela que separa a batalha do clima da taverna logo
+   no primeiro loop). Volume um pouco acima do ciclo do menu,
+   ainda abaixo dos efeitos. */
 var CAMPAIGN_TRACKS=[
- {name:"Fase 1 — Espadachim",beat:.30,type:"square",leadVol:.042,bassVol:.06,
+ {name:"Fase 1 — Espadachim",beat:.28,type:"square",leadVol:.055,bassVol:.075,
+  drum:"k.h.k.h.k.h.k.hs",drumVol:.55,
   melody:[62,66,69,66,62,66,71,69,66,62,64,66,62,0,62,0],
   bass:[50,55,57,55]},
- {name:"Fase 2 — Médico",beat:.44,type:"triangle",leadVol:.07,bassVol:.05,
+ {name:"Fase 2 — Médico",beat:.44,type:"triangle",leadVol:.085,bassVol:.06,
+  drum:"....h.......h...",drumVol:.35,
   melody:[65,69,72,69,65,64,62,64,65,69,74,72,69,65,62,0],
   bass:[53,57,55,50]},
- {name:"Fase 3 — Engenheiro",beat:.34,type:"square",leadVol:.042,bassVol:.06,
+ {name:"Fase 3 — Engenheiro",beat:.34,type:"square",leadVol:.055,bassVol:.075,
+  drum:"k.hhk.hhk.hhk.hh",drumVol:.5,
   melody:[57,57,60,57,62,60,57,55,57,57,60,64,62,60,57,0],
   bass:[45,48,50,48]},
- {name:"Fase 4 — Berserker",beat:.26,type:"square",leadVol:.044,bassVol:.07,
+ {name:"Fase 4 — Berserker",beat:.26,type:"square",leadVol:.057,bassVol:.085,
+  drum:"k..k..k.k..k..ks",drumVol:.8,
   melody:[50,50,53,50,55,53,50,48,50,50,53,58,55,53,50,0],
   bass:[38,41,43,41]},
- {name:"Fase 5 — Arqueiro",beat:.36,type:"triangle",leadVol:.07,bassVol:.055,
+ {name:"Fase 5 — Arqueiro",beat:.36,type:"triangle",leadVol:.085,bassVol:.07,
+  drum:"h.......h.......",drumVol:.4,
   melody:[69,0,72,0,76,72,69,0,67,0,69,0,74,72,69,0],
   bass:[57,60,62,60]},
- {name:"Fase 6 — Recrutador",beat:.28,type:"square",leadVol:.044,bassVol:.065,
+ {name:"Fase 6 — Recrutador",beat:.28,type:"square",leadVol:.057,bassVol:.08,
+  drum:"k.k.k.k.k.k.k.ks",drumVol:.7,
   melody:[62,62,62,65,69,69,67,65,62,62,62,65,74,72,69,65],
   bass:[50,53,57,53]}
 ];
@@ -2011,6 +2033,10 @@ function playCampaignSegment(phase,start){
     if(i%2===0)
       musicTone(tr.bass[(i/2)%tr.bass.length],t,tr.beat*2*.95,
         "triangle",tr.bassVol);
+    if(tr.drum){
+      var kind=tr.drum.charAt(i%tr.drum.length);
+      if(kind!==".") musicDrum(kind,t,tr.drumVol||.5);
+    }
   });
   musicPlaying=true; musicNowName=tr.name; campaignMusicPhase=phase;
   var gen=++musicGen;
@@ -2022,6 +2048,26 @@ function playCampaignSegment(phase,start){
       Math.max(start+dur,audioCtx.currentTime+.02));
   },Math.max(0,(start+dur-.08-audioCtx.currentTime)*1000));
 }
+/* aviso visual da trilha que entrou: um so por vez, some sozinho.
+   E a confirmacao na tela de que saiu do ciclo da taverna. */
+var musicToastTimer=null;
+function showMusicToast(text){
+  try{
+    var d=document.getElementById("music-toast");
+    if(!d){
+      d=document.createElement("div");
+      d.id="music-toast"; d.className="music-toast";
+      d.setAttribute("role","status");
+      document.body.appendChild(d);
+    }
+    d.textContent=text;
+    if(musicToastTimer) clearTimeout(musicToastTimer);
+    musicToastTimer=setTimeout(function(){
+      musicToastTimer=null;
+      if(d.parentNode) d.parentNode.removeChild(d);
+    },2800);
+  }catch(e){}
+}
 function startCampaignMusic(phase){
   musicSources=[];
   var t=audioCtx.currentTime,gp=musicGain.gain;
@@ -2029,6 +2075,7 @@ function startCampaignMusic(phase){
   else { gp.cancelScheduledValues(t); gp.setValueAtTime(gp.value,t); }
   gp.linearRampToValueAtTime(1,t+CAMPAIGN_FADE_IN);
   playCampaignSegment(phase,t+.05);
+  showMusicToast("♪ "+CAMPAIGN_TRACKS[phase].name);
 }
 /* fase cuja trilha devia estar tocando agora (-1 = nenhuma):
    batalha da Campanha em andamento, fora do menu e sem fadiga
@@ -2076,6 +2123,25 @@ function syncMusicMode(){
   }
   var wantCampaign=campaignMusicWanted();
   if(wantCampaign===campaignMusicPhase){
+    /* auto-correcao: no papel a fase e esta, mas quem esta tocando
+       e outra trilha (ex.: o ciclo da taverna nao saiu ao entrar
+       na batalha, ou a tematica ficou tocando no menu) — forca a
+       troca em vez de confiar so no estado guardado. render()
+       chama isto o tempo todo, entao qualquer desencontro se
+       corrige no proximo render. */
+    if(musicPlaying&&!musicFading&&soundOn&&musicOn&&audioUnlocked&&
+       ensureAudio()){
+      if(wantCampaign>=0&&
+         musicNowName!==CAMPAIGN_TRACKS[wantCampaign].name){
+        fadeMusicTo(function(){ startCampaignMusic(wantCampaign); });
+        return;
+      }
+      if(wantCampaign<0&&!wantFatigue&&CAMPAIGN_TRACKS.some(
+           function(tr){ return tr.name===musicNowName; })){
+        fadeMusicTo(function(){ startMusic(); });
+        return;
+      }
+    }
     if((wantFatigue||wantCampaign>=0)&&!musicPlaying&&!musicFading)
       startMusic();
     return;
@@ -2882,6 +2948,13 @@ function startCampaignPhase(i){
   /* a dificuldade escolhida manda na IA (Sobrevivente = agressiva) */
   setAiMode(campaignDiff(campaignRunDiff).ai);
   hideMenu(); startMatch();
+  /* troca pra trilha tematica da fase na hora (sai do ciclo da
+     taverna), sem depender so do render() de dentro da partida —
+     vale pra qualquer dificuldade, convidado ou conta, revanche
+     e proxima fase, que passam todos por aqui */
+  syncMusicMode();
+  if(soundOn&&musicOn&&CAMPAIGN_TRACKS[i])
+    showMusicToast("♪ "+CAMPAIGN_TRACKS[i].name);
 }
 function renderMenu(view){
   if(!account&&!guestMode) view="auth";
@@ -6114,7 +6187,10 @@ function render(){
       (discarding?'↩ Voltar ('+G.me.hand.length+'/'+settings.maxHand+')'
         :G.me.hand.length>settings.maxHand?'✋ Descartar ('+G.me.hand.length+'/'+settings.maxHand+')':'Encerrar turno')+
       '</button>':'')+
-    '<button class="btn ghost" data-act="rematch">↺</button></div>'+
+    /* sem botao de reiniciar na mesa: o ↺ ao lado de Encerrar
+       turno era facil demais de tocar sem querer e resetava a
+       partida. Reiniciar mora no menu ☰ (openPauseMenu). */
+    '</div>'+
     '<div class="hand'+(discarding?" discarding":"")+'" style="--overlap:'+
     (G.me.hand.length<=5?-8:G.me.hand.length===6?-13:G.me.hand.length===7?-19:G.me.hand.length===8?-24:-29)+'px">'+
     (G.me.hand.length?G.me.hand.map(function(c,i){ return cardHTML(c,i,G.me.hand.length); }).join("")
@@ -6233,8 +6309,12 @@ document.querySelectorAll(".tabs button").forEach(function(b){
   b.addEventListener("click",function(){ sfx("tick"); showTab(b.dataset.tab); });
 });
 /* menu da partida (botao discreto no canto): nada de deck/configuracao
-   no meio do jogo — isso fica no menu inicial / Opcoes. Aqui e so
-   continuar ou sair/voltar. */
+   no meio do jogo — isso fica no menu inicial / Opcoes. Aqui e
+   continuar, reiniciar ou sair. O reiniciar saiu da mesa (o ↺ ao
+   lado de Encerrar turno resetava a partida num toque errado) e
+   mora aqui: solo reinicia a fase/modo, multiplayer e revanche
+   pelo fluxo existente (mpRematch), sem resetar o outro lado
+   sozinho. */
 function openPauseMenu(){
   if(menuOpen||diceStageActive||!G||G.over) return;
   if(document.getElementById("overlay").innerHTML) return; /* fim/desconexao na tela */
@@ -6246,11 +6326,16 @@ function openPauseMenu(){
       ?"🏰 Campanha — Fase "+(campaignPhase+1)+" de "+CAMPAIGN.length+
         ": "+esc(CAMPAIGN[campaignPhase].title)
       :modeLabel(gameMode)+" · contra a "+aiModeName();
+  var nowPlaying=!musicOn?"🔇 Trilha sonora desligada (Opções)"
+    :musicNowName?"♪ Agora: "+esc(musicNowName)
+    :"♪ Trilha sonora ligada";
   document.getElementById("overlay").innerHTML=
     '<div class="overlay"><div class="box" role="dialog" aria-label="Menu da partida">'+
-    '<h2>☰ Partida</h2><p>'+status+'</p>'+
+    '<h2>☰ Partida</h2><p>'+status+'</p><p>'+nowPlaying+'</p>'+
     '<div class="pause-acts">'+
     '<button class="btn primary" data-act="pause-continue">▶ Continuar jogando</button>'+
+    '<button class="btn outline" data-act="rematch">↺ Reiniciar partida'+
+      (MP.active?" (revanche)":"")+'</button>'+
     '<button class="btn outline" data-act="pause-exit">🚪 '+
       (MP.active?"Sair da sala":"Sair da partida")+'</button>'+
     '</div></div></div>';
@@ -6295,6 +6380,10 @@ document.body.addEventListener("click",function(e){
   /* menu aberto ou dado girando: a mesa atras nao recebe toque */
   if(menuOpen||diceStageActive) return;
   if(act==="rematch"){
+    /* reiniciar: menu ☰ da partida e telas de fim (Revanche/Jogar
+       de novo). Multiplayer = revanche pelo fluxo existente, sem
+       resetar o outro lado sozinho. */
+    hideOverlay();
     if(MP.active){ mpRematch(); return; }
     if(gameMode==="campanha"&&campaignPhase!==null){ startCampaignPhase(campaignPhase); return; }
     openModePick(); return;
