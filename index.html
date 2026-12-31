@@ -1533,15 +1533,20 @@ function sfx(name){
    a perseguição arcade assume em loop continuo 1 -> 2 -> 3 -> 1,
    beat constante de 0,17s, base grave alternando meio-tom. O sub
    so toca na entrada; as versoes 2 e 3 sao continuacao, sem sub.
-   Partida acabou ou voltou pro menu/nova partida: volta a taverna.
+   Campanha: cada fase tem trilha tematica propria em loop continuo
+   durante a batalha, no lugar do ciclo da taverna, com fade ao
+   entrar e ao sair. A fadiga corta por cima dela do mesmo jeito
+   abrupto; partida acabou ou voltou pro menu: volta a taverna.
    Volume bem abaixo dos efeitos. Comeca no primeiro toque (regra
    do navegador). O botao de som controla tudo; nas Opcoes da pra
    desligar so a musica.
    Nota = [midi, duracao em colcheias]; frase = 2 compassos (16). */
 var musicOn=true,musicGain=null,musicPlaying=false,musicTimer=null,
     musicSources=[],musicTrackIdx=0,musicGen=0,musicNowName="",
-    fatigueMusicActive=false,fatigueTrackIdx=0;
-var MUSIC_PAUSE_MS=4000,MUSIC_FADE=2.5,FATIGUE_BEAT=.17;
+    fatigueMusicActive=false,fatigueTrackIdx=0,
+    campaignMusicPhase=-1,musicFading=false;
+var MUSIC_PAUSE_MS=4000,MUSIC_FADE=2.5,FATIGUE_BEAT=.17,
+    MUSIC_CROSSFADE=.8,CAMPAIGN_FADE_IN=1.2;
 var FATIGUE_TRACKS=[
  {name:"Fadiga 1 — Arcade",base:36,
   melody:[60,61,60,58,56,58,60,61,63,61,60,58,60,56,58,60,
@@ -1584,6 +1589,29 @@ var TRACKS=[
       [67,1],[69,1],[71,1],[72,1],[74,4]]},
   seq:["A","A","B","A","C","B","A","A"],
   roots:[50,50,53,50,55,53,50,45]}
+];
+/* trilhas tematicas da Campanha, na ordem das fases: 16 notas em
+   loop, baixo a cada 2 notas durando 2 beats. Volume abaixo dos
+   efeitos, como o resto da trilha. */
+var CAMPAIGN_TRACKS=[
+ {name:"Fase 1 — Espadachim",beat:.30,type:"square",leadVol:.042,bassVol:.06,
+  melody:[62,66,69,66,62,66,71,69,66,62,64,66,62,0,62,0],
+  bass:[50,55,57,55]},
+ {name:"Fase 2 — Médico",beat:.44,type:"triangle",leadVol:.07,bassVol:.05,
+  melody:[65,69,72,69,65,64,62,64,65,69,74,72,69,65,62,0],
+  bass:[53,57,55,50]},
+ {name:"Fase 3 — Engenheiro",beat:.34,type:"square",leadVol:.042,bassVol:.06,
+  melody:[57,57,60,57,62,60,57,55,57,57,60,64,62,60,57,0],
+  bass:[45,48,50,48]},
+ {name:"Fase 4 — Berserker",beat:.26,type:"square",leadVol:.044,bassVol:.07,
+  melody:[50,50,53,50,55,53,50,48,50,50,53,58,55,53,50,0],
+  bass:[38,41,43,41]},
+ {name:"Fase 5 — Arqueiro",beat:.36,type:"triangle",leadVol:.07,bassVol:.055,
+  melody:[69,0,72,0,76,72,69,0,67,0,69,0,74,72,69,0],
+  bass:[57,60,62,60]},
+ {name:"Fase 6 — Recrutador",beat:.28,type:"square",leadVol:.044,bassVol:.065,
+  melody:[62,62,62,65,69,69,67,65,62,62,62,65,74,72,69,65],
+  bass:[50,53,57,53]}
 ];
 function midiHz(m){ return 440*Math.pow(2,(m-69)/12); }
 function musicTone(midi,start,dur,type,vol){
@@ -1675,10 +1703,10 @@ function cutMusic(){
   musicGen++;
   /* cortou na pausa entre trilhas da taverna: o ciclo continua da
      proxima, nao repete a que acabou de tocar */
-  if(!musicPlaying&&musicTimer)
+  if(!musicPlaying&&!musicFading&&musicTimer)
     musicTrackIdx=(musicTrackIdx+1)%TRACKS.length;
   if(musicTimer){ clearTimeout(musicTimer); musicTimer=null; }
-  musicPlaying=false; musicNowName="";
+  musicPlaying=false; musicFading=false; musicNowName="";
   var srcs=musicSources; musicSources=[];
   srcs.forEach(function(src){ try{ src.stop(); }catch(e){} });
   if(audioCtx&&musicGain){
@@ -1745,52 +1773,136 @@ function playFatigueSegment(idx,start){
       Math.max(start+dur,audioCtx.currentTime+.02));
   },Math.max(0,(start+dur-.08-audioCtx.currentTime)*1000));
 }
+/* fade out do que esta tocando e so entao entra a proxima trilha
+   (taverna <-> fase da Campanha). Nada tocando (pausa entre
+   trilhas, som recem-ligado): corta o resto e entra direto, com o
+   fade in da propria trilha. A fadiga nao usa isto: ela corta. */
+function fadeMusicTo(next){
+  if(!audioCtx||!musicGain||(!musicPlaying&&!musicFading)){
+    cutMusic(); next(); return;
+  }
+  var gen=++musicGen;
+  if(musicTimer){ clearTimeout(musicTimer); musicTimer=null; }
+  musicPlaying=false; musicFading=true; musicNowName="";
+  var t=audioCtx.currentTime,gp=musicGain.gain;
+  if(gp.cancelAndHoldAtTime) gp.cancelAndHoldAtTime(t);
+  else { gp.cancelScheduledValues(t); gp.setValueAtTime(gp.value,t); }
+  gp.linearRampToValueAtTime(0,t+MUSIC_CROSSFADE);
+  musicTimer=setTimeout(function(){
+    if(gen!==musicGen) return;
+    musicTimer=null; musicFading=false;
+    var srcs=musicSources; musicSources=[];
+    srcs.forEach(function(src){ try{ src.stop(); }catch(e){} });
+    next();
+  },MUSIC_CROSSFADE*1000+50);
+}
+/* um loop da trilha da fase (16 notas): melodia na onda da fase,
+   baixo em triangulo a cada 2 notas durando 2 beats. Agenda o
+   proximo loop colado no fim deste — toca a batalha inteira. */
+function playCampaignSegment(phase,start){
+  var tr=CAMPAIGN_TRACKS[phase],dur=tr.melody.length*tr.beat;
+  tr.melody.forEach(function(midi,i){
+    var t=start+i*tr.beat;
+    if(midi>0) musicTone(midi,t,tr.beat*.92,tr.type,tr.leadVol);
+    if(i%2===0)
+      musicTone(tr.bass[(i/2)%tr.bass.length],t,tr.beat*2*.95,
+        "triangle",tr.bassVol);
+  });
+  musicPlaying=true; musicNowName=tr.name; campaignMusicPhase=phase;
+  var gen=++musicGen;
+  musicTimer=setTimeout(function(){
+    if(gen!==musicGen||campaignMusicPhase!==phase||fatigueMusicActive)
+      return;
+    musicSources=[];
+    playCampaignSegment(phase,
+      Math.max(start+dur,audioCtx.currentTime+.02));
+  },Math.max(0,(start+dur-.08-audioCtx.currentTime)*1000));
+}
+function startCampaignMusic(phase){
+  musicSources=[];
+  var t=audioCtx.currentTime,gp=musicGain.gain;
+  if(gp.cancelAndHoldAtTime) gp.cancelAndHoldAtTime(t);
+  else { gp.cancelScheduledValues(t); gp.setValueAtTime(gp.value,t); }
+  gp.linearRampToValueAtTime(1,t+CAMPAIGN_FADE_IN);
+  playCampaignSegment(phase,t+.05);
+}
+/* fase cuja trilha devia estar tocando agora (-1 = nenhuma):
+   batalha da Campanha em andamento, fora do menu e sem fadiga
+   por cima. Fim de partida e menu voltam pra taverna. */
+function campaignMusicWanted(){
+  if(fatigueMusicWanted()) return -1;
+  return (G&&!menuOpen&&!G.over&&gameMode==="campanha"&&
+    campaignPhase!==null&&CAMPAIGN_TRACKS[campaignPhase])
+    ?campaignPhase:-1;
+}
 function fatigueMusicWanted(){
   return !!(G&&!menuOpen&&!G.over&&!isLoucura()&&
     (G.me.deck.length===0||G.ai.deck.length===0));
 }
-/* chamado a cada render e nas voltas pro menu: entrou na fadiga,
-   corta a taverna na hora e toca o sub uma vez; saiu (fim de
-   partida, menu ou partida nova), volta o ciclo da taverna.
-   Som/trilha desligados na entrada: a perseguição entra sem sub
-   quando religar — o grave e so do momento em que a fadiga comeca. */
+/* chamado a cada render e nas voltas pro menu. Prioridade:
+   fadiga > trilha da fase da Campanha > ciclo da taverna.
+   Entrou na fadiga: corta o que estiver tocando na hora (taverna
+   ou fase) e toca o sub uma vez. Saiu dela (fim de partida, menu
+   ou partida nova): volta pra fase se a batalha continua, senao
+   pra taverna. Entrou/saiu de batalha da Campanha: fade entre a
+   trilha da fase e a taverna. Som/trilha desligados na entrada da
+   fadiga: a perseguição entra sem sub quando religar — o grave e
+   so do momento em que a fadiga comeca. */
 function syncMusicMode(){
-  var want=fatigueMusicWanted();
-  if(want===fatigueMusicActive){
-    if(want&&!musicPlaying) startMusic();
+  var wantFatigue=fatigueMusicWanted();
+  if(wantFatigue!==fatigueMusicActive){
+    fatigueMusicActive=wantFatigue;
+    if(wantFatigue){
+      campaignMusicPhase=-1; fatigueTrackIdx=0;
+      if(!soundOn||!musicOn||!audioUnlocked||!ensureAudio()){
+        cutMusic(); return;
+      }
+      cutMusic();
+      var start=audioCtx.currentTime+.03;
+      var gp=musicGain.gain;
+      gp.cancelScheduledValues(start);
+      gp.setValueAtTime(1,start);
+      playFatigueSub(start);
+      playFatigueSegment(0,start+1.32);
+      return;
+    }
+    cutMusic();
+    if(campaignMusicWanted()<0){ startMusic(); return; }
+    /* batalha da fase continua sem fadiga: cai pra trilha dela */
+  }
+  var wantCampaign=campaignMusicWanted();
+  if(wantCampaign===campaignMusicPhase){
+    if((wantFatigue||wantCampaign>=0)&&!musicPlaying&&!musicFading)
+      startMusic();
     return;
   }
-  fatigueMusicActive=want;
-  if(want){
-    fatigueTrackIdx=0;
-    if(!soundOn||!musicOn||!audioUnlocked||!ensureAudio()) return;
-    cutMusic();
-    var start=audioCtx.currentTime+.03;
-    var gp=musicGain.gain;
-    gp.cancelScheduledValues(start);
-    gp.setValueAtTime(1,start);
-    playFatigueSub(start);
-    playFatigueSegment(0,start+1.32);
-  }else{
-    cutMusic();
-    startMusic();
+  campaignMusicPhase=wantCampaign;
+  if(!soundOn||!musicOn||!audioUnlocked||!ensureAudio()){
+    cutMusic(); return;
   }
+  if(wantCampaign>=0)
+    fadeMusicTo(function(){ startCampaignMusic(wantCampaign); });
+  else
+    fadeMusicTo(function(){ startMusic(); });
 }
 function startMusic(){
-  if(musicPlaying||!soundOn||!musicOn||!audioUnlocked) return;
+  if(musicPlaying||musicFading||!soundOn||!musicOn||!audioUnlocked)
+    return;
   if(!ensureAudio()) return;
   if(fatigueMusicActive){
     musicSources=[];
     playFatigueSegment(fatigueTrackIdx,audioCtx.currentTime+.05);
     return;
   }
+  var phase=campaignMusicWanted();
+  if(phase>=0){ campaignMusicPhase=phase; startCampaignMusic(phase); return; }
   playTrack(musicTrackIdx);
 }
 function stopMusic(){
   musicGen++;
   if(musicTimer){ clearTimeout(musicTimer); musicTimer=null; }
   var was=musicPlaying;
-  musicPlaying=false; musicNowName="";
+  musicPlaying=false; musicFading=false; musicNowName="";
   if(audioCtx&&musicGain&&was){
     var t=audioCtx.currentTime,gp=musicGain.gain;
     if(gp.cancelAndHoldAtTime) gp.cancelAndHoldAtTime(t);
@@ -2595,7 +2707,7 @@ function renderMenu(view){
       '<div class="menu-row"><span class="lab">Som<span class="sub">efeitos de cada ação, mais altos que a trilha — desliga tudo</span></span>'+
         '<div class="seg"><button data-menu="sound" class="'+(soundOn?"on":"")+'">'+
         (soundOn?"🔊 Ligado":"🔇 Desligado")+'</button></div></div>'+
-      '<div class="menu-row"><span class="lab">Trilha sonora<span class="sub">Hidromel e Cartas · Noite na Estalagem · Briga na Taverna — tocam sozinhas, com fade e pausa entre elas; na fadiga, perseguição arcade em loop'+
+      '<div class="menu-row"><span class="lab">Trilha sonora<span class="sub">Hidromel e Cartas · Noite na Estalagem · Briga na Taverna — tocam sozinhas, com fade e pausa entre elas; cada batalha da Campanha tem trilha temática própria em loop; na fadiga, perseguição arcade em loop'+
         (musicOn&&musicNowName?" · agora: "+musicNowName:"")+
         '</span></span><div class="seg"><button data-menu="music" class="'+(musicOn?"on":"")+'">'+
         (musicOn?"🎵 Ligada":"🔇 Desligada")+'</button></div></div>'+
