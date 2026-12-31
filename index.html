@@ -1,4 +1,42 @@
 <!doctype html>
+<!--
+==========================================================================
+  ARAUTO DE CARTAS — index.html (arquivo unico: visual + telas + jogo)
+==========================================================================
+  GUIA COMPLETO: GUIA-DO-CODIGO.md (na pasta do projeto e em assets/).
+  Leia o guia antes de editar: ele diz onde mexer pra cada pedido,
+  as regras que nao podem quebrar e como testar sem gastar tempo.
+
+  MAPA RAPIDO (procure o numero, ex.: §24, ou o nome do setor):
+    §01-§07  VISUAL (CSS): cores, mesa, cartas, animacoes, menus
+    §08      TELAS (HTML): mesa, deck, regras, overlays
+    §10      ESTADO E CONFIG: settings, G (a partida), selecoes
+    §11      CLASSES (definicao) E DECKS (receitas das 6 classes)
+    §12      CAMPANHA, CHEFES E DIALOGOS (falas do Veterano/Lenda)
+    §13      PERFIL E DECKS PERSONALIZADOS (emblema, aura, editor)
+    §14      RANKING, CONTAS E NUVEM (Supabase)
+    §15      SONS (efeitos por acao e por classe)
+    §16      TRILHAS (taverna, fases, intensas, fadiga)
+    §17      MONTAGEM DE DECK (curvas, habilidades, embaralhar)
+    §18      PARTIDA: inicio, compra, fadiga, dado de abertura
+    §19      MENUS E TELAS (modos, classes, campanha, dado 3D)
+    §20      REGISTRO (log) E REGRAS NUCLEO (valores, espaco, lendario)
+    §21      REPELIR, ARMADILHA E PASSIVA (+2 / bola preta)
+    §22      ANIMACOES E DESTAQUES (carta grande, setas, avisos)
+    §23      ACOES (convocar, baixar acampamento, encerrar turno)
+    §24      COMBATE (ataque, Volta/espinho, Berserker, fim de jogo)
+    §25      IA (novato, media e agressiva)
+    §26      DADO 3D CONTADOR E RENDER DA MESA (desenhar a partida)
+    §27      DECK BUILDER E CLIQUES (eventos da tela)
+    §28      LOGICA DAS CLASSES (ativar habilidade de cada uma)
+    §29      MULTIPLAYER ONLINE (WebRTC/PeerJS, salas por codigo)
+    §30      INICIO (boot) E PWA (instalar como app)
+
+  Regra de ouro: balanceamento mora em §11/§17/§20/§28; texto que o
+  jogador le mora no log (§20) e nas telas (§19/§26). Mexeu numa
+  regra, atualize o log e a aba Regras (§08) junto.
+==========================================================================
+-->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
@@ -22,6 +60,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
+  /* ======================================================================
+     §01  VISUAL BASE — cores, fontes, topo e abas
+     Mexer aqui: tema claro/escuro, cor do feltro, largura da pagina.
+     ====================================================================== */
   :root{
     --bg:#e8eeea; --panel:#fff; --ink:#17211b; --muted:#5c6b61; --line:#d3ddd6;
     --felt:#17663a; --felt2:#0f4d2a; --gold:#f5b301; --red:#d92323; --yellow:#f5b301; --green:#2e9e4f;
@@ -54,6 +96,10 @@
     .tabs button{padding:6px 10px}
   }
   .hidden{display:none!important}
+  /* ======================================================================
+     §02  VISUAL DA PARTIDA — tela cheia e botao de menu (☰)
+     Mesa limpa durante o jogo; pausa com som/trilha dentro.
+     ====================================================================== */
   /* ---------- partida em tela cheia, sem menus no topo ----------
      Entrou no jogo, é só a mesa: somem título, abas Jogo/Deck/Regras,
      seletor de IA e botão de som (tudo isso mora no menu inicial /
@@ -82,6 +128,10 @@
   .pause-audio{display:flex;gap:8px;margin-top:14px}
   .pause-audio .btn{flex:1;padding:11px 6px;font-size:15px;white-space:nowrap}
 
+  /* ======================================================================
+     §03  VISUAL DA MESA — lados, acampamentos, armadilha, passiva
+     Fileiras, contadores de vida/deck/campo e slots da mesa.
+     ====================================================================== */
   /* ---------- mesa ---------- */
   .table-wrap{position:relative}
   .table{background:var(--felt);border-radius:20px;padding:12px 10px 0;color:#fff;
@@ -142,6 +192,10 @@
     font-family:Nunito,sans-serif;background:var(--gold);color:#3a2a00;border-radius:99px;padding:0 6px;white-space:nowrap}
   .stat.buffed{outline:2px solid var(--gold);outline-offset:1px}
 
+  /* ======================================================================
+     §04  VISUAL DO DADO 3D E DAS CARTAS EM CAMPO
+     Dado de vida/duracao, minion, guerreiro sem arma e Repelir.
+     ====================================================================== */
   /* ---------- dado 3D contador ----------
      Dado fisico so em duas contagens, pra nao baguncar o cenario:
      vida do jogador e turnos restantes da carta passiva. Minion e
@@ -239,6 +293,10 @@
   .targetable{outline:3px solid #fff;outline-offset:2px;animation:pulse .8s infinite alternate}
   @keyframes pulse{from{box-shadow:0 0 0 2px rgba(255,255,255,.25)}to{box-shadow:0 0 0 8px rgba(255,255,255,.5)}}
 
+  /* ======================================================================
+     §05  VISUAL DOS CONTROLES E DA MAO
+     Avisos da mesa, botoes de acao e cartas na mao (leque).
+     ====================================================================== */
   /* ---------- banner / controles / mão ---------- */
   .banner{margin:0 0 8px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.3);
     border-radius:12px;padding:7px 11px;font-weight:800;font-size:14px;line-height:1.3}
@@ -292,6 +350,10 @@
   .card.dim{opacity:.45}
   .card{transition:transform .18s ease,margin .2s ease}
 
+  /* ======================================================================
+     §06  VISUAL DA AURA E DAS ANIMACOES
+     Raro/epico/lendario, setas, carta grande, balao do chefe, eventos.
+     ====================================================================== */
   /* ---------- aura de raridade (lendario tambem e imune a armadilha) ----------
      Pelo valor ATUAL exibido na carta, ja com buff: 7 = raro (dourado),
      8 = epico (azul diamante), 9+ = lendario (roxo forte pulsando).
@@ -432,6 +494,10 @@
     .floater{animation-duration:.01s}
   }
 
+  /* ======================================================================
+     §07  VISUAL DOS PAINEIS E MENUS
+     Deck, regras, ranking, perfil, editor, menu inicial, modos, sala online.
+     ====================================================================== */
   /* ---------- deck / regras / ranking / usuário ---------- */
   /* tabela do Ranqueado: contas deste aparelho, ordenada por pontos */
   .rank-table-wrap{margin-top:10px;border:1.5px solid var(--line);
@@ -1158,6 +1224,12 @@
 </style>
 </head>
 <body>
+<!-- ======================================================================
+     §08  TELAS (HTML) — estrutura fixa da pagina
+     Mesa da partida, aba Deck, aba Regras e os overlays (menu, dado,
+     fim de partida). O conteudo dinamico e desenhado pelo JS (§19/§26);
+     aqui so mora o esqueleto e o texto fixo das Regras.
+     ====================================================================== -->
 <div class="wrap">
   <div class="top">
     <h1>Arauto de Cartas</h1>
@@ -1273,7 +1345,11 @@
     },true);
   });
 })();
-/* ================= estado ================= */
+/* ==========================================================================
+   §10  ESTADO E CONFIG — settings, partida (G), selecoes, multiplayer (MP)
+   Numeros gerais do jogo (vida, mao, compra, limites) e variaveis globais.
+   ========================================================================== */
+
 var uid=1;
 /* ids com namespace por lado no multiplayer: cada cliente cria as
    proprias cartas/minions e os ids nao colidem entre os dois */
@@ -1329,6 +1405,10 @@ var MP={active:false,role:null,peer:null,conn:null,code:null,joinCode:"",
    defesa reenviado ate o defensor confirmar que viu (ack) e timeout
    de 30s pra ataque nunca travar esperando resposta que nao vem */
 var MP_HB_MS=2000, MP_ASK_RESEND_MS=2000, MP_ASK_TIMEOUT_MS=30000, MP_STALE_MS=12000;
+/* ==========================================================================
+   §11  CLASSES (definicao) E DECKS (receitas) — CLASSES, DECK01, CLASS_DECKS
+   Nome, icone, dado e cooldown de cada classe; receita de cada deck. Balancear deck/classe comeca aqui.
+   ========================================================================== */
 /* leitura das cores: vermelho = o guerreiro (a vida dele), amarelo =
    a arma que ele usa, verde = o acampamento (espaço total) */
 var TYPES={green:{label:"Acampamento",icon:"⛺",color:"var(--green)"},
@@ -1472,6 +1552,10 @@ function resolveAiClass(){
   return randomClassId();
 }
 function validClassId(id){ return id&&CLASSES[id]?id:null; }
+/* ==========================================================================
+   §12  CAMPANHA, CHEFES E DIALOGOS — fases, dificuldades, falas
+   CAMPAIGN (6 fases), CAMPAIGN_DIFFS, BOSSES e o balao de fala do chefe.
+   ========================================================================== */
 /* ================= modo Campanha =================
    Antes de cada luta voce escolhe a SUA classe entre as ja
    desbloqueadas vencendo fases anteriores (a tela de escolha
@@ -1867,6 +1951,10 @@ function randomUnlockedClassId(){
   var ids=unlockedClassIds();
   return ids.length?ids[Math.floor(Math.random()*ids.length)]:null;
 }
+/* ==========================================================================
+   §13  PERFIL E DECKS PERSONALIZADOS — emblema, aura, titulo, editor
+   O que o jogador mostra aos outros e os decks que ele cria/copia/cola.
+   ========================================================================== */
 /* ================= perfil: emblema + aura neon =================
    Vencer uma fase da Campanha libera o EMBLEMA daquela classe (o
    icone do inimigo vencido) pra usar como icone de perfil — vale
@@ -2673,6 +2761,10 @@ function submitDeckImport(){
   deckImportState=null;
   saveCustomDeck(deck,ctx);
 }
+/* ==========================================================================
+   §14  RANKING, CONTAS E NUVEM — pontos, login local, Supabase
+   Ranqueado, titulos, contas do aparelho e sincronizacao/ranking global.
+   ========================================================================== */
 /* ================= ranking local (contas deste aparelho) =================
    Pontos TOTAIS = 🏆 Ranqueado multiplayer (+25 vitoria / -15 derrota,
    nunca abaixo de 0, salvo na conta) + 🏰 Campanha (Veterano +5 e
@@ -3184,6 +3276,10 @@ function sleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
     .replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
+/* ==========================================================================
+   §15  SONS — efeitos por acao e por classe (WebAudio, sem arquivos)
+   sfx(nome) toca o efeito; attackSfx escolhe o som da classe que ataca.
+   ========================================================================== */
 /* ================= efeitos sonoros =================
    Sintetizados via WebAudio, sem arquivo: pops, thuds e arpejos curtos
    em cada acao dos dois lados, mais um efeito tematico por classe
@@ -3410,6 +3506,10 @@ function attackSfx(side,m){
   sfx("attack");
 }
 
+/* ==========================================================================
+   §16  TRILHAS — taverna, fases da Campanha, intensas e fadiga
+   Notas das musicas (TRACKS/CAMPAIGN_TRACKS/...) e quando cada uma toca.
+   ========================================================================== */
 /* ================= trilha sonora =================
    Taverna: tres trilhas 8-bit sintetizadas (sem arquivo), no mesmo
    espirito dos efeitos: onda quadrada na melodia, triangulo no
@@ -3911,6 +4011,10 @@ function stopMusic(){
   },750);
 }
 
+/* ==========================================================================
+   §17  MONTAGEM DE DECK — curvas de valores e habilidades
+   buildDeck/buildRecipeDeck: transforma receita (§11) em cartas embaralhadas.
+   ========================================================================== */
 /* ================= deck balanceado =================
    Antes os valores eram sorteados carta a carta (verde 6-9, corpo 3-6):
    um deck podia rolar so carta alta e o outro so baixa, e a IA sempre
@@ -4013,7 +4117,11 @@ function cardName(c){
 function cardColor(c){ return c.type==="special"?(c.color||"special"):c.type; }
 function cloneCard(c){ return {id:nid(),type:c.type,value:c.value,special:c.special,color:c.color}; }
 
-/* ================= partida ================= */
+/* ==========================================================================
+   §18  PARTIDA — inicio, compra, fadiga, mao inicial, dado de abertura
+   newSide, draw, applyFatigue, startMatch: nasce uma partida nova aqui.
+   ========================================================================== */
+
 function newSide(deckCards,name){
   return {name:name,hp:settings.hp,deck:shuffle(deckCards.slice()),hand:[],
     cemetery:{red:[],yellow:[],green:[],special:[]},
@@ -4233,6 +4341,10 @@ function startMatch(){
     else { busy=false; render(); }
   });
 }
+/* ==========================================================================
+   §19  MENUS E TELAS — abertura, modos, classes, Campanha, dado 3D
+   Tudo que aparece antes/fora da mesa: auth, Iniciar, escolhas, (?) de ajuda.
+   ========================================================================== */
 /* ================= menu inicial + dado de abertura =================
    Abrir o artefato cai no menu: mesa desfocada atras, Iniciar jogo no
    centro e Opcoes embaixo. Iniciar gira os dois dados grandes no
@@ -5634,6 +5746,10 @@ async function runDiceStage(dice,mid){
 /* pub = versao publica da linha pro multiplayer: undefined transforma
    "voce/seu" no nome do jogador, "" nao envia (erro privado, mao,
    armadilha virada), texto envia esse texto no lugar */
+/* ==========================================================================
+   §20  REGISTRO (log) E REGRAS NUCLEO — valores, espaco, lendario, fim
+   log() escreve o registro da partida; effAtk/effLife/capacity calculam os numeros reais em campo.
+   ========================================================================== */
 var logSeqCounter=0;
 /* o registro nao aparece durante a partida (mesa limpa): fica so no
    historico em memoria, pra copiar na tela de fim de partida */
@@ -6111,6 +6227,10 @@ function checkWin(){
 }
 function hideOverlay(){ document.getElementById("overlay").innerHTML=""; }
 
+/* ==========================================================================
+   §21  REPELIR, ARMADILHA E PASSIVA — defesa virada, Bloqueio/Volta, +2/bola preta
+   setRepel/setTrap/setPassive e o que acontece quando cada um dispara/expira.
+   ========================================================================== */
 /* ---------- repelir: max. 2 em campo por lado, na fileira dos minions ---------- */
 function repelOwner(r){
   if(!G||!r) return null;
@@ -6593,7 +6713,11 @@ function sacrificeWild(challenger,owner){
   return fitElixir(owner);
 }
 
-/* ================= animações de indicação ================= */
+/* ==========================================================================
+   §22  ANIMACOES E DESTAQUES — carta grande, setas, rotulos, avisos
+   bigReveal/eventBanner: o que aparece no centro pra ninguem se perder.
+   ========================================================================== */
+
 function fxEl(sel){ return sel?document.querySelector('[data-fx="'+sel+'"]'):null; }
 function centerOf(el){
   var wrap=document.getElementById("table-wrap"), wr=wrap.getBoundingClientRect(), r=el.getBoundingClientRect();
@@ -6728,7 +6852,11 @@ function popFx(sel){
   var el=fxEl(sel); if(el) el.classList.add("fx-pop");
 }
 
-/* ================= ações ================= */
+/* ==========================================================================
+   §23  ACOES — baixar acampamento, convocar, +2, encerrar turno
+   O que o jogador (e a IA, reusando) faz na preparacao do turno.
+   ========================================================================== */
+
 function myTurn(){
   return G&&!G.over&&!busy&&G.phase!=="ai"&&!pendingBlock&&!pendingFit&&
     !(MP.active&&MP.started&&!MP.connected);
@@ -7083,6 +7211,11 @@ function applyUpgrade(card,target,stat){
   }
 }
 
+/* ==========================================================================
+   §24  COMBATE — ataque, alvo, Volta/espinho, Berserker, resolucao
+   (o fim de partida/checkWin mora no fim do §20)
+   playerAttack/resolveAttack: dano, perfuração do fundido, golpe direto.
+   ========================================================================== */
 /* ================= combate animado =================
    Cada golpe em passos: quem ataca acende -> seta pro alvo ->
    armadilha/repelir revelam em carta grande -> impacto com numero. */
@@ -7300,7 +7433,11 @@ function finishPlayerAttack(m){
   }
   busy=false; render();
 }
-/* ================= IA ================= */
+/* ==========================================================================
+   §25  IA — novato, media e agressiva (cerebro e decisoes)
+   Como a IA convoca, defende, arma armadilha e escolhe alvo.
+   ========================================================================== */
+
 function aiBestCombo(){
   for(var i=0;i<G.ai.partials.length;i++){
     var partial=G.ai.partials[i];
@@ -8436,6 +8573,10 @@ function aiApplyWild(c){
   return false;
 }
 
+/* ==========================================================================
+   §26  DADO 3D CONTADOR E RENDER DA MESA — desenhar a partida
+   dieHTML + render(): redesenha a mesa inteira a cada mudanca de estado.
+   ========================================================================== */
 /* ================= dado 3D contador =================
    Cubo CSS com as faces vizinhas rotuladas na sequencia da contagem:
    girando pra baixo, a face de baixo e o valor anterior (maior) e o
@@ -8924,7 +9065,11 @@ function render(){
     mpScheduleBroadcast();
 }
 
-/* ================= deck builder ================= */
+/* ==========================================================================
+   §27  DECK BUILDER E CLIQUES — aba Deck, pausa e eventos da tela
+   Montar deck do Classico/Heroi e o que cada toque/clique faz.
+   ========================================================================== */
+
 /* 12 habilidades nos tres presets (+2 e Volta em dobro, Bloqueio
    limitado a 1 de cada cor, bola preta x1 — so uma por deck):
    Leve 28, Equilibrado 31 (5+7+7+12) e Pesado 36.
@@ -9331,6 +9476,10 @@ document.body.addEventListener("click",function(e){
   }
 });
 
+/* ==========================================================================
+   §28  LOGICA DAS CLASSES — ativar a habilidade de cada uma
+   Espadachim, Medico, Engenheiro, Berserker, Arqueiro, Recrutador em acao.
+   ========================================================================== */
 /* ================= classes =================
    Quatro classes, icone ao lado do nome. No turno do dono, pronta =
    toca e rola o dado 3D no centro (1 tentativa por turno; errou,
@@ -9879,6 +10028,10 @@ function aiMaybeSecondStrike(m,attackers,i){
   }
 }
 
+/* ==========================================================================
+   §29  MULTIPLAYER ONLINE — salas por codigo (WebRTC/PeerJS)
+   Criar/entrar na sala, sincronizar a mesa, heartbeat anti-congelamento.
+   ========================================================================== */
 /* ================= multiplayer online (salas por codigo) =================
    Estrutura escolhida pra ser gratis e funcionar so com o celular:
    o jogo continua 100% estatico (GitHub + Vercel, sem servidor, sem
@@ -11488,6 +11641,11 @@ async function mpSacrificeWild(){
   }
   busy=false; render();
 }
+/* ==========================================================================
+   §30  INICIO (boot) — o que roda quando a pagina abre
+   (o registro do PWA fica no script seguinte, no fim do arquivo)
+   Abre no menu de abertura, com a mesa desfocada atras.
+   ========================================================================== */
 /* ================= início =================
    Abre no menu, com a mesa desfocada atras — a partida so comeca
    no Iniciar jogo, com os dados girando no centro da tela. */
