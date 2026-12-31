@@ -55,7 +55,7 @@ No topo do `index.html` há o mesmo mapa resumido.
 | 19 | Menus e telas | Abertura (convidado/conta), modos, escolha de classe, tela da Campanha, dado 3D de abertura, `(?)` de ajuda | `renderMenu`, `MODES`, `renderCampaign`, `runDiceStage` |
 | 20 | **Registro e regras núcleo** | `log()` da partida; cálculo dos valores reais em campo; fim de jogo | `log(`, `effAtk`, `effLife`, `capacity`, `isLegendaryMonster`, `checkWin` |
 | 21 | Repelir, armadilha e passiva | Defesa virada, Bloqueio/Volta, slot passivo (+2/bola preta), campo voltando pra mão | `setRepel`, `setTrap`, `setPassive`, `activateTrap`, `returnAllToHand` |
-| 22 | **Animações e destaques** | Carta grande no centro, setas, rótulos, avisos de evento | `bigReveal`, `eventBanner`, `enqueueEventFx`, `markFx` |
+| 22 | **Animações e destaques** | Carta grande no centro, setas, ícones de evento — sem texto de ação (ver IDENTIDADE.md) | `bigReveal`, `eventBanner`, `enqueueEventFx`, `markFx` |
 | 23 | Ações | Baixar/trocar acampamento, convocar (com/sem arma), +2 direto, encerrar turno | `playTerrain`, `summon`, `summonSolo`, `applyUpgrade`, `endMyTurn` |
 | 24 | **Combate** | Escolha de alvo, dano, Volta/espinho, fúria do Berserker, perfuração do fundido, golpe direto | `playerAttack`, `resolveAttack`, `berserkerGain`, `applyVoltaReflect` |
 | 25 | IA | Novato/média/agressiva: planos, defesa, armadilha, alvo, crenças sobre Repelir virado | `aiSmartChoosePlan`, `aiChooseTarget`, `aiRepelBelief`, `askBlock` |

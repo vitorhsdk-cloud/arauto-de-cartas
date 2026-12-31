@@ -18,6 +18,8 @@ Consultar junto com o `GUIA-DO-CODIGO.md` (mapa dos setores do código).
 
 ## Texto e diálogos
 - Respostas e textos curtos e diretos.
+- **Ação não se descreve, se anima** (decidido por Vitor em 2026-12-31): nada de banner/toast contando cada ação ("IA atacou X", "usou Repelir", "convocou…") — o texto some rápido demais pra ler e só polui a tela. No lugar: seta de ataque, carta grande no centro, ícone do evento, número de dano, pop/flash na carta que mexeu.
+- Texto na mesa só onde dá tempo de ler e é necessário: balão de diálogo do chefe, decisão do jogador (banner de escolha), fim de partida, menus e status/espera do multiplayer (aguardando defesa, desconectou). O detalhe do que aconteceu fica no registro da partida.
 - Na campanha principal (Veterano/Lenda), cada chefe tem nome, personalidade e diálogos só dele — o jogador não fala.
 - Falas em balões discretos durante a luta, sem travar a partida e sem repetir toda hora.
 - Registro da partida cronológico e copiável no fim.
@@ -30,9 +32,10 @@ Consultar junto com o `GUIA-DO-CODIGO.md` (mapa dos setores do código).
 - Fadiga: corte abrupto da trilha, um grave profundo único.
 
 ## Animação
-- Todo evento importante tem destaque visual temporário e legível: armadilha/Volta revelando a carta grande no centro (~1,3s, quem ativou + efeito + resultado), Repelir revelando, passiva expirando, bola sacrificada, fadiga, habilidade de classe, lendário imune, campo voltando pra mão.
+- Todo evento importante tem destaque visual temporário **sem texto**: armadilha/Volta e Repelir revelando só a carta grande no centro (~1,3s, sem título nem descrição embaixo — a seta do slot mostra de quem é), bola sacrificada idem; passiva expirando, fadiga, habilidade de classe, lendário imune e campo voltando pra mão mostram só o ícone grande do evento pulsando.
+- Ataque é seta + destaque de quem ataca/alvo + número de dano flutuante (ícone + número, sem palavra). Convocação, acampamento, +2 e Repelir virado: pop na carta que entrou. IA armando armadilha: flash no slot. Dado de classe da IA: ícone + número do dado.
 - Animações em fila curta, sem travar a partida além do necessário.
-- O jogador nunca deve ficar perdido sobre o que acabou de acontecer.
+- O jogador nunca deve ficar perdido sobre o que acabou de acontecer — mas quem conta é a animação e a mesa, não uma frase saltitando.
 - Perigo dessatura a mesa, bem discreto e gradual: deck do jogador zerado (fadiga) ou 2 PV = cores perdem vibração e voltam em ritmo de coração (~2,6s); 1 PV = perda de saturação maior e fixa. Transição lenta (~3s) pra nunca parecer corte seco, só na partida (menu e overlays normais) e sem atrapalhar a leitura das cartas.
 
 ## Regras de ouro do design
