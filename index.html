@@ -1162,7 +1162,7 @@
         <li>🎲 <b>Dado 3D só em duas contagens</b>, pra não bagunçar o cenário: a <b>vida do jogador</b> e <b>quantos turnos a carta passiva ainda fica em campo</b>. <b>Minion e Repelir não têm dado</b> — a vida deles fica nos números da própria carta. Perdeu PV ou passou o turno, o dado <b>gira pra face de número inferior</b>. A passiva +2 entra com o dado no <b>2</b>, gira pra <b>1</b> no turno do oponente e sai no início do seu próximo turno; a <b>bola preta</b> na passiva entra com o dado no <b>6</b> e gira pra baixo a cada turno do dono.</li>
         <li><b>Acampamento = espaço total da mesa.</b> Máx. 3 em campo, até 3 por turno (toque no verde e baixa direto). A <b>soma dos acampamentos</b> é o teto: acampamentos 9+8 = ⛺17 de espaço. São passivos, ficam atrás separados dos minions e continuam quando algo morre. <b>Substituir só com os 3 em campo</b> (velho vai pro cemitério verde) e o total novo não pode ficar abaixo do espaço já usado. O espaço total é a soma dos acampamentos <b>como estão em campo</b>: carta <b>drenada pelo Recrutador</b> vale o número menor que ela mostra (7 vira 6, depois 5…), e <b>substituir por carta nova entra com o valor cheio dela</b>. <b>Sem nenhum acampamento em campo, tudo volta pra mão do dono</b> — minions, guerreiros sem arma, Repelir e soldados recrutados — e ele <b>descarta até ficar com 6</b> no fim do turno dele.</li>
         <li><b>Minion</b> = guerreiro vermelho + arma amarela, e <b>custa ♥+⚔ do espaço total</b> enquanto estiver em campo (ex.: guerreiro 5 com arma 5 ocupa ⛺10). Quantos couberem no espaço livre, até o <b>limite de campo: máximo 5 corpos por lado no total</b>, contando <b>tudo</b> — minion com arma, guerreiro sem arma, Repelir e soldado recrutado (revivido também). O contador <b>⚔ campo X/5</b> fica ao lado do nome dos dois lados. Com <b>5 em campo não convoca, não recruta, não arma Repelir nem revive</b> até abrir vaga (completar um guerreiro sem arma com arma nova não aumenta a contagem e continua permitido). Vale pra você, pra IA e no multiplayer. Nasce em <b>stand by</b>: já pode ser alvo e impede golpe direto, mas ataca só no próximo turno do dono. Quando morre, o espaço libera. <b>Dá pra convocar o guerreiro sozinho, sem arma, de propósito</b> — ele vira uma <b>barreira humana</b> em posição normal: <b>impede golpe direto</b> e ocupa só o ♥ dele no espaço, esperando uma arma. <b>Quando ganha arma nova, ataca no mesmo turno</b> (sem stand by — só fica em stand by se ele mesmo acabou de ser convocado sozinho naquele turno).</li>
-        <li><b>Repelir</b> = vermelho sozinho, virado na horizontal na fileira dos minions. <b>No máximo 2 Repelir em campo por jogador</b> — com os 2 armados, vermelho novo só convoca minion ou espera um cair. E <b>cada um ocupa o ♥ dele no espaço</b> enquanto estiver em campo (Repelir ♥6 ocupa ⛺6): sem espaço livre, não arma Repelir nem convoca outro minion. O inimigo é obrigado a atacar um Repelir primeiro. Ele <b>repele só no golpe que o revela</b>: ♥ maior que o ⚔, só o atacante morre e o Repelir não perde nada de vida; ♥ igual ao ⚔, os dois morrem; ♥ menor, a defesa cai. <b>Depois de revelado, não repele mais — vira só uma carta de defesa</b> (a etiqueta muda pra 🛡 Defesa): o dano dos golpes seguintes <b>subtrai do ♥ dele</b> e <b>não devolve nada no atacante</b>, que sai intacto; se o dano zerar o ♥, a defesa cai e o atacante continua em campo.</li>
+        <li><b>Repelir</b> = vermelho sozinho, virado na horizontal na fileira dos minions. <b>No máximo 2 Repelir em campo por jogador</b> — com os 2 armados, vermelho novo só convoca minion ou espera um cair. E <b>cada um ocupa o ♥ dele no espaço</b> enquanto estiver em campo (Repelir ♥6 ocupa ⛺6): sem espaço livre, não arma Repelir nem convoca outro minion. O inimigo é obrigado a atacar um Repelir primeiro. <b>Virado, ninguém sabe o ♥ dele</b> — nem a IA: ela decide por estimativa, então <b>o blefe funciona</b> (Repelir fraco às vezes segura o ataque dela; Repelir forte às vezes recebe golpe menor e mata o atacante). Ele <b>repele só no golpe que o revela</b>: ♥ maior que o ⚔, só o atacante morre e o Repelir não perde nada de vida; ♥ igual ao ⚔, os dois morrem; ♥ menor, a defesa cai. <b>Depois de revelado, não repele mais — vira só uma carta de defesa</b> (a etiqueta muda pra 🛡 Defesa): o dano dos golpes seguintes <b>subtrai do ♥ dele</b> e <b>não devolve nada no atacante</b>, que sai intacto; se o dano zerar o ♥, a defesa cai e o atacante continua em campo.</li>
         <li><b>Preparação antes de atacar:</b> na fase de preparação do seu turno você baixa acampamento, convoca minion, arma a armadilha e usa <b>+2 / bola preta</b> (passiva ou direto). <b>Dá pra trocar a armadilha armada:</b> armar outra (Bloqueio ou Volta) devolve a que estava no slot <b>pra sua mão</b> e a nova entra no lugar — solo, multiplayer e a IA também troca. <b>Bloqueio e Volta não ativam da mão</b> — habilidade de resposta só existe armada no slot da armadilha. Entrou na fase de ataque sem atacar ainda, dá pra voltar pra preparação.</li>
         <li><b>Bloqueio ⊘: só como armadilha</b> (só 1 armada atrás), nunca direto da mão. Quando o oponente ataca e você ativa, o <b>ataque é cancelado</b> (o atacante gasta o ataque do turno) e o efeito é pela cor: <b>verde</b> bane o <b>maior acampamento não-lendário do atacante</b> (automático; <b>acampamento lendário ⛺9+ é imune</b> — se o atacante só tiver acampamento lendário, o Bloqueio verde <b>não ativa</b> contra esse ataque) — se sobrar acampamento mas ele não sustentar o espaço em campo, <b>o dono escolhe quem volta pra mão dele</b> até caber (bônus +2/bola preta de quem voltar são removidos); <b>se era o único acampamento, sem acampamento tudo volta pra mão automaticamente</b> — minions, guerreiros sem arma, Repelir e soldados recrutados 1/1 (como guerreiro ♥1 + arma ⚔1) — e o dono <b>descarta até ficar com 6</b> no fim do turno dele; <b>amarelo</b> bane <b>a arma</b> do atacante — o <b>guerreiro fica em campo em posição normal, de prontidão</b>: impede golpe direto, ocupa só a vida dele no espaço e, com arma nova, <b>ataca no mesmo turno</b>; <b>vermelho</b> mata o <b>minion por completo</b> — o guerreiro é a carta vermelha, então ele e a arma vão juntos pro cemitério. <b>Contra atacante lendário (⚔9+ ou ♥9+), nenhum Bloqueio ativa</b> — lendário é imune a armadilha.</li>
         <li><b>Volta ⇄: só existe o amarelo, e só como armadilha</b> (só 1 armadilha virada atrás). É <b>espinho</b>, tipo o encantamento de espinhos: o alvo <b>sofre o dano do ataque normalmente</b> (guerreiro perde a vida; golpe direto tira 1 ponto do defensor) <b>e o atacante sofre o mesmo valor de volta</b>, subtraindo a vida dele. Não anula nada — os dois apanham. A armadilha é descartada. <b>Volta não ativa quando o golpe vai no Repelir</b>: o Repelir já é a defesa desse golpe (e no primeiro golpe nem perde vida), então nada de gastar duas defesas contra um atacante só — o Volta fica guardado pro golpe em minion ou direto. <b>Contra atacante lendário (⚔9+ ou ♥9+), o Volta também não ativa</b> — lendário é imune a armadilha.</li>
@@ -5119,6 +5119,14 @@ function usedElixir(side){
        + side.repels.reduce(function(a,r){return a+r.card.value;},0);
 }
 function freeElixir(side){ return totalElixir(side)-usedElixir(side); }
+/* texto de espaço pra log compartilhado: com Repelir VIRADO em campo,
+   o usado entregaria o valor dele por subtração (custos dos minions
+   são públicos) — nesse caso só o total, igual à mesa do oponente */
+function spaceText(side){
+  var hidden=side.repels.some(function(r){return !r.revealed;});
+  return hidden?"espaço total "+totalElixir(side)
+               :"espaço "+usedElixir(side)+"/"+totalElixir(side);
+}
 function canAfford(side,cost){ return cost<=freeElixir(side); }
 /* guerreiro sem arma (parcial vermelho): posicao normal em campo,
    bloqueia e impede golpe direto, ocupando so o ♥ dele no espaço */
@@ -5209,7 +5217,7 @@ function checkDeaths(side){
       sfx("death");
       log("💀 Guerreiro sem arma "+(part.face||"")+" de <b>"+side.name+
           "</b> caiu bloqueando"+(part.free?"":" e liberou ⛺"+part.card.value)+
-          " (espaço "+usedElixir(side)+"/"+totalElixir(side)+").");
+          " ("+spaceText(side)+").");
     }
   });
   side.monsters.slice().forEach(function(m){
@@ -5218,7 +5226,7 @@ function checkDeaths(side){
       buryMonster(side,m);
       sfx("death");
       log("💀 "+m.face+" de <b>"+side.name+"</b> caiu"+(freed?" e liberou ⛺"+freed:"")+
-          " (espaço "+usedElixir(side)+"/"+totalElixir(side)+").");
+          " ("+spaceText(side)+").");
     }
   });
 }
@@ -5573,7 +5581,7 @@ function returnMonsterToHand(side,m,why){
   log("⛺ "+(why||"Sem acampamento suficiente")+", "+m.face+
       (m.recruited?" <b>soldado recrutado</b>":"")+
       " voltou pra mão de <b>"+side.name+"</b> (guerreiro ♥"+m.redCard.value+
-      " + arma ⚔"+m.yellowCard.value+"; bônus removidos). Espaço: "+usedElixir(side)+"/"+totalElixir(side)+".");
+      " + arma ⚔"+m.yellowCard.value+"; bônus removidos). "+spaceText(side)+".");
 }
 function returnRepelToHand(side,r,why){
   side.repels=side.repels.filter(function(x){return x.id!==r.id;});
@@ -5620,8 +5628,8 @@ function fitCandidates(side){
     label:(part.face||"")+" guerreiro sem arma ♥"+Math.max(0,partialRemaining(side,part))+
       " (⛺"+part.card.value+")"}); });
   side.repels.forEach(function(r){ out.push({kind:"repel",id:r.id,cost:r.card.value,
-    label:"🛡 Repelir"+(side===G.me||r.revealed?" ♥"+Math.max(0,repelRemaining(r)):" virado")+
-      " (⛺"+r.card.value+")"}); });
+    label:"🛡 Repelir"+(side===G.me||r.revealed
+      ?" ♥"+Math.max(0,repelRemaining(r))+" (⛺"+r.card.value+")":" virado")}); });
   return out;
 }
 function applyFitReturn(side,cand){
@@ -5677,7 +5685,7 @@ function banishTerrain(victimSide,terr,fit){
   terr.upCards.forEach(function(c){toCemetery(victimSide,c);});
   victimSide.terrains.splice(victimSide.terrains.indexOf(terr),1);
   log("⊘ Acampamento <b>"+cap+"</b> banido pro cemitério verde. Espaço de <b>"+
-      victimSide.name+"</b>: "+usedElixir(victimSide)+"/"+totalElixir(victimSide)+".");
+      victimSide.name+"</b>: "+spaceText(victimSide)+".");
   /* era o unico: sem acampamento, tudo volta pra mao (sem escolha) */
   if(!victimSide.terrains.length) returnAllToHand(victimSide);
   else if(fit!==false) fitElixir(victimSide);
@@ -5852,7 +5860,7 @@ function playTerrain(card){
   var t={id:nid(),value:card.value,card:card,upCards:[],drained:0};
   G.me.terrains.push(t); G.me.terrainsPlayedThisTurn++; G.started=true;
   sfx("terrain");
-  log("⛺ Você baixou acampamento <b>"+card.value+"</b> ("+G.me.terrains.length+"/3). Espaço total: <b>"+totalElixir(G.me)+"</b> (usado "+usedElixir(G.me)+").");
+  log("⛺ Você baixou acampamento <b>"+card.value+"</b> ("+G.me.terrains.length+"/3). "+spaceText(G.me)+".");
   render(); popFx("t-"+t.id);
 }
 /* trocar nao pode deixar o espaço total abaixo do que ja esta em campo */
@@ -5894,7 +5902,7 @@ function summon(side,red,yellow){
   side.monsters.push(m);
   sfx("summon");
   log("<b>"+side.name+"</b> convocou "+m.face+" ⚔"+effAtk(m)+"/♥"+effLife(m)+
-      " ocupando ⛺"+(red.value+yellow.value)+" (espaço "+usedElixir(side)+"/"+totalElixir(side)+", stand by).");
+      " ocupando ⛺"+(red.value+yellow.value)+" ("+spaceText(side)+", stand by).");
   return m;
 }
 /* convocar guerreiro SOZINHO, sem arma, de proposito: vira barreira
@@ -5909,7 +5917,7 @@ function summonSolo(side,red){
   side.partials.push(part);
   sfx("summon");
   log("<b>"+side.name+"</b> convocou "+part.face+" <b>guerreiro sozinho, sem arma</b> ♥"+red.value+
-      " ocupando ⛺"+red.value+" (espaço "+usedElixir(side)+"/"+totalElixir(side)+
+      " ocupando ⛺"+red.value+" ("+spaceText(side)+
       ") — barreira humana: impede golpe direto, esperando uma arma.");
   return part;
 }
@@ -5933,7 +5941,7 @@ function completeMonster(side,card,partial){
   side.monsters.push(m);
   sfx("summon");
   log("<b>"+side.name+"</b> deu arma nova pro guerreiro: "+m.face+" ⚔"+effAtk(m)+"/♥"+effLife(m)+
-      " ocupando ⛺"+monsterCost(m)+" (espaço "+usedElixir(side)+"/"+totalElixir(side)+
+      " ocupando ⛺"+monsterCost(m)+" ("+spaceText(side)+
       (m.ready?", <b>pronto pra atacar neste turno</b>":", stand by")+").");
   return m;
 }
@@ -6118,7 +6126,7 @@ function applyUpgrade(card,target,stat){
   var nome=card.special==="wild"?"Bola preta":"+2 "+COLOR_NAME[card.color];
   if(card.special==="wild"&&stat==="green"||card.special==="plus2"&&card.color==="green"){
     target.upCards.push(card);
-    log("✨ Você usou <b>"+nome+"</b>: espaço total agora <b>"+totalElixir(G.me)+"</b> (usado "+usedElixir(G.me)+").");
+    log("✨ Você usou <b>"+nome+"</b>: "+spaceText(G.me)+".");
     render(); popFx("t-"+target.id);
   }else if(card.special==="wild"){
     /* direto no minion e permanente e sobe os DOIS status */
@@ -6369,7 +6377,7 @@ function aiGreenTrapGood(attacker){
   /* unico acampamento (nao-lendario): banir devolve o campo INTEIRO */
   if(G.me.terrains.length===1&&hasDefender(G.me)) return true;
   var cap=capacity(terr);
-  var overflow=usedElixir(G.me)-Math.max(0,rawElixir(G.me)-cap);
+  var overflow=aiFoeUsedEstimate()-Math.max(0,rawElixir(G.me)-cap);
   return overflow>0||cap>=8||(cap>=7&&effAtk(attacker)>=4);
 }
 /* quem ataca escolhe o alvo — vale pra IA tambem: ela bate no
@@ -6411,8 +6419,51 @@ function aiChooseTarget(attacker){
   cands.sort(function(a,b){return b.atk-a.atk||a.life-b.life;});
   return cands[0].obj;
 }
+/* CRENCA da IA sobre o Repelir VIRADO do jogador: ela NAO le o valor
+   real (vida/dano/buff) de Repelir nao revelado em nenhuma decisao —
+   atacar/segurar, alvo, ordem, buff, passiva, armadilha, convocar ou
+   classe. So informacao publica: existe, quantos sao e a bola preta
+   na passiva dele (+1 visivel na mesa). O valor que ela imagina e
+   sorteado da faixa tipica de um vermelho posto como Repelir (2-7,
+   centro 4-5), uma leitura por turno e por Repelir, reaproveitada em
+   todas as decisoes daquele turno pra ela nao se contradizer. Blefe
+   funciona: Repelir fraco as vezes segura a IA (leitura alta) e
+   Repelir forte as vezes recebe ataque inferior (leitura baixa).
+   Revelado/defesa e publico: aiRepelBeliefLife devolve o ♥ real. */
+var aiRepelBeliefs={};
+function aiRepelBelief(r){
+  var turn=G?G.turn:0, b=aiRepelBeliefs[r.id];
+  if(!b||b.turn!==turn){
+    var roll=Math.random(), life;
+    if(roll<0.05) life=2;
+    else if(roll<0.20) life=3;
+    else if(roll<0.50) life=4;
+    else if(roll<0.80) life=5;
+    else if(roll<0.95) life=6;
+    else life=7;
+    b={turn:turn,life:life,nerve:Math.random()};
+    aiRepelBeliefs[r.id]=b;
+  }
+  return b;
+}
+function aiRepelBeliefLife(r){
+  if(r.revealed) return repelRemaining(r);
+  return aiRepelBelief(r).life+(isWildPassive(G.me)?1:0);
+}
+/* espaço usado do jogador ESTIMADO pela IA: o usado real nao aparece
+   na mesa do oponente (entregaria a soma dos Repelir virados), entao
+   decisao nenhuma da IA usa usedElixir(G.me) — virado entra pela
+   crenca, revelado pelo custo ja conhecido */
+function aiFoeUsedEstimate(){
+  var used=usedElixir(G.me);
+  G.me.repels.forEach(function(r){
+    if(!r.revealed) used+=aiRepelBelief(r).life-r.card.value;
+  });
+  return used;
+}
 /* qual repelir seu a IA encara: revelado nao repele mais, entao ela bate
-   na defesa mais fraca sem risco (derruba ou lasca); virado e aposta */
+   na defesa mais fraca sem risco (derruba ou lasca); virado e aposta
+   pela crenca — novata encara sempre, no sorteio */
 function aiChooseRepel(attacker){
   if(aiSmart()) return aiSmartChooseRepel(attacker);
   var revealed=G.me.repels.filter(function(r){return r.revealed;})
@@ -6639,7 +6690,7 @@ function aiSmartCandidates(){
 function aiSmartUpgradeAttackBonus(plan){
   var bonus=0;
   var foeLives=monsters(G.me).map(function(m){return effLife(m)-m.dmg;})
-    .concat(G.me.repels.map(function(r){return repelRemaining(r);}));
+    .concat(G.me.repels.map(function(r){return aiRepelBeliefLife(r);}));
   (plan.upgrades||[]).forEach(function(u){
     if(u.stat!=="yellow") return;
     if(u.source.type==="deploy"){
@@ -6805,8 +6856,6 @@ function aiSmartReason(plan){
     }
     return (aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+" guardou as cartas.";
   }
-  if(repels.length&&maxThreat&&repels[0].life>maxThreat)
-    return (aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+": Repelir ♥"+repels[0].life+" pro seu ⚔"+maxThreat+".";
   if(repels.length>=2&&!bodies.length)
     return (aiAggressive()?"🔥 ":"🧠 ")+G.ai.name+" baixou "+repels.length+" Repelir pra segurar os golpes.";
   if(bodies.length>=2)
@@ -6918,24 +6967,34 @@ function aiSmartShouldActivateTrap(attacker){
 }
 /* ataque no Repelir: revelado nao repele mais — derruba se o dano alcanca
    o ♥ restante (igual tambem cai, atacante intacto) e, se nao alcanca,
-   lasca a defesa mais fraca sem risco. No virado so aposta com ataque
-   forte, porque esse golpe ainda pode voltar e matar o atacante. */
+   lasca a defesa mais fraca sem risco. No VIRADO ela nao sabe o ♥:
+   encara o que ela IMAGINA ser o mais fraco, pela crenca do turno
+   (aiRepelBelief) — as vezes ataca com numero inferior ao real e cai
+   no blefe, as vezes segura contra Repelir fraco. Media encara
+   quando o ataque alcanca a crenca (e de vez em quando testa um
+   ponto abaixo); agressiva encara um ponto abaixo da crenca e sonda
+   com o mais fraco quando tem atacante sobrando. */
 function aiSmartChooseRepel(attacker){
   var atk=effAtk(attacker);
   var revealed=G.me.repels.filter(function(r){return r.revealed;})
     .sort(function(a,b){return repelRemaining(a)-repelRemaining(b);});
   if(revealed.length) return revealed[0];
-  var hidden=G.me.repels.filter(function(r){return !r.revealed;});
+  var hidden=G.me.repels.filter(function(r){return !r.revealed;})
+    .sort(function(a,b){return aiRepelBeliefLife(a)-aiRepelBeliefLife(b);});
   if(!hidden.length) return null;
+  var target=hidden[0], belief=aiRepelBeliefLife(target);
   if(aiAggressive()){
-    /* nao segura com medo do Repelir: encara com ataque razoavel,
-       e com 2+ atacantes o mais fraco sonda o virado primeiro */
     var readyCount=monsters(G.ai).filter(function(m){
       return m.ready&&!m.attacked; }).length;
-    if(atk>=4||readyCount>=2||G.me.hp<=2) return hidden[0];
+    if(atk>=belief-1) return target;
+    /* sonda: atacante sobrando testa o virado mesmo achando que perde */
+    if(readyCount>=2&&atk>=belief-2&&atk>=3) return target;
+    if(G.me.hp<=2&&atk>=3) return target;
     return null;
   }
-  if(atk>=5) return hidden[0];
+  if(atk>=belief) return target;
+  /* media as vezes testa um ponto abaixo da leitura dela */
+  if(atk>=belief-1&&atk>=3&&aiRepelBelief(target).nerve<0.35) return target;
   return null;
 }
 /* janela de resposta do jogador ao ataque da IA: o alvo ja foi
@@ -6993,7 +7052,7 @@ async function aiMaybePassive(mid){
   if(wild&&isWildPassive(G.me)){
     var wouldKill=monsters(G.me).some(function(m){return m.dmg>=effLife(m)-1;})||
       G.me.partials.some(function(part){return (part.dmg||0)>=partialLife(G.me,part)-1;});
-    var wouldOverflow=usedElixir(G.me)>totalElixir(G.me)-1;
+    var wouldOverflow=aiFoeUsedEstimate()>totalElixir(G.me)-1;
     if(wouldKill||wouldOverflow||G.ai.passive){
       var fitPromise=sacrificeWild(G.ai,G.me);
       render(); fxToast("● IA sacrificou a bola preta");
@@ -7026,7 +7085,7 @@ async function aiMaybePassive(mid){
       return monsters(G.me).some(function(f){
           var life=effLife(f)-f.dmg; return atk<life&&life<=atk+2; })||
         G.me.repels.some(function(r){
-          var life=repelRemaining(r); return atk<life&&life<=atk+2; });
+          var life=aiRepelBeliefLife(r); return atk<life&&life<=atk+2; });
     });
     if(crossing||(ready.length>=2&&!G.me.trap)||aiAggressive())
       options.push({card:yellow,score:ready.length*2+(crossing?2:0)+
@@ -7058,7 +7117,7 @@ function aiTrapArmScore(card){
   if(!terr) return 14; /* sem acampamento nao-lendario: verde nao bane nada (lendario imune) */
   if(G.me.terrains.length===1) return 40; /* unico: limpa o campo dele */
   var cap=capacity(terr);
-  var overflow=usedElixir(G.me)-Math.max(0,rawElixir(G.me)-cap);
+  var overflow=aiFoeUsedEstimate()-Math.max(0,rawElixir(G.me)-cap);
   return 18+cap+(overflow>0?8:0);
 }
 async function aiTurn(){
@@ -8090,7 +8149,7 @@ document.body.addEventListener("click",function(e){
     if(usedElixir(G.me)<=totalElixir(G.me)){
       var pf=pendingFit; pendingFit=null;
       handLimitNote(G.me);
-      log("⛺ Espaço ajustado: <b>"+usedElixir(G.me)+"/"+totalElixir(G.me)+"</b>.");
+      log("⛺ Espaço ajustado: <b>"+spaceText(G.me)+"</b>.");
       render();
       if(pf.resolve) pf.resolve();
     }else render();
@@ -8629,7 +8688,7 @@ async function aiUseOneClass(cls,mid){
       ||G.me.partials.filter(function(part){return partialRemaining(G.me,part)<=1;})[0];
     /* agressiva com o jogador apertado vai direto no ponto, a menos
        que a flecha mate o unico defensor e abra o golpe direto */
-    var soleDefender=killable&&monsters(G.me).length+G.me.partials.length===1;
+    var soleDefender=killable&&monsters(G.me).length+G.me.partials.length+G.me.repels.length===1;
     if(aiAggressive()&&G.me.hp<=2&&!soleDefender) killable=null;
     archerHit(G.ai,G.me,killable||null);
     render();
