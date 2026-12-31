@@ -10,6 +10,7 @@ Consultar junto com o `GUIA-DO-CODIGO.md` (mapa dos setores do código).
 - **Ranking global em tela própria**, acessada pelo botão 🏆 Ranking — nunca embutido no lobby, na sala ou na escolha de classe. No Perfil fica só o resumo do próprio jogador + o botão.
 - **Seletores em cascata**: tocar no botão e as opções descem (Modo de jogo da Campanha, classe na sala online) — lista fechada por padrão, sem ocupar a tela toda.
 - Cartas grandes, linhas resumidas; nada de parede de texto na mesa.
+- **Nada de selo de texto sobre as cartas** (decidido por Vitor em 2026-12-31): sem "prontidão · ⛺4", "sem arma", "já atacou", "+1 passiva", "Volta amarelo", "5 turnos" sobrepostos quebrando linha. Custo/espaço de acampamento aparece **só no resumo** (caixa ⛺ usado/total + livre, e a linha 🂠/✋/⚔/🛡/⚰ ao lado do nome — só ícone + número). Estado se mostra no visual: prontidão brilha, stand by tracejado e apagado (⏳), já atacou cinza (✓), sem arma = vaga da arma vazia tracejada; marca na carta só ícone (+número quando conta: 🩺 turnos, 🪓+fúria, ⚔×2, 📯, 🔧). Armadilha do dono = símbolo + cor (⇄/⊘), passiva = +valor e turnos só no dado, Repelir só 🛡 (+♥ pro dono). Na carta ficam os números essenciais ⚔/♥.
 - Modos e classes em lista vertical quando a lista abre, nunca cards quadrados lado a lado.
 - Partida fullscreen limpa: só a mesa e o menu ☰.
 - Ícone ao lado do nome da classe; dado 3D só na vida do jogador, duração da passiva, abertura e classe — nunca em minions/Repelir.
