@@ -1416,18 +1416,37 @@ function sfx(name){
 }
 
 
-/* ================= trilha sonora de taverna =================
-   Tres trilhas 8-bit sintetizadas (sem arquivo), no mesmo espirito
-   dos efeitos: onda quadrada na melodia, triangulo no baixo, ruido
-   na percussao, tudo em Re dorico. Tocam sozinhas, uma apos a outra,
-   com FADE IN ao entrar, FADE OUT ao sair e PAUSA de silencio entre
-   elas. Volume bem abaixo dos efeitos. Comeca no primeiro toque
-   (regra do navegador). O botao de som controla tudo; nas Opcoes da
-   pra desligar so a musica.
+/* ================= trilha sonora =================
+   Taverna: tres trilhas 8-bit sintetizadas (sem arquivo), no mesmo
+   espirito dos efeitos: onda quadrada na melodia, triangulo no
+   baixo, ruido na percussao, tudo em Re dorico. Tocam sozinhas, uma
+   apos a outra, com FADE IN ao entrar, FADE OUT ao sair e PAUSA de
+   silencio entre elas.
+   Fadiga: deck de alguem zerou (fora da Loucura) e a troca e ABRUPTA,
+   sem fade — corta a taverna, UM grave profundo unico de entrada e
+   a perseguição arcade assume em loop continuo 1 -> 2 -> 3 -> 1,
+   beat constante de 0,17s, base grave alternando meio-tom. O sub
+   so toca na entrada; as versoes 2 e 3 sao continuacao, sem sub.
+   Partida acabou ou voltou pro menu/nova partida: volta a taverna.
+   Volume bem abaixo dos efeitos. Comeca no primeiro toque (regra
+   do navegador). O botao de som controla tudo; nas Opcoes da pra
+   desligar so a musica.
    Nota = [midi, duracao em colcheias]; frase = 2 compassos (16). */
 var musicOn=true,musicGain=null,musicPlaying=false,musicTimer=null,
-    musicSources=[],musicTrackIdx=0,musicGen=0,musicNowName="";
-var MUSIC_PAUSE_MS=4000,MUSIC_FADE=2.5;
+    musicSources=[],musicTrackIdx=0,musicGen=0,musicNowName="",
+    fatigueMusicActive=false,fatigueTrackIdx=0;
+var MUSIC_PAUSE_MS=4000,MUSIC_FADE=2.5,FATIGUE_BEAT=.17;
+var FATIGUE_TRACKS=[
+ {name:"Fadiga 1 — Arcade",base:36,
+  melody:[60,61,60,58,56,58,60,61,63,61,60,58,60,56,58,60,
+          60,61,60,58,56,58,53,56,58,60,61,63,65,63,61,60]},
+ {name:"Fadiga 2 — perseguição",base:36,
+  melody:[63,63,62,63,65,63,62,60,58,60,62,63,62,60,58,56,
+          63,63,62,63,67,65,63,62,60,62,63,65,63,62,60,58]},
+ {name:"Fadiga 3 — perseguição",base:34,
+  melody:[56,58,60,61,60,58,56,55,56,58,60,63,61,60,58,56,
+          53,56,58,60,61,60,58,56,58,60,61,63,65,63,61,60]}
+];
 var TRACKS=[
  {name:"Hidromel e Cartas",bpm:112,leadType:"square",leadVol:.042,
   bassVol:.055,bassStyle:"bounce",drum:"k.h.s.h.k.h.s.h.",drumVol:.6,
@@ -1544,9 +1563,121 @@ function playTrack(idx){
     startMusic();
   },(totalDur+.1)*1000+MUSIC_PAUSE_MS);
 }
+/* corte seco: sem fade, para a troca abrupta da fadiga (e a volta
+   pra taverna quando a partida acaba / volta pro menu) */
+function cutMusic(){
+  musicGen++;
+  /* cortou na pausa entre trilhas da taverna: o ciclo continua da
+     proxima, nao repete a que acabou de tocar */
+  if(!musicPlaying&&musicTimer)
+    musicTrackIdx=(musicTrackIdx+1)%TRACKS.length;
+  if(musicTimer){ clearTimeout(musicTimer); musicTimer=null; }
+  musicPlaying=false; musicNowName="";
+  var srcs=musicSources; musicSources=[];
+  srcs.forEach(function(src){ try{ src.stop(); }catch(e){} });
+  if(audioCtx&&musicGain){
+    var gp=musicGain.gain;
+    gp.cancelScheduledValues(audioCtx.currentTime);
+    gp.setValueAtTime(0,audioCtx.currentTime);
+  }
+}
+/* o grave unico da entrada: sub senoidal caindo de tom, com
+   harmonicos pra aparecer no alto-falante do celular e um impacto
+   de ruido grave por cima. ~1,2s, uma vez so. */
+function playFatigueSub(start){
+  var dur=1.2;
+  [[78,34,.3],[156,68,.12],[234,102,.045]].forEach(function(part){
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type="sine";
+    o.frequency.setValueAtTime(part[0],start);
+    o.frequency.exponentialRampToValueAtTime(part[1],start+dur);
+    g.gain.setValueAtTime(.0001,start);
+    g.gain.exponentialRampToValueAtTime(part[2],start+.012);
+    g.gain.exponentialRampToValueAtTime(.0001,start+dur);
+    o.connect(g); g.connect(musicGain);
+    o.start(start); o.stop(start+dur+.05);
+    musicSources.push(o);
+  });
+  var len=Math.max(1,Math.floor(audioCtx.sampleRate*.22));
+  var buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),d=buf.getChannelData(0);
+  for(var i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+  var src=audioCtx.createBufferSource(); src.buffer=buf;
+  var f=audioCtx.createBiquadFilter(); f.type="lowpass"; f.Q.value=.8;
+  f.frequency.setValueAtTime(900,start);
+  f.frequency.exponentialRampToValueAtTime(120,start+.22);
+  var ng=audioCtx.createGain();
+  ng.gain.setValueAtTime(.14,start);
+  ng.gain.exponentialRampToValueAtTime(.0001,start+.22);
+  src.connect(f); f.connect(ng); ng.connect(musicGain);
+  src.start(start);
+  musicSources.push(src);
+}
+/* um trecho da perseguição (32 notas, beat constante): melodia
+   quadrada, base grave alternando meio-tom a cada beat e percussao
+   seca. Agenda o proximo trecho colado no fim deste — loop continuo
+   1 -> 2 -> 3 -> 1, sem pausa e sem repetir o sub. */
+function playFatigueSegment(idx,start){
+  var tr=FATIGUE_TRACKS[idx],dur=tr.melody.length*FATIGUE_BEAT;
+  var gp=musicGain.gain;
+  gp.cancelScheduledValues(audioCtx.currentTime);
+  gp.setValueAtTime(1,audioCtx.currentTime);
+  tr.melody.forEach(function(midi,i){
+    var t=start+i*FATIGUE_BEAT;
+    musicTone(midi,t,FATIGUE_BEAT*.92,"square",i%4===0?.044:.038);
+    var bass=tr.base+(i%2);
+    musicTone(bass,t,FATIGUE_BEAT*.94,"triangle",.075);
+    musicTone(bass+12,t,FATIGUE_BEAT*.7,"sine",.028);
+    if(i%2===0) musicDrum("k",t,.5);
+    else musicDrum("h",t,.45);
+  });
+  musicPlaying=true; musicNowName=tr.name; fatigueTrackIdx=idx;
+  var gen=++musicGen;
+  musicTimer=setTimeout(function(){
+    if(gen!==musicGen||!fatigueMusicActive) return;
+    musicSources=[];
+    playFatigueSegment((idx+1)%FATIGUE_TRACKS.length,
+      Math.max(start+dur,audioCtx.currentTime+.02));
+  },Math.max(0,(start+dur-.08-audioCtx.currentTime)*1000));
+}
+function fatigueMusicWanted(){
+  return !!(G&&!menuOpen&&!G.over&&!isLoucura()&&
+    (G.me.deck.length===0||G.ai.deck.length===0));
+}
+/* chamado a cada render e nas voltas pro menu: entrou na fadiga,
+   corta a taverna na hora e toca o sub uma vez; saiu (fim de
+   partida, menu ou partida nova), volta o ciclo da taverna.
+   Som/trilha desligados na entrada: a perseguição entra sem sub
+   quando religar — o grave e so do momento em que a fadiga comeca. */
+function syncMusicMode(){
+  var want=fatigueMusicWanted();
+  if(want===fatigueMusicActive){
+    if(want&&!musicPlaying) startMusic();
+    return;
+  }
+  fatigueMusicActive=want;
+  if(want){
+    fatigueTrackIdx=0;
+    if(!soundOn||!musicOn||!audioUnlocked||!ensureAudio()) return;
+    cutMusic();
+    var start=audioCtx.currentTime+.03;
+    var gp=musicGain.gain;
+    gp.cancelScheduledValues(start);
+    gp.setValueAtTime(1,start);
+    playFatigueSub(start);
+    playFatigueSegment(0,start+1.32);
+  }else{
+    cutMusic();
+    startMusic();
+  }
+}
 function startMusic(){
   if(musicPlaying||!soundOn||!musicOn||!audioUnlocked) return;
   if(!ensureAudio()) return;
+  if(fatigueMusicActive){
+    musicSources=[];
+    playFatigueSegment(fatigueTrackIdx,audioCtx.currentTime+.05);
+    return;
+  }
   playTrack(musicTrackIdx);
 }
 function stopMusic(){
@@ -1835,6 +1966,7 @@ function hideMenu(){
 function showMenu(view){
   if(!account&&!guestMode) view="auth";
   menuOpen=true; busy=true;
+  syncMusicMode(); /* voltou pro menu: sai da fadiga, volta a taverna */
   modeScreen=null; classPick=null;
   if(!G){
     /* mesa de vitrine atras do desfoque: mao inicial baixada, sem
@@ -1980,6 +2112,7 @@ function openModePick(){
   if(MP.active) leaveMp(false);
   hideOverlay(); showTab("partida");
   menuOpen=true; busy=true;
+  syncMusicMode();
   classPick=null; modeScreen="modes";
   renderModePick();
 }
@@ -2164,6 +2297,7 @@ function openSoloClassPick(){
   if(MP.active) leaveMp(false);
   hideOverlay(); showTab("partida");
   menuOpen=true; busy=true;
+  syncMusicMode();
   modeScreen=null;
   classPick={step:"me"};
   renderSoloClassPick();
@@ -2216,6 +2350,7 @@ function openCampaign(){
   if(MP.active) leaveMp(false);
   hideOverlay(); showTab("partida");
   menuOpen=true; busy=true;
+  syncMusicMode();
   classPick=null; modeScreen="campanha";
   renderCampaign();
 }
@@ -2345,7 +2480,7 @@ function renderMenu(view){
       '<div class="menu-row"><span class="lab">Som<span class="sub">efeitos de cada ação, mais altos que a trilha — desliga tudo</span></span>'+
         '<div class="seg"><button data-menu="sound" class="'+(soundOn?"on":"")+'">'+
         (soundOn?"🔊 Ligado":"🔇 Desligado")+'</button></div></div>'+
-      '<div class="menu-row"><span class="lab">Trilha sonora<span class="sub">Hidromel e Cartas · Noite na Estalagem · Briga na Taverna — tocam sozinhas, com fade e pausa entre elas'+
+      '<div class="menu-row"><span class="lab">Trilha sonora<span class="sub">Hidromel e Cartas · Noite na Estalagem · Briga na Taverna — tocam sozinhas, com fade e pausa entre elas; na fadiga, perseguição arcade em loop'+
         (musicOn&&musicNowName?" · agora: "+musicNowName:"")+
         '</span></span><div class="seg"><button data-menu="music" class="'+(musicOn?"on":"")+'">'+
         (musicOn?"🎵 Ligada":"🔇 Desligada")+'</button></div></div>'+
@@ -2904,6 +3039,7 @@ function checkWin(){
   if(!G||G.winShown) return true;
   if(G.ai.hp<=0||G.me.hp<=0){
     G.over=true; G.winShown=true; var win=G.ai.hp<=0;
+    syncMusicMode(); /* partida acabou: para a perseguição, volta a taverna */
     sfx(win?"win":"lose");
     log(win?"<b>Vitória!</b>":"<b>Derrota.</b>","turn","");
     /* campanha: vencer a fase desbloqueia a classe do inimigo pro
@@ -5377,6 +5513,7 @@ function bannerHTML(){
 }
 function render(){
   if(!G) return;
+  syncMusicMode(); /* deck zerou (fora da Loucura): entra a fadiga */
   var phaseTxt=G.over?"Fim de jogo"
     :G.phase==="menu"?"Menu"
     :pendingFit?"⛺ Escolha quem volta pra mão"
@@ -6446,10 +6583,11 @@ function mpResetClassPhase(){
   MP.setupSent=false; MP.setupMsg=null; MP.setupAcked=false;
 }
 function mpEnterClassPhase(note){
-  if(MP.classPhase){ renderMpRoomPanel(note); return false; }
+  if(MP.classPhase){ renderMpRoomPanel(note); syncMusicMode(); return false; }
   MP.classPhase=true;
   mpResetClassPhase();
-  renderMpRoomPanel(note);
+  renderMpRoomPanel(note); /* menuOpen=true aqui dentro */
+  syncMusicMode(); /* revanche/sala: sai da fadiga, volta a taverna */
   return true;
 }
 function mpClassPickMsg(){
