@@ -846,12 +846,6 @@
     <div class="panel">
       <h2>Em teste</h2>
       <div class="settings">
-        <div><label>Dano marcado</label>
-          <div class="seg" id="seg-regen">
-            <button data-v="hybrid" class="on">Regenera 1</button>
-            <button data-v="none">Sem cura</button>
-            <button data-v="full">Cura total</button>
-          </div></div>
         <div><label>Cartas 1 e 2</label>
           <div class="seg" id="seg-low">
             <button data-v="out" class="on">Fora</button>
@@ -878,7 +872,7 @@
         <li><b>+2 continua passiva e direto</b> na preparação: <b>direto</b> num minion/acampamento (permanente) ou no <b>slot de habilidade passiva 🌟</b>, ao lado da armadilha (só 1 por lado). <b>O bônus do +2 direto não conta no espaço</b>: guerreiro ♥4 com +2 vermelho vira ♥6 ocupando só ⛺4 (vale igual pra bola preta direta). <b>+2 verde empilhando no acampamento não tem limite</b>.</li>
         <li><b>Habilidade passiva:</b> o +2 no slot vale pra <b>todos os seus minions</b> — amarelo ⚔+2, vermelho ♥+2 — ou, se for <b>verde, espaço total ⛺+2</b>. Dura <b>2 turnos</b>: o seu e o do oponente. No <b>início do seu próximo turno</b> a carta é descartada e o efeito desfaz (minion machucado pode cair sem o ♥ extra; espaço extra já gasto devolve pra mão o que não couber). Repelir não recebe o bônus. Habilidades em dobro, <b>duas cópias de cada tipo</b>: <b>+2 amarelo, Bloqueio vermelho, +2 verde, Volta amarelo, Bloqueio amarelo, +2 vermelho e Bloqueio verde</b> — sem trocar nenhum.</li>
         <li><b>Bola preta colorida ●: só 1 por deck</b> (uma das 15 habilidades dos presets, dos dois lados) — o jogo é baseado no <b>6</b>: 6 vidas, 6 cartas na mão, dado até 6. Como o +2, ela é <b>passiva ou direto</b>: no <b>slot de habilidade passiva</b>, aumenta <b>1 de status em tudo</b>: todos os seus minions <b>⚔+1 e ♥+1</b> e o <b>espaço total ⛺+1</b> (Repelir não recebe), por <b>6 turnos do dono</b>: o dado de duração entra no <b>6</b>, gira pra baixo ao fim de cada turno de quem colocou (6→5→4→3→2→1) e ela sai no início do <b>7º turno do dono</b>, desfazendo o efeito. <b>Ninguém consegue remover ela antes</b> — a única exceção: se o oponente tiver uma <b>bola preta na mão, ele pode sacrificar a dele pra derrubar a do inimigo</b> (as duas vão pro cemitério). Do contrário, não tem outra forma de tirar. <b>Direto num minion, é permanente</b> e sobe os dois status de uma vez: <b>⚔+1 e ♥+1</b> (direto num acampamento, ⛺+1 permanente). Ao sair da passiva, minion machucado pode cair sem o ♥ extra e o que não couber no espaço volta pra mão — <b>o dono escolhe quem volta</b>.</li>
-        <li><b>Quem ataca escolhe o alvo</b>: toque no seu guerreiro pronto e depois <b>no guerreiro inimigo em que quer bater</b> — minion ou guerreiro sem arma, quem escolhe é o atacante, nunca o defensor (vale pra IA também: ela escolhe em qual guerreiro seu bater). <b>Com Repelir em campo, o golpe é obrigado nele</b> primeiro. <b>Quem ataca não perde vida</b> — só quem recebe. <b>Com defensor em campo — minion, guerreiro sem arma ou Repelir — nada de dano direto</b>: tem que derrotar os defensores primeiro. Golpe direto só com o campo vazio. <b>Excedente some</b>: se o ataque mata o alvo sobrando dano, o que sobrou <b>simplesmente some, não vira golpe direto</b>. Dano no minion fica marcado (regenera 1 por turno no modo em teste).</li>
+        <li><b>Quem ataca escolhe o alvo</b>: toque no seu guerreiro pronto e depois <b>no guerreiro inimigo em que quer bater</b> — minion ou guerreiro sem arma, quem escolhe é o atacante, nunca o defensor (vale pra IA também: ela escolhe em qual guerreiro seu bater). <b>Com Repelir em campo, o golpe é obrigado nele</b> primeiro. <b>Quem ataca não perde vida</b> — só quem recebe. <b>Com defensor em campo — minion, guerreiro sem arma ou Repelir — nada de dano direto</b>: tem que derrotar os defensores primeiro. Golpe direto só com o campo vazio. <b>Excedente some</b>: se o ataque mata o alvo sobrando dano, o que sobrou <b>simplesmente some, não vira golpe direto</b>. Dano no minion fica marcado e <b>não regenera</b> — nem no solo, nem no multiplayer. <b>Exceção: na 🏰 Campanha</b> os guerreiros regeneram <b>1 ♥ por turno</b>. Fora dela, regeneração só ligando a <b>opção de desenvolvedor “Regeneração (teste)” nas Opções</b> (desligada por padrão; no multiplayer vale a do anfitrião).</li>
         <li><b>Vida do jogador: 6 pontos ♥♥♥♥♥♥.</b> Cada golpe direto tira <b>só 1 ponto</b>, seja ⚔1, ⚔5 ou ⚔9. Perde no <b>sexto</b> golpe direto.</li>
         <li>Deck de <b>20–40 cartas</b> montado por você, 1×1 contra a IA. <b>Decks balanceados:</b> a IA usa a <b>mesma receita</b> do seu deck (quantidades e curva de valores idênticas, só embaralha diferente) e os valores são de <b>curva fixa</b> por estilo, não sorteados carta a carta — ninguém perde porque rolou só carta baixa. Os presets têm ♥ = ⚔ e <b>habilidades dobradas</b> (duas cópias de cada um dos sete tipos, <b>incluindo o Bloqueio verde ×2</b>): <b>Leve 31</b> (4/6/6/15, espaço máx ⛺19), <b>Equilibrado 34</b> (5/7/7/15, ⛺21) e <b>Pesado 39</b> (6/9/9/15, ⛺25) — as sete habilidades em dobro em todos <b>mais a bola preta ×1</b>, sem tirar nenhuma carta pra caber. Comprando 2 por turno e com fadiga no deck vazio, deck maior cabe sem travar a partida.</li>
         <li><b>Deck não reembaralha:</b> cemitério não volta pro deck. A <b>contagem de cartas do deck dos dois lados fica visível na mesa</b> (🂠 deck N, ao lado do nome — solo e multiplayer), pra antecipar a fadiga: deck baixo acende em amarelo e zerado em vermelho. Se o <b>deck zerar</b>, o jogador <b>perde 1 ponto de vida a cada turno que encerrar</b> com o deck vazio — vale pra você e pra IA, até alguém cair ou fechar a partida antes de encerrar. <b>Exceção: na Loucura (multiplayer) o deck é infinito</b> — zerou no meio da compra, o <b>cemitério reembaralha de volta pro deck</b> e a compra continua, <b>sem fadiga</b> (o registro avisa o reembaralhamento).</li>
@@ -919,7 +913,10 @@ var uid=1;
 function nid(){ return (MP.active?(MP.role==="host"?1000000:2000000):0)+(uid++); }
 /* drawPerTurn em teste: 2 cartas por turno (era 1 — mao desencontrada
    nao se recuperava, minion precisa de 2 cartas combinando) */
-var settings={regen:"hybrid",low:false,hp:6,maxTerr:3,maxTerrainPerTurn:3,ai:"medium",maxHand:6,drawPerTurn:2,maxRepels:2,maxField:5};
+/* regen: DESLIGADA por padrao (solo e multiplayer) — era teste e
+   Berserker+regen virava imparavel. So liga na opcao de
+   desenvolvedor em Opcoes; na Campanha fica ativa (ver regen()). */
+var settings={regen:"none",low:false,hp:6,maxTerr:3,maxTerrainPerTurn:3,ai:"medium",maxHand:6,drawPerTurn:2,maxRepels:2,maxField:5};
 var deckCfg={preset:"eq",style:"eq",counts:{green:5,red:7,yellow:7,special:15}};
 var playerDeckCards=[], G=null;
 var sel={red:null,yellow:null}, targeting=null, attackSel=null;
@@ -1936,7 +1933,7 @@ function startMatch(){
     var fase=CAMPAIGN[campaignPhase],fc=CLASSES[fase.cls];
     log("🏰 <b>Campanha — Fase "+(campaignPhase+1)+" de "+CAMPAIGN.length+": "+esc(fase.title)+"</b>. "+
       "Você <b>sem classe</b> × "+G.ai.name+" "+fc.icon+" <b>"+fc.name+"</b>. "+
-      esc(fase.desc)+" <b>Vença pra desbloquear "+fc.icon+" "+fc.name+"</b> pro Modo Herói e pro multiplayer.");
+      esc(fase.desc)+" <b>Vença pra desbloquear "+fc.icon+" "+fc.name+"</b> pro Modo Herói e pro multiplayer. <b>Na Campanha os guerreiros regeneram 1 ♥ por turno.</b>");
   }else
     log("🎖 <b>Modo Herói</b> — classes (escolhidas depois do Iniciar): você "+
       (G.me.cls?CLASSES[G.me.cls.id].icon+" <b>"+CLASSES[G.me.cls.id].name+"</b>"+
@@ -1944,6 +1941,8 @@ function startMatch(){
       " × "+G.ai.name+" "+(G.ai.cls?CLASSES[G.ai.cls.id].icon+" <b>"+CLASSES[G.ai.cls.id].name+"</b>"+
       (aiClassMode==="random"?" (aleatória)":""):"<b>sem classe</b>")+
       ". Ícone ao lado do nome: no seu turno, pronto = toca e rola o dado; em cooldown, o dado conta pra baixo.");
+  if(gameMode!=="campanha"&&settings.regen!=="none")
+    log("🛠 <b>Regeneração (teste) ligada</b> nas Opções: guerreiros recuperam 1 ♥ por turno nesta partida.");
   sfx("shuffle");
   render();
   /* os dados giram no centro da tela e so entao a partida libera:
@@ -2484,6 +2483,9 @@ function renderMenu(view){
         (musicOn&&musicNowName?" · agora: "+musicNowName:"")+
         '</span></span><div class="seg"><button data-menu="music" class="'+(musicOn?"on":"")+'">'+
         (musicOn?"🎵 Ligada":"🔇 Desligada")+'</button></div></div>'+
+      '<div class="menu-row"><span class="lab">🛠 Regeneração (teste)<span class="sub">opção de desenvolvedor: guerreiros recuperam 1 ♥ por turno. Desligada por padrão no solo e no multiplayer (vale a do anfitrião); na 🏰 Campanha fica sempre ativa</span></span>'+
+        '<div class="seg"><button data-menu="regen-dev" class="'+(settings.regen!=="none"?"on":"")+'">'+
+        (settings.regen!=="none"?"♥ Ligada":"Desligada")+'</button></div></div>'+
       '<div class="menu-links">'+
         '<button class="btn dark" data-menu="deck">🂠 Deck</button>'+
         '<button class="btn outline" data-menu="regras">📖 Regras</button>'+
@@ -2648,6 +2650,10 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
     if(musicOn){ audioUnlocked=true; ensureAudio(); startMusic(); sfx("copy"); }
     else { stopMusic(); sfx("tick"); }
     renderMenu("options");
+  }
+  else if(act==="regen-dev"){
+    settings.regen=settings.regen==="none"?"hybrid":"none";
+    sfx("tick"); renderMenu("options");
   }
   else if(act==="deck"||act==="regras"){
     sfx("tick");
@@ -3795,13 +3801,19 @@ function resolveAttack(atkSide,defSide,monster,blocker){
   checkWin();
 }
 function regen(side){
-  if(settings.regen==="none") return;
+  /* Campanha: regeneracao de 1/turno sempre ativa. Solo e
+     multiplayer: desligada por padrao, so com a opcao de
+     desenvolvedor ligada (no online, a do anfitriao, sincronizada
+     no setup) — Berserker ganhando furia E recuperando a vida
+     virava imparavel. */
+  var mode=(gameMode==="campanha"&&campaignPhase!==null)?"hybrid":settings.regen;
+  if(mode!=="hybrid"&&mode!=="full") return;
   var healed=0;
   monsters(side).forEach(function(m){
-    if(m.dmg>0){ var b=m.dmg; m.dmg=settings.regen==="full"?0:Math.max(0,m.dmg-1); healed+=b-m.dmg; }
+    if(m.dmg>0){ var b=m.dmg; m.dmg=mode==="full"?0:Math.max(0,m.dmg-1); healed+=b-m.dmg; }
   });
   side.partials.forEach(function(part){
-    if(part.dmg>0){ var b=part.dmg; part.dmg=settings.regen==="full"?0:Math.max(0,part.dmg-1); healed+=b-part.dmg; }
+    if(part.dmg>0){ var b=part.dmg; part.dmg=mode==="full"?0:Math.max(0,part.dmg-1); healed+=b-part.dmg; }
   });
   if(healed>0){ sfx("heal"); log("Minions de <b>"+side.name+"</b> regeneraram "+healed+"."); }
 }
@@ -5694,10 +5706,6 @@ function segWire(id,fn){
     fn(b.dataset.v);
   });
 }
-segWire("seg-regen",function(v){
-  if(MP.active){ mpSyncSettingsUI(); return; } /* regra em teste e do anfitriao */
-  settings.regen=v;
-});
 segWire("seg-low",function(v){
   if(MP.active){ mpSyncSettingsUI(); return; }
   settings.low=v==="in"; regenPlayerDeck(); renderDeck();
@@ -6789,7 +6797,7 @@ function renderMpBar(){
     (MP.connected?" · com "+MP.foeName:" · aguardando…");
 }
 function mpSyncSettingsUI(){
-  [["seg-regen",settings.regen],["seg-low",settings.low?"in":"out"]].forEach(function(pair){
+  [["seg-low",settings.low?"in":"out"]].forEach(function(pair){
     var seg=document.getElementById(pair[0]);
     if(seg) seg.querySelectorAll("button[data-v]").forEach(function(x){
       x.classList.toggle("on",x.dataset.v===pair[1]);
@@ -7337,8 +7345,11 @@ function mpOnMessage(msg){
           ?msg.hostClasses:[msg.hostClass],mpClassCount(MP.mode));
     MP.foeClass=MP.foeClasses[0]||null;
     MP.foeClassRandom=!!msg.hostClassRandom;
-    settings.regen=msg.settings.regen;
-    settings.low=msg.settings.low;
+    /* regeneracao (teste): vale a do anfitriao, sincronizada;
+       valor desconhecido/ausente = desligada */
+    settings.regen=(msg.settings&&(msg.settings.regen==="hybrid"||msg.settings.regen==="full"))
+      ?msg.settings.regen:"none";
+    settings.low=!!(msg.settings&&msg.settings.low);
     regenPlayerDeck(); renderDeck(); mpSyncSettingsUI();
     mpSetupMatch(msg.dice,msg.matchId);
   }else if(msg.t==="setup-ack"&&MP.role==="host"){
@@ -7453,6 +7464,8 @@ function mpSetupMatch(dice,matchId){
   log("🃏 Sua mão inicial: <b>"+G.me.hand.map(function(c){return esc(cardName(c));}).join(", ")+
       "</b> (deck "+G.me.deck.length+").");
   log("🃏 <b>"+esc(MP.foeName)+"</b> comprou a mão inicial de 6 cartas.");
+  if(settings.regen!=="none")
+    log("🛠 <b>Regeneração (teste) ligada pelo anfitrião</b>: guerreiros recuperam 1 ♥ por turno nesta partida.");
   MP.suppressLogSync=false;
   MP.started=false;
   sfx("shuffle");
