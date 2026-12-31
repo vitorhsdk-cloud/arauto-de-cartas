@@ -510,6 +510,119 @@
     font-weight:900;font-size:13.5px;cursor:pointer;line-height:1.15}
   .deck-seg button.on{background:var(--felt);border-color:var(--felt);color:#fff}
   .deck-seg button:active{transform:scale(.97)}
+
+  /* perfil compacto: um card so, 3 categorias lado a lado;
+     tocar abre popup, escolhe, salva e fecha */
+  .profile-edit-card{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:0;margin-top:14px;border:2.5px solid var(--line);border-radius:18px;overflow:hidden}
+  .profile-edit-cell{border:0;background:transparent;color:var(--ink);font:inherit;
+    cursor:pointer;padding:12px 6px 11px;display:flex;flex-direction:column;
+    align-items:center;gap:6px;min-width:0;text-align:center}
+  .profile-edit-cell+.profile-edit-cell{border-left:1.5px solid var(--line)}
+  .profile-edit-cell:active{background:rgba(245,179,1,.14)}
+  .profile-edit-cell .pe-lab{font-size:11px;font-weight:900;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--muted);line-height:1.15}
+  .profile-edit-cell .pe-val{font-family:Fredoka,sans-serif;font-weight:600;
+    font-size:15px;line-height:1.15;max-width:100%;overflow-wrap:anywhere}
+  .profile-edit-cell .pe-hint{font-size:11px;font-weight:800;color:var(--muted)}
+  .profile-edit-cell .a-dot{width:40px;height:40px;border-radius:50%;background:#141414;
+    border:3px solid var(--aura);
+    box-shadow:0 0 10px var(--aura),0 0 22px color-mix(in srgb,var(--aura) 70%,transparent),
+      inset 0 0 9px color-mix(in srgb,var(--aura) 65%,transparent)}
+  .profile-edit-cell .pe-title-icon{font-size:34px;line-height:40px;height:40px}
+  .title-pick-list{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+  .title-pick{display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+    border:2.5px solid var(--line);background:transparent;color:var(--ink);
+    border-radius:16px;padding:12px 14px;cursor:pointer;font:inherit}
+  .title-pick .ci{flex:none;width:42px;height:42px;border-radius:12px;display:grid;
+    place-items:center;font-size:22px;background:rgba(0,0,0,.34);border:2.5px solid var(--gold)}
+  .title-pick .cn{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
+  .title-pick .csub{display:block;font-family:Nunito,sans-serif;font-size:12.5px;
+    font-weight:800;color:var(--muted)}
+  .title-pick.on{border-color:var(--gold);background:rgba(245,179,1,.14)}
+  .title-pick.locked{opacity:.58;border-style:dashed;cursor:default}
+  .title-pick.locked .ci{filter:grayscale(.85);border-color:var(--muted)}
+  /* deck por classe compacto: uma linha por classe, popup com
+     deck da classe / deck padrao / deck personalizado */
+  .deck-config-list{gap:7px}
+  .deck-config-row{display:flex;align-items:stretch;gap:7px;border:0;padding:0}
+  .deck-config-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;
+    text-align:left;border:2.5px solid var(--line);background:transparent;color:var(--ink);
+    border-radius:15px;padding:9px 12px;cursor:pointer;font:inherit}
+  .deck-config-main:active{transform:scale(.99)}
+  .deck-config-main .ci{flex:none;width:38px;height:38px;border-radius:11px;
+    display:grid;place-items:center;font-size:20px;line-height:1;
+    background:rgba(0,0,0,.34);border:2.5px solid var(--gold)}
+  .deck-config-main .cn{font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;
+    min-width:0;overflow-wrap:anywhere}
+  .deck-config-main .csub{display:block;font-family:Nunito,sans-serif;font-size:12px;
+    font-weight:800;color:var(--muted);overflow-wrap:anywhere}
+  .deck-config-main .dc-chev{margin-left:auto;color:var(--muted);font-weight:900;font-size:18px}
+  .deck-config-row>.class-info-btn{position:static;flex:none;align-self:center;transform:none}
+  .deck-config-row>.class-info-btn:active{transform:scale(.92)}
+  .deck-choice-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+  .deck-choice{border:2.5px solid var(--line);border-radius:16px;padding:12px}
+  .deck-choice.on{border-color:var(--gold);background:rgba(245,179,1,.12)}
+  .deck-choice-main{width:100%;display:flex;align-items:center;gap:11px;text-align:left;
+    border:0;background:transparent;color:var(--ink);cursor:pointer;font:inherit;padding:0}
+  .deck-choice-main .ci{flex:none;width:42px;height:42px;border-radius:12px;display:grid;
+    place-items:center;font-size:22px;background:rgba(0,0,0,.34);border:2.5px solid var(--gold)}
+  .deck-choice-main .cn{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;min-width:0}
+  .deck-choice-main .csub{display:block;font-family:Nunito,sans-serif;font-size:12.5px;
+    font-weight:800;color:var(--muted);line-height:1.4}
+  .deck-choice-main .dc-check{margin-left:auto;font-weight:900;color:var(--gold);font-size:19px}
+  .deck-choice details{margin-top:8px}
+  .deck-choice summary{cursor:pointer;font-weight:900;color:var(--muted);font-size:13px}
+  .custom-deck-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .custom-deck-row{display:flex;align-items:stretch;gap:7px}
+  .custom-deck-main{flex:1;min-width:0;text-align:left;border:2px solid var(--line);
+    background:transparent;color:var(--ink);border-radius:13px;padding:9px 11px;
+    cursor:pointer;font:inherit}
+  .custom-deck-main.on{border-color:var(--gold);background:rgba(245,179,1,.14)}
+  .custom-deck-main b{font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;
+    overflow-wrap:anywhere}
+  .custom-deck-main span{display:block;color:var(--muted);font-size:12px;font-weight:800;
+    line-height:1.4;overflow-wrap:anywhere}
+  .mini-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+  .mini-actions .btn{flex:1;padding:9px 7px;font-size:13.5px;white-space:nowrap}
+  .my-deck-card{border:2.5px solid var(--line);border-radius:16px;padding:12px}
+  .my-deck-card .md-name{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;
+    overflow-wrap:anywhere}
+  .my-deck-card .md-sub{color:var(--muted);font-size:12.5px;font-weight:800;line-height:1.45}
+  .deck-import-text{width:100%;min-height:150px;border:2px solid var(--line);border-radius:13px;
+    padding:11px 12px;font:inherit;font-weight:700;background:transparent;color:var(--ink);
+    resize:vertical;margin-top:8px}
+  .deck-form-err{background:rgba(194,37,92,.14);border:1.5px solid rgba(194,37,92,.65);
+    border-radius:12px;padding:10px 12px;font-weight:800;font-size:13.5px;line-height:1.45;margin-top:10px}
+  .deck-editor-panel{width:min(560px,96vw)}
+  .deck-editor-total{display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+    border:2.5px solid var(--gold);background:rgba(245,179,1,.13);border-radius:14px;
+    padding:10px 12px;margin:10px 0;font-weight:900}
+  .deck-editor-total .det-n{font-family:Fredoka,sans-serif;font-size:22px}
+  .deck-editor-sec{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;margin:16px 0 8px}
+  .deck-editor-sec span{display:block;font-family:Nunito,sans-serif;font-size:12.5px;
+    font-weight:800;color:var(--muted)}
+  .value-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .value-cell{border:2px solid var(--line);border-radius:14px;padding:8px 5px;text-align:center}
+  .value-cell.has{border-color:var(--gold);background:rgba(245,179,1,.1)}
+  .value-cell .vc-val{font-family:Fredoka,sans-serif;font-weight:700;font-size:22px;line-height:1}
+  .value-cell .vc-ctl{display:flex;align-items:center;justify-content:center;gap:3px;margin-top:7px}
+  .value-cell .vc-ctl button,.special-row .vc-ctl button{width:31px;height:34px;flex:none;border-radius:9px;
+    border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;
+    font-weight:900;cursor:pointer;padding:0}
+  .value-cell .vc-n,.special-row .vc-n{font-family:Fredoka,sans-serif;font-weight:700;
+    font-size:18px;min-width:20px;text-align:center}
+  .special-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .special-row{border:2px solid var(--line);border-radius:14px;padding:9px 10px;
+    display:flex;align-items:center;gap:8px}
+  .special-row.has{border-color:var(--gold);background:rgba(245,179,1,.1)}
+  .special-row .sp-name{flex:1;min-width:0;font-weight:900;font-size:13.5px;line-height:1.25}
+  .special-row .sp-name span{display:block;color:var(--muted);font-size:11px}
+  .special-row .vc-ctl{display:flex;align-items:center;gap:4px;flex:none}
+  @media (max-width:420px){
+    .special-grid{grid-template-columns:1fr}
+    .profile-edit-cell .pe-val{font-size:14px}
+  }
   /* receita do deck dentro do modal (?) */
   .recipe{margin:10px 0 2px;display:flex;flex-direction:column;gap:7px}
   .recipe .r-row{display:flex;gap:8px;align-items:baseline;font-weight:800;
@@ -988,7 +1101,7 @@
   <section id="view-deck" class="hidden">
     <div class="panel">
       <h2>Monte seu deck</h2>
-      <p>20 a 40 cartas pro Clássico/Herói — a IA usa a mesma receita. O <b>Deck 01</b> é a receita padrão da Campanha e do multiplayer (config por classe no <b>Perfil</b>).</p>
+      <p>20 a 40 cartas pro Clássico/Herói — a IA usa a mesma receita. O <b>deck padrão</b> é a receita equilibrada da Campanha e do multiplayer; no <b>Perfil → Meus decks</b> você cria decks personalizados (20 a 40 cartas, valores de 1 a 9, Bloqueio 1 de cada cor, bola preta 1), copia a receita pra mandar pra outro jogador e cola uma recebida pra importar.</p>
       <div class="presets" id="presets"></div>
       <div class="steppers" id="steppers"></div>
       <div class="total-line" id="total-line"></div>
@@ -1017,7 +1130,7 @@
       <h2>Regras</h2>
       <ul class="rules">
         <li><span class="dot" style="background:var(--red)"></span> <b>Vermelho = o guerreiro</b> (a vida dele ♥) · <span class="dot" style="background:var(--yellow)"></span> <b>amarelo = a arma</b> que ele usa (⚔) · <span class="dot" style="background:var(--green)"></span> <b>verde = acampamento</b> (espaço total ⛺). Azul fora por enquanto. As cartas de efeito são <b>habilidades</b>: Bloqueio, Volta, +2 e a bola preta.</li>
-        <li>✨ <b>Aura de raridade:</b> carta de valor <b>7</b> é <b>Rara</b> (aura <b>dourada</b>), <b>8</b> é <b>Épica</b> (aura <b>azul diamante</b>) e <b>9 ou mais</b> é <b>Lendária</b> (aura <b>roxa forte pulsando</b>). Vale pelo <b>valor atual, já com buff</b> — guerreiro, arma e acampamento, na mão e no campo: um <b>6 com +2 vira 8 e ganha aura épica</b>, outro +2 e vira <b>lendário</b>; bola preta e passiva contam enquanto durarem. Dá pra <b>fabricar carta rara durante a partida</b> empilhando buff. <b>Exceção: Repelir virado não brilha</b> (entregaria o valor) — a aura dele só aparece depois de revelado. No baralho, guerreiro/arma vão até 6 e acampamento 8/9 só aparece no <b>Pesado</b> (ou personalizado com muitos verdes). 👑 <b>Lendário é imune a armadilha:</b> minion com <b>arma ⚔9+ ou guerreiro ♥9+</b> (valor atual, já com buff) <b>não dispara nem pode ser alvo de Bloqueio/Volta</b> — o defensor nem recebe a opção de ativar, o ataque resolve direto e a armadilha fica armada, com aviso no registro. <b>Acampamento lendário ⛺9+ também não pode ser banido</b>: o Bloqueio verde bane o <b>maior acampamento não-lendário</b> do atacante; se ele só tiver acampamento lendário, a armadilha <b>não ativa</b> contra esse ataque. Vale pros dois lados, contra a IA e no multiplayer.</li>
+        <li>✨ <b>Aura de raridade:</b> carta de valor <b>7</b> é <b>Rara</b> (aura <b>dourada</b>), <b>8</b> é <b>Épica</b> (aura <b>azul diamante</b>) e <b>9 ou mais</b> é <b>Lendária</b> (aura <b>roxa forte pulsando</b>). Vale pelo <b>valor atual, já com buff</b> — guerreiro, arma e acampamento, na mão e no campo: um <b>6 com +2 vira 8 e ganha aura épica</b>, outro +2 e vira <b>lendário</b>; bola preta e passiva contam enquanto durarem. Dá pra <b>fabricar carta rara durante a partida</b> empilhando buff. <b>Exceção: Repelir virado não brilha</b> (entregaria o valor) — a aura dele só aparece depois de revelado. Nos decks prontos, guerreiro/arma vão até 6 e acampamento até 8; num <b>deck personalizado</b> de Meus decks os valores vão de 1 a 9. 👑 <b>Lendário é imune a armadilha:</b> minion com <b>arma ⚔9+ ou guerreiro ♥9+</b> (valor atual, já com buff) <b>não dispara nem pode ser alvo de Bloqueio/Volta</b> — o defensor nem recebe a opção de ativar, o ataque resolve direto e a armadilha fica armada, com aviso no registro. <b>Acampamento lendário ⛺9+ também não pode ser banido</b>: o Bloqueio verde bane o <b>maior acampamento não-lendário</b> do atacante; se ele só tiver acampamento lendário, a armadilha <b>não ativa</b> contra esse ataque. Vale pros dois lados, contra a IA e no multiplayer.</li>
         <li>🎲 <b>Início da partida:</b> ao abrir, escolha <b>🎭 Jogar como convidado</b> (tudo liberado, sem salvar) ou <b>👤 Entrar com conta</b> (usuário + senha que você cria; salva Campanha, classes, ranking, emblema/aura do perfil e histórico neste aparelho). Solo: <b>Clássico</b>, <b>Herói</b> (1 classe) e <b>Campanha</b> (6 fases, vencer desbloqueia a classe e ganha o emblema dela). <b>👤 Perfil do jogador</b> fica no menu principal (avatar + nome, fora das Opções): ranking, emblema e aura neon. Multiplayer: só <b>🏆 Ranqueado</b> e <b>🎮 Arcade</b> — dentro do Arcade, <b>1 classe</b>, <b>Multiclasses</b> (2 juntas) ou <b>Loucura</b> (3 juntas, ⛺ fixo 30, cartas até 9/9, ♻️ deck infinito sem fadiga). Escolheu o modo, a sala abre. <b>Maior dado começa</b>; quem joga em segundo compra 3 no turno 1.</li>
         <li>🎲 <b>Dado 3D só em duas contagens</b>, pra não bagunçar o cenário: a <b>vida do jogador</b> e <b>quantos turnos a carta passiva ainda fica em campo</b>. <b>Minion e Repelir não têm dado</b> — a vida deles fica nos números da própria carta. Perdeu PV ou passou o turno, o dado <b>gira pra face de número inferior</b>. A passiva +2 entra com o dado no <b>2</b>, gira pra <b>1</b> no turno do oponente e sai no início do seu próximo turno; a <b>bola preta</b> na passiva entra com o dado no <b>6</b> e gira pra baixo a cada turno do dono.</li>
         <li><b>Acampamento = espaço total da mesa.</b> Máx. 3 em campo, até 3 por turno (toque no verde e baixa direto). A <b>soma dos acampamentos</b> é o teto: acampamentos 9+8 = ⛺17 de espaço. São passivos, ficam atrás separados dos minions e continuam quando algo morre. <b>Substituir só com os 3 em campo</b> (velho vai pro cemitério verde) e o total novo não pode ficar abaixo do espaço já usado. O espaço total é a soma dos acampamentos <b>como estão em campo</b>: carta <b>drenada pelo Recrutador</b> vale o número menor que ela mostra (7 vira 6, depois 5…), e <b>substituir por carta nova entra com o valor cheio dela</b>. <b>Sem nenhum acampamento em campo, tudo volta pra mão do dono</b> — minions, guerreiros sem arma, Repelir e soldados recrutados — e ele <b>descarta até ficar com 6</b> no fim do turno dele.</li>
@@ -1035,21 +1148,21 @@
         <li><b>Deck não reembaralha:</b> cemitério não volta pro deck. A <b>contagem de cartas do deck dos dois lados fica visível na mesa</b> (🂠 deck N, ao lado do nome — solo e multiplayer), pra antecipar a fadiga: deck baixo acende em amarelo e zerado em vermelho. Se o <b>deck zerar</b>, o jogador <b>perde 1 ponto de vida a cada turno que encerrar</b> com o deck vazio — vale pra você e pra IA, até alguém cair ou fechar a partida antes de encerrar. <b>Exceção: na Loucura (multiplayer) o deck é infinito</b> — zerou no meio da compra, o <b>cemitério reembaralha de volta pro deck</b> e a compra continua, <b>sem fadiga</b> (o registro avisa o reembaralhamento).</li>
         <li><b>Compra de 2 cartas por turno</b> (em teste), você e a IA, no início do turno de cada um — menos o <b>primeiro jogador no turno 1</b>, que abre com a mão inicial de 6 sem comprar (o dado decide quem é), e <b>quem joga em segundo, que compra 3 cartas no turno 1 dele</b> pra compensar a vantagem do primeiro jogador (depois volta pra 2). Vale solo, contra a IA e no multiplayer. Com o limite de 6 na mão, segurar carta demais força gasto ou descarte — e o deck acaba em metade do tempo, então a fadiga vira relógio mais cedo.</li>
         <li><b>Limite de 6 cartas na mão.</b> Comprou a sétima, um minion voltou pra mão ou <b>ficou sem acampamento e tudo voltou pra mão</b> (ex.: <b>Bloqueio verde</b> baniu o único acampamento), ninguém descarta na hora: o excesso se resolve <b>no fim do turno do dono da mão</b> — gastando as cartas em jogo ou <b>descartando pro cemitério até ficar com 6</b>. Não dá pra encerrar o turno com mais de 6. Vale pra você e pra IA.</li>
-        <li>🎖 <b>Classes (6):</b> Médico, Arqueiro, Recrutador, Espadachim, Engenheiro e Berserker — ícone ao lado do nome, toque no seu turno pra usar (dado/cooldown próprios por classe). <b>Convidado: todas liberadas.</b> Na conta, classe se desbloqueia vencendo ela na 🏰 Campanha (🔒 enquanto não vence) — vale pras próximas lutas da própria Campanha, pro Herói e pro 🏆 Ranqueado. No 🎮 Arcade tudo é liberado: 1 classe, Multiclasses (2) ou Loucura (3, ⛺ fixo 30, cartas até 9/9, ♻️ deck infinito sem fadiga). <b>Cada classe tem um deck otimizado próprio</b> (31 cartas, mesmas 12 habilidades): ⚔️ Espadachim de <b>armas altas</b>, 🩺 Médico de <b>pares grandes</b> que valem reviver, 🔧 Engenheiro de <b>corpos baratos</b> pra fundir, 🪓 Berserker de <b>vida alta</b> pra apanhar e sobreviver, 🏹 Arqueiro de <b>controle/Repelir</b> e 📯 Recrutador de <b>acampamentos altos</b>. A alternativa é sempre o <b>Deck 01</b>, a receita padrão equilibrada. Na Campanha a escolha é antes de cada luta; no multiplayer ela fica salva no <b>👤 Perfil</b>, classe por classe, com <b>(?)</b> mostrando funcionamento e receita.</li>
+        <li>🎖 <b>Classes (6):</b> Médico, Arqueiro, Recrutador, Espadachim, Engenheiro e Berserker — ícone ao lado do nome, toque no seu turno pra usar (dado/cooldown próprios por classe). <b>Convidado: todas liberadas.</b> Na conta, classe se desbloqueia vencendo ela na 🏰 Campanha (🔒 enquanto não vence) — vale pras próximas lutas da própria Campanha, pro Herói e pro 🏆 Ranqueado. No 🎮 Arcade tudo é liberado: 1 classe, Multiclasses (2) ou Loucura (3, ⛺ fixo 30, cartas até 9/9, ♻️ deck infinito sem fadiga). <b>Cada classe tem um deck otimizado próprio</b> (31 cartas, mesmas 12 habilidades): ⚔️ Espadachim de <b>armas altas</b>, 🩺 Médico de <b>pares grandes</b> que valem reviver, 🔧 Engenheiro de <b>corpos baratos</b> pra fundir, 🪓 Berserker de <b>vida alta</b> pra apanhar e sobreviver, 🏹 Arqueiro de <b>controle/Repelir</b> e 📯 Recrutador de <b>acampamentos altos</b>. As alternativas são o <b>deck padrão</b> (receita equilibrada) e um <b>deck personalizado</b> de <b>Meus decks</b> no Perfil — montado por você, com receita copiável pra mandar pra outro jogador colar e importar. Na Campanha a escolha é antes de cada luta; no multiplayer ela fica salva no <b>👤 Perfil</b>, classe por classe, com <b>(?)</b> mostrando funcionamento e receita.</li>
         <li>🩺 <b>Médico</b> — 🎲 <b>5 ou 6</b>, cooldown <b>3</b>: revive <b>só a última tropa que caiu em campo</b> (o último guerreiro+arma que foi pro cemitério como tropa — o histórico fica registrado na partida e no registro; <b>não escolhe a melhor</b> e <b>carta descartada da mão não conta</b>), <b>sem ocupar acampamento</b>. Se <b>nenhum par caiu ainda, não ativa</b> (nem gasta a tentativa). Volta <b>em prontidão</b> — <b>ataca já no turno em que revive</b> —, dura <b>3 turnos seus</b> (contados no selo dela) e depois <b>desfalece</b>, voltando ao cemitério. <b>O histórico não zera:</b> se a tropa revivida <b>cair de novo</b> (morta em combate ou desfalecida), ela volta pro cemitério e <b>pode ser revivida outra vez</b>, repetidas vezes — cada queda vira o novo histórico. Com o <b>campo cheio (5/5)</b>, também não revive até abrir vaga.</li>
         <li>🏹 <b>Arqueiro</b> — 🎲 <b>5 ou 6</b>, cooldown <b>2</b>: <b>1 de dano direto no jogador inimigo</b> (tira 1 ponto, mesmo com defensores em campo) <b>ou 1 de dano numa tropa inimiga</b> (minion ou guerreiro sem arma; Repelir não é tropa).</li>
         <li>📯 <b>Recrutador</b> — <b>sem dado</b>, <b>1 vez por turno</b>, <b>só com acampamento em campo</b> (sem acampamento, não recruta): <b>diminui 1 ponto de uma carta de acampamento em campo</b> (a de menor valor; o número menor fica <b>visível na própria carta</b> — acampamentos <b>7,7,7 viram 7,7,6</b>, outro recruta <b>7,7,5</b>) pra recrutar um <b>soldado ⚔1/♥1 em prontidão</b> — já pode atacar no mesmo turno e <b>não ocupa acampamento</b>. O espaço total é a <b>soma das cartas como estão</b>, sem penalidade separada; <b>trocar o acampamento drenado por carta nova</b> entra com o <b>valor cheio dela</b>. Só recruta se o espaço total continuar sustentando o campo e se houver <b>vaga no campo (máx. 5 corpos no total)</b> — campo cheio, não recruta. Se perder o <b>último acampamento</b>, o soldado recrutado <b>volta pra mão</b> (guerreiro ♥1 + arma ⚔1) junto com tudo que estiver em campo, e o dono descarta até ficar com 6 no fim do turno dele.</li>
         <li>⚔️ <b>Espadachim</b> — 🎲 <b>4, 5 ou 6</b>, cooldown <b>2</b>: escolha um <b>soldado seu em campo</b> pra <b>atacar duas vezes no turno</b>, escolhendo o alvo de cada golpe. <b>Primeiro golpe não matou?</b> Pode bater <b>no mesmo de novo</b>. <b>Matou?</b> Segundo golpe <b>em outro guerreiro</b> — ou <b>direto no jogador</b>, se era o único defensor. Vale também depois que ele já atacou: a habilidade devolve o segundo golpe. Se a armadilha cancelar o primeiro golpe, o segundo ainda acontece (se o soldado sobreviver).</li>
         <li>🔧 <b>Engenheiro</b> — 🎲 <b>4, 5 ou 6</b>, cooldown <b>2</b>: <b>funde dois minions seus em campo num só</b>, <b>somando ⚔ e ♥ com buffs e tudo</b> (⚔5/♥4 + ⚔2/♥3 = <b>⚔7/♥7</b>; +2, bola preta e fúria entram na soma). O fundido fica em <b>stand by</b> — <b>não ataca no turno da fusão</b> —, ocupa o <b>espaço dos dois juntos</b> e o dano marcado soma. Fundir pode <b>fabricar um lendário</b> (⚔9+ ou ♥9+, imune a armadilha). Desarmado pelo Bloqueio amarelo, a fusão se desfaz: armas banidas, guerreiro fundido volta pra mão. Se um dos dois era tropa revivida do Médico, o fundido desfalece junto no prazo dela.</li>
         <li>🪓 <b>Berserker</b> — <b>passivo, sempre ativo, sem dado e sem cooldown</b>: o guerreiro <b>recebe o dano normalmente: subtrai da vida dele</b> (♥ cai de verdade, dano marcado na carta) e, <b>se sobreviver, o valor subtraído aumenta o ataque dele</b> — <b>−X ♥ vira +X ⚔</b> (fúria permanente, selo 🪓+N) e <b>contra-ataca quem bateu nele</b> com o ataque atual — mesmo em stand by, mesmo guerreiro sem arma (contra-ataca com a fúria). Flecha do Arqueiro e o espinho do Volta geram fúria, mas sem contra-ataque. <b>Dano de contra-ataque não gera fúria nem outro contra-ataque</b> (sem loop entre dois Berserkers). Repelir não é guerreiro: não gera fúria. Contra ele, a saída é <b>matar de uma vez</b> — golpe que não mata só deixa ele mais forte.</li>
-        <li>🏰 <b>Modo Campanha:</b> antes de cada luta você <b>escolhe a sua classe</b> entre as já desbloqueadas vencendo fases anteriores (na primeira luta, sem nada desbloqueado, a tela mostra tudo 🔒 e você vai de <b>Sem classe</b>; dá pra ir sem classe ou de aleatória entre as desbloqueadas, e vale refazendo fase e na Lenda) e em seguida <b>escolhe o seu deck</b>: o <b>deck otimizado da classe</b> ou o <b>Deck 01</b> (a receita padrão equilibrada, 31 cartas; sem classe, Deck 01) — cada opção tem <b>(?)</b> com funcionamento e receita. O inimigo mantém a <b>classe da fase</b>, em <b>6 fases do fácil ao difícil</b>: <b>1 ⚔️ Espadachim</b>, <b>2 🩺 Médico</b>, <b>3 🔧 Engenheiro</b>, <b>4 🪓 Berserker</b>, <b>5 🏹 Arqueiro</b> e <b>6 📯 Recrutador</b> (o chefe final). A fase seguinte só abre vencendo a anterior; fase vencida dá pra <b>refazer</b> quando quiser. <b>Modo de jogo</b> em cascata no topo da Campanha (toca no título e as opções descem): 🌱 <b>Aprendiz</b> (IA novata), 🧠 <b>Casual</b> (IA média), 🔥 <b>Veterano</b> (IA agressiva, ♥6 × ♥6) e 💀 <b>Lenda</b> (IA agressiva, você com <b>1 ♥</b>, chefe com <b>6 ♥</b>: <b>tomou um golpe direto, acabou</b>). <b>Veterano e Lenda ficam bloqueados até zerar a campanha no Casual.</b> No <b>Aprendiz/Casual</b> o inimigo usa o <b>Deck 01</b>; no <b>Veterano/Lenda</b> ele já usa o <b>deck personalizado da classe dele</b>. Zerar as 6 fases num modo rende o <b>título dele</b> embaixo do nome (<b>Aprendiz/Casual/Veterano/Lenda</b>) no Perfil, no ranking e na partida online. <b>Venceu a fase, desbloqueou aquela classe</b> pra usar já na <b>próxima luta da Campanha</b>, no <b>Modo Herói</b> e no <b>multiplayer</b> e <b>ganhou o emblema do inimigo vencido</b> 🎖 pra usar como ícone no <b>Perfil</b> — lá você troca o emblema entre os liberados (🔒 nos outros), customiza a <b>aura neon</b> e configura o <b>deck de cada classe pro multiplayer</b> (deck da classe ou Deck 01, com (?) e receita). O progresso fica <b>salvo no aparelho</b>.</li>
+        <li>🏰 <b>Modo Campanha:</b> antes de cada luta você <b>escolhe a sua classe</b> entre as já desbloqueadas vencendo fases anteriores (na primeira luta, sem nada desbloqueado, a tela mostra tudo 🔒 e você vai de <b>Sem classe</b>; dá pra ir sem classe ou de aleatória entre as desbloqueadas, e vale refazendo fase e na Lenda) e em seguida <b>escolhe o seu deck</b>: o <b>deck otimizado da classe</b>, o <b>deck padrão</b> (receita equilibrada, 31 cartas) ou um <b>deck personalizado</b> de Meus decks (sem classe, padrão ou personalizado) — cada opção tem <b>(?)</b> com funcionamento e receita, e no personalizado dá pra criar um deck ou colar uma receita na hora. O inimigo mantém a <b>classe da fase</b>, em <b>6 fases do fácil ao difícil</b>: <b>1 ⚔️ Espadachim</b>, <b>2 🩺 Médico</b>, <b>3 🔧 Engenheiro</b>, <b>4 🪓 Berserker</b>, <b>5 🏹 Arqueiro</b> e <b>6 📯 Recrutador</b> (o chefe final). A fase seguinte só abre vencendo a anterior; fase vencida dá pra <b>refazer</b> quando quiser. <b>Modo de jogo</b> em cascata no topo da Campanha (toca no título e as opções descem): 🌱 <b>Aprendiz</b> (IA novata), 🧠 <b>Casual</b> (IA média), 🔥 <b>Veterano</b> (IA agressiva, ♥6 × ♥6) e 💀 <b>Lenda</b> (IA agressiva, você com <b>1 ♥</b>, chefe com <b>6 ♥</b>: <b>tomou um golpe direto, acabou</b>). <b>Veterano e Lenda ficam bloqueados até zerar a campanha no Casual.</b> No <b>Aprendiz/Casual</b> o inimigo usa o <b>deck padrão</b>; no <b>Veterano/Lenda</b> ele já usa o <b>deck da classe dele</b>. Zerar as 6 fases num modo rende o <b>título dele</b> (<b>Aprendiz/Casual/Veterano/Lenda</b>) — no Perfil você escolhe qual título conquistado mostrar embaixo do nome (ou nenhum), no ranking e na partida online. <b>Venceu a fase, desbloqueou aquela classe</b> pra usar já na <b>próxima luta da Campanha</b>, no <b>Modo Herói</b> e no <b>multiplayer</b> e <b>ganhou o emblema do inimigo vencido</b> 🎖 pra usar como ícone no <b>Perfil</b> — lá um card compacto reúne <b>emblema</b>, <b>cor da aura</b> e <b>título</b> (toca, escolhe no popup, salva e fecha), você configura o <b>deck de cada classe pro multiplayer</b> (deck da classe, padrão ou personalizado, com (?) e receita) e monta seus decks em <b>Meus decks</b>. O progresso fica <b>salvo no aparelho</b>.</li>
         <li><b>Três modos de IA</b> (nas <b>Opções</b> do menu inicial — durante a partida a mesa fica limpa, sem menus no topo; só o botão ☰ no canto pra continuar ou sair. Padrão <b>Médio</b>): 🌱 <b>Novato</b> convoca sempre que dá, sem segurar carta. 🧠 <b>Médio</b> defende bem: segura guerreiro que morreria, tanqueia ponto pra juntar carta, baixa 2 corpos de uma vez e usa Repelir e armadilha com critério. 🔥 <b>Agressiva</b> parte da Média mas pressiona: convoca cedo mesmo sem defesa perfeita, ataca sempre que a troca for razoável em vez de segurar com medo do Repelir, prioriza matar o defensor que abre caminho pro golpe direto, usa +2 ofensivo e a classe de forma ativa.</li>
       </ul>
     </div>
     <div class="panel">
       <h2>👥 Multiplayer online</h2>
       <ul class="rules">
-        <li><b>Como jogar:</b> no menu, <b>Multiplayer online</b> → toque em <b>🏆 Ranqueado</b> (só conta, classe desbloqueada, vale pontos) ou <b>🎮 Arcade</b> e escolha 1 classe / Multiclasses / Loucura — a sala abre com <b>código de 6 letras</b> pra mandar pro outro, que entra com o código embaixo. Seu nome vem da conta (ou Convidado). Cada um escolhe a(s) classe(s) na sala e a partida começa quando os dois escolheram. O deck de cada um vem da <b>config do Perfil</b> pra classe escolhida — <b>deck otimizado da classe ou Deck 01</b> (em Multiclasses/Loucura vale o da primeira classe; na Loucura a receita é adaptada, sem verde e cartas até 9). Revanche mantém o modo.</li>
+        <li><b>Como jogar:</b> no menu, <b>Multiplayer online</b> → toque em <b>🏆 Ranqueado</b> (só conta, classe desbloqueada, vale pontos) ou <b>🎮 Arcade</b> e escolha 1 classe / Multiclasses / Loucura — a sala abre com <b>código de 6 letras</b> pra mandar pro outro, que entra com o código embaixo. Seu nome vem da conta (ou Convidado). Cada um escolhe a(s) classe(s) na sala e a partida começa quando os dois escolheram. O deck de cada um vem da <b>config do Perfil</b> pra classe escolhida — <b>deck otimizado da classe, deck padrão ou deck personalizado</b> de Meus decks (em Multiclasses/Loucura vale o da primeira classe; na Loucura a receita é adaptada, sem verde e cartas até 9). Revanche mantém o modo.</li>
         <li><b>Como funciona por baixo:</b> o jogo continua <b>100% estático</b> — os dois navegadores conversam <b>via WebRTC</b> (biblioteca PeerJS; o broker público gratuito só apresenta um ao outro). Se a rede de um dos dois bloquear a ligação direta — comum no <b>4G/CGNAT</b> e em Wi-Fi fechado — a partida passa por um <b>relay TURN público gratuito</b> (OpenRelay, portas 80/443), com o tráfego criptografado. Se os dois estão no <b>mesmo Wi-Fi</b> e não conecta — roteador com <b>isolamento de clientes</b> bloqueia a rota local entre os aparelhos — as <b>tentativas finais de quem entra já forçam só o relay</b> automaticamente, e o botão <b>📶 Mesmo Wi-Fi</b> na tela do multiplayer força isso desde o início, <b>nos dois celulares</b>: o tráfego sai pra internet e volta pelo relay, ignorando a rede local. Quem entra <b>tenta automaticamente algumas vezes</b> antes de mostrar erro, e o anfitrião <b>mantém a sala aberta e se reconecta sozinho</b> se a ligação com o servidor de salas cair — mas precisa <b>deixar a tela do jogo aberta</b> até o outro entrar. Quem está no turno transmite a <b>mesa completa a cada ação, com versão</b>, e o outro lado espelha e confirma; um <b>heartbeat</b> confere as versões dos dois lados e quem ficou pra trás recebe a mesa atual, então mão, campo e stand by batem nos dois aparelhos mesmo se a rede travar no meio. <b>Mão, deck e armadilha virada nunca são enviados</b> — só as contagens. Ativar armadilha e escolher quem volta pra mão são pedidos <b>reenviados até o defensor confirmar que viu</b>; sem resposta em <b>30 segundos</b>, o ataque resolve sem armadilha e os dois são avisados, em vez de congelar.</li>
         <li><b>Publicar (GitHub + Vercel):</b> suba este <code>index.html</code> num repositório e importe na Vercel como site estático — <b>sem build, sem variáveis de ambiente, sem backend</b>. O multiplayer já funciona assim, de graça, inclusive só pelo celular.</li>
         <li><b>Limites:</b> os dois precisam estar <b>online ao mesmo tempo</b> (se um sair ou cair, a partida encerra). Se não conectar, o erro diz o motivo: <b>sala não encontrada</b> = código errado ou anfitrião sem a sala aberta; <b>falha de rede/conexão não fechou</b> = a rede de um dos lados está bloqueando mesmo com relay — se estão no mesmo Wi-Fi, ativem o <b>📶 Mesmo Wi-Fi</b> nos dois celulares e tentem de novo; se ainda não fechar, troquem um dos lados de rede (Wi-Fi ⇄ 4G/5G). Sem ranking online ainda: a <b>tabela do 🏆 Ranqueado junta as contas salvas neste aparelho</b> — nome, pontos (<b>vitória +25, derrota −15</b>, mínimo 0), vitórias/derrotas e patente, ordenada por pontos — e aparece no <b>👤 Perfil do jogador</b> (com sua posição, pontos, vitórias/derrotas e patente), no <b>painel do multiplayer</b> e <b>dentro do 🏆 Ranqueado</b> (no (?) do modo e na sala). Ranking online compartilhado um dia pediria um backend (ex.: Supabase) mantendo as mesmas regras.</li>
@@ -1160,14 +1273,14 @@ var CLASSES={
     desc:"Passivo, sempre ativo, sem dado: o guerreiro RECEBE o dano normalmente — subtrai da vida dele — e, se sobreviver, o valor subtraído aumenta o ataque dele (fúria permanente) e ele contra-ataca quem bateu nele com o ataque atual. Dano de contra-ataque não gera fúria nem outro contra-ataque."}};
 var CLASS_IDS=["swordsman","medic","engineer","berserker","archer","recruiter"];
 /* ================= decks =================
-   DECK 01: a receita padrao de sempre (Equilibrado, 31 cartas) —
+   DECK PADRÃO: a receita padrao de sempre (Equilibrado, 31 cartas) —
    e o deck do inimigo no Aprendiz/Casual e a alternativa ao deck
    da classe na Campanha e no multiplayer (config no Perfil).
    DECK DA CLASSE: preset otimizado pra habilidade de cada uma,
    tambem com 31 cartas e as mesmas 12 habilidades (Bloqueio 1 de
    cada cor + bola preta), mudando quantidades e valores.
    No Veterano/Lenda o inimigo ja entra com o deck da classe dele. */
-var DECK01={name:"Deck 01",icon:"🃏",
+var DECK01={name:"Deck padrão",icon:"🃏",
   identity:"A receita padrão equilibrada: guerreiro e arma na mesma medida, espaço ⛺21 — funciona com qualquer classe.",
   green:[5,6,7,7,7],red:[3,4,4,5,5,6,3],yellow:[3,4,4,5,5,6,3]};
 var CLASS_DECKS={
@@ -1184,6 +1297,14 @@ var CLASS_DECKS={
   recruiter:{identity:"Acampamentos altos e muitos: 7 verdes pra recrutar drenando sem perder espaço — o exército nunca para.",
     green:[7,7,8,7,8,6,7],red:[3,4,4,5,4,5],yellow:[4,4,5,4,3,5]}};
 function deckRecipe(kind,cls){
+  var custom=customDeckFromKind(kind);
+  if(custom) return {kind:"custom:"+custom.id,customId:custom.id,cls:cls||null,
+    name:custom.name,icon:"✨",
+    identity:"Deck personalizado criado no Perfil — receita sua, do seu jeito.",
+    green:custom.green,red:custom.red,yellow:custom.yellow,
+    specials:custom.specials,special:custom.specials.length,
+    total:custom.green.length+custom.red.length+custom.yellow.length+
+      custom.specials.length};
   var r=(kind==="class"&&cls&&CLASS_DECKS[cls])?CLASS_DECKS[cls]:DECK01;
   var isClass=r!==DECK01;
   return {kind:isClass?"class":"deck01",cls:isClass?cls:null,
@@ -1209,9 +1330,11 @@ function deckRecipeHTML(kind,cls){
       '</span><span class="r-vals">'+vals(r.red)+'</span></div>'+
     '<div class="r-row"><span class="r-lab">⚔ Arma ×'+r.yellow.length+
       '</span><span class="r-vals">'+vals(r.yellow)+'</span></div>'+
-    '<div class="r-row"><span class="r-lab">★ Habilidade ×12</span>'+
-      '<span class="r-vals">+2 amarelo ×2 · +2 verde ×2 · +2 vermelho ×2 · '+
-      'Volta amarelo ×2 · Bloqueio ⊘ 1 de cada cor · bola preta ● ×1</span></div>'+
+    '<div class="r-row"><span class="r-lab">★ Habilidade ×'+r.special+'</span>'+
+      '<span class="r-vals">'+esc(r.specials?specialsSummary(r.specials)
+        :"+2 amarelo ×2 · +2 verde ×2 · +2 vermelho ×2 · "+
+         "Volta amarelo ×2 · Bloqueio ⊘ 1 de cada cor · bola preta ● ×1")+
+      '</span></div>'+
     '<div class="r-row"><span class="r-lab">Total</span>'+
       '<span class="r-vals"><b>'+r.total+' cartas</b></span></div></div>';
 }
@@ -1305,13 +1428,13 @@ var campaignPlayerDeck=null,campaignEnemyDeck=null; /* {kind,cls} da luta em and
    LENDA: IA agressiva, voce com SO 1 ponto de vida e o chefe com
    6 — tomou um golpe direto, acabou. VETERANO e LENDA ficam
    bloqueados ate zerar a campanha no CASUAL. No Aprendiz/Casual o
-   inimigo usa o Deck 01; no Veterano/Lenda, o deck personalizado
+   inimigo usa o deck padrão; no Veterano/Lenda, o deck da classe
    da classe dele. */
 var CAMPAIGN_DIFFS=[
   {id:"novice",icon:"🌱",label:"Aprendiz",ai:"novice",hp:6,title:"Aprendiz",
-   sub:"IA novata · você ♥6 × chefe ♥6 · inimigo de Deck 01"},
+   sub:"IA novata · você ♥6 × chefe ♥6 · inimigo de deck padrão"},
   {id:"medium",icon:"🧠",label:"Casual",ai:"medium",hp:6,title:"Casual",
-   sub:"IA média · você ♥6 × chefe ♥6 · inimigo de Deck 01"},
+   sub:"IA média · você ♥6 × chefe ♥6 · inimigo de deck padrão"},
   {id:"aggressive",icon:"🔥",label:"Veterano",ai:"aggressive",hp:6,title:"Veterano",
    sub:"IA agressiva · você ♥6 × chefe ♥6 · inimigo de deck da classe"},
   {id:"survivor",icon:"💀",label:"Lenda",ai:"aggressive",hp:1,title:"Lenda",
@@ -1334,14 +1457,28 @@ function normalizeCampaign(camp){
   });
   return out;
 }
-function campaignTitleFor(camp){
-  var c=normalizeCampaign(camp),title=null;
-  CAMPAIGN_DIFFS.forEach(function(d){
-    if(c.diffBeaten[d.id].every(Boolean)) title=d.title; /* a maior vencida manda */
-  });
-  return title;
+function earnedTitles(camp){
+  var c=normalizeCampaign(camp);
+  return CAMPAIGN_DIFFS.filter(function(d){
+    return c.diffBeaten[d.id].every(Boolean);
+  }).map(function(d){ return d.title; });
 }
-function myTitle(){ return campaignTitleFor(campaignProgress); }
+function campaignTitleFor(camp){
+  var titles=earnedTitles(camp);
+  return titles.length?titles[titles.length-1]:null; /* a maior vencida */
+}
+/* titulo exibido: o escolhido no Perfil entre os conquistados,
+   "none" = nenhum; sem escolha, vale o maior conquistado */
+function chosenTitle(camp,choice){
+  if(choice==="none") return null;
+  var titles=earnedTitles(camp),picked=sanitizeTitle(choice);
+  if(picked&&titles.indexOf(picked)>=0) return picked;
+  return titles.length?titles[titles.length-1]:null;
+}
+function myTitle(){
+  return chosenTitle(campaignProgress,
+    typeof playerProfile!=="undefined"&&playerProfile?playerProfile.title:null);
+}
 function sanitizeTitle(t){
   /* titulos de versoes antigas migram pro nome novo do modo */
   var legacy={Explorador:"Aprendiz",Aventureiro:"Casual",Sobrevivente:"Lenda"};
@@ -1410,32 +1547,47 @@ var AURA_COLORS=[
   {id:"rosa",name:"Rosa neon",hex:"#ff5fd2"},
   {id:"ciano",name:"Ciano",hex:"#00f5ff"},
   {id:"branco",name:"Branco",hex:"#ffffff"}];
-var playerProfile={emblem:null,aura:"dourado",decks:{}};
+var playerProfile={emblem:null,aura:"dourado",title:null,decks:{},customDecks:[]};
 function auraColor(id){
   for(var i=0;i<AURA_COLORS.length;i++)
     if(AURA_COLORS[i].id===id) return AURA_COLORS[i];
   return AURA_COLORS[0];
 }
 function sanitizeProfile(p){
+  var customDecks=[],seenIds={};
+  (p&&Array.isArray(p.customDecks)?p.customDecks:[]).forEach(function(raw){
+    var deck=sanitizeCustomDeck(raw);
+    if(deck&&!seenIds[deck.id]){ seenIds[deck.id]=true; customDecks.push(deck); }
+  });
   var decks={};
   CLASS_IDS.forEach(function(id){
-    decks[id]=(p&&p.decks&&p.decks[id]==="deck01")?"deck01":"class";
+    var choice=p&&p.decks?p.decks[id]:null;
+    decks[id]=choice==="deck01"?"deck01"
+      :customDecks.some(function(d){ return "custom:"+d.id===choice; })
+        ?choice:"class";
   });
   return {emblem:(p&&validClassId(p.emblem))||null,
-    aura:auraColor(p&&p.aura).id,decks:decks};
+    aura:auraColor(p&&p.aura).id,
+    title:p&&p.title==="none"?"none":sanitizeTitle(p&&p.title),
+    decks:decks,customDecks:customDecks};
 }
 /* deck configurado no Perfil pra cada classe (vale pro
    multiplayer): "class" = deck otimizado da classe (padrao),
-   "deck01" = receita padrao. Salvo na conta; convidado, na sessao. */
+   "deck01" = Deck padrao, "custom:<id>" = deck personalizado
+   de Meus decks. Salvo na conta; convidado, na sessao. */
 function profileDeckChoice(cls){
-  return (cls&&playerProfile.decks&&playerProfile.decks[cls]==="deck01")
-    ?"deck01":"class";
+  var choice=cls&&playerProfile.decks?playerProfile.decks[cls]:null;
+  if(choice==="deck01") return "deck01";
+  if(customDeckFromKind(choice)) return choice;
+  return "class";
 }
 function setProfileDeck(cls,kind){
   if(!CLASSES[cls]) return;
   playerProfile.decks=playerProfile.decks||{};
-  playerProfile.decks[cls]=kind==="deck01"?"deck01":"class";
+  playerProfile.decks[cls]=kind==="deck01"?"deck01"
+    :customDeckFromKind(kind)?kind:"class";
   persistProgress(); sfx("select");
+  closeInfoModal();
   renderMenu("profile");
 }
 function applyProfile(p){ playerProfile=sanitizeProfile(p); }
@@ -1467,11 +1619,707 @@ function foeAvatarHTML(size,attrs){
 function setEmblem(id){
   if(!emblemUnlocked(id)){ sfx("error"); return; }
   playerProfile.emblem=id; persistProgress(); sfx("select");
+  closeInfoModal(); /* escolheu, salva e fecha */
   renderMenu("profile");
 }
 function setAura(id){
   playerProfile.aura=auraColor(id).id; persistProgress(); sfx("tick");
+  closeInfoModal();
   renderMenu("profile");
+}
+function setTitleChoice(choice){
+  if(choice!=="none"&&earnedTitles(campaignProgress).indexOf(choice)<0){
+    sfx("error"); return;
+  }
+  playerProfile.title=choice; persistProgress(); sfx("select");
+  closeInfoModal();
+  renderMenu("profile");
+}
+/* ================= decks personalizados (Meus decks) =================
+   Receita montada pelo jogador no Perfil: quantidades e valores
+   (1 a 9) do jeito que ele quiser, total de 20 a 40 cartas (a
+   mesma faixa do construtor), pelo menos 1 acampamento, 1
+   guerreiro e 1 arma pra deck ser jogavel, e os limites de
+   sempre: Bloqueio no maximo 1 de cada cor e bola preta no
+   maximo 1. Salvo na conta (convidado: so na sessao). Receita
+   copiavel como texto + codigo (ADC1...) pra mandar pra outro
+   jogador colar e importar. Selecionavel por classe no Perfil
+   (multiplayer) e na escolha de deck da Campanha. */
+var CUSTOM_SPECIAL_DEFS=[
+  {special:"plus2",color:"yellow",label:"+2 amarelo"},
+  {special:"plus2",color:"green",label:"+2 verde"},
+  {special:"plus2",color:"red",label:"+2 vermelho"},
+  {special:"reverse",color:"yellow",label:"Volta amarelo"},
+  {special:"reverse",color:"green",label:"Volta verde"},
+  {special:"reverse",color:"red",label:"Volta vermelho"},
+  {special:"skip",color:"red",label:"Bloqueio ⊘ vermelho",max:1},
+  {special:"skip",color:"yellow",label:"Bloqueio ⊘ amarelo",max:1},
+  {special:"skip",color:"green",label:"Bloqueio ⊘ verde",max:1},
+  {special:"wild",color:null,label:"Bola preta ●",max:1}];
+function specialKey(special,color){ return special+":"+(color||""); }
+function specialDef(special,color){
+  for(var i=0;i<CUSTOM_SPECIAL_DEFS.length;i++){
+    var d=CUSTOM_SPECIAL_DEFS[i];
+    if(d.special===special&&(d.color||null)===(color||null)) return d;
+  }
+  return null;
+}
+function defaultSpecials(){
+  return [["plus2","yellow"],["plus2","yellow"],["plus2","green"],
+    ["plus2","green"],["plus2","red"],["plus2","red"],
+    ["reverse","yellow"],["reverse","yellow"],
+    ["skip","red"],["skip","yellow"],["skip","green"],["wild",null]];
+}
+function customDeckTotal(deck){
+  return deck.green.length+deck.red.length+deck.yellow.length+
+    deck.specials.length;
+}
+function customDeckErrors(deck){
+  var errors=[];
+  if(!deck) return ["Receita vazia."];
+  if(!String(deck.name||"").trim()) errors.push("Dá um nome pro deck.");
+  ["green","red","yellow"].forEach(function(type){
+    var arr=Array.isArray(deck[type])?deck[type]:[];
+    if(arr.some(function(v){ return !Number.isInteger(v)||v<1||v>9; }))
+      errors.push("Valores de "+TYPES[type].label.toLowerCase()+
+        " precisam ficar entre 1 e 9.");
+  });
+  if(!deck.green.length) errors.push("Falta acampamento ⛺ (pelo menos 1).");
+  if(!deck.red.length) errors.push("Falta guerreiro ♥ (pelo menos 1).");
+  if(!deck.yellow.length) errors.push("Falta arma ⚔ (pelo menos 1).");
+  var seen={};
+  (deck.specials||[]).forEach(function(pair){
+    var def=Array.isArray(pair)?specialDef(pair[0],pair[1]||null):null;
+    if(!def){ errors.push("Habilidade desconhecida na receita."); return; }
+    var key=specialKey(def.special,def.color);
+    seen[key]=(seen[key]||0)+1;
+    if(def.max&&seen[key]>def.max)
+      errors.push(def.label+": no máximo "+def.max+" por deck.");
+  });
+  var total=customDeckTotal(deck);
+  if(total<20||total>40)
+    errors.push("Total de "+total+" cartas — precisa ficar entre 20 e 40.");
+  return errors.filter(function(e,i){ return errors.indexOf(e)===i; });
+}
+function sanitizeCustomDeck(raw){
+  if(!raw||typeof raw!=="object") return null;
+  function vals(arr){
+    return (Array.isArray(arr)?arr:[]).map(function(v){ return Math.floor(Number(v)); })
+      .filter(function(v){ return v>=1&&v<=9; })
+      .sort(function(a,b){ return b-a; }).slice(0,40);
+  }
+  var deck={
+    id:String(raw.id||"").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,40)||
+      "d"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+    name:String(raw.name||"Meu deck").trim().slice(0,24)||"Meu deck",
+    green:vals(raw.green),red:vals(raw.red),yellow:vals(raw.yellow),
+    specials:(Array.isArray(raw.specials)?raw.specials:[])
+      .filter(function(pair){
+        return Array.isArray(pair)&&specialDef(pair[0],pair[1]||null);
+      })
+      .map(function(pair){ return [pair[0],pair[1]||null]; }).slice(0,40)};
+  /* ordena as habilidades na ordem canonica pra receita ficar estavel */
+  deck.specials.sort(function(a,b){
+    return CUSTOM_SPECIAL_DEFS.indexOf(specialDef(a[0],a[1]))-
+           CUSTOM_SPECIAL_DEFS.indexOf(specialDef(b[0],b[1]));
+  });
+  return customDeckErrors(deck).length?null:deck;
+}
+function customDecks(){
+  return playerProfile&&Array.isArray(playerProfile.customDecks)
+    ?playerProfile.customDecks:[];
+}
+function findCustomDeck(id){
+  var list=customDecks();
+  for(var i=0;i<list.length;i++) if(list[i].id===id) return list[i];
+  return null;
+}
+function customDeckFromKind(kind){
+  if(typeof kind!=="string"||kind.indexOf("custom:")!==0) return null;
+  return findCustomDeck(kind.slice(7));
+}
+function specialsSummary(specials){
+  if(!specials||!specials.length) return "nenhuma";
+  var counts={};
+  specials.forEach(function(pair){
+    var key=specialKey(pair[0],pair[1]||null);
+    counts[key]=(counts[key]||0)+1;
+  });
+  return CUSTOM_SPECIAL_DEFS.filter(function(d){
+    return counts[specialKey(d.special,d.color)];
+  }).map(function(d){
+    return d.label+" ×"+counts[specialKey(d.special,d.color)];
+  }).join(" · ");
+}
+function customDeckSummary(deck){
+  return customDeckTotal(deck)+" cartas · ⛺×"+deck.green.length+
+    " ♥×"+deck.red.length+" ⚔×"+deck.yellow.length+
+    " ★×"+deck.specials.length;
+}
+function deckChoiceName(choice,cls){
+  var custom=customDeckFromKind(choice);
+  if(custom) return custom.name;
+  if(choice==="deck01") return "Deck padrão";
+  return cls&&CLASSES[cls]?"Deck do "+CLASSES[cls].name:"Deck da classe";
+}
+/* ---- receita copiavel: texto legivel + codigo ADC1 ---- */
+function encodeDeckCode(deck){
+  var payload=JSON.stringify({v:1,name:deck.name,green:deck.green,
+    red:deck.red,yellow:deck.yellow,specials:deck.specials});
+  var bytes=new TextEncoder().encode(payload),bin="";
+  bytes.forEach(function(b){ bin+=String.fromCharCode(b); });
+  return "ADC1."+btoa(bin).replace(/\+/g,"-").replace(/\//g,"_")
+    .replace(/=+$/,"");
+}
+function decodeDeckCode(code){
+  var b64=code.replace(/-/g,"+").replace(/_/g,"/");
+  while(b64.length%4) b64+="=";
+  var bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function deckRecipeText(deck){
+  function vals(a){ return a.slice().sort(function(x,y){ return y-x; }).join(", "); }
+  return "🃏 Deck personalizado — Arauto de Cartas\n"+
+    "Nome: "+deck.name+"\n"+
+    "⛺ Acampamento: "+vals(deck.green)+" ("+deck.green.length+" cartas)\n"+
+    "♥ Guerreiro: "+vals(deck.red)+" ("+deck.red.length+" cartas)\n"+
+    "⚔ Arma: "+vals(deck.yellow)+" ("+deck.yellow.length+" cartas)\n"+
+    "★ Habilidades: "+specialsSummary(deck.specials)+
+    " ("+deck.specials.length+" cartas)\n"+
+    "Total: "+customDeckTotal(deck)+" cartas\n"+
+    "Código: "+encodeDeckCode(deck)+"\n"+
+    "Pra importar: Perfil → Meus decks → Colar receita.";
+}
+function parseDeckRecipeText(text){
+  text=String(text||"").trim();
+  if(!text) return {deck:null,errors:["Cola a receita recebida primeiro."]};
+  var code=text.match(/ADC1\.([A-Za-z0-9_-]+)/);
+  if(code){
+    try{
+      var raw=decodeDeckCode(code[1]);
+      var fromCode=sanitizeCustomDeck(raw);
+      if(fromCode) return {deck:fromCode,errors:[]};
+      return {deck:null,errors:customDeckErrors({
+        name:raw&&raw.name,green:raw&&raw.green||[],red:raw&&raw.red||[],
+        yellow:raw&&raw.yellow||[],specials:raw&&raw.specials||[]})};
+    }catch(e){
+      return {deck:null,errors:["Código da receita não deu pra ler — confere se colou inteiro."]};
+    }
+  }
+  /* sem codigo: le o texto legivel (nome, valores por cor e
+     habilidades pelo nome) */
+  var deck={name:"Deck importado",green:[],red:[],yellow:[],specials:[]};
+  var lower=text.toLowerCase();
+  text.split(/\n/).forEach(function(line){
+    var l=line.toLowerCase();
+    var nameMatch=line.match(/^\s*(?:nome|deck)\s*:\s*(.+)$/i);
+    if(nameMatch&&!/personalizado/i.test(nameMatch[1]))
+      deck.name=nameMatch[1].trim().slice(0,24);
+    if(/habilidade|\+2|volta|bloqueio|bola preta/.test(l)) return;
+    var type=/acampamento|⛺/.test(l)?"green"
+      :/guerreiro|♥/.test(l)?"red"
+      :/arma|⚔/.test(l)?"yellow":null;
+    if(!type) return;
+    var after=line.indexOf(":")>=0?line.slice(line.indexOf(":")+1):line;
+    after=after.replace(/\([^)]*\)/g,"");
+    var nums=after.match(/\d+/g);
+    if(nums) deck[type]=nums.map(Number).filter(function(v){ return v>=1&&v<=9; });
+  });
+  function addSpecial(special,color,n){
+    for(var i=0;i<n;i++) deck.specials.push([special,color]);
+  }
+  var colorMap={vermelho:"red",amarelo:"yellow",verde:"green"};
+  var m;
+  var plusRe=/\+2\s*(vermelho|amarelo|verde)?\s*(?:x|×|:)?\s*(\d+)?/g;
+  while((m=plusRe.exec(lower))!==null)
+    if(m[1]) addSpecial("plus2",colorMap[m[1]],m[2]?parseInt(m[2],10):1);
+  var voltaRe=/volta\s*(vermelho|amarelo|verde)?\s*(?:x|×|:)?\s*(\d+)?/g;
+  while((m=voltaRe.exec(lower))!==null)
+    addSpecial("reverse",m[1]?colorMap[m[1]]:"yellow",m[2]?parseInt(m[2],10):1);
+  if(/bloqueio[^.\n]*1 de cada cor/.test(lower)){
+    addSpecial("skip","red",1); addSpecial("skip","yellow",1);
+    addSpecial("skip","green",1);
+  }else{
+    var skipRe=/bloqueio\s*⊘?\s*(vermelho|amarelo|verde)?\s*(?:x|×|:)?\s*(\d+)?/g;
+    while((m=skipRe.exec(lower))!==null)
+      if(m[1]) addSpecial("skip",colorMap[m[1]],m[2]?parseInt(m[2],10):1);
+  }
+  var wild=lower.match(/bola preta\s*●?\s*(?:x|×|:)?\s*(\d+)?/);
+  if(wild) addSpecial("wild",null,wild[1]?parseInt(wild[1],10):1);
+  var clean=sanitizeCustomDeck(deck);
+  return clean?{deck:clean,errors:[]}
+    :{deck:null,errors:customDeckErrors(deck)};
+}
+function copyTextGeneric(text,btn){
+  function done(ok){
+    sfx(ok?"copy":"error");
+    if(!btn) return;
+    if(!btn.dataset.label) btn.dataset.label=btn.textContent;
+    btn.textContent=ok?"✓ Copiado!":"Não deu pra copiar";
+    setTimeout(function(){ btn.textContent=btn.dataset.label; },2000);
+  }
+  function fallback(){
+    try{
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.setAttribute("readonly","");
+      ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      ta.setSelectionRange(0,text.length);
+      var ok=document.execCommand("copy");
+      document.body.removeChild(ta);
+      done(ok);
+    }catch(err){ done(false); }
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(function(){ done(true); },fallback);
+  else fallback();
+}
+/* salva (cria ou atualiza) e segue o contexto de onde veio:
+   perfil = ja seleciona pra classe e fecha; campanha = mostra
+   "usar nesta luta"; biblioteca = volta pro Perfil */
+function saveCustomDeck(deck,context){
+  var clean=sanitizeCustomDeck(deck);
+  if(!clean) return null;
+  playerProfile.customDecks=customDecks().slice();
+  var i=playerProfile.customDecks.findIndex(function(d){ return d.id===clean.id; });
+  if(i>=0) playerProfile.customDecks[i]=clean;
+  else playerProfile.customDecks.push(clean);
+  persistProgress(); sfx("select");
+  if(context&&context.type==="profile"&&CLASSES[context.cls]){
+    setProfileDeck(context.cls,"custom:"+clean.id);
+  }else if(context&&context.type==="campaign"){
+    showCustomDeckSavedPopup(clean);
+  }else{
+    closeInfoModal();
+    renderMenu("profile");
+  }
+  return clean;
+}
+function showCustomDeckSavedPopup(deck){
+  showInfoModal('<div class="mode-info-backdrop" data-menu="info-close">'+
+    '<div class="mode-info-panel m-heroi" role="dialog" data-menu="noop" '+
+    'aria-label="Deck personalizado salvo">'+
+    '<div class="mode-info-head"><span class="mode-slots">'+
+    '<span class="mode-slot" aria-hidden="true">✨</span></span>'+
+    '<h3><span class="pre">Deck personalizado</span>'+esc(deck.name)+'</h3></div>'+
+    '<p>✅ Salvo em <b>Meus decks</b> ('+customDeckSummary(deck)+'). '+
+    'Usa ele nesta luta da Campanha?</p>'+deckRecipeHTML("custom:"+deck.id,null)+
+    '<div class="mode-info-actions">'+
+    '<button class="btn primary" data-menu="custom-deck-select" data-v="'+deck.id+
+    '" data-context="campaign">▶ Usar nesta luta</button>'+
+    '<button class="btn outline" data-menu="campaign-custom-open">← Voltar aos personalizados</button>'+
+    '</div></div></div>');
+}
+function deleteCustomDeck(id){
+  playerProfile.customDecks=customDecks().filter(function(d){ return d.id!==id; });
+  CLASS_IDS.forEach(function(cls){
+    if(playerProfile.decks&&playerProfile.decks[cls]==="custom:"+id)
+      playerProfile.decks[cls]="class";
+  });
+  persistProgress(); sfx("tick");
+  renderMenu("profile");
+}
+function duplicateCustomDeck(id){
+  var deck=findCustomDeck(id); if(!deck) return;
+  var copy=JSON.parse(JSON.stringify(deck));
+  copy.id="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  copy.name=(deck.name+" cópia").slice(0,24);
+  playerProfile.customDecks=customDecks().concat([copy]);
+  persistProgress(); sfx("select");
+  renderMenu("profile");
+}
+/* ---- popups do perfil compacto: emblema / aura / titulo ---- */
+function popupShell(title,pre,icon,body,actions){
+  return '<div class="mode-info-backdrop" data-menu="info-close">'+
+    '<div class="mode-info-panel m-heroi" role="dialog" data-menu="noop" '+
+    'aria-label="'+esc(title)+'">'+
+    '<div class="mode-info-head"><span class="mode-slots">'+
+    '<span class="mode-slot" aria-hidden="true">'+icon+'</span></span>'+
+    '<h3><span class="pre">'+esc(pre)+'</span>'+esc(title)+'</h3></div>'+
+    body+
+    '<div class="mode-info-actions">'+(actions||"")+
+    '<button class="btn outline" data-menu="info-close">Voltar</button>'+
+    '</div></div></div>';
+}
+function showEmblemPopup(){
+  var emblems=CLASS_IDS.map(function(id){
+    var c=CLASSES[id],un=emblemUnlocked(id),on=effectiveEmblem()===id;
+    return '<button type="button" class="emblem-pick'+(on?" on":"")+(un?"":" locked")+'" '+
+      (un?'data-menu="emblem-pick" data-v="'+id+'"':'disabled aria-disabled="true"')+
+      ' aria-pressed="'+(on?"true":"false")+'" aria-label="Emblema '+c.name+
+      (un?(on?", em uso":", usar como ícone de perfil")
+         :", bloqueado — vença a fase "+(phaseForClass(id)+1)+" da Campanha")+'">'+
+      profileAvatarHTML(id,playerProfile.aura,c.name,"md")+
+      '<span class="e-name">'+c.icon+' '+c.name+'</span>'+
+      '<span class="e-sub">'+(on?"✓ em uso":un?"toque pra usar"
+        :"🔒 fase "+(phaseForClass(id)+1)+" da Campanha")+'</span></button>';
+  }).join("");
+  showInfoModal(popupShell("Emblema","Editar perfil","🎖",
+    '<p>Venceu uma fase da 🏰 Campanha, ganhou o emblema do inimigo dela. '+
+    'Toca num liberado pra usar como seu ícone — <b>salva e fecha</b>'+
+    (guestMode?" (convidado: todos liberados)":"")+'.</p>'+
+    '<div class="emblem-grid" role="group" aria-label="Emblemas da Campanha">'+
+    emblems+'</div>'));
+}
+function showAuraPopup(){
+  var auras=AURA_COLORS.map(function(a){
+    var on=playerProfile.aura===a.id;
+    return '<button type="button" class="aura-pick'+(on?" on":"")+'" style="--aura:'+a.hex+
+      '" data-menu="aura-pick" data-v="'+a.id+'" aria-pressed="'+(on?"true":"false")+
+      '" aria-label="Aura '+a.name+(on?", em uso":"")+'">'+
+      '<span class="a-dot" aria-hidden="true"></span>'+
+      '<span class="a-name">'+a.name+(on?" ✓":"")+'</span></button>';
+  }).join("");
+  showInfoModal(popupShell("Cor da aura","Editar perfil","✨",
+    '<p>A cor do círculo de luz em volta do emblema — brilha no menu, no perfil '+
+    'e ao lado do seu nome na partida (o oponente vê no multiplayer). '+
+    'Toca numa cor: <b>salva e fecha</b>.</p>'+
+    '<div class="aura-grid" role="group" aria-label="Cores da aura neon">'+
+    auras+'</div>'));
+}
+function showTitlePopup(){
+  var earned=earnedTitles(campaignProgress),current=myTitle();
+  var rows='<button type="button" class="title-pick'+(!current?" on":"")+
+    '" data-menu="title-pick" data-v="none" aria-pressed="'+(!current)+'">'+
+    '<span class="ci" aria-hidden="true">∅</span>'+
+    '<span class="cn">Nenhum título<span class="csub">só o seu nome, sem título embaixo'+
+    (!current?" · ✓ em uso":"")+'</span></span></button>';
+  rows+=CAMPAIGN_DIFFS.map(function(d){
+    var has=earned.indexOf(d.title)>=0,on=current===d.title;
+    var n=diffBeatenCount(d.id);
+    return '<button type="button" class="title-pick'+(on?" on":"")+(has?"":" locked")+'" '+
+      (has?'data-menu="title-pick" data-v="'+d.title+'"':'disabled aria-disabled="true"')+
+      ' aria-pressed="'+(on?"true":"false")+'" aria-label="Título '+d.title+
+      (has?(on?", em uso":", usar"):", bloqueado — zere a campanha no modo "+d.label)+'">'+
+      '<span class="ci" aria-hidden="true">'+d.icon+'</span>'+
+      '<span class="cn">'+d.title+'<span class="csub">'+
+      (on?"✓ em uso · ":has?"toque pra usar · ":"🔒 ")+
+      "zerar no "+d.label+" · "+n+"/"+CAMPAIGN.length+" fases</span></span></button>";
+  }).join("");
+  showInfoModal(popupShell("Título","Editar perfil","🏅",
+    '<p>Zerar as 6 fases da Campanha num modo rende o <b>título dele</b>. '+
+    'Escolhe entre os já conquistados (ou nenhum) pra mostrar embaixo do nome '+
+    'no Perfil, no ranking e na partida online — <b>salva e fecha</b>.</p>'+
+    '<div class="title-pick-list" role="group" aria-label="Títulos conquistados">'+
+    rows+'</div>'));
+}
+/* ---- popup de deck: classe / padrao / personalizado ---- */
+function customDeckRowsHTML(context,cls,currentChoice){
+  var list=customDecks();
+  if(!list.length)
+    return '<p class="rank-note">Nenhum deck personalizado ainda — cria um do '+
+      'seu jeito ou cola uma receita que outro jogador te mandou.</p>';
+  return '<div class="custom-deck-list">'+list.map(function(deck){
+    var on=currentChoice==="custom:"+deck.id;
+    return '<div class="custom-deck-row">'+
+      '<button type="button" class="custom-deck-main'+(on?" on":"")+
+      '" data-menu="custom-deck-select" data-v="'+deck.id+
+      '" data-context="'+context.type+'"'+
+      (cls?' data-cls="'+cls+'"':"")+
+      ' aria-pressed="'+(on?"true":"false")+'"><b>✨ '+esc(deck.name)+
+      (on?" ✓":"")+'</b><span>'+customDeckSummary(deck)+' · '+
+      (context.type==="campaign"?"toque pra lutar com ele":"toque pra usar")+
+      '</span></button>'+
+      '<button type="button" class="btn outline" data-menu="custom-deck-copy" '+
+      'data-v="'+deck.id+'" aria-label="Copiar a receita de '+esc(deck.name)+'">📋</button>'+
+      '</div>';
+  }).join("")+'</div>';
+}
+function customDeckActionsHTML(context,cls){
+  return '<div class="mini-actions">'+
+    '<button type="button" class="btn dark" data-menu="custom-deck-create" '+
+    'data-context="'+context.type+'"'+(cls?' data-cls="'+cls+'"':"")+
+    '>➕ Criar deck</button>'+
+    '<button type="button" class="btn outline" data-menu="custom-deck-import-open" '+
+    'data-context="'+context.type+'"'+(cls?' data-cls="'+cls+'"':"")+
+    '>📥 Colar receita</button></div>';
+}
+function showProfileDeckPopup(cls){
+  var c=CLASSES[cls]; if(!c) return;
+  var choice=profileDeckChoice(cls);
+  function option(kind,icon,name,sub,body){
+    var on=choice===kind;
+    return '<div class="deck-choice'+(on?" on":"")+'">'+
+      '<button type="button" class="deck-choice-main" data-menu="profile-deck" '+
+      'data-v="'+cls+'" data-kind="'+kind+'" aria-pressed="'+(on?"true":"false")+'">'+
+      '<span class="ci" aria-hidden="true">'+icon+'</span>'+
+      '<span class="cn">'+esc(name)+'<span class="csub">'+sub+'</span></span>'+
+      '<span class="dc-check" aria-hidden="true">'+(on?"✓":"›")+'</span></button>'+
+      body+'</div>';
+  }
+  var customOn=!!customDeckFromKind(choice);
+  var body='<p>Deck do '+c.icon+' <b>'+c.name+'</b> no <b>multiplayer</b>: ao escolher '+
+    'essa classe numa sala, você entra com o deck marcado aqui (em Multiclasses/Loucura '+
+    'vale o da <b>primeira classe</b>; na Loucura a receita é adaptada — sem verde, '+
+    'cartas até 9). Toca numa opção: <b>salva e fecha</b>.</p>'+
+    '<div class="deck-choice-list">'+
+    option("class",c.icon,"Deck do "+c.name,
+      "31 cartas · otimizado pra habilidade da classe",
+      '<details><summary>Ver receita</summary><p>'+CLASS_DECKS[cls].identity+'</p>'+
+      deckRecipeHTML("class",cls)+'</details>')+
+    option("deck01","🃏","Deck padrão",
+      "31 cartas · a receita padrão equilibrada",
+      '<details><summary>Ver receita</summary><p>'+DECK01.identity+'</p>'+
+      deckRecipeHTML("deck01",null)+'</details>')+
+    '<div class="deck-choice'+(customOn?" on":"")+'">'+
+      '<div class="deck-choice-main" aria-hidden="true">'+
+      '<span class="ci">✨</span><span class="cn">Deck personalizado'+
+      '<span class="csub">'+(customOn
+        ?"em uso: "+esc(deckChoiceName(choice,cls))
+        :"um deck de Meus decks, montado por você")+'</span></span>'+
+      '<span class="dc-check">'+(customOn?"✓":"")+'</span></div>'+
+      customDeckRowsHTML({type:"profile"},cls,choice)+
+      customDeckActionsHTML({type:"profile"},cls)+
+    '</div></div>';
+  showInfoModal(popupShell("Deck do "+c.name,"Deck no multiplayer",c.icon,body));
+}
+function showCampaignCustomPopup(){
+  var pick=campaignDeckPick;
+  var cls=pick?pick.cls:null;
+  var current=cls?profileDeckChoice(cls):null;
+  var body='<p>Escolhe um deck de <b>Meus decks</b> pra esta luta — ou cria um '+
+    'agora, ou cola uma receita que te mandaram. Total de 20 a 40 cartas, '+
+    'Bloqueio no máximo 1 de cada cor e bola preta no máximo 1.</p>'+
+    customDeckRowsHTML({type:"campaign"},cls,current)+
+    customDeckActionsHTML({type:"campaign"},cls);
+  showInfoModal(popupShell("Deck personalizado","Campanha","✨",body));
+}
+function showCustomDeckUsePopup(id){
+  var deck=findCustomDeck(id); if(!deck) return;
+  var rows=CLASS_IDS.map(function(cls){
+    var c=CLASSES[cls],on=profileDeckChoice(cls)==="custom:"+id;
+    return '<button type="button" class="title-pick'+(on?" on":"")+
+      '" data-menu="profile-deck" data-v="'+cls+'" data-kind="custom:'+id+
+      '" aria-pressed="'+(on?"true":"false")+'">'+
+      '<span class="ci" aria-hidden="true">'+c.icon+'</span>'+
+      '<span class="cn">'+c.name+'<span class="csub">'+
+      (on?"✓ já usa este deck no multiplayer":"usar este deck no multiplayer")+
+      '</span></span></button>';
+  }).join("");
+  showInfoModal(popupShell(deck.name,"Usar no multiplayer","✨",
+    '<p>'+customDeckSummary(deck)+' — pra qual classe?</p>'+
+    deckRecipeHTML("custom:"+id,null)+
+    '<div class="title-pick-list">'+rows+'</div>'));
+}
+/* ---- editor de deck personalizado ---- */
+var confirmDeleteDeckId=null;
+var deckEditor=null; /* {id,name,counts:{green:{v:n}},specials:{key:n},context,error} */
+var deckImportState=null; /* {context,cls,text,error} */
+function editorCountsFromDeck(deck){
+  var counts={green:{},red:{},yellow:{}},specials={};
+  ["green","red","yellow"].forEach(function(type){
+    for(var v=1;v<=9;v++) counts[type][v]=0;
+    deck[type].forEach(function(v){ counts[type][v]++; });
+  });
+  CUSTOM_SPECIAL_DEFS.forEach(function(d){
+    specials[specialKey(d.special,d.color)]=0;
+  });
+  deck.specials.forEach(function(pair){
+    specials[specialKey(pair[0],pair[1]||null)]++;
+  });
+  return {counts:counts,specials:specials};
+}
+function deckFromEditor(){
+  var deck={id:deckEditor.id,name:deckEditor.name,
+    green:[],red:[],yellow:[],specials:[]};
+  ["green","red","yellow"].forEach(function(type){
+    for(var v=9;v>=1;v--)
+      for(var i=0;i<(deckEditor.counts[type][v]||0);i++) deck[type].push(v);
+  });
+  CUSTOM_SPECIAL_DEFS.forEach(function(d){
+    var n=deckEditor.specials[specialKey(d.special,d.color)]||0;
+    for(var i=0;i<n;i++) deck.specials.push([d.special,d.color]);
+  });
+  return deck;
+}
+function openDeckEditor(id,context,cls){
+  var existing=id?findCustomDeck(id):null;
+  var seed;
+  if(existing) seed=JSON.parse(JSON.stringify(existing));
+  else if(cls&&CLASS_DECKS[cls])
+    seed={name:"Meu deck",green:CLASS_DECKS[cls].green.slice(),
+      red:CLASS_DECKS[cls].red.slice(),yellow:CLASS_DECKS[cls].yellow.slice(),
+      specials:defaultSpecials()};
+  else seed={name:"Meu deck",green:DECK01.green.slice(),red:DECK01.red.slice(),
+    yellow:DECK01.yellow.slice(),specials:defaultSpecials()};
+  var parts=editorCountsFromDeck(seed);
+  deckEditor={id:existing?existing.id:null,name:seed.name,
+    counts:parts.counts,specials:parts.specials,
+    context:{type:context||"library",cls:cls||null},
+    editing:!!existing,error:null};
+  renderDeckEditor();
+}
+function renderDeckEditor(){
+  if(!deckEditor) return;
+  var panel=document.querySelector(".deck-editor-panel");
+  var scroll=panel?panel.scrollTop:0;
+  var deck=deckFromEditor(),total=customDeckTotal(deck);
+  var errors=customDeckErrors(deck);
+  var valid=!errors.length;
+  function valueSection(type,icon,label,sub){
+    var cells="";
+    for(var v=1;v<=9;v++){
+      var n=deckEditor.counts[type][v]||0;
+      cells+='<div class="value-cell'+(n?" has":"")+'">'+
+        '<div class="vc-val">'+icon+v+'</div>'+
+        '<div class="vc-ctl">'+
+        '<button type="button" data-menu="deck-editor-step" data-group="'+type+
+        '" data-key="'+v+'" data-d="-1" aria-label="Tirar um '+label+' '+v+'">−</button>'+
+        '<span class="vc-n" aria-label="quantidade">'+n+'</span>'+
+        '<button type="button" data-menu="deck-editor-step" data-group="'+type+
+        '" data-key="'+v+'" data-d="1" aria-label="Adicionar um '+label+' '+v+'">+</button>'+
+        '</div></div>';
+    }
+    return '<div class="deck-editor-sec">'+icon+" "+label+
+      ' ×'+deck[type].length+'<span>'+sub+'</span></div>'+
+      '<div class="value-grid">'+cells+'</div>';
+  }
+  var specialCells=CUSTOM_SPECIAL_DEFS.map(function(d){
+    var key=specialKey(d.special,d.color),n=deckEditor.specials[key]||0;
+    return '<div class="special-row'+(n?" has":"")+'">'+
+      '<span class="sp-name">'+d.label+
+      (d.max?'<span>máx. '+d.max+' por deck</span>':"")+'</span>'+
+      '<span class="vc-ctl">'+
+      '<button type="button" data-menu="deck-editor-step" data-group="special" '+
+      'data-key="'+key+'" data-d="-1" aria-label="Tirar '+d.label+'">−</button>'+
+      '<span class="vc-n">'+n+'</span>'+
+      '<button type="button" data-menu="deck-editor-step" data-group="special" '+
+      'data-key="'+key+'" data-d="1" aria-label="Adicionar '+d.label+'">+</button>'+
+      '</span></div>';
+  }).join("");
+  var warns=[];
+  if(deck.green.length&&deck.green.length<4) warns.push("Pouco acampamento ⛺.");
+  if(deck.red.length>deck.yellow.length+2) warns.push("Guerreiro sobrando, falta arma ⚔.");
+  if(deck.yellow.length>deck.red.length+2) warns.push("Arma sobrando, falta guerreiro ♥.");
+  var body='<p>Monta a receita do seu jeito: <b>quantidades e valores de 1 a 9</b>, '+
+    'total de <b>20 a 40 cartas</b>, pelo menos 1 de cada cor principal. '+
+    'Limites: <b>Bloqueio ⊘ no máximo 1 de cada cor</b> e <b>bola preta ● no máximo 1</b>.</p>'+
+    '<label class="mp-lab" for="deck-editor-name">Nome do deck</label>'+
+    '<input class="mp-input" id="deck-editor-name" maxlength="24" value="'+
+    esc(deckEditor.name)+'" placeholder="Ex.: Parede de Repelir" autocomplete="off">'+
+    '<div class="deck-editor-total"><span class="det-n">'+total+' cartas</span>'+
+    '<span>'+(valid?"✅ receita válida":total<20?"faltam "+(20-total)+" pra 20"
+      :total>40?"passou de 40 em "+(total-40):"confere os avisos abaixo")+'</span>'+
+    '<span>⛺×'+deck.green.length+' ♥×'+deck.red.length+' ⚔×'+deck.yellow.length+
+    ' ★×'+deck.specials.length+'</span></div>'+
+    (deckEditor.editing?""
+      :'<div class="mini-actions">'+
+       '<button type="button" class="btn outline" data-menu="deck-editor-base" '+
+       'data-v="deck01">Começar do Deck padrão</button>'+
+       (deckEditor.context.cls&&CLASSES[deckEditor.context.cls]
+         ?'<button type="button" class="btn outline" data-menu="deck-editor-base" '+
+          'data-v="class">Começar do deck do '+CLASSES[deckEditor.context.cls].name+'</button>'
+         :"")+'</div>')+
+    valueSection("green","⛺","Acampamento","espaço da mesa — até 3 em campo, soma é o teto")+
+    valueSection("red","♥","Guerreiro","vida da tropa; sozinho vira Repelir/barreira")+
+    valueSection("yellow","⚔","Arma","ataque da tropa")+
+    '<div class="deck-editor-sec">★ Habilidades ×'+deck.specials.length+
+    '<span>+2 e Volta à vontade; Bloqueio 1 de cada cor; bola preta 1</span></div>'+
+    '<div class="special-grid">'+specialCells+'</div>'+
+    (warns.length?'<div class="warn">'+warns.join("<br>")+'</div>':"")+
+    (deckEditor.error?'<div class="deck-form-err" role="alert">'+
+      esc(deckEditor.error)+'</div>':"")+
+    '<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:900">'+
+    'Ver receita e código pra compartilhar</summary>'+
+    deckRecipeHTMLFromDeck(deck)+
+    '<label class="mp-lab" for="deck-editor-recipe">Receita copiável</label>'+
+    '<textarea class="deck-import-text" id="deck-editor-recipe" readonly>'+
+    esc(deckRecipeText(deck))+'</textarea></details>';
+  var actions='<button class="btn primary" data-menu="deck-editor-save">'+
+    (deckEditor.editing?"💾 Salvar alterações":"💾 Salvar deck")+
+    (account?" na conta":" (convidado: só nesta sessão)")+'</button>'+
+    '<button class="btn dark" data-menu="custom-deck-copy-editor">📋 Copiar receita</button>'+
+    '<button class="btn outline" data-menu="deck-editor-back">← Voltar sem salvar</button>';
+  showInfoModal('<div class="mode-info-backdrop" data-menu="info-close">'+
+    '<div class="mode-info-panel m-heroi deck-editor-panel" role="dialog" '+
+    'data-menu="noop" aria-label="'+
+    (deckEditor.editing?"Editar deck personalizado":"Criar deck personalizado")+'">'+
+    '<div class="mode-info-head"><span class="mode-slots">'+
+    '<span class="mode-slot" aria-hidden="true">✨</span></span>'+
+    '<h3><span class="pre">Meus decks</span>'+
+    (deckEditor.editing?"Editar deck":"Criar deck")+'</h3></div>'+
+    body+'<div class="mode-info-actions">'+actions+'</div></div></div>');
+  var newPanel=document.querySelector(".deck-editor-panel");
+  if(newPanel&&scroll) newPanel.scrollTop=scroll;
+}
+function deckRecipeHTMLFromDeck(deck){
+  function vals(a){
+    return a.length?a.slice().sort(function(x,y){ return y-x; }).join(" · "):"—";
+  }
+  var maxCamp=deck.green.slice().sort(function(x,y){ return y-x; })
+    .slice(0,3).reduce(function(a,b){ return a+b; },0);
+  return '<div class="recipe">'+
+    '<div class="r-row"><span class="r-lab">⛺ Acampamento ×'+deck.green.length+
+    '</span><span class="r-vals">'+vals(deck.green)+' (espaço máx ⛺'+maxCamp+')</span></div>'+
+    '<div class="r-row"><span class="r-lab">♥ Guerreiro ×'+deck.red.length+
+    '</span><span class="r-vals">'+vals(deck.red)+'</span></div>'+
+    '<div class="r-row"><span class="r-lab">⚔ Arma ×'+deck.yellow.length+
+    '</span><span class="r-vals">'+vals(deck.yellow)+'</span></div>'+
+    '<div class="r-row"><span class="r-lab">★ Habilidade ×'+deck.specials.length+
+    '</span><span class="r-vals">'+esc(specialsSummary(deck.specials))+'</span></div>'+
+    '<div class="r-row"><span class="r-lab">Total</span><span class="r-vals"><b>'+
+    customDeckTotal(deck)+' cartas</b></span></div></div>';
+}
+function readEditorName(){
+  var el=document.getElementById("deck-editor-name");
+  if(el&&deckEditor) deckEditor.name=el.value.slice(0,24);
+}
+function deckEditorBack(){
+  var ctx=deckEditor?deckEditor.context:{type:"library"};
+  deckEditor=null;
+  if(ctx.type==="profile"&&ctx.cls) showProfileDeckPopup(ctx.cls);
+  else if(ctx.type==="campaign") showCampaignCustomPopup();
+  else closeInfoModal();
+}
+/* ---- importar receita colada ---- */
+function openDeckImport(context,cls){
+  deckImportState={context:{type:context||"library",cls:cls||null},
+    text:"",error:null};
+  renderDeckImport();
+}
+function renderDeckImport(){
+  if(!deckImportState) return;
+  var ctx=deckImportState.context;
+  var body='<p>Cola aqui a receita que outro jogador te mandou — o <b>texto com '+
+    'código</b> que sai do botão 📋 Copiar receita, ou só as linhas com os valores. '+
+    'Ela entra em <b>Meus decks</b>'+(account?" e salva na conta":" (convidado: só nesta sessão)")+
+    (ctx.type==="profile"?" e já fica selecionada pra esta classe"
+      :ctx.type==="campaign"?" pra você usar nesta luta":"")+'.</p>'+
+    '<label class="mp-lab" for="deck-import-text">Receita recebida</label>'+
+    '<textarea class="deck-import-text" id="deck-import-text" '+
+    'placeholder="🃏 Deck personalizado — Arauto de Cartas&#10;Nome: ...&#10;⛺ Acampamento: 7, 7, 6&#10;Código: ADC1....">'+
+    esc(deckImportState.text)+'</textarea>'+
+    (deckImportState.error?'<div class="deck-form-err" role="alert">'+
+      esc(deckImportState.error)+'</div>':"");
+  var actions='<button class="btn primary" data-menu="custom-deck-import-submit">'+
+    '📥 Importar receita</button>'+
+    '<button class="btn outline" data-menu="deck-import-back">← Voltar</button>';
+  showInfoModal(popupShell("Colar receita","Meus decks","📥",body,actions));
+}
+function deckImportBack(){
+  var ctx=deckImportState?deckImportState.context:{type:"library"};
+  deckImportState=null;
+  if(ctx.type==="profile"&&ctx.cls) showProfileDeckPopup(ctx.cls);
+  else if(ctx.type==="campaign") showCampaignCustomPopup();
+  else closeInfoModal();
+}
+function submitDeckImport(){
+  var el=document.getElementById("deck-import-text");
+  var text=el?el.value:"";
+  if(deckImportState) deckImportState.text=text;
+  var parsed=parseDeckRecipeText(text);
+  if(!parsed.deck){
+    if(deckImportState) deckImportState.error=parsed.errors.join(" ");
+    sfx("error"); renderDeckImport(); return;
+  }
+  var deck=parsed.deck;
+  deck.id="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  if(customDecks().some(function(d){ return d.name===deck.name; }))
+    deck.name=(deck.name+" (importado)").slice(0,24);
+  var ctx=deckImportState?deckImportState.context:{type:"library"};
+  deckImportState=null;
+  saveCustomDeck(deck,ctx);
 }
 /* ================= ranking local (Ranqueado multiplayer) =================
    Vitoria/derrota no modo Ranqueado conta aqui: pontos, vitorias,
@@ -1538,7 +2386,7 @@ function rankingRows(){
       wins:Math.max(0,Math.floor(Number(r.wins)||0)),
       losses:Math.max(0,Math.floor(Number(r.losses)||0)),
       emblem:prof.emblem,aura:prof.aura,
-      title:(account&&account.key===key)?myTitle():campaignTitleFor(rec.campaign),
+      title:(account&&account.key===key)?myTitle():chosenTitle(rec.campaign,prof.title),
       me:!!(account&&account.key===key)};
   });
   rows.sort(function(a,b){
@@ -1671,7 +2519,7 @@ async function authSubmit(create){
       /* primeira conta herda o progresso antigo do aparelho */
       campaign:first?legacyProgress.campaign:normalizeCampaign(null),
       ranked:first?legacyProgress.ranked:{points:0,wins:0,losses:0},history:[],
-      profile:{emblem:null,aura:"dourado",decks:{}}};
+      profile:{emblem:null,aura:"dourado",title:null,decks:{},customDecks:[]}};
     all[key]=rec; storeAccounts(all);
   }else{
     if(!rec){ authError("Usuário não encontrado — cria a conta no botão ao lado."); return; }
@@ -1734,7 +2582,8 @@ var FACES=[""]; /* sem emoji nos minions: convocacao limpa na mesa e no registro
 function isTrap(c){ return c.type==="special"&&(c.special==="skip"||c.special==="reverse"); }
 function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
 function sleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
 /* ================= efeitos sonoros =================
    Sintetizados via WebAudio, sem arquivo: pops, thuds e arpejos curtos
@@ -2406,11 +3255,19 @@ function buildRecipeDeck(kind,cls){
       cards.push({id:nid(),type:pair[0],value:v});
     });
   });
-  for(var i=0;i<r.special;i++){
-    var spec=specialForIndex(i,seenSpecial);
-    var c={id:nid(),type:"special",value:null,special:spec[0]};
-    if(spec[1]) c.color=spec[1];
-    cards.push(c);
+  if(r.specials){
+    r.specials.forEach(function(pair){
+      var c={id:nid(),type:"special",value:null,special:pair[0]};
+      if(pair[1]) c.color=pair[1];
+      cards.push(c);
+    });
+  }else{
+    for(var i=0;i<r.special;i++){
+      var spec=specialForIndex(i,seenSpecial);
+      var c={id:nid(),type:"special",value:null,special:spec[0]};
+      if(spec[1]) c.color=spec[1];
+      cards.push(c);
+    }
   }
   return cards;
 }
@@ -2609,7 +3466,7 @@ function startMatch(){
       " <b>Na Campanha os guerreiros regeneram 1 ♥ por turno.</b>"+
       " Seu deck: "+deckRecipeLabel(campaignPlayerDeck.kind,campaignPlayerDeck.cls)+
       " · deck do inimigo: "+deckRecipeLabel(campaignEnemyDeck.kind,campaignEnemyDeck.cls)+
-      (campaignEnemyDeck.kind==="class"?" (no "+diff.label+" o chefe já usa o deck personalizado da classe dele)":"")+
+      (campaignEnemyDeck.kind==="class"?" (no "+diff.label+" o chefe já usa o deck da classe dele)":"")+
       "."+
       (diff.id==="survivor"?" 💀 <b>Lenda: você tem 1 ♥ e o chefe 6 ♥ — tomou um golpe direto, acabou.</b> Vença as 6 fases assim pro título <b>Lenda</b>.":""));
   }else
@@ -2742,7 +3599,7 @@ var MODES={
   campanha:{pre:"Modo",name:"Campanha",slots:["🏰"],soon:false,
     info:["<b>Antes de cada luta, você escolhe a sua classe</b> entre as que já desbloqueou vencendo fases anteriores — na primeira luta, sem nada desbloqueado, a tela mostra tudo 🔒 e você vai de <b>Sem classe</b>. O inimigo mantém a classe da fase, em <b>6 fases</b> do fácil ao difícil, com a IA subindo de nível junto.",
       "<b>Venceu a fase, desbloqueou a classe do inimigo</b>: ela libera pra você usar já na <b>próxima luta da Campanha</b> (e refazendo fase, e na Lenda), no <b>Modo Herói</b> e no <b>multiplayer</b> — e você <b>ganha o emblema</b> dela pro Perfil, com aura neon customizável. Classe ainda não vencida aparece com <b>🔒 cadeado</b> na lista.",
-      "<b>Modo de jogo</b> em cascata no topo: 🌱 <b>Aprendiz</b>, 🧠 <b>Casual</b>, 🔥 <b>Veterano</b> e 💀 <b>Lenda</b> (você ♥1 × chefe ♥6) — Veterano e Lenda só abrem <b>zerando no Casual</b>, e zerar num modo rende o <b>título dele</b>. No Aprendiz/Casual o inimigo usa o <b>Deck 01</b>; no Veterano/Lenda, o <b>deck personalizado da classe dele</b>. Antes de cada luta você escolhe <b>sua classe e seu deck</b> (deck da classe ou Deck 01)."],
+      "<b>Modo de jogo</b> em cascata no topo: 🌱 <b>Aprendiz</b>, 🧠 <b>Casual</b>, 🔥 <b>Veterano</b> e 💀 <b>Lenda</b> (você ♥1 × chefe ♥6) — Veterano e Lenda só abrem <b>zerando no Casual</b>, e zerar num modo rende o <b>título dele</b>. No Aprendiz/Casual o inimigo usa o <b>Deck padrão</b>; no Veterano/Lenda, o <b>deck da classe dele</b>. Antes de cada luta você escolhe <b>sua classe e seu deck</b> (deck da classe, padrão ou personalizado)."],
     chips:["🏰 6 fases","🎖 sua classe desbloqueada","🔓 vence e desbloqueia a classe"]},
   arcade:{pre:"Arcade",name:"1 classe",slots:["🎮"],soon:false,
     info:["<b>Uma classe por jogador</b>, com <b>todas liberadas</b> — sem cadeado da Campanha, qualquer classe vale.",
@@ -2956,7 +3813,7 @@ function showClassInfo(id,pickAct,locked){
     (locked?'<p>🔒 <b>Classe bloqueada:</b> vença a <b>fase '+(phaseForClass(id)+1)+
       ' da 🏰 Campanha</b> ('+c.icon+' '+c.name+') pra desbloquear e usar na própria Campanha, no Modo Herói e no multiplayer.</p>':"")+
     (none?"":'<p><b>'+deckRecipeLabel("class",id)+':</b> '+CLASS_DECKS[id].identity+
-      ' Na Campanha você escolhe entre ele e o <b>Deck 01</b> antes da luta; '+
+      ' Na Campanha você escolhe entre ele, o <b>deck padrão</b> e um <b>deck personalizado</b> antes da luta; '+
       'no multiplayer, a escolha fica salva no <b>Perfil</b>.</p>'+
       deckRecipeHTML("class",id))+
     (none?"":'<div class="mode-chips">'+
@@ -2981,19 +3838,34 @@ function showClassInfo(id,pickAct,locked){
 function showDeckInfo(kind,cls,context,random){
   cls=validClassId(cls);
   var r=deckRecipe(kind,cls),c=cls?CLASSES[cls]:null;
-  var title=context==="profile"&&c?"Deck do "+c.name+" ou Deck 01?"
+  var title=context==="profile"&&c?"Decks do "+c.name
     :kind==="class"&&random?"Deck da classe sorteada":r.name;
   var body="";
   if(context==="profile"&&c){
+    var choice=profileDeckChoice(cls);
     body='<p>Config do <b>multiplayer</b> pra classe '+c.icon+' <b>'+c.name+
-      '</b>: ao escolher essa classe numa sala, você entra com o deck marcado aqui '+
-      '(em Multiclasses/Loucura vale o da <b>primeira classe</b> escolhida; na Loucura '+
-      'a receita é adaptada — sem verde, cartas até 9).</p>'+
+      '</b>: ao escolher essa classe numa sala, você entra com o deck marcado '+
+      'no Perfil — <b>deck da classe</b>, <b>deck padrão</b> ou um <b>deck '+
+      'personalizado</b> de Meus decks (em Multiclasses/Loucura vale o da '+
+      '<b>primeira classe</b> escolhida; na Loucura a receita é adaptada — '+
+      'sem verde, cartas até 9).</p>'+
       '<p><b>'+c.icon+' '+c.name+':</b> '+c.desc+'</p>'+
       '<p><b>'+deckRecipeLabel("class",cls)+':</b> '+CLASS_DECKS[cls].identity+'</p>'+
       deckRecipeHTML("class",cls)+
       '<p><b>'+deckRecipeLabel("deck01",null)+':</b> '+DECK01.identity+'</p>'+
-      deckRecipeHTML("deck01",null);
+      deckRecipeHTML("deck01",null)+
+      (customDeckFromKind(choice)
+        ?'<p><b>'+deckRecipeLabel(choice,cls)+':</b> deck personalizado em uso.</p>'+
+         deckRecipeHTML(choice,cls)
+        :'<p><b>✨ Deck personalizado:</b> monta o seu em <b>Meus decks</b> no Perfil '+
+         '(quantidades e valores de 1 a 9, 20 a 40 cartas, Bloqueio 1 de cada cor, '+
+         'bola preta 1), copia a receita pra mandar pra outro jogador ou cola uma '+
+         'recebida pra importar.</p>');
+  }else if(r.customId){
+    body='<p>'+r.identity+' Total de 20 a 40 cartas, valores de 1 a 9, '+
+      'Bloqueio ⊘ no máximo 1 de cada cor e bola preta ● no máximo 1. '+
+      'Dá pra copiar a receita em <b>Meus decks</b> no Perfil e mandar pra '+
+      'outro jogador colar e importar.</p>'+deckRecipeHTML(kind,cls);
   }else if(kind==="class"&&c){
     body='<p>'+(random?'A classe sorteada entra com o <b>deck otimizado dela</b>. '
         :'O <b>deck otimizado</b> da classe '+c.icon+' <b>'+c.name+'</b>. ')+
@@ -3003,8 +3875,8 @@ function showDeckInfo(kind,cls,context,random){
   }else{
     body='<p>'+DECK01.identity+'</p>'+
       '<p>É o deck do inimigo no <b>Aprendiz</b> e no <b>Casual</b> da Campanha — '+
-      'e a alternativa ao deck da classe pra você, na Campanha e no multiplayer '+
-      '(config no <b>Perfil</b>).</p>'+
+      'e uma das opções pra você, na Campanha e no multiplayer (config no '+
+      '<b>Perfil</b>), junto do deck da classe e do deck personalizado.</p>'+
       deckRecipeHTML("deck01",null);
   }
   var actions="";
@@ -3012,22 +3884,9 @@ function showDeckInfo(kind,cls,context,random){
     actions='<button class="btn primary" data-menu="campaign-pick-deck" data-v="'+
       r.kind+'">▶ Usar este deck</button>';
   else if(context==="profile"&&c)
-    actions='<button class="btn primary" data-menu="profile-deck" data-v="'+cls+
-      '" data-kind="class">'+c.icon+' Usar o deck do '+c.name+
-      (profileDeckChoice(cls)==="class"?" ✓":"")+'</button>'+
-      '<button class="btn dark" data-menu="profile-deck" data-v="'+cls+
-      '" data-kind="deck01">🃏 Usar o Deck 01'+
-      (profileDeckChoice(cls)==="deck01"?" ✓":"")+'</button>';
-  showInfoModal('<div class="mode-info-backdrop" data-menu="info-close">'+
-    '<div class="mode-info-panel m-heroi" role="dialog" data-menu="noop" '+
-    'aria-label="'+esc(title)+' — funcionamento e receita">'+
-    '<div class="mode-info-head"><span class="mode-slots">'+
-    '<span class="mode-slot" aria-hidden="true">'+r.icon+'</span></span>'+
-    '<h3><span class="pre">Deck</span>'+esc(title)+'</h3></div>'+
-    body+
-    '<div class="mode-info-actions">'+actions+
-    '<button class="btn outline" data-menu="info-close">Voltar</button>'+
-    '</div></div></div>');
+    actions='<button class="btn primary" data-menu="profile-deck-open" data-v="'+
+      cls+'">🃏 Escolher o deck do '+c.name+'</button>';
+  showInfoModal(popupShell(title,"Deck",r.icon,body,actions));
 }
 function startClassic(){
   gameMode="classico"; modeScreen=null; classPick=null;
@@ -3207,9 +4066,9 @@ function showCampaignModeInfo(id){
         (campaignDiffUnlocked(x.id)?"":" 🔒")+'</span>';
     }).join("")+'</div>'+
     '<p><b>Deck do inimigo:</b> no <b>Aprendiz</b> e no <b>Casual</b> ele usa o '+
-    '<b>Deck 01</b> (a receita padrão); no <b>Veterano</b> e na <b>Lenda</b>, o '+
-    '<b>deck personalizado da classe dele</b>. Você escolhe <b>sua classe e seu deck</b> '+
-    '(deck da classe ou Deck 01) antes de cada luta.</p>'+
+    '<b>Deck padrão</b> (a receita padrão); no <b>Veterano</b> e na <b>Lenda</b>, o '+
+    '<b>deck da classe dele</b>. Você escolhe <b>sua classe e seu deck</b> '+
+    '(deck da classe, padrão ou personalizado) antes de cada luta.</p>'+
 
     '<div class="mode-info-actions">'+
     (d&&!locked
@@ -3239,8 +4098,8 @@ function showPhaseInfo(i){
     diff.icon+' <b>'+diff.label+'</b> ('+diff.sub+'), de '+
     deckRecipeLabel(enemyKind,fase.cls)+'. '+
     (unlockedClassIds().length
-      ?'Antes da luta você <b>escolhe a sua classe e o seu deck</b> (deck da classe ou Deck 01).'
-      :'Na tela de escolha tudo está 🔒 por enquanto — toca em <b>∅ Sem classe</b> e luta de <b>Deck 01</b>; vença pra desbloquear '+c.icon+' '+c.name+' e usar nas próximas lutas.')+
+      ?'Antes da luta você <b>escolhe a sua classe e o seu deck</b> (deck da classe, padrão ou personalizado).'
+      :'Na tela de escolha tudo está 🔒 por enquanto — toca em <b>∅ Sem classe</b> e luta de <b>deck padrão</b> ou <b>personalizado</b>; vença pra desbloquear '+c.icon+' '+c.name+' e usar nas próximas lutas.')+
     (diff.id==="survivor"?' Na <b>Lenda</b> você tem <b>1 ♥</b> — golpe direto acaba a batalha.':"")+'</p>'+
     '<p><b>'+c.icon+' '+c.name+':</b> '+c.desc+'</p>'+
     '<p><b>'+deckRecipeLabel("class",fase.cls)+':</b> '+CLASS_DECKS[fase.cls].identity+'</p>'+
@@ -3286,7 +4145,7 @@ function renderCampaignClassPick(){
     '<p class="pick-sub">🏰 <b>Fase '+(i+1)+' de '+CAMPAIGN.length+': '+esc(fase.title)+'</b> '+
     '('+diff.icon+' <b>'+diff.label+'</b>) — inimigo '+c.icon+' <b>'+c.name+'</b>. '+
     'Toca numa classe <b>já desbloqueada</b> — o <b>?</b> explica cada uma e, em seguida, '+
-    'você escolhe o <b>deck</b> (da classe ou Deck 01).'+
+    'você escolhe o <b>deck</b> (da classe, padrão ou personalizado).'+
     (diff.id==="survivor"?' 💀 <b>Lenda: você com 1 ♥</b>, chefe com 6 ♥.':"")+
     (guestMode?' 🎭 Convidado: <b>todas liberadas</b>.':"")+
     (!unlockedClassIds().length
@@ -3298,7 +4157,7 @@ function renderCampaignClassPick(){
     '</div></div>';
 }
 /* escolhida a classe, escolhe o deck: deck otimizado da classe ou
-   Deck 01 — cada opcao com (?) de funcionamento e receita */
+   Deck padrão — cada opcao com (?) de funcionamento e receita */
 function openCampaignDeckPick(cls,random){
   campaignDeckPick={phase:campaignClassPick,cls:cls,random:!!random};
   renderCampaignDeckPick();
@@ -3315,7 +4174,7 @@ function renderCampaignDeckPick(){
     var r=deckRecipe(kind,pick.cls);
     var label=kind==="class"
       ?(pick.random?"Deck da classe sorteada":"Deck do "+mine.name)
-      :"Deck 01";
+      :"Deck padrão";
     return '<div class="class-row-wrap">'+
       '<button class="class-row" data-menu="campaign-pick-deck" data-v="'+kind+'"'+
       ' aria-label="Usar o '+label+' nesta luta">'+
@@ -3328,6 +4187,25 @@ function renderCampaignDeckPick(){
       (pick.random?' data-random="1"':"")+
       ' aria-label="Como funciona o '+label+'? Ver a receita">?</button></div>';
   }
+  function customDeckRow(){
+    var list=customDecks();
+    var saved=pick.cls?profileDeckChoice(pick.cls):null;
+    var savedCustom=customDeckFromKind(saved);
+    return '<div class="class-row-wrap">'+
+      '<button class="class-row" data-menu="campaign-custom-open"'+
+      ' aria-label="Deck personalizado: escolher um deck de Meus decks, '+
+      'criar um novo ou colar uma receita">'+
+      '<span class="ci" aria-hidden="true">✨</span>'+
+      '<span class="cn">Deck personalizado<span class="csub">'+
+      (savedCustom?"no Perfil: "+esc(savedCustom.name)+" · ":"")+
+      (list.length?list.length+" deck"+(list.length===1?"":"s")+
+        " em Meus decks — toca pra escolher, criar ou colar receita"
+        :"nenhum ainda — toca pra criar o seu ou colar uma receita")+
+      '</span></span>'+
+      '<span class="phase-state" aria-hidden="true">›</span></button>'+
+      '<button class="class-info-btn" data-menu="campaign-custom-open"'+
+      ' aria-label="Abrir os decks personalizados">?</button></div>';
+  }
   var ov=document.getElementById("menu-overlay");
   ov.innerHTML='<div class="menu-overlay"><div class="menu-panel pick" role="dialog" '+
     'aria-label="Escolha seu deck pra fase '+(i+1)+' da Campanha">'+
@@ -3338,11 +4216,12 @@ function renderCampaignDeckPick(){
          :"<b>sem classe</b>")+
     ' × '+foe.icon+' <b>'+foe.name+'</b> de '+
     deckRecipeLabel(enemyKind,fase.cls)+'. '+
-    (mine?'Toca num deck pra começar — o <b>?</b> mostra o funcionamento e a receita.'
-         :'Sem classe, o deck é o <b>Deck 01</b> — toca pra começar.')+
+    (mine?'Toca num deck pra começar — o <b>?</b> mostra o funcionamento e a receita. '+
+          'No <b>personalizado</b> você escolhe um de Meus decks, cria um novo ou cola uma receita.'
+         :'Sem classe, vai de <b>deck padrão</b> ou de <b>deck personalizado</b> — toca pra começar.')+
     (diff.id==="survivor"?' 💀 <b>Lenda: você com 1 ♥</b>, chefe com 6 ♥.':"")+'</p>'+
     '<div class="class-list" role="group" aria-label="Decks">'+
-    (mine?deckRow("class"):"")+deckRow("deck01")+'</div>'+
+    (mine?deckRow("class"):"")+deckRow("deck01")+customDeckRow()+'</div>'+
     '<button class="btn outline menu-back" data-menu="campaign-deck-back">← Voltar pra classe</button>'+
     '</div></div>';
 }
@@ -3357,9 +4236,12 @@ function beginCampaignPhase(i,cls,random,deckKind){
   playerClassRandom=!!random&&!!playerClass;
   aiClassMode="manual"; aiClassChoice=fase.cls; /* inimigo: classe da fase, sempre */
   campaignRunDiff=campaignDifficulty;
-  /* seu deck: o escolhido na tela (sem classe = Deck 01). Inimigo:
-     Aprendiz/Casual de Deck 01; Veterano/Lenda de deck da classe */
-  campaignPlayerDeck={kind:playerClass&&deckKind==="class"?"class":"deck01",
+  /* seu deck: o escolhido na tela (da classe, padrao ou
+     personalizado — personalizado vale ate sem classe). Inimigo:
+     Aprendiz/Casual de deck padrao; Veterano/Lenda de deck da classe */
+  campaignPlayerDeck={
+    kind:customDeckFromKind(deckKind)?deckKind
+      :playerClass&&deckKind==="class"?"class":"deck01",
     cls:playerClass};
   campaignEnemyDeck={
     kind:(campaignRunDiff==="aggressive"||campaignRunDiff==="survivor")
@@ -3387,7 +4269,7 @@ function renderMenu(view){
       '<button class="menu-btn start" data-menu="auth-guest">🎭 Jogar como convidado</button>'+
       '<p class="menu-hint">Convidado: <b>tudo liberado</b>, sem salvar.</p>'+
       '<div class="auth-panel"><h2>👤 Entrar com conta</h2>'+
-      '<p class="sub">Usuário e senha que <b>você cria</b> — salva Campanha, classes, ranking, emblema/aura e histórico neste aparelho.</p>'+
+      '<p class="sub">Usuário e senha que <b>você cria</b> — salva Campanha, classes, ranking, emblema/aura/título, Meus decks e histórico neste aparelho.</p>'+
       '<label class="mp-lab" for="auth-user">Usuário</label>'+
       '<input class="mp-input" id="auth-user" maxlength="16" placeholder="Ex.: Vitor" autocomplete="username">'+
       '<label class="mp-lab" for="auth-pass">Senha</label>'+
@@ -3402,45 +4284,84 @@ function renderMenu(view){
   if(view==="profile"){
     var tier=rankTier(rankedProgress.points),next=rankNextTier(rankedProgress.points);
     var pos=myRankPosition(),unlocked=unlockedClassIds();
-    var emblems=CLASS_IDS.map(function(id){
-      var c=CLASSES[id],un=emblemUnlocked(id),on=effectiveEmblem()===id;
-      return '<button type="button" class="emblem-pick'+(on?" on":"")+(un?"":" locked")+'" '+
-        (un?'data-menu="emblem-pick" data-v="'+id+'"':'disabled aria-disabled="true"')+
-        ' aria-pressed="'+(on?"true":"false")+'" aria-label="Emblema '+c.name+
-        (un?(on?", em uso":", usar como ícone de perfil")
-           :", bloqueado — vença a fase "+(phaseForClass(id)+1)+" da Campanha")+'">'+
-        profileAvatarHTML(id,playerProfile.aura,c.name,"md")+
-        '<span class="e-name">'+c.icon+' '+c.name+'</span>'+
-        '<span class="e-sub">'+(on?"✓ em uso":un?"toque pra usar"
-          :"🔒 fase "+(phaseForClass(id)+1)+" da Campanha")+'</span></button>';
-    }).join("");
-    var auras=AURA_COLORS.map(function(a){
-      var on=playerProfile.aura===a.id;
-      return '<button type="button" class="aura-pick'+(on?" on":"")+'" style="--aura:'+a.hex+
-        '" data-menu="aura-pick" data-v="'+a.id+'" aria-pressed="'+(on?"true":"false")+
-        '" aria-label="Aura '+a.name+(on?", em uso":"")+'">'+
-        '<span class="a-dot" aria-hidden="true"></span>'+
-        '<span class="a-name">'+a.name+(on?" ✓":"")+'</span></button>';
-    }).join("");
+    var emblemNow=effectiveEmblem();
+    var titleNow=myTitle();
+    var titleDiff=titleNow?CAMPAIGN_DIFFS.filter(function(d){
+      return d.title===titleNow; })[0]:null;
+    var editCard='<div class="profile-edit-card" role="group" '+
+      'aria-label="Editar perfil: emblema, cor da aura e título">'+
+      '<button type="button" class="profile-edit-cell" data-menu="profile-edit-open" '+
+      'data-v="emblem" aria-label="Emblema: '+
+      (emblemNow?CLASSES[emblemNow].name:"nenhum")+'. Tocar pra trocar">'+
+      '<span class="pe-lab">Emblema</span>'+myAvatarHTML("md")+
+      '<span class="pe-val">'+(emblemNow?CLASSES[emblemNow].icon+" "+
+        CLASSES[emblemNow].name:"Sem emblema")+'</span>'+
+      '<span class="pe-hint">tocar pra trocar ›</span></button>'+
+      '<button type="button" class="profile-edit-cell" data-menu="profile-edit-open" '+
+      'data-v="aura" aria-label="Cor da aura: '+auraColor(playerProfile.aura).name+
+      '. Tocar pra trocar">'+
+      '<span class="pe-lab">Cor da aura</span>'+
+      '<span class="a-dot" style="--aura:'+auraColor(playerProfile.aura).hex+
+      '" aria-hidden="true"></span>'+
+      '<span class="pe-val">'+auraColor(playerProfile.aura).name+'</span>'+
+      '<span class="pe-hint">tocar pra trocar ›</span></button>'+
+      '<button type="button" class="profile-edit-cell" data-menu="profile-edit-open" '+
+      'data-v="title" aria-label="Título: '+(titleNow||"nenhum")+
+      '. Tocar pra trocar">'+
+      '<span class="pe-lab">Título</span>'+
+      '<span class="pe-title-icon" aria-hidden="true">'+
+      (titleDiff?titleDiff.icon:"∅")+'</span>'+
+      '<span class="pe-val">'+(titleNow?esc(titleNow):"Nenhum")+'</span>'+
+      '<span class="pe-hint">tocar pra trocar ›</span></button></div>';
     var deckConfig=CLASS_IDS.map(function(id){
       var c=CLASSES[id],choice=profileDeckChoice(id),un=isClassUnlocked(id);
       return '<div class="deck-config-row">'+
-        '<div class="dc-head"><span class="ci" aria-hidden="true">'+c.icon+'</span>'+
+        '<button type="button" class="deck-config-main" data-menu="profile-deck-open" '+
+        'data-v="'+id+'" aria-label="Deck do '+c.name+' no multiplayer: '+
+        esc(deckChoiceName(choice,id))+'. Tocar pra trocar entre deck da classe, '+
+        'deck padrão e deck personalizado">'+
+        '<span class="ci" aria-hidden="true">'+c.icon+'</span>'+
         '<span class="cn">'+c.name+
         '<span class="csub">'+(un?"":"🔒 Ranqueado: vença a fase "+
           (phaseForClass(id)+1)+" · ")+'em uso: '+
-        (choice==="class"?"deck do "+c.name:"Deck 01")+'</span></span></div>'+
-        '<div class="deck-seg" role="group" aria-label="Deck do '+c.name+' no multiplayer">'+
-        '<button type="button" class="'+(choice==="class"?"on":"")+
-        '" data-menu="profile-deck" data-v="'+id+'" data-kind="class"'+
-        ' aria-pressed="'+(choice==="class")+'">'+c.icon+' Deck do '+c.name+'</button>'+
-        '<button type="button" class="'+(choice==="deck01"?"on":"")+
-        '" data-menu="profile-deck" data-v="'+id+'" data-kind="deck01"'+
-        ' aria-pressed="'+(choice==="deck01")+'">🃏 Deck 01</button></div>'+
+        esc(deckChoiceName(choice,id))+'</span></span>'+
+        '<span class="dc-chev" aria-hidden="true">›</span></button>'+
         '<button class="class-info-btn" data-menu="deck-info" data-kind="'+choice+
         '" data-cls="'+id+'" data-context="profile"'+
-        ' aria-label="Como funciona o deck do '+c.name+' e o Deck 01? Ver as receitas">?</button></div>';
+        ' aria-label="Como funciona o deck do '+c.name+', o deck padrão e o '+
+        'personalizado? Ver as receitas">?</button></div>';
     }).join("");
+    var myDecks=customDecks();
+    var myDecksHTML=myDecks.length?myDecks.map(function(deck){
+      var usedBy=CLASS_IDS.filter(function(id){
+        return profileDeckChoice(id)==="custom:"+deck.id;
+      }).map(function(id){ return CLASSES[id].name; });
+      var confirming=confirmDeleteDeckId===deck.id;
+      return '<div class="my-deck-card">'+
+        '<div class="md-name">✨ '+esc(deck.name)+'</div>'+
+        '<div class="md-sub">'+customDeckSummary(deck)+
+        (usedBy.length?' · em uso no multiplayer: '+usedBy.join(", "):"")+
+        '<br>⛺ '+deck.green.join(" · ")+' · ♥ '+deck.red.join(" · ")+
+        ' · ⚔ '+deck.yellow.join(" · ")+'<br>★ '+
+        esc(specialsSummary(deck.specials))+'</div>'+
+        '<div class="mini-actions">'+
+        '<button type="button" class="btn dark" data-menu="custom-deck-use-open" '+
+        'data-v="'+deck.id+'">▶ Usar</button>'+
+        '<button type="button" class="btn outline" data-menu="custom-deck-copy" '+
+        'data-v="'+deck.id+'">📋 Copiar receita</button>'+
+        '<button type="button" class="btn outline" data-menu="custom-deck-edit" '+
+        'data-v="'+deck.id+'">✏️ Editar</button>'+
+        '<button type="button" class="btn outline" data-menu="custom-deck-duplicate" '+
+        'data-v="'+deck.id+'">⧉ Duplicar</button>'+
+        '<button type="button" class="btn '+(confirming?"danger":"outline")+
+        '" data-menu="custom-deck-delete" data-v="'+deck.id+'">'+
+        (confirming?"Excluir mesmo?":"🗑 Excluir")+'</button>'+
+        '</div></div>';
+    }).join("")
+      :'<p class="rank-note">Nenhum deck personalizado ainda. Cria um do seu jeito '+
+       '(quantidades e valores de 1 a 9, 20 a 40 cartas) ou cola uma receita '+
+       'que outro jogador te mandou — depois é só selecionar ele pra uma classe '+
+       'aqui em cima ou na Campanha.</p>';
     ov.innerHTML='<div class="menu-overlay"><div class="menu-panel profile" role="dialog" '+
       'aria-label="Perfil do jogador">'+
       '<h2>👤 Perfil do jogador</h2>'+
@@ -3448,9 +4369,9 @@ function renderMenu(view){
       '<span class="p-name">'+whoLabel()+'</span>'+
       (myTitle()?'<span class="p-title">'+esc(myTitle())+'</span>':"")+
       '<span class="p-sub">'+(account
-        ?"Emblema, aura, decks, ranking e histórico salvos nesta conta, neste aparelho."
+        ?"Emblema, aura, título, decks, ranking e histórico salvos nesta conta, neste aparelho."
         :"🎭 Convidado: emblemas e classes liberados nesta sessão — nada é salvo e não pontua no Ranqueado.")+
-      '</span></div>'+
+      '</span></div>'+editCard+
       '<div class="user-sec">🏆 Meu ranking'+
       '<span class="sub">Ranqueado do multiplayer · vitória +25 pts, derrota −15 pts (mínimo 0)</span></div>'+
       '<div class="profile-rank">'+
@@ -3464,28 +4385,22 @@ function renderMenu(view){
         :'<p class="rank-note">👑 Patente máxima.</p>')
         :'<p class="rank-note">Convidado não pontua — cria uma conta pra entrar no ranking.</p>')+
       rankingTableHTML()+
-      '<div class="user-sec">🎖 Emblema de perfil'+
-      '<span class="sub">Venceu uma fase da 🏰 Campanha, ganhou o emblema do inimigo dela. '+
-      'Toca num liberado pra usar como seu ícone'+(guestMode?" (convidado: todos liberados)":"")+'.</span></div>'+
-      '<div class="emblem-grid" role="group" aria-label="Emblemas da Campanha">'+emblems+'</div>'+
-      '<div class="user-sec">✨ Aura neon'+
-      '<span class="sub">A cor do círculo de luz em volta do emblema — brilha no menu, '+
-      'no perfil e ao lado do seu nome na partida (o oponente vê no multiplayer).</span></div>'+
-      '<div class="aura-grid" role="group" aria-label="Cores da aura neon">'+auras+'</div>'+
       '<div class="user-sec">🃏 Deck no multiplayer'+
-      '<span class="sub">Pra cada classe: o <b>deck otimizado dela</b> ou o <b>Deck 01</b> '+
-      '(a receita padrão). Vale ao escolher a classe numa sala — o <b>?</b> de cada uma '+
-      'mostra o funcionamento e as receitas. Na Campanha a escolha é feita antes de cada luta.</span></div>'+
+      '<span class="sub">Toca numa classe e escolhe: <b>deck da classe</b>, '+
+      '<b>deck padrão</b> ou <b>deck personalizado</b> de Meus decks. Vale ao '+
+      'escolher a classe numa sala; na Campanha a escolha é antes de cada luta.</span></div>'+
       '<div class="deck-config-list">'+deckConfig+'</div>'+
-      '<div class="user-sec">🏅 Título cosmético'+
-      '<span class="sub">Zerar as 6 fases da Campanha num modo de jogo rende o título dele, '+
-      'embaixo do nome aqui, no ranking e na partida online. O principal: 💀 <b>Lenda</b> '+
-      '(você ♥1 × chefe ♥6). 🔥 Veterano e 💀 Lenda abrem ao zerar no 🧠 Casual.</span></div>'+
-      '<div class="profile-classes">'+CAMPAIGN_DIFFS.map(function(d){
-        var n=diffBeatenCount(d.id);
-        return '<span class="mode-chip">'+(n>=CAMPAIGN.length?"🏅 ":"")+d.icon+' '+d.title+
-          ' · '+n+'/'+CAMPAIGN.length+'</span>';
-      }).join("")+'</div>'+
+      '<div class="user-sec">✨ Meus decks'+
+      '<span class="sub">Decks personalizados montados por você '+
+      (account?"e salvos nesta conta":"(convidado: só nesta sessão)")+
+      ' — copia a receita pra mandar pra outro jogador, ou cola uma recebida '+
+      'pra importar. Limites: Bloqueio ⊘ 1 de cada cor, bola preta ● 1.</span></div>'+
+      '<div class="mini-actions">'+
+      '<button type="button" class="btn dark" data-menu="custom-deck-create" '+
+      'data-context="library">➕ Criar deck</button>'+
+      '<button type="button" class="btn outline" data-menu="custom-deck-import-open" '+
+      'data-context="library">📥 Colar receita</button></div>'+
+      '<div class="custom-deck-list">'+myDecksHTML+'</div>'+
       '<div class="user-sec">🎖 Classes desbloqueadas ('+unlocked.length+'/'+CLASS_IDS.length+')</div>'+
       '<div class="profile-classes">'+CLASS_IDS.map(function(id){
         var c=CLASSES[id],un=isClassUnlocked(id);
@@ -3634,7 +4549,7 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
   }
   else if(act==="campaign-play"){ sfx("select"); startCampaignPhase(parseInt(b.dataset.v,10)); }
   else if(act==="campaign-pick-class"){
-    /* escolheu a classe: agora escolhe o deck (da classe ou Deck 01) */
+    /* escolheu a classe: agora escolhe o deck (classe, padrão ou personalizado) */
     sfx("select"); closeInfoModal();
     openCampaignDeckPick(b.dataset.v==="none"?null:validClassId(b.dataset.v),false);
   }
@@ -3688,12 +4603,108 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
     if(modePickContext==="mp") renderMenu("mp");
     else renderModePick();
   }
-  else if(act==="profile"){ sfx("tick"); renderMenu("profile"); }
+  else if(act==="profile"){ sfx("tick"); confirmDeleteDeckId=null; renderMenu("profile"); }
+  else if(act==="profile-edit-open"){
+    sfx("tick");
+    if(b.dataset.v==="emblem") showEmblemPopup();
+    else if(b.dataset.v==="aura") showAuraPopup();
+    else if(b.dataset.v==="title") showTitlePopup();
+  }
   else if(act==="emblem-pick"){ setEmblem(b.dataset.v); }
   else if(act==="aura-pick"){ setAura(b.dataset.v); }
+  else if(act==="title-pick"){ setTitleChoice(b.dataset.v); }
+  else if(act==="profile-deck-open"){ sfx("tick"); showProfileDeckPopup(b.dataset.v); }
   else if(act==="profile-deck"){
     closeInfoModal(); setProfileDeck(b.dataset.v,b.dataset.kind);
   }
+  else if(act==="campaign-custom-open"){ sfx("tick"); showCampaignCustomPopup(); }
+  else if(act==="custom-deck-select"){
+    sfx("select");
+    if(b.dataset.context==="campaign"){
+      if(!campaignDeckPick) return;
+      closeInfoModal();
+      beginCampaignPhase(campaignDeckPick.phase,campaignDeckPick.cls,
+        campaignDeckPick.random,"custom:"+b.dataset.v);
+    }else if(b.dataset.context==="profile"&&b.dataset.cls){
+      setProfileDeck(b.dataset.cls,"custom:"+b.dataset.v);
+    }
+  }
+  else if(act==="custom-deck-create"){
+    sfx("tick");
+    openDeckEditor(null,b.dataset.context||"library",b.dataset.cls||null);
+  }
+  else if(act==="custom-deck-edit"){
+    sfx("tick"); openDeckEditor(b.dataset.v,"library",null);
+  }
+  else if(act==="custom-deck-import-open"){
+    sfx("tick");
+    openDeckImport(b.dataset.context||"library",b.dataset.cls||null);
+  }
+  else if(act==="custom-deck-import-submit"){ submitDeckImport(); }
+  else if(act==="deck-import-back"){ sfx("tick"); deckImportBack(); }
+  else if(act==="custom-deck-copy"){
+    var deckToCopy=findCustomDeck(b.dataset.v);
+    if(deckToCopy) copyTextGeneric(deckRecipeText(deckToCopy),b);
+  }
+  else if(act==="custom-deck-copy-editor"){
+    readEditorName();
+    if(deckEditor) copyTextGeneric(deckRecipeText(deckFromEditor()),b);
+  }
+  else if(act==="custom-deck-use-open"){ sfx("tick"); showCustomDeckUsePopup(b.dataset.v); }
+  else if(act==="custom-deck-duplicate"){ duplicateCustomDeck(b.dataset.v); }
+  else if(act==="custom-deck-delete"){
+    if(confirmDeleteDeckId===b.dataset.v){
+      confirmDeleteDeckId=null; deleteCustomDeck(b.dataset.v);
+    }else{
+      confirmDeleteDeckId=b.dataset.v; sfx("tick"); renderMenu("profile");
+    }
+  }
+  else if(act==="deck-editor-step"){
+    if(!deckEditor) return;
+    readEditorName();
+    var group=b.dataset.group,key=b.dataset.key,d=parseInt(b.dataset.d,10);
+    var bucket=group==="special"?deckEditor.specials:deckEditor.counts[group];
+    if(!bucket) return;
+    var cur=bucket[key]||0,next=cur+d;
+    var max=20;
+    if(group==="special"){
+      var def=CUSTOM_SPECIAL_DEFS.filter(function(x){
+        return specialKey(x.special,x.color)===key; })[0];
+      if(def&&def.max) max=def.max;
+    }
+    if(next<0||next>max){ sfx("error"); return; }
+    bucket[key]=next; deckEditor.error=null; sfx("tick");
+    renderDeckEditor();
+  }
+  else if(act==="deck-editor-base"){
+    if(!deckEditor) return;
+    readEditorName();
+    var base=b.dataset.v==="class"&&deckEditor.context.cls&&
+      CLASS_DECKS[deckEditor.context.cls]
+      ?{green:CLASS_DECKS[deckEditor.context.cls].green,
+        red:CLASS_DECKS[deckEditor.context.cls].red,
+        yellow:CLASS_DECKS[deckEditor.context.cls].yellow,
+        specials:defaultSpecials()}
+      :{green:DECK01.green,red:DECK01.red,yellow:DECK01.yellow,
+        specials:defaultSpecials()};
+    var parts=editorCountsFromDeck(base);
+    deckEditor.counts=parts.counts; deckEditor.specials=parts.specials;
+    deckEditor.error=null; sfx("select");
+    renderDeckEditor();
+  }
+  else if(act==="deck-editor-save"){
+    if(!deckEditor) return;
+    readEditorName();
+    var deckToSave=deckFromEditor();
+    var errors=customDeckErrors(deckToSave);
+    if(errors.length){
+      deckEditor.error=errors.join(" "); sfx("error"); renderDeckEditor(); return;
+    }
+    var ctx=deckEditor.context;
+    deckEditor=null;
+    saveCustomDeck(deckToSave,ctx);
+  }
+  else if(act==="deck-editor-back"){ sfx("tick"); deckEditorBack(); }
   else if(act==="options"){ sfx("tick"); renderMenu("options"); }
   else if(act==="back"){ sfx("tick"); renderMenu("main"); }
   else if(act==="pick-class"){
@@ -4017,18 +5028,31 @@ function buildLoucuraDeck(recipe){
   var counts={green:r.green.length,red:r.red.length,
     yellow:r.yellow.length,special:r.special};
   var cards=[],curve=[4,5,6,7,8,9,5,6,7,8,9,4,6,8,9,7,5,9];
-  ["red","yellow"].forEach(function(type){
-    for(var i=0;i<counts[type];i++)
-      cards.push({id:nid(),type:type,value:curve[i%curve.length]});
-  });
+  if(r.specials){ /* personalizado: mantem valores e habilidades da receita */
+    r.red.forEach(function(v){ cards.push({id:nid(),type:"red",value:v}); });
+    r.yellow.forEach(function(v){ cards.push({id:nid(),type:"yellow",value:v}); });
+  }else{
+    ["red","yellow"].forEach(function(type){
+      for(var i=0;i<counts[type];i++)
+        cards.push({id:nid(),type:type,value:curve[i%curve.length]});
+    });
+  }
   for(var g=0;g<counts.green;g++)
     cards.push({id:nid(),type:g%2?"yellow":"red",value:[7,8,9,8,9][g%5]});
-  var seenSpecial={};
-  for(var j=0;j<counts.special;j++){
-    var spec=specialForIndex(j,seenSpecial);
-    var c={id:nid(),type:"special",value:null,special:spec[0]};
-    if(spec[1]) c.color=spec[1];
-    cards.push(c);
+  if(r.specials){
+    r.specials.forEach(function(pair){
+      var c={id:nid(),type:"special",value:null,special:pair[0]};
+      if(pair[1]) c.color=pair[1];
+      cards.push(c);
+    });
+  }else{
+    var seenSpecial={};
+    for(var j=0;j<counts.special;j++){
+      var spec=specialForIndex(j,seenSpecial);
+      var c={id:nid(),type:"special",value:null,special:spec[0]};
+      if(spec[1]) c.color=spec[1];
+      cards.push(c);
+    }
   }
   return cards;
 }
@@ -4153,10 +5177,12 @@ function checkWin(){
       ?CAMPAIGN[campaignPhase]:null,extra="",acts="";
     if(camp){
       var fc=CLASSES[camp.cls],firstWin=win&&!campaignBeaten(campaignPhase);
-      var diff=campaignDiff(campaignRunDiff),titleBefore=myTitle(),titleEarned=null;
+      var diff=campaignDiff(campaignRunDiff),
+          titleBefore=campaignTitleFor(campaignProgress),titleEarned=null;
       if(win&&!campaignProgress.diffBeaten[diff.id][campaignPhase]){
         campaignProgress.diffBeaten[diff.id][campaignPhase]=true;
-        if(myTitle()!==titleBefore) titleEarned=myTitle();
+        if(campaignTitleFor(campaignProgress)!==titleBefore)
+          titleEarned=campaignTitleFor(campaignProgress);
         persistProgress();
       }
       if(!G.historyCounted){ G.historyCounted=true;
@@ -4181,9 +5207,9 @@ function checkWin(){
         (win&&diff.id==="medium"&&diffBeatenCount("medium")>=CAMPAIGN.length
           ?'<p>🔓 <b>Campanha zerada no Casual!</b> Os modos <b>🔥 Veterano</b> e '+
            '<b>💀 Lenda</b> estão abertos — neles o chefe já usa o '+
-           '<b>deck personalizado da classe dele</b>.</p>':"")+
+           '<b>deck da classe dele</b>.</p>':"")+
         (titleEarned?'<p>🏅 <b>Título ganho: '+esc(titleEarned)+'!</b><br>'+
-          'Agora ele aparece embaixo do seu nome no Perfil, no ranking e na partida online.</p>':"")+
+          'Escolhe ele no Perfil (Editar perfil → Título) pra mostrar embaixo do nome no ranking e na partida online.</p>':"")+
         (firstWin
           ?'<p>🔓 <b>Classe desbloqueada: '+fc.icon+' '+fc.name+'!</b><br>'+
            'Agora dá pra usar já na próxima luta da Campanha, no Modo Herói e no multiplayer.<br>'+
@@ -6742,7 +7768,7 @@ function render(){
    2 por turno e com fadiga no deck vazio, cabe deck maior. */
 var PRESETS={
   fast:{name:"Leve · 28",desc:"4⛺ 6♥ 6⚔ 12★ c/ ●×1 e ⊘ 1 de cada cor · espaço máx ⛺19",style:"fast",counts:{green:4,red:6,yellow:6,special:12}},
-  eq:{name:"Deck 01 · Equilibrado · 31",desc:"5⛺ 7♥ 7⚔ 12★ c/ ●×1 e ⊘ 1 de cada cor · espaço máx ⛺21",style:"eq",counts:{green:5,red:7,yellow:7,special:12}},
+  eq:{name:"Deck padrão · Equilibrado · 31",desc:"5⛺ 7♥ 7⚔ 12★ c/ ●×1 e ⊘ 1 de cada cor · espaço máx ⛺21",style:"eq",counts:{green:5,red:7,yellow:7,special:12}},
   heavy:{name:"Pesado · 36",desc:"6⛺ 9♥ 9⚔ 12★ c/ ●×1 e ⊘ 1 de cada cor · espaço máx ⛺25",style:"heavy",counts:{green:6,red:9,yellow:9,special:12}}
 };
 var STEPPER_INFO=[["green","⛺ Verde · acampamento"],["red","♥ Vermelho · guerreiro/Repelir"],
@@ -7953,7 +8979,7 @@ function renderMpRoomPanel(note){
     }else{
       html+=classesChosenHTML(playerClasses,MP.myClassRandom);
       html+='<p class="mp-hint">🃏 Seu deck: '+deckRecipeLabel(mpDeckRecipe().kind,mpDeckRecipe().cls)+
-        ' — troca a config no <b>👤 Perfil</b> (deck da classe ou Deck 01).</p>';
+        ' — troca a config no <b>👤 Perfil</b> (deck da classe, padrão ou personalizado).</p>';
       if(MP.myClassReady&&MP.foeClassReady&&MP.connected)
         html+='<p class="pick-waiting">✅ Os dois escolheram — começando a partida…</p>';
       else if(!MP.connected&&MP.role==="host"&&!rematch)
@@ -7997,7 +9023,7 @@ function mpReadLobby(){
   if(codeEl) MP.joinCode=codeEl.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
 }
 /* deck do multiplayer vem da config do Perfil: pra classe
-   escolhida, deck otimizado dela ou Deck 01 (31 cartas sempre).
+   escolhida, deck otimizado dela, deck padrão ou personalizado.
    Multiclasses/Loucura: vale o da PRIMEIRA classe escolhida
    (Loucura adapta a receita: sem verde, cartas ate 9). */
 function mpDeckRecipe(){
