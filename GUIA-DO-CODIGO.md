@@ -180,7 +180,10 @@ encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
   funde 2 minions curando; fundido perfura pra vizinha, sem vizinha vaza
   1 no PV, direto tira 2, contra Repelir não perfura) · 🪓 Berserker
   (passivo: guerreiro **com arma** que sobrevive ao dano ganha o valor como
-  fúria permanente e devolve só 1; sem arma, nada) · 🏹 Arqueiro (rola todo
+  fúria permanente, contra-ataca igual ao dano sofrido e, atacando
+  alvo que sobrevive, ganha +1 ⚔ de fúria (`berserkerAttackFury` em
+  `resolveAttack`/`resolveRepel`; direto/cancelado/mata o alvo não dá);
+  sem arma, nada) · 🏹 Arqueiro (rola todo
   turno, só 6 acerta, cd 3 só após acerto normal, 1 de dano direto ou em
   tropa; anti-azar: 3 erros seguidos no dado → flecha garantida BÔNUS extra,
   sem gastar a rolagem e sem cooldown, só em tropa, nunca direto no PV —
@@ -224,7 +227,7 @@ encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
 
 Balanceamento medido em simulações IA×IA (última rodada registrada):
 Arqueiro ~57% (pós-nerf 2027-01-01: só 6 + bônus anti-azar + cd 3) · Recrutador ~55–58% · Médico ~49–53% · Espadachim
-~43–46% · Berserker ~41% (após o contra-ataque virar 1) · Engenheiro
+~43–46% · Berserker ~50% (buff 2027-01-02: fúria ao atacar + contra-ataque igual ao dano, variante C 49,8% em 2.000 partidas) · Engenheiro
 ~33% (o mais fraco: fundir troca 2 corpos por 1 e acontece ~0,4×/partida).
 Ao rebalancear, compare com esses números e registre o resultado no
 comentário do setor mexido.
