@@ -226,6 +226,36 @@
   /* audio dentro do menu da partida: som geral e trilha, sem sair */
   .pause-audio{display:flex;gap:8px;margin-top:14px}
   .pause-audio .btn{flex:1;padding:11px 6px;font-size:15px;white-space:nowrap}
+  /* mod menu do admin (discreto, so dentro do menu ☰ da partida
+     solo): interruptores liga/desliga + acoes de teste */
+  .pause-mod-btn{margin-top:14px;background:none;border:0;color:var(--muted);
+    font:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:6px 10px;
+    opacity:.75}
+  .pause-mod-btn:active{transform:scale(.97)}
+  .overlay .box.mod-box{max-width:440px;max-height:calc(100dvh - 36px);
+    overflow-y:auto;text-align:left}
+  .mod-box h2{text-align:center}
+  .mod-sec{font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;
+    margin:16px 0 8px}
+  .mod-toggle{display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+    border:2px solid var(--line);background:transparent;color:var(--ink);
+    border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit;margin-top:7px}
+  .mod-toggle .mt-main{flex:1;min-width:0;font-weight:900;font-size:15px}
+  .mod-toggle .mt-sub{display:block;color:var(--muted);font-size:12px;
+    font-weight:800;line-height:1.4}
+  .mod-switch{flex:none;width:52px;height:30px;border-radius:99px;position:relative;
+    background:rgba(127,127,127,.35);transition:background .18s}
+  .mod-switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;
+    height:24px;border-radius:50%;background:#fff;transition:left .18s;
+    box-shadow:0 1px 4px rgba(0,0,0,.35)}
+  .mod-toggle.on{border-color:var(--gold);background:rgba(245,179,1,.13)}
+  .mod-toggle.on .mod-switch{background:var(--green)}
+  .mod-toggle.on .mod-switch::after{left:25px}
+  .mod-hand{background:rgba(127,127,127,.12);border:1.5px dashed var(--line);
+    border-radius:13px;padding:10px 12px;font-size:13.5px;font-weight:800;
+    line-height:1.55;margin-top:9px;overflow-wrap:anywhere}
+  @media (prefers-reduced-motion:reduce){
+    .mod-switch,.mod-switch::after{transition:none}}
 
   /* ======================================================================
      §03  VISUAL DA MESA — lados, acampamentos, armadilha, passiva
@@ -965,6 +995,27 @@
     padding:9px 10px;font-size:13.5px;line-height:1.25}
   .mini-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
   .mini-actions .btn{flex:1;padding:9px 7px;font-size:13.5px;white-space:nowrap}
+  /* criador de deck automatico: ritmo/foco/classe em botoes de
+     escolha + previa da receita gerada */
+  .auto-sec{font-family:Fredoka,sans-serif;font-weight:600;font-size:16.5px;
+    margin:15px 0 7px}
+  .auto-sec span{display:block;font-family:Nunito,sans-serif;font-size:12.5px;
+    font-weight:800;color:var(--muted)}
+  .auto-opts{display:flex;gap:7px;flex-wrap:wrap}
+  .auto-opt{flex:1 1 104px;text-align:left;border:2.5px solid var(--line);
+    background:transparent;color:var(--ink);border-radius:14px;padding:9px 11px;
+    cursor:pointer;font:inherit}
+  .auto-opt b{font-family:Fredoka,sans-serif;font-weight:600;font-size:15.5px}
+  .auto-opt span{display:block;color:var(--muted);font-size:11.5px;
+    font-weight:800;line-height:1.35;margin-top:2px}
+  .auto-opt.on{border-color:var(--gold);background:rgba(245,179,1,.14)}
+  .auto-opt:active{transform:scale(.99)}
+  .auto-cls{flex:1 1 30%;text-align:center;padding:8px 6px}
+  .auto-cls b{font-size:14px}
+  .auto-suggest{background:rgba(46,158,79,.13);border:1.5px solid rgba(46,158,79,.5);
+    border-radius:13px;padding:10px 12px;font-size:13.5px;font-weight:800;
+    line-height:1.5;margin-top:11px}
+  .auto-suggest .btn{margin-top:8px;padding:8px 13px;font-size:13.5px}
   .my-deck-card{border:2.5px solid var(--line);border-radius:16px;padding:12px}
   .my-deck-card .md-name{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;
     overflow-wrap:anywhere}
@@ -1564,7 +1615,7 @@
   <section id="view-deck" class="hidden">
     <div class="panel">
       <h2>Monte seu deck</h2>
-      <p>20 a 40 cartas pro Clássico/Herói — a IA usa a mesma receita. O <b>deck padrão</b> é a receita equilibrada da Campanha e do multiplayer; no <b>Perfil → Meus decks</b> você cria decks personalizados (20 a 40 cartas, valores de 1 a 9, Bloqueio 1 de cada cor, bola preta 1), copia a receita pra mandar pra outro jogador e cola uma recebida pra importar.</p>
+      <p>20 a 40 cartas pro Clássico/Herói — a IA usa a mesma receita. O <b>deck padrão</b> é a receita equilibrada da Campanha e do multiplayer; no <b>Perfil → Meus decks</b> você cria decks personalizados (20 a 40 cartas, valores de 1 a 9, Bloqueio 1 de cada cor, bola preta 1), copia a receita pra mandar pra outro jogador e cola uma recebida pra importar. Não quer montar carta por carta? O <b>🤖 Deck automático</b> (em Meus decks e nas telas de escolha de deck) monta a receita pelo seu estilo: escolha o <b>ritmo</b> (agressivo, equilibrado ou defensivo), o <b>foco</b> (minions grandes, muitos corpos ou controle) e a <b>classe</b> — ele gera o deck com nome e receita, dá pra gerar outra variação, ajustar no editor e salvar em Meus decks. Se a sua conta já tem partidas jogadas, ele ainda sugere ritmo/foco/classe pelas suas <b>estatísticas</b> (classe mais usada, duração média e aproveitamento).</p>
       <div class="presets" id="presets"></div>
       <div class="steppers" id="steppers"></div>
       <div class="total-line" id="total-line"></div>
@@ -1688,6 +1739,18 @@ var account=null, guestMode=false;
    nela — e conta de teste/gestao, nao de jogador. */
 function isAdmin(){ return !!(account&&account.key==="admin"); }
 function allUnlocked(){ return guestMode||isAdmin(); }
+/* mod menu de desenvolvedor (pedido do Vitor, 2027-01-02): SO a
+   conta admin ve, discreto dentro do menu ☰ da partida e so em
+   partida solo (contra a IA/Campanha — no multiplayer nao entra:
+   mao/armadilha do outro nem viajam pro aparelho). Interruptores
+   liga/desliga valem na hora e ficam na sessao; acoes de teste
+   (comprar, vida cheia, tropas prontas, vencer) ficam no mesmo
+   painel. Regra permanente: ferramenta nova de teste nasce aqui. */
+var modMenu={infiniteDeck:false,alwaysHit:false,noCooldown:false,reveal:false};
+var modWinConfirm=false;
+function modActive(key){ return !!(isAdmin()&&!MP.active&&modMenu[key]); }
+function modAvailable(){ return !!(isAdmin()&&!MP.active&&G&&!G.over); }
+function myDeckInfinite(){ return isLoucura()||modActive("infiniteDeck"); }
 /* classes: NADA listado antes do play. Contra a IA, a escolha abre
    ao tocar em Iniciar (revanche/deck idem) e so depois rolam os
    dados; no multiplayer, so depois de criar/entrar na sala, e a
@@ -3429,6 +3492,9 @@ function customDeckRowsHTML(context,cls,currentChoice){
 }
 function customDeckActionsHTML(context,cls){
   return '<div class="mini-actions">'+
+    '<button type="button" class="btn dark" data-menu="auto-deck-open" '+
+    'data-context="'+context.type+'"'+(cls?' data-cls="'+cls+'"':"")+
+    '>🤖 Deck automático</button>'+
     '<button type="button" class="btn dark" data-menu="custom-deck-create" '+
     'data-context="'+context.type+'"'+(cls?' data-cls="'+cls+'"':"")+
     '>➕ Criar deck</button>'+
@@ -3534,10 +3600,11 @@ function deckFromEditor(){
   });
   return deck;
 }
-function openDeckEditor(id,context,cls){
+function openDeckEditor(id,context,cls,seedDeck){
   var existing=id?findCustomDeck(id):null;
   var seed;
   if(existing) seed=JSON.parse(JSON.stringify(existing));
+  else if(seedDeck) seed=JSON.parse(JSON.stringify(seedDeck));
   else if(cls&&CLASS_DECKS[cls])
     seed={name:"Meu deck",green:CLASS_DECKS[cls].green.slice(),
       red:CLASS_DECKS[cls].red.slice(),yellow:CLASS_DECKS[cls].yellow.slice(),
@@ -3736,6 +3803,257 @@ function submitDeckImport(){
     deck.name=(deck.name+" (importado)").slice(0,24);
   var ctx=deckImportState?deckImportState.context:{type:"library"};
   deckImportState=null;
+  saveCustomDeck(deck,ctx);
+}
+/* ---- criador de deck automatico por estilo ----
+   Alem de montar carta por carta no editor, o jogador escolhe
+   RITMO (agressivo/equilibrado/defensivo), FOCO (minions
+   grandes/muitos corpos/controle) e CLASSE — e o jogo gera uma
+   receita valida (20-40 cartas, limites de sempre) com nome e
+   previa, salvavel em Meus decks (ou ajustavel no editor).
+   Quando a conta ja tem estatisticas de gameplay, entra uma
+   SUGESTAO: classe mais usada, ritmo pelo tamanho medio das
+   partidas (partida longa = risco de fadiga, deck mais direto
+   pra fechar antes) e pelo aproveitamento. A sugestao so
+   pre-seleciona — quem decide e o jogador. */
+var AUTO_RITMOS=[
+  {id:"agressivo",icon:"🔥",name:"Agressivo",
+   sub:"deck menor, armas altas: fechar rápido, antes da fadiga"},
+  {id:"equilibrado",icon:"⚖️",name:"Equilibrado",
+   sub:"31 cartas, sem ponto fraco — o meio do caminho"},
+  {id:"defensivo",icon:"🛡",name:"Defensivo",
+   sub:"deck maior, vida e Repelir: aguentar e vencer no desgaste"}];
+var AUTO_FOCOS=[
+  {id:"grandes",icon:"🦣",name:"Minions grandes",
+   sub:"poucos corpos, valores altos — cada um é uma ameaça"},
+  {id:"muitos",icon:"👥",name:"Muitos corpos",
+   sub:"campo sempre cheio, valores médios — pressão constante"},
+  {id:"controle",icon:"🪤",name:"Controle",
+   sub:"Repelir, armadilha e +2 de vida — o oponente bate na parede"}];
+var autoDeckState=null; /* {context,cls,ritmo,foco,variant,name,generatedName} */
+function autoDeckSuggestion(){
+  var st=sanitizeStats(playerProfile&&playerProfile.stats);
+  if(!st||st.matches<3) return null;
+  var bestCls=null,bestN=0;
+  Object.keys(st.classUse||{}).forEach(function(id){
+    if(CLASSES[id]&&st.classUse[id]>bestN){ bestN=st.classUse[id]; bestCls=id; }
+  });
+  var avgTurns=st.turns/Math.max(1,st.matches);
+  var winRate=st.wins/Math.max(1,st.matches);
+  var ritmo=avgTurns>=13?"agressivo":winRate<0.45?"defensivo":"equilibrado";
+  var focoByClass={archer:"controle",recruiter:"muitos",medic:"muitos",
+    engineer:"grandes",berserker:"grandes",swordsman:"grandes",
+    demon:"grandes",angel:"controle"};
+  var foco=bestCls&&focoByClass[bestCls]?focoByClass[bestCls]:"muitos";
+  var why=[];
+  if(bestCls) why.push("sua classe mais usada é "+CLASSES[bestCls].icon+" <b>"+
+    CLASSES[bestCls].name+"</b> ("+bestN+"×)");
+  if(avgTurns>=13) why.push("suas partidas duram em média <b>"+
+    avgTurns.toFixed(0)+" turnos</b> — deck direto fecha antes da fadiga");
+  else if(winRate<0.45) why.push("seu aproveitamento está em <b>"+
+    Math.round(winRate*100)+"%</b> — parede e desgaste ajudam a virar");
+  else why.push("média de <b>"+avgTurns.toFixed(0)+" turnos</b> e <b>"+
+    Math.round(winRate*100)+"%</b> de vitórias pedem um deck equilibrado");
+  return {cls:bestCls,ritmo:ritmo,foco:foco,why:why.join("; ")+"."};
+}
+function generateAutoDeck(cls,ritmo,foco,variant){
+  variant=Math.max(0,Math.floor(Number(variant)||0));
+  /* curvas-base por foco (quantidade = tamanho da lista) */
+  var curves={
+    grandes:{green:[8,7,7,8,7],red:[6,6,5,6,5,6],yellow:[6,6,5,6,5,6]},
+    muitos:{green:[7,6,7,6,7,6],red:[4,5,4,3,5,4,4,3],
+            yellow:[4,4,5,3,4,5,4,3]},
+    controle:{green:[7,7,6,7,6,7],red:[5,5,4,5,4,5,3,5],
+              yellow:[5,4,5,4,3,5]}}[foco]||null;
+  if(!curves) curves={green:[7,6,7,6,7,6],red:[4,5,4,5,4,5,4],
+    yellow:[4,5,4,5,4,5]};
+  var deck={green:curves.green.slice(),red:curves.red.slice(),
+    yellow:curves.yellow.slice(),specials:[]};
+  function shift(type,delta,cap){
+    deck[type]=deck[type].map(function(v){
+      return Math.max(1,Math.min(cap||9,v+delta)); });
+  }
+  /* ritmo mexe na curva: agressivo bate mais forte, defensivo
+     aguenta mais (e o total muda nas habilidades, abaixo) */
+  if(ritmo==="agressivo") shift("yellow",1,7);
+  if(ritmo==="defensivo"){ shift("red",1,7); shift("green",0,8); }
+  /* ajuste fino da classe escolhida */
+  if(cls==="swordsman"||cls==="demon") shift("yellow",1,7);
+  if(cls==="berserker"||cls==="angel") shift("red",1,7);
+  if(cls==="medic"){ /* pares medios que cabem e valem reviver */
+    deck.red=deck.red.map(function(v){ return Math.min(v,5); });
+    deck.yellow=deck.yellow.map(function(v){ return Math.min(v,5); });
+  }
+  if(cls==="recruiter") deck.green.push(7); /* drenar sem perder espaco */
+  if(cls==="engineer"&&deck.green.length<6) deck.green.push(6);
+  if(cls==="archer") deck.red.push(4); /* mais um corpo pra parede */
+  /* variacao: gerar outra mexe +-1 em parte das cartas, sem
+     sair da faixa jogavel */
+  if(variant>0){
+    ["green","red","yellow"].forEach(function(type){
+      deck[type]=deck[type].map(function(v,i){
+        if((i+variant)%3!==0) return v;
+        var d=variant%2?1:-1;
+        return Math.max(type==="green"?5:2,
+          Math.min(type==="green"?8:7,v+d));
+      });
+    });
+  }
+  /* habilidades por ritmo (+ foco controle puxa pra parede) */
+  var sp={plus2yellow:2,plus2red:2,plus2green:2,volta:2};
+  if(ritmo==="agressivo") sp={plus2yellow:3,plus2red:1,plus2green:1,volta:2};
+  if(ritmo==="defensivo") sp={plus2yellow:1,plus2red:3,plus2green:2,volta:3};
+  if(foco==="controle"){ sp.volta+=1; sp.plus2red+=1;
+    sp.plus2yellow=Math.max(1,sp.plus2yellow-1); }
+  if(foco==="grandes") sp.plus2yellow+=1;
+  if(foco==="muitos") sp.plus2green+=1;
+  function add(special,color,n){
+    for(var i=0;i<n;i++) deck.specials.push([special,color]);
+  }
+  add("plus2","yellow",sp.plus2yellow);
+  add("plus2","green",sp.plus2green);
+  add("plus2","red",sp.plus2red);
+  add("reverse","yellow",sp.volta);
+  add("skip","red",1); add("skip","yellow",1); add("skip","green",1);
+  add("wild",null,1);
+  ["green","red","yellow"].forEach(function(type){
+    deck[type].sort(function(a,b){ return b-a; });
+  });
+  deck.name=autoDeckName(cls,ritmo,foco,variant);
+  return deck;
+}
+function autoDeckName(cls,ritmo,foco,variant){
+  var ritmoNames={agressivo:["Fúria","Pressão","Avalanche"],
+    equilibrado:["Equilíbrio","Estrada","Ponte"],
+    defensivo:["Muralha","Fortaleza","Escudo"]}[ritmo]||
+    ["Equilíbrio","Estrada","Ponte"];
+  var base=ritmoNames[Math.abs(variant||0)%ritmoNames.length];
+  if(cls&&CLASSES[cls])
+    return (base+" do "+CLASSES[cls].name).slice(0,24);
+  var focoSuffix={grandes:"de Gigantes",muitos:"do Exército",
+    controle:"do Controle"}[foco]||"de Cartas";
+  return (base+" "+focoSuffix).slice(0,24);
+}
+function autoDeckIdentity(cls,ritmo,foco){
+  var r=AUTO_RITMOS.filter(function(x){ return x.id===ritmo; })[0];
+  var f=AUTO_FOCOS.filter(function(x){ return x.id===foco; })[0];
+  return r.icon+" <b>"+r.name+"</b> + "+f.icon+" <b>"+f.name+"</b>"+
+    (cls&&CLASSES[cls]?" pra "+CLASSES[cls].icon+" <b>"+CLASSES[cls].name+"</b>"
+      :" (sem classe, funciona com qualquer uma)")+
+    ": "+r.sub+"; "+f.sub+".";
+}
+function openAutoDeck(context,cls){
+  var ctx={type:context||"library",cls:cls||null};
+  var sug=autoDeckSuggestion();
+  /* perfil/campanha: a classe ja foi escolhida na tela anterior;
+     biblioteca (Meus decks): o jogador escolhe aqui, com a
+     sugestao das estatisticas pre-selecionada quando houver */
+  var fixedCls=ctx.type!=="library";
+  autoDeckState={context:ctx,fixedCls:fixedCls,
+    cls:fixedCls?ctx.cls:(sug?sug.cls:null),
+    ritmo:sug?sug.ritmo:"equilibrado",
+    foco:sug?sug.foco:"muitos",
+    variant:0,name:null,generatedName:null,suggestion:sug};
+  renderAutoDeck();
+}
+function autoDeckCurrent(){
+  var st=autoDeckState;
+  var deck=generateAutoDeck(st.cls,st.ritmo,st.foco,st.variant);
+  if(!st.name||st.name===st.generatedName){
+    st.name=deck.name; st.generatedName=deck.name;
+  }
+  deck.name=st.name;
+  return deck;
+}
+function readAutoDeckName(){
+  var el=document.getElementById("auto-deck-name");
+  if(el&&autoDeckState) autoDeckState.name=el.value.slice(0,24);
+}
+function renderAutoDeck(){
+  if(!autoDeckState) return;
+  var panel=document.querySelector(".mode-info-panel");
+  var scroll=panel?panel.scrollTop:0; /* nao volta pro topo a cada toque */
+  var st=autoDeckState,deck=autoDeckCurrent();
+  var errors=customDeckErrors(deck);
+  function opts(list,current,act){
+    return '<div class="auto-opts" role="group">'+list.map(function(o){
+      var on=current===o.id;
+      return '<button type="button" class="auto-opt'+(on?" on":"")+
+        '" data-menu="'+act+'" data-v="'+o.id+'" aria-pressed="'+on+'">'+
+        '<b>'+o.icon+" "+o.name+(on?" ✓":"")+'</b><span>'+o.sub+'</span></button>';
+    }).join("")+'</div>';
+  }
+  var clsPicker="";
+  if(st.fixedCls){
+    clsPicker='<div class="auto-sec">🎖 Classe<span>'+
+      (st.cls&&CLASSES[st.cls]
+        ?"deck pensado pra "+CLASSES[st.cls].icon+" <b>"+CLASSES[st.cls].name+"</b>"
+        :"sem classe nesta luta — deck que funciona com qualquer uma")+
+      '</span></div>';
+  }else{
+    var clsOpts=[{id:"none",icon:"∅",name:"Sem classe"}]
+      .concat(playableClassIds().map(function(id){
+        return {id:id,icon:CLASSES[id].icon,name:CLASSES[id].name,
+          locked:!isClassUnlocked(id)&&!isBossClass(id)?phaseForClass(id)+1:0};
+      }));
+    clsPicker='<div class="auto-sec">🎖 Classe<span>o deck se ajusta à '+
+      'habilidade dela</span></div><div class="auto-opts" role="group">'+
+      clsOpts.map(function(o){
+        var on=(st.cls||"none")===o.id;
+        return '<button type="button" class="auto-opt auto-cls'+(on?" on":"")+
+          '" data-menu="auto-deck-cls" data-v="'+o.id+'" aria-pressed="'+on+'">'+
+          '<b>'+o.icon+" "+o.name+(on?" ✓":"")+'</b>'+
+          (o.locked?'<span>🔒 fase '+o.locked+' da Campanha</span>':"")+
+          '</button>';
+      }).join("")+'</div>';
+  }
+  var body='<p>Escolhe o <b>ritmo</b>, o <b>foco</b>'+
+    (st.fixedCls?"":" e a <b>classe</b>")+
+    ' — o jogo monta a receita na hora, dentro dos limites de sempre '+
+    '(20 a 40 cartas, Bloqueio ⊘ 1 de cada cor, bola preta ● 1). '+
+    'Gostou, salva em <b>Meus decks</b>; quer mexer, abre no editor.</p>'+
+    (st.suggestion
+      ?'<div class="auto-suggest">📊 <b>Sugestão pelo seu jogo:</b> '+
+       st.suggestion.why+' Já deixei pré-selecionado — muda o que quiser.'+
+       '</div>':"")+
+    clsPicker+
+    '<div class="auto-sec">⏱ Ritmo<span>como você quer que a partida ande</span></div>'+
+    opts(AUTO_RITMOS,st.ritmo,"auto-deck-ritmo")+
+    '<div class="auto-sec">🎯 Foco<span>o que o deck faz de melhor</span></div>'+
+    opts(AUTO_FOCOS,st.foco,"auto-deck-foco")+
+    '<label class="mp-lab" for="auto-deck-name">Nome do deck</label>'+
+    '<input class="mp-input" id="auto-deck-name" maxlength="24" value="'+
+    esc(st.name)+'" autocomplete="off">'+
+    '<p style="margin-top:11px">'+autoDeckIdentity(st.cls,st.ritmo,st.foco)+
+    ' <b>'+customDeckSummary(deck)+'.</b></p>'+
+    deckRecipeHTMLFromDeck(deck)+
+    (errors.length?'<div class="deck-form-err" role="alert">'+
+      esc(errors.join(" "))+'</div>':"");
+  var actions='<button class="btn primary" data-menu="auto-deck-save">'+
+    '💾 Salvar em Meus decks'+(account?"":" (convidado: só nesta sessão)")+'</button>'+
+    '<button class="btn dark" data-menu="auto-deck-regen">🎲 Gerar outra variação</button>'+
+    '<button class="btn outline" data-menu="auto-deck-edit">✏️ Ajustar no editor</button>'+
+    '<button class="btn outline" data-menu="auto-deck-back">← Voltar</button>';
+  showInfoModal(popupShell("Deck automático","Meus decks","🤖",body,actions,true));
+  var newPanel=document.querySelector(".mode-info-panel");
+  if(newPanel&&scroll) newPanel.scrollTop=scroll;
+}
+function autoDeckBack(){
+  var ctx=autoDeckState?autoDeckState.context:{type:"library"};
+  autoDeckState=null;
+  if(ctx.type==="profile"&&ctx.cls) showProfileDeckPopup(ctx.cls);
+  else if(ctx.type==="campaign") showCampaignCustomPopup();
+  else closeInfoModal();
+}
+function saveAutoDeck(){
+  if(!autoDeckState) return;
+  readAutoDeckName();
+  var deck=autoDeckCurrent();
+  deck.id="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  if(customDecks().some(function(d){ return d.name===deck.name; }))
+    deck.name=(deck.name+" 2").slice(0,24);
+  var ctx=autoDeckState.context;
+  autoDeckState=null;
   saveCustomDeck(deck,ctx);
 }
 /* ==========================================================================
@@ -4257,14 +4575,31 @@ async function authSubmit(create){
       pw=(document.getElementById("auth-pass")||{}).value||"";
   u=u.trim().slice(0,16);
   if(u.length<3){ authError("Nome de usuário com pelo menos 3 letras."); return; }
-  if(pw.length<4){ authError("Senha com pelo menos 4 caracteres."); return; }
   var key=u.toLowerCase(),all=loadAccounts(),rec=all[key];
+  if(key!=="admin"&&pw.length<4){
+    authError("Senha com pelo menos 4 caracteres."); return;
+  }
   cloudConflict=false;
   if(key==="admin"){
     /* conta de desenvolvedor de acesso restrito (pedido do
        Vitor). Entrar e Criar conta fazem o mesmo: cria na primeira
-       vez e entra com tudo liberado + painel administrativo. */
-    if(pw!=="admin"){ authError("Senha errada pra esse usuário."); return; }
+       vez e entra com tudo liberado + painel administrativo.
+       A senha foi trocada pelo dono em 2027-01-02: registro local
+       antigo e rotacionado no primeiro acesso (a prova antiga em
+       rec.cloudHash autoriza a troca na nuvem via player_sync,
+       que aceita hash novo em nh). Nunca citar a senha em texto
+       visivel, changelog ou docs. */
+    if(pw!=="123"){ authError("Senha errada pra esse usuário."); return; }
+    if(rec&&!(await passMatches(pw,rec))){
+      if(rec.cloudKnown&&!rec.cloudHash) rec.cloudHash=encodePassHash(rec);
+      var rSalt=Array.from(crypto.getRandomValues(new Uint8Array(16)))
+        .map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+      var rStrong=await hashPassStrong(pw,rSalt);
+      rec.salt=rSalt; rec.hash=rStrong||hashPass(pw,rSalt);
+      rec.kdf=rStrong?"pbkdf2":"simples";
+      rec.updatedAt=Date.now();
+      all[key]=rec; storeAccounts(all);
+    }
     if(!rec){
       var aSalt=Array.from(crypto.getRandomValues(new Uint8Array(16)))
         .map(function(b){return b.toString(16).padStart(2,"0");}).join("");
@@ -4283,6 +4618,16 @@ async function authSubmit(create){
       if(aCloud.rec.updatedAt>(rec.updatedAt||0)) rec=aCloud.rec;
       else { rec.cloudKnown=true; rec.cloudHash=aCloud.rec.cloudHash; }
       all=loadAccounts(); all[key]=rec; storeAccounts(all);
+    }else if(aCloud.state==="wrong"&&rec.cloudHash&&
+             rec.cloudHash!==encodePassHash(rec)){
+      /* nuvem ainda com a senha antiga e este aparelho tem a prova
+         dela: rotaciona o hash na nuvem (h=prova antiga, nh=novo) */
+      var rot=await cloudPush("player_sync",key,rec);
+      if(rot.ok&&rot.json===true){
+        rec.cloudKnown=true; rec.cloudHash=encodePassHash(rec);
+        all=loadAccounts(); all[key]=rec; storeAccounts(all);
+        cloudState="ok";
+      }else{ cloudConflict=true; cloudState="conflict"; }
     }else if(aCloud.state==="wrong"){
       /* ja existe um "admin" na nuvem com outra senha: entra local
          mesmo assim, mas as concessoes nao sincronizam */
@@ -5291,7 +5636,8 @@ function campaignMusicWanted(){
 }
 function fatigueMusicWanted(){
   return !!(G&&!menuOpen&&!G.over&&!isLoucura()&&
-    (G.me.deck.length===0||G.ai.deck.length===0));
+    ((G.me.deck.length===0&&!modActive("infiniteDeck"))||
+     G.ai.deck.length===0));
 }
 /* chamado a cada render e nas voltas pro menu. Prioridade:
    fadiga > trilha da fase da Campanha > ciclo da taverna.
@@ -5519,7 +5865,7 @@ function cemeteryCount(side){
   return side.cemetery.red.length+side.cemetery.yellow.length+
          side.cemetery.green.length+side.cemetery.special.length;
 }
-function reshuffleCemetery(side){
+function reshuffleCemetery(side,viaMod){
   var cards=[];
   ["red","yellow","green","special"].forEach(function(k){
     cards=cards.concat(side.cemetery[k]); side.cemetery[k]=[];
@@ -5529,14 +5875,16 @@ function reshuffleCemetery(side){
   /* o par do Medico saiu do cemiterio junto: so revive se cair de novo */
   if(side.lastFallen) side.lastFallen.inCemetery=false;
   sfx("shuffle");
-  log("♻️ <b>Deck infinito (Loucura):</b> o deck de <b>"+esc(side.name)+"</b> zerou — "+
+  log("♻️ <b>Deck infinito"+(viaMod?" (mod menu)":" (Loucura)")+":</b> o deck de <b>"+esc(side.name)+"</b> zerou — "+
       "cemitério reembaralhado de volta pro deck (<b>"+cards.length+" cartas</b>), sem fadiga.");
   return true;
 }
 function draw(side,n){
   var drew=[];
   for(var i=0;i<n;i++){
-    if(side.deck.length===0&&!(isLoucura()&&reshuffleCemetery(side))) break;
+    if(side.deck.length===0&&
+       !((isLoucura()||(G&&side===G.me&&modActive("infiniteDeck")))&&
+         reshuffleCemetery(side,G&&side===G.me&&modActive("infiniteDeck")))) break;
     var c=side.deck.pop(); side.hand.push(c); drew.push(c);
   }
   return drew;
@@ -5545,8 +5893,8 @@ function draw(side,n){
    so pela contagem (a mao dela continua escondida) */
 function logDraw(side,cards){
   if(!cards.length){
-    log(isLoucura()
-      ?"🃏 <b>"+side.name+"</b> não comprou: deck e cemitério vazios — <b>sem fadiga na Loucura</b> (mão "+
+    log(isLoucura()||(G&&side===G.me&&modActive("infiniteDeck"))
+      ?"🃏 <b>"+side.name+"</b> não comprou: deck e cemitério vazios — <b>sem fadiga</b> (mão "+
         side.hand.length+"/"+settings.maxHand+")."
       :"🃏 <b>"+side.name+"</b> não comprou: deck vazio (mão "+
         side.hand.length+"/"+settings.maxHand+").");
@@ -5563,6 +5911,7 @@ function logDraw(side,cards){
 }
 function applyFatigue(side){
   if(!G||G.over||side.deck.length>0||isLoucura()) return false; /* Loucura: sem fadiga */
+  if(side===G.me&&modActive("infiniteDeck")) return false; /* mod menu */
   side.hp-=1;
   log("🂠 <b>Deck vazio:</b> <b>"+side.name+"</b> perde <b>1 ponto</b> ao encerrar o turno (♥"+
       Math.max(0,side.hp)+"/6).");
@@ -6749,8 +7098,12 @@ function showAuthInfo(){
    NUNCA citar login/senha de nenhuma conta aqui nem em
    ATUALIZACOES.md — no maximo "painel administrativo" generico.
    ====================================================================== */
-var GAME_VERSION="2.1";
+var GAME_VERSION="2.2";
 var CHANGELOG=[
+ {v:"2.2",date:"2 de janeiro de 2027",title:"🤖 Deck automático pelo seu estilo",items:[
+   "Novo 🤖 Deck automático em Perfil → Meus decks (e nas telas de escolha de deck da Campanha e do multiplayer): em vez de montar carta por carta, você escolhe o ritmo (🔥 agressivo, ⚖️ equilibrado ou 🛡 defensivo), o foco (🦣 minions grandes, 👥 muitos corpos ou 🪤 controle) e a classe — e o jogo gera a receita na hora, com nome, dentro dos limites de sempre (20 a 40 cartas, Bloqueio 1 de cada cor, bola preta 1).",
+   "Dá pra gerar outra variação com um toque, ajustar a receita gerada no editor carta por carta e salvar em Meus decks pra usar na Campanha e no multiplayer, igual a qualquer deck personalizado.",
+   "Quem já jogou partidas na conta recebe uma sugestão pelo próprio jogo: a classe mais usada, a duração média das partidas (partida longa pede deck direto, pra fechar antes da fadiga) e o aproveitamento já vêm pré-selecionados — é só mudar o que quiser."]},
  {v:"2.1",date:"2 de janeiro de 2027",title:"😈👼 Chefões finais: Demônio e Anjo",items:[
    "A Campanha ganhou dois chefões finais, só no 🔥 Veterano e na 💀 Lenda (agora são 8 fases nesses modos, em sequência depois da fase 6; Aprendiz/Casual seguem com 6): fase 7 😈 Demônio, o Senhor do Pacto, e fase 8 👼 Anjo, o Juiz da Luz. Os dois falam durante a luta, com diálogos próprios.",
    "Cada chefão é uma classe com 3 habilidades e 3 dados por turno (um dado por habilidade), com animação e som próprios. Demônio: 🩸 Pacto de Sangue (🎲5-6, sacrifica um minion e outro ganha +3 ⚔), 🔥 Chama do Inferno (🎲6, 1 de dano em todos os seus minions) e 👻 Alma Roubada (🎲4-6, sua última tropa caída volta do lado dele com ♥1). Anjo: ✨ Bênção (🎲4-6, cura 2 ♥ de um minion — não cura PV), ⚖️ Julgamento (🎲6, bane a arma do seu minion mais forte) e 🛡️ Escudo de Luz (🎲6, cooldown 2, Repelir ♥5 grátis virado).",
@@ -6966,6 +7319,8 @@ function renderMenu(view){
       ' — copia a receita pra mandar pra outro jogador, ou cola uma recebida '+
       'pra importar. Limites: Bloqueio ⊘ 1 de cada cor, bola preta ● 1.</span></div>'+
       '<div class="mini-actions">'+
+      '<button type="button" class="btn dark" data-menu="auto-deck-open" '+
+      'data-context="library">🤖 Deck automático</button>'+
       '<button type="button" class="btn dark" data-menu="custom-deck-create" '+
       'data-context="library">➕ Criar deck</button>'+
       '<button type="button" class="btn outline" data-menu="custom-deck-import-open" '+
@@ -7385,6 +7740,35 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
     sfx("tick");
     openDeckEditor(null,b.dataset.context||"library",b.dataset.cls||null);
   }
+  else if(act==="auto-deck-open"){
+    sfx("tick");
+    openAutoDeck(b.dataset.context||"library",b.dataset.cls||null);
+  }
+  else if(act==="auto-deck-cls"&&autoDeckState){
+    readAutoDeckName(); sfx("tick");
+    autoDeckState.cls=b.dataset.v==="none"?null:validClassId(b.dataset.v);
+    renderAutoDeck();
+  }
+  else if(act==="auto-deck-ritmo"&&autoDeckState){
+    readAutoDeckName(); sfx("tick");
+    autoDeckState.ritmo=b.dataset.v; renderAutoDeck();
+  }
+  else if(act==="auto-deck-foco"&&autoDeckState){
+    readAutoDeckName(); sfx("tick");
+    autoDeckState.foco=b.dataset.v; renderAutoDeck();
+  }
+  else if(act==="auto-deck-regen"&&autoDeckState){
+    readAutoDeckName(); sfx("dice");
+    autoDeckState.variant++; renderAutoDeck();
+  }
+  else if(act==="auto-deck-save"){ saveAutoDeck(); }
+  else if(act==="auto-deck-edit"&&autoDeckState){
+    readAutoDeckName(); sfx("tick");
+    var autoSeed=autoDeckCurrent(),autoCtx=autoDeckState.context;
+    autoDeckState=null;
+    openDeckEditor(null,autoCtx.type,autoCtx.cls,autoSeed);
+  }
+  else if(act==="auto-deck-back"){ sfx("tick"); autoDeckBack(); }
   else if(act==="custom-deck-edit"){
     sfx("tick"); openDeckEditor(b.dataset.v,"library",null);
   }
@@ -9247,7 +9631,7 @@ function endMyTurn(){
   retireRecruits(G.me); /* recruta temporario sai antes de passar o turno */
   /* deck zerado: -1 ponto ao encerrar o turno, sem reembaralhar
      (Loucura: deck infinito, sem fadiga) */
-  if(G.me.deck.length===0&&!isLoucura()) applyFatigue(G.me);
+  if(G.me.deck.length===0&&!myDeckInfinite()) applyFatigue(G.me);
   else sfx("endTurn");
   if(G.over){ render(); if(MP.active) mpBroadcast(false,true); return; }
   tickPassive(G.me); /* dado da sua passiva gira pra baixo */
@@ -9282,10 +9666,10 @@ function startMyTurn(){
         null,"🎲 <b>"+esc(myDisplayName())+"</b> joga em <b>segundo</b>: comprou <b>3 cartas</b> no turno 1 dele.");
   handLimitNote(G.me);
   if(G.me.deck.length===0)
-    log(isLoucura()
+    log(myDeckInfinite()
       ?(cemeteryCount(G.me)>0
-        ?"♻️ Deck zerado: na próxima compra o <b>cemitério reembaralha</b> de volta pro deck — <b>sem fadiga na Loucura</b>."
-        :"♻️ Deck e cemitério vazios: <b>sem fadiga na Loucura</b> — carta que cair no cemitério volta embaralhada na próxima compra.")
+        ?"♻️ Deck zerado: na próxima compra o <b>cemitério reembaralha</b> de volta pro deck — <b>sem fadiga</b>."
+        :"♻️ Deck e cemitério vazios: <b>sem fadiga</b> — carta que cair no cemitério volta embaralhada na próxima compra.")
       :"🂠 Deck vazio: ao encerrar este turno, <b>−1 ♥</b>.");
   sfx("turn");
   render();
@@ -10897,9 +11281,9 @@ function trapHTML(side,isMe){
     return '<div class="trap-slot t-'+side.trapReveal.color+'" data-fx="trap-'+key+'" title="'+
       esc(cardName(side.trapReveal))+'">'+SPECIALS[side.trapReveal.special].sym+'</div>';
   if(side.trap)
-    return isMe
+    return isMe||modActive("reveal")
       ?'<div class="trap-slot t-'+side.trap.color+'" data-fx="trap-'+key+'" title="'+
-        esc(cardName(side.trap))+'">'+SPECIALS[side.trap.special].sym+'</div>'
+        esc(cardName(side.trap))+(isMe?"":" (mod menu)")+'">'+SPECIALS[side.trap.special].sym+'</div>'
       :'<div class="trap-slot" data-fx="trap-'+key+'" title="Armadilha virada">🪤</div>';
   return '<div class="trap-slot empty" data-fx="trap-'+key+'" title="Armadilha (só 1)">🪤</div>';
 }
@@ -11045,7 +11429,8 @@ function repelHTML(side,isMe,r){
     cls="repel hidden-card";
     inner='<span class="back-logo">ARAUTO</span><span class="tag">'+
       (r.lightShield?"🛡️✨":"🛡")+'</span>'+
-      (isMe?'<span class="mine">♥'+repelLife(side,r)+
+      (isMe||modActive("reveal")?'<span class="mine">'+
+        (isMe?"":"👁 ")+'♥'+repelLife(side,r)+
         (isWildPassive(side)?' ●+1':'')+'</span>':'');
   }else{
     cls="repel shown"+(r.dmg>0?" hurt":"")+rarityClass(repelRemaining(r));
@@ -11089,11 +11474,11 @@ function sideHead(side,isMe){
     dieHTML("hp-"+(isMe?"me":"ai"),hp,{cls:"die-life"+(hp<=2?" low":""),size:32,icon:"♥",
       label:"Vida de "+side.name+": "+hp+" de 6 pontos"})+
     '<span>♥ '+hp+'/6</span></span>'+
-    '<span class="counts"><span title="'+(isLoucura()
-      ?"Deck infinito (Loucura): zerou, o cemitério reembaralha de volta pro deck — sem fadiga"
+    '<span class="counts"><span title="'+(isLoucura()||(isMe&&modActive("infiniteDeck"))
+      ?"Deck infinito: zerou, o cemitério reembaralha de volta pro deck — sem fadiga"
       :side.deck.length===0?"Deck vazio: −1 ♥ a cada turno encerrado (fadiga)":"Cartas restantes no deck — zerou, fadiga: −1 ♥ por turno encerrado")+'"'+
-    (side.deck.length===0&&!isLoucura()?' style="color:#ffb3b3"':side.deck.length<=4?' style="color:#ffd98a"':'')+
-    '>🂠'+side.deck.length+'</span>'+
+    (side.deck.length===0&&!(isLoucura()||(isMe&&modActive("infiniteDeck")))?' style="color:#ffb3b3"':side.deck.length<=4?' style="color:#ffd98a"':'')+
+    '>🂠'+side.deck.length+(isMe&&modActive("infiniteDeck")?"♻️":"")+'</span>'+
     '<span title="Mão (limite '+settings.maxHand+')"'+
     (side.hand.length>settings.maxHand?' style="color:#ffb3b3"':'')+
     '>✋'+side.hand.length+'/'+settings.maxHand+'</span>'+
@@ -11295,10 +11680,10 @@ function bannerHTML(){
   if(MP.active&&G.phase==="ai"&&MP.connected)
     return '<div class="banner">⏳ Aguardando <b>'+esc(foeName())+'</b> jogar…</div>';
   if(G.me.deck.length===0&&myTurn())
-    return isLoucura()
+    return myDeckInfinite()
       ?'<div class="banner">♻️ Deck zerado: '+(cemeteryCount(G.me)>0
           ?'o cemitério reembaralha na próxima compra':'deck e cemitério vazios')+
-        ' — sem fadiga na Loucura.</div>'
+        ' — sem fadiga.</div>'
       :'<div class="banner">🂠 Deck vazio: −1 ♥ ao encerrar ('+Math.max(0,G.me.hp)+'/6).</div>';
   return "";
 }
@@ -11526,6 +11911,65 @@ function renderPauseMenu(){
       (MP.active?" (revanche)":"")+'</button>'+
     '<button class="btn outline" data-act="pause-exit">🚪 '+
       (MP.active?"Sair da sala":"Sair da partida")+'</button>'+
+    '</div>'+
+    (modAvailable()
+      ?'<button class="pause-mod-btn" data-act="mod-open" '+
+       'aria-label="Abrir o mod menu de desenvolvedor">🛠 mod menu</button>'
+      :"")+
+    '</div></div>';
+}
+/* painel do mod menu: interruptores liga/desliga + acoes de
+   teste. So o admin chega aqui (modAvailable) e so em partida
+   solo; cada uso fica no registro com 🛠, pra teste ser rastreavel. */
+var MOD_TOGGLES=[
+  {key:"infiniteDeck",icon:"♻️",name:"Deck infinito",
+   sub:"deck zerou, o cemitério reembaralha de volta — sem fadiga"},
+  {key:"alwaysHit",icon:"🎲",name:"Dado sempre acerta",
+   sub:"o dado da habilidade sempre cai no 6 (chefão: os 3 dados)"},
+  {key:"noCooldown",icon:"⏳",name:"Sem cooldown",
+   sub:"habilidade libera na hora e pode usar de novo no mesmo turno"},
+  {key:"reveal",icon:"👁",name:"Revelar o oponente",
+   sub:"mão, armadilha e valor do Repelir virado aparecem pra você"}];
+function renderModMenu(){
+  if(!modAvailable()){ hideOverlay(); return; }
+  var toggles=MOD_TOGGLES.map(function(t){
+    var on=!!modMenu[t.key];
+    return '<button type="button" class="mod-toggle'+(on?" on":"")+
+      '" data-act="mod-toggle" data-v="'+t.key+'" aria-pressed="'+on+
+      '" aria-label="'+t.name+": "+(on?"ligado":"desligado")+'">'+
+      '<span class="mt-main">'+t.icon+" "+t.name+
+      '<span class="mt-sub">'+t.sub+'</span></span>'+
+      '<span class="mod-switch" aria-hidden="true"></span></button>';
+  }).join("");
+  var foeInfo="";
+  if(modMenu.reveal){
+    foeInfo='<div class="mod-hand">👁 <b>Mão de '+esc(G.ai.name)+':</b> '+
+      (G.ai.hand.length
+        ?G.ai.hand.map(function(c){ return esc(cardName(c)); }).join(", ")
+        :"vazia")+
+      '<br>🪤 <b>Armadilha:</b> '+(G.ai.trap?esc(cardName(G.ai.trap)):"nenhuma")+
+      '<br>🛡 <b>Repelir:</b> '+(G.ai.repels.length
+        ?G.ai.repels.map(function(r){
+           return "♥"+Math.max(0,repelRemaining(r,G.ai))+
+             (r.revealed?" (revelado)":" (virado)"); }).join(", ")
+        :"nenhum")+'</div>';
+  }
+  document.getElementById("overlay").innerHTML=
+    '<div class="overlay"><div class="box mod-box" role="dialog" '+
+    'aria-label="Mod menu de desenvolvedor">'+
+    '<h2>🛠 Mod menu</h2>'+
+    '<p>Opções de desenvolvedor desta partida — liga e desliga na hora.</p>'+
+    '<div class="mod-sec">Interruptores</div>'+toggles+foeInfo+
+    '<div class="mod-sec">Ações de teste</div>'+
+    '<div class="pause-acts" style="margin-top:0">'+
+    '<button class="btn dark" data-act="mod-draw">🃏 Comprar 2 cartas</button>'+
+    '<button class="btn dark" data-act="mod-heal">♥ Vida cheia</button>'+
+    '<button class="btn dark" data-act="mod-ready">⚔ Tropas prontas de novo</button>'+
+    '<button class="btn '+(modWinConfirm?"danger":"outline")+
+      '" data-act="mod-win">'+
+      (modWinConfirm?"🏆 Confirmar vitória agora?":"🏆 Vencer a partida")+
+      '</button>'+
+    '<button class="btn outline" data-act="mod-back">← Voltar</button>'+
     '</div></div></div>';
 }
 document.getElementById("pause-btn").addEventListener("click",openPauseMenu);
@@ -11571,7 +12015,8 @@ document.body.addEventListener("click",function(e){
      pelo menu da partida, sair) sempre funcionam */
   var overlayAct=["rematch","campaign-next","campaign-retry","campaign-list",
     "goto-menu","pause-exit","pause-continue","pause-sound","pause-music",
-    "goto-deck","copy-log"].indexOf(act)>=0;
+    "goto-deck","copy-log","mod-open","mod-back","mod-toggle","mod-draw",
+    "mod-heal","mod-ready","mod-win"].indexOf(act)>=0;
   if((menuOpen||diceStageActive)&&!overlayAct) return;
   if(act==="rematch"){
     /* reiniciar: menu ☰ da partida e telas de fim (Revanche/Jogar
@@ -11593,6 +12038,57 @@ document.body.addEventListener("click",function(e){
   if(act==="pause-continue"){ sfx("tick"); hideOverlay(); return; }
   if(act==="pause-sound"){ toggleSound(); renderPauseMenu(); return; }
   if(act==="pause-music"){ toggleMusic(); renderPauseMenu(); return; }
+  if(act==="mod-open"){
+    if(!modAvailable()) return;
+    sfx("tick"); modWinConfirm=false; renderModMenu(); return;
+  }
+  if(act==="mod-back"){ sfx("tick"); modWinConfirm=false; renderPauseMenu(); return; }
+  if(act==="mod-toggle"){
+    if(!modAvailable()||!(b.dataset.v in modMenu)) return;
+    var mt=MOD_TOGGLES.filter(function(t){ return t.key===b.dataset.v; })[0];
+    modMenu[b.dataset.v]=!modMenu[b.dataset.v];
+    modWinConfirm=false;
+    sfx(modMenu[b.dataset.v]?"select":"tick");
+    log("🛠 <b>Mod menu:</b> "+mt.icon+" <b>"+mt.name+"</b> "+
+        (modMenu[b.dataset.v]?"<b>ligado</b>":"desligado")+".",null,"");
+    render(); renderModMenu(); return;
+  }
+  if(act==="mod-draw"){
+    if(!modAvailable()) return;
+    hideOverlay();
+    var modDrew=draw(G.me,2);
+    if(modDrew.length){ sfx("draw"); logDraw(G.me,modDrew); }
+    else log("🛠 <b>Mod menu:</b> deck e cemitério vazios — nada pra comprar.",null,"");
+    handLimitNote(G.me);
+    render(); return;
+  }
+  if(act==="mod-heal"){
+    if(!modAvailable()) return;
+    hideOverlay();
+    G.me.hp=6; sfx("heal");
+    log("🛠 <b>Mod menu:</b> vida cheia — ♥<b>6/6</b>.",null,"");
+    render(); return;
+  }
+  if(act==="mod-ready"){
+    if(!modAvailable()) return;
+    hideOverlay();
+    monsters(G.me).forEach(function(m){ m.ready=true; m.attacked=false; });
+    G.me.partials.forEach(function(part){ part.fresh=false; });
+    sfx("select");
+    log("🛠 <b>Mod menu:</b> suas tropas estão <b>prontas de novo</b> — podem atacar outra vez.",null,"");
+    render(); return;
+  }
+  if(act==="mod-win"){
+    if(!modAvailable()) return;
+    if(!modWinConfirm){ modWinConfirm=true; sfx("tick"); renderModMenu(); return; }
+    modWinConfirm=false;
+    hideOverlay();
+    log("🛠 <b>Mod menu:</b> vitória de teste.",null,"");
+    /* Anjo da fase 8 nao morre nem no mod menu: aceita em ♥1 */
+    G.ai.hp=(gameMode==="campanha"&&campaignPhase===7)?1:0;
+    checkWin();
+    render(); return;
+  }
   if(act==="class-use"){ useMyClass(b.dataset.v); return; }
   if(act==="class-archer-bonus"&&classPending&&classPending.kind==="archer-bonus-choice"){
     var bcls=sideClassStates(G.me).filter(function(st){return st.id==="archer";})[0];
@@ -11849,8 +12345,10 @@ function classIconHTML(side,isMe){
     var def=CLASSES[st.id];
     var bonusReady=st.id==="archer"&&G&&archerBonusReady(st,isMe?G.ai:G.me);
     var ready=isMe&&myTurn()&&!def.passive&&!classPending&&
-      ((st.cooldown===0&&!st.attempted)||bonusReady);
-    var spent=!def.passive&&(st.cooldown>0||st.attempted)&&!bonusReady;
+      ((st.cooldown===0&&!st.attempted)||bonusReady||
+       modActive("noCooldown"));
+    var spent=!def.passive&&(st.cooldown>0||st.attempted)&&!bonusReady&&
+      !(isMe&&modActive("noCooldown"));
     var shieldCd=st.abilityCooldowns?st.abilityCooldowns.shield||0:0;
     var title=def.icon+" "+def.name+(def.passive?" · passivo, sempre ativo, sem dado"
       :def.need?" · 🎲 "+def.need
@@ -12329,7 +12827,8 @@ function applyLightShield(side,cls){
     firstHitUsed:false,upCards:[],lightShield:true};
   side.repels.push(r);
   cls.abilityCooldowns=cls.abilityCooldowns||{};
-  cls.abilityCooldowns.shield=2;
+  cls.abilityCooldowns.shield=
+    (G&&side===G.me&&modActive("noCooldown"))?0:2;
   sfx("lightShield");
   log("🛡️ <b>"+side.name+"</b>: <b>Escudo de Luz</b> — Repelir <b>♥5 virado grátis</b>, "+
       "sem gastar carta e <b>sem ocupar acampamento</b> ("+side.repels.length+"/"+
@@ -12579,14 +13078,14 @@ async function useMyClass(classId){
     startMyGuaranteedArrow(cls); return;
   }
   cls.bonusSkip=false;
-  if(cls.cooldown>0){
+  if(cls.cooldown>0&&!modActive("noCooldown")){
     warnOnce(def.icon+" <b>"+def.name+"</b> em cooldown: volta em <b>"+cls.cooldown+
         " turno"+(cls.cooldown>1?"s":"")+"</b> (dado sobre o ícone)."+
         (cls.id==="archer"&&archerGuaranteed(cls)
           ?" 🎯 A <b>flecha garantida segue guardada</b> (sem tropa/Repelir inimigo agora).":""));
     return;
   }
-  if(cls.attempted){
+  if(cls.attempted&&!modActive("noCooldown")){
     warnOnce(def.icon+" <b>"+def.name+"</b> já "+(def.need?"rolou":"usou")+" neste turno — só no próximo."+
         (cls.id==="archer"&&archerGuaranteed(cls)
           ?" 🎯 A <b>flecha garantida segue guardada</b> até aparecer tropa/Repelir inimigo.":""));
@@ -12605,7 +13104,7 @@ async function useMyClass(classId){
     var midBoss=G.id;
     busy=true; render();
     var results=def.abilities.map(function(ab){
-      var roll=rollDie();
+      var roll=modActive("alwaysHit")?6:rollDie();
       return {ab:ab,roll:roll,ok:bossAbilitySuccess(cls.id,ab.id,roll)};
     });
     results.forEach(function(r){
@@ -12631,7 +13130,7 @@ async function useMyClass(classId){
   }
   if(cls.id==="engineer"){
     /* sem dado: ativa direto, so cooldown 2 — escolhe os dois minions */
-    cls.cooldown=def.cd;
+    cls.cooldown=modActive("noCooldown")?0:def.cd;
     log("🔧 <b>"+esc(myDisplayName())+"</b> ativou o <b>Engenheiro</b> <b>sem dado</b> (cooldown <b>"+def.cd+"</b>) — escolha os <b>dois minions</b> pra fundir.");
     eventBanner("🔧",850);
     classPending={kind:"engineer",firstId:null};
@@ -12640,7 +13139,7 @@ async function useMyClass(classId){
   }
   var mid=G.id;
   busy=true; render();
-  var roll=rollDie(),ok=classSuccess(cls.id,roll);
+  var roll=modActive("alwaysHit")?6:rollDie(),ok=classSuccess(cls.id,roll);
   var missNote="",archerJustGuaranteed=false;
   if(cls.id==="archer"){
     var wasGuaranteed=archerGuaranteed(cls);
@@ -12675,7 +13174,7 @@ async function useMyClass(classId){
     }
     render(); return;
   }
-  cls.cooldown=def.cd; /* cooldown so apos acerto normal no dado */
+  cls.cooldown=modActive("noCooldown")?0:def.cd; /* cooldown so apos acerto */
   if(cls.id==="medic"){
     /* sem escolha: revive direto a ultima tropa que caiu em campo */
     var rm=reviveMonster(G.me);

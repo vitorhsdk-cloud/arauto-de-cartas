@@ -43,3 +43,22 @@ Todos os decks têm 31 cartas: acampamentos ⛺ + guerreiros ♥ + armas ⚔ + 1
 - Veterano (curva +1, teto ⛺8): Demônio ⛺ 7,8,8,7,8 · ♥ 5,6,5,6,4,5,6 ·
   ⚔ 6,7,6,5,7,6,5. Anjo ⛺ 8,8,8,8,7 · ♥ 6,6,5,6,5,6,5 ·
   ⚔ 5,6,6,5,7,6,5. Lenda: deck normal da classe.
+
+## Deck automático por estilo (🤖, 2027-01-02)
+- Entrada em Perfil → Meus decks e nas telas de escolha de deck (Campanha/
+  multiplayer): o jogador escolhe **ritmo** (🔥 agressivo = deck menor e
+  armas altas pra fechar antes da fadiga; ⚖️ equilibrado = ~31 cartas;
+  🛡 defensivo = deck maior, vida/Repelir, vencer no desgaste), **foco**
+  (🦣 minions grandes = poucos corpos de valor alto; 👥 muitos corpos =
+  campo cheio de valores médios; 🪤 controle = Repelir/armadilha/+2 de
+  vida) e **classe** (ajuste fino: Espadachim/Demônio arma +1,
+  Berserker/Anjo vida +1, Médico pares ≤5, Recrutador +1 acampamento,
+  Engenheiro 6 acampamentos, Arqueiro +1 guerreiro pra parede).
+- Receita gerada sempre válida (20–40 cartas, Bloqueio 1 de cada cor,
+  bola preta 1), com nome próprio; dá pra gerar outra variação (±1 em
+  parte das cartas), ajustar no editor e salvar em Meus decks.
+- Com estatísticas na conta (`playerProfile.stats`, ≥3 partidas), o
+  criador sugere classe mais usada + ritmo pela duração média
+  (≥13 turnos → agressivo) e pelo aproveitamento (<45% → defensivo) e
+  foco pela classe — só pré-seleciona, quem decide é o jogador.
+  Código: `generateAutoDeck`/`autoDeckSuggestion`/`renderAutoDeck` (§13).

@@ -16,6 +16,22 @@ direito). Este arquivo é o espelho em texto do `CHANGELOG` que mora no
 
 ---
 
+## v2.2 — 2 de janeiro de 2027 · 🤖 Deck automático pelo seu estilo
+
+- Novo 🤖 Deck automático em Perfil → Meus decks (e nas telas de escolha
+  de deck da Campanha e do multiplayer): em vez de montar carta por carta,
+  você escolhe o ritmo (🔥 agressivo, ⚖️ equilibrado ou 🛡 defensivo), o
+  foco (🦣 minions grandes, 👥 muitos corpos ou 🪤 controle) e a classe —
+  e o jogo gera a receita na hora, com nome, dentro dos limites de sempre
+  (20 a 40 cartas, Bloqueio 1 de cada cor, bola preta 1).
+- Dá pra gerar outra variação com um toque, ajustar a receita gerada no
+  editor carta por carta e salvar em Meus decks pra usar na Campanha e no
+  multiplayer, igual a qualquer deck personalizado.
+- Quem já jogou partidas na conta recebe uma sugestão pelo próprio jogo:
+  a classe mais usada, a duração média das partidas (partida longa pede
+  deck direto, pra fechar antes da fadiga) e o aproveitamento já vêm
+  pré-selecionados — é só mudar o que quiser.
+
 ## v2.1 — 2 de janeiro de 2027 · 😈👼 Chefões finais: Demônio e Anjo
 
 - A Campanha ganhou dois chefões finais, só no 🔥 Veterano e na 💀 Lenda

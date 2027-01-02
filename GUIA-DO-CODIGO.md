@@ -278,6 +278,18 @@ encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
   e o bônus soma no total. Remover grava tombstone (`removed:true`) pra
   vencer cópia antiga da nuvem. Se já existir `admin` na nuvem com outra
   senha, entra local e o painel avisa que não sincroniza.
+- **Mod menu do admin na partida (2027-01-02):** botão discreto no menu
+  ☰, só pra conta admin e só em partida solo (multiplayer fora). Painel
+  com interruptores liga/desliga — ♻️ deck infinito (cemitério reembaralha,
+  sem fadiga), 🎲 dado sempre acerta (6; chefão, os 3 dados), ⏳ sem
+  cooldown (nem limite de 1×/turno) e 👁 revelar mão/armadilha/Repelir do
+  oponente — e ações de teste (comprar 2, vida cheia, tropas prontas,
+  vencer com confirmação; Anjo da fase 8 continua aceitando em ♥1).
+  Estado em `modMenu`/`modActive` (§10), painel `renderModMenu` (§27);
+  cada uso entra no registro com 🛠. Ferramenta nova de teste nasce aqui.
+- **Deck automático:** ver DECKS.md; código em §13
+  (`generateAutoDeck`, `autoDeckSuggestion`, `renderAutoDeck`), entradas
+  em Meus decks e nas telas de escolha de deck.
 - **Perfil no ranking + estatísticas:** tocar num nome do ranking abre
   `showPlayerProfile` (posição/patente/pontos, partidas/vitórias/
   aproveitamento, campanha por dificuldade, classes desbloqueadas e mais
