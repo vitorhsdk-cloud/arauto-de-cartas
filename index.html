@@ -1555,8 +1555,14 @@ var CLASS_DECKS={
     green:[5,6,6,7,7],red:[4,4,4,5,4,3,4],yellow:[4,4,4,3,5,4,5]},
   berserker:{identity:"Vida alta pra apanhar e sobreviver: guerreiros ♥5–6 e 6 acampamentos pra caber corpo grande em campo — com arma, golpe que não mata vira fúria e devolve 1; sem arma, só barreira.",
     green:[6,7,7,8,6,7],red:[6,6,5,6,5,6,4],yellow:[4,3,4,3,4,5]},
-  archer:{identity:"Controle e Repelir: 8 guerreiros altos pra parede de Repelir segurar o campo enquanto a flecha decide.",
-    green:[6,7,7,6,7],red:[6,5,6,4,5,6,3,5],yellow:[4,5,4,5,3,6]},
+  /* Arqueiro variante V1 (2027-01-02, aprovada por Vitor): curva
+     de guerreiros baixada (♥6,5,6,4,5,6,3,5 -> ♥5,5,5,4,5,4,3,5)
+     pra parede quebrar mais facil sem tocar na flecha (so 6, cd 3,
+     bonus anti-azar). Simulacao 5.000 partidas com a IA media
+     corrigida: atual 72% -> V1 63% (V2, curva ainda menor, 59% —
+     Vitor manteve a V1). */
+  archer:{identity:"Controle e Repelir: 8 guerreiros ♥3–5 pra parede de Repelir segurar o campo enquanto a flecha decide — corpo mais leve, parede quebra mais fácil.",
+    green:[6,7,7,6,7],red:[5,5,5,4,5,4,3,5],yellow:[4,5,4,5,3,6]},
   recruiter:{identity:"Acampamentos altos e muitos: 7 verdes pra recrutar drenando sem perder espaço — o exército nunca para.",
     green:[7,7,8,7,8,6,7],red:[3,4,4,5,4,5],yellow:[4,4,5,4,3,5]}};
 function deckRecipe(kind,cls){
