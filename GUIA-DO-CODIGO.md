@@ -169,11 +169,15 @@ encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
   funde 2 minions curando; fundido perfura pra vizinha, sem vizinha vaza
   1 no PV, direto tira 2, contra Repelir não perfura) · 🪓 Berserker
   (passivo: guerreiro **com arma** que sobrevive ao dano ganha o valor como
-  fúria permanente e devolve só 1; sem arma, nada) · 🏹 Arqueiro (só 6, cd 2,
-  1 de dano direto ou em tropa; anti-azar: 3 erros seguidos no dado →
-  flecha garantida sem dado, só em tropa, nunca direto no PV — contador
-  `st.misses` em `newClassState`/`archerGuaranteed`, badge no ícone,
-  sincroniza no MP via `mpSanitizeSide`) · 📯 Recrutador (sem dado/cooldown, 1×/turno: soldado
+  fúria permanente e devolve só 1; sem arma, nada) · 🏹 Arqueiro (rola todo
+  turno, só 6 acerta, cd 2 só após acerto normal, 1 de dano direto ou em
+  tropa; anti-azar: 3 erros seguidos no dado → flecha garantida BÔNUS extra,
+  sem gastar a rolagem e sem cooldown, só em tropa, nunca direto no PV —
+  sem tropa fica guardada e o dado continua rolando; acerto zera o contador
+  `st.misses` em `newClassState`/`archerGuaranteed`/`archerBonusReady`,
+  badge no ícone, sincroniza no MP via `mpSanitizeSide`; jogador escolhe a
+  ordem bônus/rolagem em `archer-bonus-choice`, IA dispara o bônus antes de
+  rolar em `aiFireGuaranteedArrow`) · 📯 Recrutador (sem dado/cooldown, 1×/turno: soldado
   ⚔1/♥1 temporário em prontidão que se retira no fim do turno, −1 num
   acampamento; só com acampamento e vaga no campo).
 - **Campanha:** 6 fases desbloqueando classes/emblemas; dificuldades
