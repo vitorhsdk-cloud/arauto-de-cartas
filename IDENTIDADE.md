@@ -23,6 +23,8 @@ Consultar junto com o `GUIA-DO-CODIGO.md` (mapa dos setores do código).
 - **Ação não se descreve, se anima** (decidido por Vitor em 2026-12-31): nada de banner/toast contando cada ação ("IA atacou X", "usou Repelir", "convocou…") — o texto some rápido demais pra ler e só polui a tela. No lugar: seta de ataque, carta grande no centro, ícone do evento, número de dano, pop/flash na carta que mexeu.
 - Texto na mesa só onde dá tempo de ler e é necessário: balão de diálogo do chefe, decisão do jogador (banner de escolha), fim de partida, menus e status/espera do multiplayer (aguardando defesa, desconectou). O detalhe do que aconteceu fica no registro da partida.
 - Na campanha principal (Veterano/Lenda), cada chefe tem nome, personalidade e diálogos só dele — o jogador não fala.
+- **Nomes na mesa e no registro (2027-01-02):** o cabeçalho mostra o **nome do chefe da fase/classe** (ex.: Sira) em vez de "IA média" — em qualquer dificuldade da Campanha e no solo com classe — e o **nome de usuário** do jogador em vez de "Você" (convidado segue "Você"). O registro da partida usa os mesmos nomes. Os diálogos do chefe continuam só no Veterano/Lenda.
+- **Tutorial do Aprendiz:** dica discreta no topo da mesa, uma de cada vez, com botão "Entendi" e sumindo sozinha — nunca bloqueia toque nem trava a partida. 2 primeiras partidas: cartas; depois, só classes.
 - Falas em balões discretos durante a luta, sem travar a partida e sem repetir toda hora.
 - Registro da partida cronológico e copiável no fim.
 

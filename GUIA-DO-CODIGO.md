@@ -193,7 +193,24 @@ encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
   acampamento; só com acampamento e vaga no campo).
 - **Campanha:** 6 fases desbloqueando classes/emblemas; dificuldades
   Aprendiz/Casual/Veterano/Lenda (Veterano/Lenda só após zerar no Casual;
-  neles os chefes têm nome, diálogos e trilha intensa própria).
+  neles os chefes têm diálogos e trilha intensa própria).
+  **Tutorial do Aprendiz** (`tutorialTick`/`TUTORIAL_CARD_TIPS`/
+  `TUTORIAL_CLASS_TIPS`, §12; roda a cada `render()`): contador em
+  `campaignProgress.aprendizMatches` (viaja no JSON da campanha da
+  conta/nuvem; convidado só na sessão), sobe em `beginCampaignPhase`;
+  partidas 1–2 = dicas das cartas por condição da mesa
+  (`tutorialCardReady`), da 3ª em diante só as classes (chefe da fase +
+  jogador). Dica `.tut-tip` dispensável (`data-act="tut-ok"`), uma de
+  cada vez, sem bloquear a mesa.
+  **Deck do inimigo** (`campaignEnemyDeckKind`): Aprendiz `deck01`,
+  Casual/Lenda `class`, **Veterano `veteran`** = `VETERAN_DECKS` (§11,
+  curva +1 com teto ⛺8) via `deckRecipe("veteran",cls)`.
+  **Nomes na partida**: `myMatchName()` (conta ou "Você"),
+  `bossForClass()`/`foeBossDisplay()` (chefe da fase/classe em qualquer
+  dificuldade e no solo com classe) — `G.me.name`/`G.ai.name` nascem
+  com esses nomes em `startMatch` (classe do inimigo resolvida uma vez
+  só) e o registro usa os nomes; `currentBoss()` segue sendo só quem
+  **fala** (Veterano/Lenda).
 - **Fundador 2026:** emblema exclusivo `fundador2026` de quem começou em
   2026 — conta com `createdAt` até 31/12/2026 (salvo local e no `data` da
   nuvem) ou lista conhecida sem data salva (`FOUNDER_KNOWN`: vitor, jheny,

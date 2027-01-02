@@ -21,5 +21,14 @@ Todos os decks têm 31 cartas: acampamentos ⛺ + guerreiros ♥ + armas ⚔ + 1
 - 📯 **Recrutador** — 7 acampamentos altos pra drenar sem perder espaço.
   ⛺ 7,7,8,7,8,6,7 · ♥ 3,4,4,5,4,5 · ⚔ 4,4,5,4,3,5
 
+## Decks do Veterano (só o chefe, só no Veterano)
+- Mesma receita do deck da classe com **cada carta numérica +1** (teto ⛺8 nos acampamentos, pra não dar lendário de graça), mesmas quantidades e 12 habilidades = 31 cartas. Objetivo (2027-01-02): forçar o jogador a montar deck próprio. Aprendiz (deck padrão), Casual e Lenda (deck da classe) não mudam.
+- ⚔️ **Espadachim** ⛺ 7,8,8,8,7 · ♥ 4,4,5,5,6,6,5 · ⚔ 6,7,7,6,7,6,7
+- 🩺 **Médico** ⛺ 8,8,8,8,7 · ♥ 5,6,5,6,4,5,6 · ⚔ 6,5,6,5,4,6,5
+- 🔧 **Engenheiro** ⛺ 6,7,7,8,8 · ♥ 5,5,5,6,5,4,5 · ⚔ 5,5,5,4,6,5,6
+- 🪓 **Berserker** ⛺ 7,8,8,8,7,8 · ♥ 7,7,6,7,6,7,5 · ⚔ 5,4,5,4,5,6
+- 🏹 **Arqueiro** ⛺ 7,8,8,7,8 · ♥ 6,6,6,5,6,5,4,6 · ⚔ 5,6,5,6,4,7
+- 📯 **Recrutador** ⛺ 8,8,8,8,8,7,8 · ♥ 4,5,5,6,5,6 · ⚔ 5,5,6,5,4,6
+
 ## Presets genéricos (solo)
 - Leve 28 · Equilibrado 31 · Pesado 36. Construtor personalizado: 20–40 cartas, Volta só amarelo (receita antiga com Volta verde/vermelha é convertida pra amarela ao importar/carregar).
