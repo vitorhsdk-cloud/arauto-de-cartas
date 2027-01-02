@@ -169,7 +169,7 @@ encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
   funde 2 minions curando; fundido perfura pra vizinha, sem vizinha vaza
   1 no PV, direto tira 2, contra Repelir não perfura) · 🪓 Berserker
   (passivo: guerreiro **com arma** que sobrevive ao dano ganha o valor como
-  fúria permanente e devolve só 1; sem arma, nada) · 🏹 Arqueiro (5–6, cd 2,
+  fúria permanente e devolve só 1; sem arma, nada) · 🏹 Arqueiro (só 6, cd 2,
   1 de dano direto) · 📯 Recrutador (sem dado/cooldown, 1×/turno: soldado
   ⚔1/♥1 temporário em prontidão que se retira no fim do turno, −1 num
   acampamento; só com acampamento e vaga no campo).

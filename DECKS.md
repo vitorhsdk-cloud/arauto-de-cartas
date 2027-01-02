@@ -14,8 +14,8 @@ Todos os decks têm 31 cartas: acampamentos ⛺ + guerreiros ♥ + armas ⚔ + 1
   ⛺ 7,7,8,7,6 · ♥ 4,5,4,5,3,4,5 · ⚔ 5,4,5,4,3,5,4
 - 🔧 **Engenheiro** — corpos pra fundir sem cair antes.
   ⛺ 5,6,6,7,7 · ♥ 4,4,4,5,4,3,4 · ⚔ 4,4,4,3,5,4,5
-- 🪓 **Berserker** — vida alta pra apanhar e sobreviver.
-  ⛺ 6,7,7,8,6 · ♥ 6,6,5,6,5,6,4 · ⚔ 3,4,3,4,3,4,5
+- 🪓 **Berserker** — vida alta pra apanhar e sobreviver, 6 acampamentos pra caber corpo grande (variante B, 2027-01-01: +1 ⛺7, −1 ⚔3).
+  ⛺ 6,7,7,8,6,7 · ♥ 6,6,5,6,5,6,4 · ⚔ 4,3,4,3,4,5
 - 🏹 **Arqueiro** — controle e Repelir, 8 guerreiros altos.
   ⛺ 6,7,7,6,7 · ♥ 6,5,6,4,5,6,3,5 · ⚔ 4,5,4,5,3,6
 - 📯 **Recrutador** — 7 acampamentos altos pra drenar sem perder espaço.
