@@ -42,10 +42,9 @@ direito). Este arquivo é o espelho em texto do `CHANGELOG` que mora no
 - Vencer os chefões rende título e emblema novos: 😈 Matador de Demônios
   e 👼 Lutou com Anjo (como Jacó, que lutou com o anjo) — aparecem no
   Perfil, no ranking e no perfil do jogador. As classes Demônio e Anjo
-  não são jogáveis pra jogadores comuns: só a conta admin tem tudo
-  liberado, inclusive tudo que for adicionado daqui em diante.
+  são exclusivas dos chefões: não são jogáveis.
 
-## v2.0 — 2 de janeiro de 2027 · 🛠 Painel admin, perfil no ranking e Beta Tester
+## v2.0 — 2 de janeiro de 2027 · 🧪 Perfil no ranking e Beta Tester
 
 - Novo emblema exclusivo 🧪 Beta Tester pra quem testou o jogo no começo
   (Vitor e Mateus): selo ao lado do nome no ranking, no perfil e no menu,
@@ -61,11 +60,8 @@ direito). Este arquivo é o espelho em texto do `CHANGELOG` que mora no
   (progresso separado por dificuldade) — e, em compensação, todas as classes
   ficam liberadas pra escolher antes de cada luta, pra todo mundo que zerou
   o Casual.
-- Conta de desenvolvedor admin (login e senha admin) com tudo liberado pra
-  testar — Campanha inteira em todas as dificuldades, classes, emblemas,
-  títulos e multiplayer — e painel administrativo dentro do jogo: lista de
-  todos os usuários, dar/remover emblema, dar título e ajustar pontos, mais
-  botões de teste.
+- Painel administrativo interno pra equipe organizar emblemas, títulos e
+  pontos dos jogadores.
 
 ## v1.9 — 2 de janeiro de 2027 · 🛡🏹 Repelir: +2 depois de revelado e flecha que revela
 

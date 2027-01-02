@@ -55,7 +55,7 @@ No topo do `index.html` há o mesmo mapa resumido.
 | 11 | **Classes (definição) e decks (receitas)** | Nome/ícone/dado/cooldown/descrição de cada classe (6 jogáveis + Demônio/Anjo só do admin, 3 habilidades/3 dados); receita do deck padrão e de cada classe | `CLASSES`, `CLASS_IDS`, `BOSS_CLASS_IDS`, `playableClassIds`, `DECK01`, `CLASS_DECKS` |
 | 12 | **Campanha, chefes e diálogos** | 6 fases (Aprendiz/Casual) / 8 (Veterano/Lenda, com 😈 Demônio e 👼 Anjo), dificuldades, chefes com nome e falas, desbloqueios, títulos | `CAMPAIGN`, `campaignPhaseCount`, `CAMPAIGN_DIFFS`, `BOSSES`, `bossSay`, `SPECIAL_TITLES` |
 | 13 | Perfil e decks personalizados | Emblema (Fundador 2026, Beta Tester, concedidos), aura neon, título, editor/importar receita (código ADC1), concessões/estatísticas salvas no perfil | `playerProfile`, `FOUNDER_EMBLEM`, `BETA_EMBLEM`, `isFounderAccount`, `isBetaAccount`, `sanitizeGrants`, `sanitizeStats`, `customDecks`, `encodeDeckCode` |
-| 14 | Ranking, contas e nuvem | Pontos/tiers, login local (incl. admin/admin), sincronização, ranking global clicável (popup de perfil/estatísticas) e painel administrativo | `RANK_TIERS`, `loadAccounts`, `SUPA_URL`, `sbRpc`, `grantFor`, `showPlayerProfile`, `adminMutate` |
+| 14 | Ranking, contas e nuvem | Pontos/tiers, login local, sincronização, ranking global clicável (popup de perfil/estatísticas) e painel administrativo | `RANK_TIERS`, `loadAccounts`, `SUPA_URL`, `sbRpc`, `grantFor`, `showPlayerProfile`, `adminMutate` |
 | 15 | **Sons** | Efeitos por ação e por classe (WebAudio, sem arquivos de áudio) | `sfx(`, `attackSfx`, `chainRattle`, `metalRing` |
 | 16 | **Trilhas** | Taverna, fases, trilhas intensas, perseguição da fadiga | `TRACKS`, `CAMPAIGN_TRACKS`, `CAMPAIGN_TRACKS_HARD`, `syncMusicMode` |
 | 17 | Montagem de deck | Curvas de valores, pool de habilidades, embaralhar | `CURVES`, `SPECIAL_POOL`, `buildDeck`, `buildRecipeDeck` |
@@ -263,7 +263,7 @@ encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
   (lista conhecida: vitor, mateus/matheus), mesmo desenho do Fundador:
   selecionável no Perfil, selo ao lado do nome (ranking/perfil/menu/partida),
   convidado não tem. `BETA_EMBLEM`, `isBetaAccount`, `betaTagHTML` (§13).
-- **Conta admin (admin/admin):** desenvolvedor com tudo liberado sem fingir
+- **Conta admin (acesso restrito):** desenvolvedor com tudo liberado sem fingir
   progresso — `isAdmin()`/`allUnlocked()` abrem Campanha (fases e
   dificuldades), classes, emblemas, títulos e multiplayer. Painel
   administrativo dentro do jogo (menu principal/Perfil, só pro admin):
