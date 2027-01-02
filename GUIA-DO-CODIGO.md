@@ -170,7 +170,7 @@ encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
   1 no PV, direto tira 2, contra Repelir não perfura) · 🪓 Berserker
   (passivo: guerreiro **com arma** que sobrevive ao dano ganha o valor como
   fúria permanente e devolve só 1; sem arma, nada) · 🏹 Arqueiro (rola todo
-  turno, só 6 acerta, cd 2 só após acerto normal, 1 de dano direto ou em
+  turno, só 6 acerta, cd 3 só após acerto normal, 1 de dano direto ou em
   tropa; anti-azar: 3 erros seguidos no dado → flecha garantida BÔNUS extra,
   sem gastar a rolagem e sem cooldown, só em tropa, nunca direto no PV —
   sem tropa fica guardada e o dado continua rolando; acerto zera o contador
@@ -195,7 +195,7 @@ encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
   fixo 30, cartas 9/9, deck infinito sem fadiga).
 
 Balanceamento medido em simulações IA×IA (última rodada registrada):
-Arqueiro ~65–70% · Recrutador ~55–58% · Médico ~49–53% · Espadachim
+Arqueiro ~57% (pós-nerf 2027-01-01: só 6 + bônus anti-azar + cd 3) · Recrutador ~55–58% · Médico ~49–53% · Espadachim
 ~43–46% · Berserker ~41% (após o contra-ataque virar 1) · Engenheiro
 ~33% (o mais fraco: fundir troca 2 corpos por 1 e acontece ~0,4×/partida).
 Ao rebalancear, compare com esses números e registre o resultado no
