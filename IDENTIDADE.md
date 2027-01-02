@@ -47,3 +47,21 @@ Consultar junto com o `GUIA-DO-CODIGO.md` (mapa dos setores do código).
 - Uma decisão por vez com Vitor; correções dele valem exatamente, sem recolocar o que ele removeu.
 - Separar regra decidida por Vitor de suposição do assistente.
 - Balanceamento se prova em simulação classe vs classe e em partida real dele.
+
+
+## Chefões finais — cenário, música e efeitos (2027-01-02)
+
+- Demônio: mesa **preta carvão**, relâmpagos ocasionais no fundo e
+  partículas de chama neon vermelho **bem sutis, só nas bordas** — nunca
+  no meio da tela, nunca atrapalhando a leitura. Trilha **eletrônica
+  épica de ~3 min**.
+- Anjo: cenário **branco, limpo, celestial**, detalhes **dourados** e
+  partículas de luz sutis passando pelas laterais. Trilha **épica com
+  trompetes de ~3 min**.
+- Cada habilidade nova (Pacto, Chama, Alma, Bênção, Julgamento, Escudo)
+  tem **animação visual própria e som próprio**, no padrão da casa:
+  ação se anima (ícone/número na carta), detalhe textual fica no
+  registro. São exceção nova pedida pelo Vitor — **não** recolocar
+  efeitos temáticos removidos de Espadachim/Berserker.
+- Diálogos de família: Demônio desiste reclamando sem xingamento pesado;
+  Anjo não morre — em ♥1 reconhece o esforço e aceita a derrota.

@@ -40,7 +40,7 @@ Consultar junto com `GUIA-DO-CODIGO.md` (setores do código) e `IDENTIDADE.md` (
 
 ## Modos
 - Solo: Clássico sem classe, Herói 1 classe, Campanha.
-- Campanha: 6 fases (Espadachim → Médico → Engenheiro → Berserker → Arqueiro → Recrutador), vencer desbloqueia classe e emblema. Dificuldades: 🌱 Aprendiz, 🧠 Casual, 🔥 Veterano, 💀 Lenda (jogador ♥1). Veterano/Lenda são a campanha principal: chefes com diálogos e trilha intensa. Veterano/Lenda só abrem zerando no Casual e são **campanha contínua em sequência**: a próxima luta só abre vencendo a anterior **naquela dificuldade** (progresso separado por dificuldade, fase vencida dá pra refazer) — e **todas as classes ficam liberadas** pra escolher antes de cada luta, pra todo mundo que zerou o Casual (usar lá não desbloqueia fora dali).
+- Campanha: 6 fases no Aprendiz/Casual (Espadachim → Médico → Engenheiro → Berserker → Arqueiro → Recrutador), vencer desbloqueia classe e emblema; **8 fases no Veterano/Lenda**, com os chefões finais **7 😈 Demônio** e **8 👼 Anjo** em sequência depois da 6. Dificuldades: 🌱 Aprendiz, 🧠 Casual, 🔥 Veterano, 💀 Lenda (jogador ♥1). Veterano/Lenda são a campanha principal: chefes com diálogos e trilha intensa. Veterano/Lenda só abrem zerando no Casual e são **campanha contínua em sequência**: a próxima luta só abre vencendo a anterior **naquela dificuldade** (progresso separado por dificuldade, fase vencida dá pra refazer) — e **todas as classes normais ficam liberadas** pra escolher antes de cada luta, pra todo mundo que zerou o Casual (usar lá não desbloqueia fora dali; Demônio/Anjo nunca são jogáveis pra jogador comum/convidado, só admin).
 - **Tutorial do Aprendiz (2027-01-02):** dentro da partida, dicas curtas e dispensáveis, uma de cada vez, sem travar o jogo. Nas **2 primeiras partidas** no Aprendiz: funcionamento das **cartas** quando aparecem (acampamento = espaço, guerreiro+arma = minion, stand by, Repelir, armadilha Bloqueio/Volta, +2/bola preta, mão máx. 6, fadiga). Da **3ª partida em diante**: só tutorial das **classes** (a do chefe da fase e a do jogador, quando tiver). Contador de partidas do Aprendiz salvo na conta (convidado: só na sessão).
 - **Deck do inimigo por dificuldade (2027-01-02):** Aprendiz = deck padrão; Casual e Lenda = deck otimizado da classe; **Veterano = deck da classe com a curva +1** (números mais altos em tudo, mesmas quantidades/habilidades) — pra forçar o jogador a montar deck próprio em vez de viver do padrão/da classe.
 - **Nomes na partida (2027-01-02):** cabeçalho e registro mostram o **nome do chefe da fase/classe** no lugar de "IA média" (ex.: Sira, a Flecha Certeira, na fase 5 — qualquer dificuldade da Campanha e solo com classe; Clássico sem classe mantém o nome do nível da IA) e o **nome de usuário** do jogador no lugar de "Você" (convidado continua "Você"). Diálogos do chefe seguem só no Veterano/Lenda.
@@ -49,3 +49,40 @@ Consultar junto com `GUIA-DO-CODIGO.md` (setores do código) e `IDENTIDADE.md` (
 - Fundador 2026: quem criou conta até 31/12/2026 (Vitor, jheny e Mateus já entram) ganha o emblema exclusivo 🃏✦ Fundador 2026 — selecionável no Perfil, com selo dourado ao lado do nome no ranking e na partida. Depois de 2026 ninguém mais ganha; convidado não tem.
 - Beta Tester: quem testou o jogo no começo (Vitor e Mateus) tem o emblema exclusivo 🧪 Beta Tester — selecionável no Perfil, com selo ao lado do nome no ranking, no perfil, no menu e na partida. Convidado não tem.
 - Ranking global na nuvem: Ranqueado +25/−15; Campanha Veterano +5/fase, Lenda +10/fase, uma vez por fase+dificuldade. Tocar num nome do ranking abre o perfil do jogador (estatísticas de gameplay e emblemas). Pontos bônus 🎁 podem ser concedidos pelo admin e somam no total.
+
+
+## Chefões finais (2027-01-02)
+
+- **Regra permanente: a conta admin tem tudo liberado, inclusive tudo que
+  for adicionado daqui em diante.** Demônio e Anjo são jogáveis só pelo
+  admin; jogador comum e convidado não escolhem essas classes em nenhum
+  modo (mas podem enfrentar o admin usando uma delas online).
+- Cada chefão é **uma classe com 3 habilidades e 3 dados por turno** (um
+  dado por habilidade), com animação e som próprios. Isso **não** é o
+  plano antigo de Lenda multiclasse (2 classes) — é uma classe só.
+- **😈 Demônio** (fase 7, penúltimo): 🩸 **Pacto de Sangue** 🎲5-6 —
+  sacrifica um minion próprio, outro ganha **+3 ⚔ permanente**;
+  🔥 **Chama do Inferno** 🎲6 — **1 de dano** em todos os minions inimigos
+  completos; 👻 **Alma Roubada** 🎲4-6 — a última tropa inimiga caída
+  volta do lado do Demônio com arma cheia e só **♥1**, em stand by, sem
+  ocupar acampamento (se cair de novo, vai pro cemitério do Demônio).
+  Cenário: mesa preta carvão, relâmpagos ocasionais, brasas neon
+  vermelhas sutis nas bordas. Trilha eletrônica épica de ~3 min.
+  Vencer: título+emblema **Matador de Demônios**. No fim, ele desiste
+  reclamando — sem xingamento pesado (jogo de família).
+- **👼 Anjo** (fase 8, final): ✨ **Bênção** 🎲4-6 — cura até **2 ♥** de
+  um minion próprio (**não cura PV**); ⚖️ **Julgamento** 🎲6 — bane a
+  arma do minion inimigo mais forte (guerreiro fica sem arma, em
+  prontidão; vale até em lendário, é habilidade, não armadilha);
+  🛡️ **Escudo de Luz** 🎲6, cooldown 2 — Repelir **♥5 virado grátis**,
+  sem gastar carta e sem ocupar acampamento (conta nos limites de
+  2 Repelir e 5 corpos; se perder o acampamento, dissipa, não volta pra
+  mão). Cenário branco celestial limpo, detalhes dourados, partículas de
+  luz sutis. Trilha épica com trompetes de ~3 min. **O Anjo não morre:**
+  ao chegar a **♥1**, reconhece o esforço do jogador, entende que ele
+  não vai desistir, aceita a derrota e encerra a luta. Vencer:
+  título+emblema **Lutou com Anjo** (referência a Jacó).
+- Vencer chefão **não** desbloqueia a classe pra jogador comum. Pontos de
+  ranking normais: +5 no Veterano, +10 na Lenda, uma vez por fase.
+  Deck do chefão: receita própria de 31 cartas; Veterano com curva +1
+  (teto ⛺8), Lenda com deck normal (jogador ♥1 × chefe ♥6).

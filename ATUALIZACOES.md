@@ -16,6 +16,35 @@ direito). Este arquivo é o espelho em texto do `CHANGELOG` que mora no
 
 ---
 
+## v2.1 — 2 de janeiro de 2027 · 😈👼 Chefões finais: Demônio e Anjo
+
+- A Campanha ganhou dois chefões finais, só no 🔥 Veterano e na 💀 Lenda
+  (agora são 8 fases nesses modos, em sequência depois da fase 6;
+  Aprendiz/Casual seguem com 6): fase 7 😈 Demônio, o Senhor do Pacto, e
+  fase 8 👼 Anjo, o Juiz da Luz. Os dois falam durante a luta, com
+  diálogos próprios.
+- Cada chefão é uma classe com 3 habilidades e 3 dados por turno (um dado
+  por habilidade), com animação e som próprios. Demônio: 🩸 Pacto de
+  Sangue (🎲5-6, sacrifica um minion e outro ganha +3 ⚔), 🔥 Chama do
+  Inferno (🎲6, 1 de dano em todos os seus minions) e 👻 Alma Roubada
+  (🎲4-6, sua última tropa caída volta do lado dele com ♥1). Anjo:
+  ✨ Bênção (🎲4-6, cura 2 ♥ de um minion — não cura PV), ⚖️ Julgamento
+  (🎲6, bane a arma do seu minion mais forte) e 🛡️ Escudo de Luz (🎲6,
+  cooldown 2, Repelir ♥5 grátis virado).
+- Cenários e músicas próprios: contra o Demônio a mesa fica preta carvão,
+  com relâmpagos e brasas neon vermelhas sutis nas bordas, e a trilha é
+  eletrônica e épica, com cerca de 3 minutos. Contra o Anjo o cenário é
+  branco celestial com detalhes dourados e partículas de luz, e a trilha
+  é épica com trompetes, também com cerca de 3 minutos.
+- O Anjo não morre: ao chegar a ♥1 ele reconhece o seu esforço, aceita a
+  derrota e encerra a luta. O Demônio desiste reclamando no final (sem
+  xingamento pesado — jogo de família).
+- Vencer os chefões rende título e emblema novos: 😈 Matador de Demônios
+  e 👼 Lutou com Anjo (como Jacó, que lutou com o anjo) — aparecem no
+  Perfil, no ranking e no perfil do jogador. As classes Demônio e Anjo
+  não são jogáveis pra jogadores comuns: só a conta admin tem tudo
+  liberado, inclusive tudo que for adicionado daqui em diante.
+
 ## v2.0 — 2 de janeiro de 2027 · 🛠 Painel admin, perfil no ranking e Beta Tester
 
 - Novo emblema exclusivo 🧪 Beta Tester pra quem testou o jogo no começo

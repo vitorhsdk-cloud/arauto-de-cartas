@@ -32,3 +32,14 @@ Todos os decks têm 31 cartas: acampamentos ⛺ + guerreiros ♥ + armas ⚔ + 1
 
 ## Presets genéricos (solo)
 - Leve 28 · Equilibrado 31 · Pesado 36. Construtor personalizado: 20–40 cartas, Volta só amarelo (receita antiga com Volta verde/vermelha é convertida pra amarela ao importar/carregar).
+
+
+## Decks dos chefões finais (só Veterano/Lenda; classe só do admin)
+
+- 😈 **Demônio** ⛺ 6,7,7,6,7 · ♥ 4,5,4,5,3,4,5 · ⚔ 5,6,5,4,6,5,4 —
+  armas altas pro Pacto de Sangue somar +3 e corpos pra sacrificar.
+- 👼 **Anjo** ⛺ 7,7,8,7,6 · ♥ 5,5,4,5,4,5,4 · ⚔ 4,5,5,4,6,5,4 —
+  acampamentos altos e guerreiros firmes pra Bênção manter o campo.
+- Veterano (curva +1, teto ⛺8): Demônio ⛺ 7,8,8,7,8 · ♥ 5,6,5,6,4,5,6 ·
+  ⚔ 6,7,6,5,7,6,5. Anjo ⛺ 8,8,8,8,7 · ♥ 6,6,5,6,5,6,5 ·
+  ⚔ 5,6,6,5,7,6,5. Lenda: deck normal da classe.

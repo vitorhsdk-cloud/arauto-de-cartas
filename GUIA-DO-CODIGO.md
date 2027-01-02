@@ -52,8 +52,8 @@ No topo do `index.html` há o mesmo mapa resumido.
 | 07 | Visual dos painéis e menus | Deck, regras, ranking, perfil, editor, menu inicial, sala online | `.menu-overlay`, `.overlay` |
 | 08 | Telas (HTML) | Esqueleto da página + texto fixo da aba Regras | `view-partida`, `view-deck`, `view-regras` |
 | 10 | Estado e config | Números gerais e variáveis globais da partida | `settings`, `G`, `MP`, `menuOpen` |
-| 11 | **Classes (definição) e decks (receitas)** | Nome/ícone/dado/cooldown/descrição de cada classe; receita do deck padrão e de cada classe | `CLASSES`, `CLASS_IDS`, `DECK01`, `CLASS_DECKS` |
-| 12 | **Campanha, chefes e diálogos** | 6 fases, dificuldades, chefes com nome e falas, desbloqueios, títulos | `CAMPAIGN`, `CAMPAIGN_DIFFS`, `BOSSES`, `bossSay` |
+| 11 | **Classes (definição) e decks (receitas)** | Nome/ícone/dado/cooldown/descrição de cada classe (6 jogáveis + Demônio/Anjo só do admin, 3 habilidades/3 dados); receita do deck padrão e de cada classe | `CLASSES`, `CLASS_IDS`, `BOSS_CLASS_IDS`, `playableClassIds`, `DECK01`, `CLASS_DECKS` |
+| 12 | **Campanha, chefes e diálogos** | 6 fases (Aprendiz/Casual) / 8 (Veterano/Lenda, com 😈 Demônio e 👼 Anjo), dificuldades, chefes com nome e falas, desbloqueios, títulos | `CAMPAIGN`, `campaignPhaseCount`, `CAMPAIGN_DIFFS`, `BOSSES`, `bossSay`, `SPECIAL_TITLES` |
 | 13 | Perfil e decks personalizados | Emblema (Fundador 2026, Beta Tester, concedidos), aura neon, título, editor/importar receita (código ADC1), concessões/estatísticas salvas no perfil | `playerProfile`, `FOUNDER_EMBLEM`, `BETA_EMBLEM`, `isFounderAccount`, `isBetaAccount`, `sanitizeGrants`, `sanitizeStats`, `customDecks`, `encodeDeckCode` |
 | 14 | Ranking, contas e nuvem | Pontos/tiers, login local (incl. admin/admin), sincronização, ranking global clicável (popup de perfil/estatísticas) e painel administrativo | `RANK_TIERS`, `loadAccounts`, `SUPA_URL`, `sbRpc`, `grantFor`, `showPlayerProfile`, `adminMutate` |
 | 15 | **Sons** | Efeitos por ação e por classe (WebAudio, sem arquivos de áudio) | `sfx(`, `attackSfx`, `chainRattle`, `metalRing` |
@@ -338,3 +338,50 @@ comentário do setor mexido.
   = tela certa.
 - **Log/registro**: o texto cronológico da partida que o Vitor cola na
   conversa para analisar; cada fato importante tem um `log(...)`.
+
+
+## Chefões finais — Demônio e Anjo (2027-01-02)
+
+- **Regra permanente (pedido do Vitor): a conta admin tem TUDO liberado —
+  inclusive tudo que for adicionado daqui em diante.** Toda novidade
+  (classe, fase, emblema, título, modo) nasce acessível pro admin sem
+  precisar desbloquear. Classes de chefão (Demônio/Anjo) são jogáveis
+  **só** pelo admin: jogador comum e convidado nunca escolhem
+  (`playableClassIds()`, `isClassUnlocked()`), mas enfrentam o admin
+  usando uma delas no multiplayer (o estado sincroniza normalmente).
+- Fases 7 (😈 Demônio) e 8 (👼 Anjo) só existem no Veterano/Lenda, em
+  sequência depois da 6 (`campaignPhaseCount(diff)` = 6 ou 8;
+  `campaignPlayable` barra 7/8 fora do Veterano/Lenda até pro admin).
+  Progresso salvo guarda 8 posições; posições 7/8 do Aprendiz/Casual são
+  ignoradas na normalização. Título de zerar Aprendiz/Casual = 6 fases;
+  Veterano/Lenda = 8. Abrir Veterano/Lenda = zerar as 6 do Casual.
+- Cada chefão: 1 classe, 3 habilidades, 3 dados/turno (`abilities` em
+  `CLASSES`, `runBossDice`, `advanceBossQueue` pro jogador admin,
+  `aiUseOneClass` pra IA). Demônio: Pacto 🎲5-6 (sacrifica minion, outro
+  +3 ⚔ via `extraAtk`), Chama 🎲6 (1 dano em minions inimigos completos),
+  Alma 🎲4-6 (última tropa inimiga caída volta ♥1, stand by, sem
+  acampamento, `soulStolen`). Anjo: Bênção 🎲4-6 (cura até 2 ♥ de minion,
+  nunca PV), Julgamento 🎲6 (bane arma do mais forte via
+  `disarmMonster`), Escudo 🎲6 cooldown 2 (Repelir ♥5 sintético
+  `lightShield`: grátis, sem espaço, não volta pra mão nem vai ao
+  cemitério; cooldown em `abilityCooldowns.shield`).
+- Anjo não morre: `checkWin` encerra em ♥1 com fala de reconhecimento.
+  Demônio desiste reclamando (sem xingamento pesado). Diálogos completos
+  em `BOSSES[6]`/`BOSSES[7]`.
+- Recompensa: título+emblema `demonSlayer` (Matador de Demônios) e
+  `angelWrestler` (Lutou com Anjo) via `SPECIAL_TITLES` — Perfil, popups,
+  ranking, perfil de outro jogador e painel admin. Vencer NÃO desbloqueia
+  a classe pra jogador comum. Pontos: +5 Veterano / +10 Lenda por fase,
+  uma vez.
+- Cenário: `body.boss-demon` (mesa preta carvão, relâmpagos, brasas neon
+  vermelhas nas bordas) e `body.boss-angel` (branco celestial dourado,
+  partículas de luz), via `syncBossScene()` + `.boss-scene` no render —
+  sempre sutil, nunca no centro, `pointer-events:none`, respeita
+  `prefers-reduced-motion`.
+- Música: trilhas épicas ~3 min geradas por seções (`buildEpicTrack`:
+  Demônio eletrônica pesada, Anjo com trompetes/metais), agendadas em
+  janelas de ~12s em `playCampaignSegment(phase,start,offset)` — nunca
+  milhares de osciladores de uma vez. Fadiga corta e volta pra trilha.
+- Animações/sons por habilidade: `abilityFx` + `sfx` `pact`,
+  `hellFlame`, `soulSteal`, `blessing`, `judgment`, `lightShield`;
+  eventos remotos reconhecidos em `mpShowRemoteEvents`.
