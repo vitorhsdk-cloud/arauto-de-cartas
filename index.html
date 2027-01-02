@@ -118,15 +118,17 @@
     font-size:19px;line-height:1;place-items:center;
     -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
   body.in-game .pause-btn{display:grid}
-  /* perigo na mesa (decisao do Vitor): SEM pulso — ele pediu pra
-     tirar o pulsar de saturacao da fadiga (2026-12-31), entao deck
-     zerado nao mexe mais na cor da mesa (a trilha da fadiga segue).
-     O que fica e dessaturacao FIXA perto da morte: 2 PV = cores
-     bem apagadas; 1 PV = quase cinza, um pouco mais escuro.
-     A entrada/saida e gradual (transicao de 3s) pra ninguem
-     perceber um corte seco. So a mesa dessatura — menus e
-     overlays ficam normais. Quem liga/desliga as classes e
-     syncDangerFx() (§19), a cada render. */
+  /* perigo na mesa (decisao do Vitor, reafirmada em 2027-01-01:
+     "o jogo ta pulsando cinza ao entrar em fadiga. Nao quero isso,
+     escala de cinza somente se a vida tiver baixa"): SEM pulso e
+     SEM qualquer efeito de cor ligado a fadiga — deck zerado nao
+     mexe na cor da mesa (so a trilha e o aviso 🂠 seguem). Escala
+     de cinza SOMENTE pela vida baixa do jogador, fixa: 2 PV =
+     cores bem apagadas; 1 PV = quase cinza, um pouco mais escuro.
+     A entrada/saida e gradual (transicao de 3s), nunca animacao
+     repetindo. So a mesa dessatura — menus e overlays ficam
+     normais. Quem liga/desliga as classes e syncDangerFx() (§19),
+     a cada render, olhando so o PV. */
   body.in-game .table{transition:filter 3s ease}
   body.in-game.danger-mid .table{filter:saturate(.5) brightness(.93)}
   body.in-game.danger-low .table{filter:saturate(.18) brightness(.88)}
@@ -4518,13 +4520,14 @@ function setInGame(on){
   document.body.classList.toggle("in-game",!!on);
   if(!on) document.body.classList.remove("danger-mid","danger-low");
 }
-/* saturacao da mesa conforme o PV do JOGADOR (decisao do Vitor):
-   SEM pulso — o pulsar da fadiga foi removido a pedido dele
-   (2026-12-31) e deck zerado nao mexe mais na cor. Fica so a
-   dessaturacao fixa: 2 PV = cores apagadas; 1 PV = quase cinza.
-   So durante a partida — menu e fim de jogo nao mexem na tela.
-   Chamado a cada render(); o CSS (§02) cuida da transicao
-   gradual, entao ligar/desligar aqui nunca e abrupto. */
+/* saturacao da mesa conforme o PV do JOGADOR (decisao do Vitor,
+   reafirmada em 2027-01-01): SEM pulso e SEM efeito de cor da
+   fadiga — deck zerado nao entra nesta conta, so o PV. Escala de
+   cinza somente com vida baixa, fixa: 2 PV = cores apagadas;
+   1 PV = quase cinza. So durante a partida — menu e fim de jogo
+   nao mexem na tela. Chamado a cada render(); o CSS (§02) cuida
+   da transicao gradual, entao ligar/desligar aqui nunca e abrupto
+   nem oscila: com o PV parado, a cor fica parada. */
 function syncDangerFx(){
   var inMatch=!!(G&&G.me&&!menuOpen&&!G.over&&
     document.body.classList.contains("in-game"));
