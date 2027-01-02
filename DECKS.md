@@ -62,3 +62,44 @@ Todos os decks têm 31 cartas: acampamentos ⛺ + guerreiros ♥ + armas ⚔ + 1
   (≥13 turnos → agressivo) e pelo aproveitamento (<45% → defensivo) e
   foco pela classe — só pré-seleciona, quem decide é o jogador.
   Código: `generateAutoDeck`/`autoDeckSuggestion`/`renderAutoDeck` (§13).
+
+## Decks mistos multiclasse (30 combinações ordenadas, 2027-01-02)
+- Um deck pronto pra **cada combinação ordenada** das 6 classes normais: 6 escolhas pra primeira × 5 pra segunda = **30 decks**. A **ordem importa**: a primeira classe é a **base** (⅔ da receita) e a segunda é o **tempero** (⅓ + a assinatura dela, tirando 1 ponto de outro lugar pra não inflar o total). Espadachim + Médico ≠ Médico + Espadachim.
+- Assinatura da segunda classe: ⚔️ Espadachim sobe uma arma (−1 acampamento) · 🩺 Médico sobe um acampamento (−1 arma) · 🔧 Engenheiro sobe um acampamento até 7 (−1 arma) · 🪓 Berserker sobe um guerreiro (−1 arma) · 🏹 Arqueiro sobe um guerreiro até 5 (−1 arma) · 📯 Recrutador sobe um acampamento (−1 guerreiro).
+- Todos com **31 cartas** (19 numéricas + as 12 habilidades de sempre). Aparece na escolha de deck do multiclasse — **Veterano fases 7–8** (contra 😈 Demônio e 👼 Anjo) e **Multiclasses do multiplayer** — ao lado de deck da classe (o da primeira), deck padrão, deck personalizado e 🤖 deck automático. Código: `MIXED_DECKS`/`mixedDeckKind` (§11), kind `mixed:primeira>segunda`.
+### Base ⚔️ Espadachim
+- ⚔️ **Espadachim + 🩺 Médico** — ⛺ 8,7,7,6,6 · ♥ 5,5,4,4,4,3,3 · ⚔ 6,6,6,5,5,5,3
+- ⚔️ **Espadachim + 🔧 Engenheiro** — ⛺ 7,7,7,7,6 · ♥ 5,5,4,4,4,3,3 · ⚔ 6,6,5,5,5,5,3
+- ⚔️ **Espadachim + 🪓 Berserker** — ⛺ 7,7,7,6,6 · ♥ 6,5,5,5,4,4,3 · ⚔ 6,5,5,5,5,4,3
+- ⚔️ **Espadachim + 🏹 Arqueiro** — ⛺ 7,7,7,6,6 · ♥ 5,5,5,4,4,3,3 · ⚔ 6,6,6,5,5,5,3
+- ⚔️ **Espadachim + 📯 Recrutador** — ⛺ 8,7,7,7,6,6 · ♥ 5,5,4,4,4,3,3 · ⚔ 6,6,5,5,5,5
+### Base 🩺 Médico
+- 🩺 **Médico + ⚔️ Espadachim** — ⛺ 8,7,7,7,5 · ♥ 5,5,5,4,4,4,3 · ⚔ 6,5,5,5,4,4,4
+- 🩺 **Médico + 🔧 Engenheiro** — ⛺ 8,7,7,7,7 · ♥ 5,5,5,4,4,4,3 · ⚔ 5,5,5,4,4,3,3
+- 🩺 **Médico + 🪓 Berserker** — ⛺ 8,7,7,7,6 · ♥ 6,5,5,5,4,4,3 · ⚔ 5,5,5,4,4,4,3
+- 🩺 **Médico + 🏹 Arqueiro** — ⛺ 8,7,7,7,6 · ♥ 5,5,5,5,4,4,3 · ⚔ 5,5,5,4,4,4,3
+- 🩺 **Médico + 📯 Recrutador** — ⛺ 8,8,8,7,7,6 · ♥ 5,5,5,4,4,4,3 · ⚔ 5,5,5,4,4,4
+### Base 🔧 Engenheiro
+- 🔧 **Engenheiro + ⚔️ Espadachim** — ⛺ 7,7,6,5,5 · ♥ 5,4,4,4,4,4,3 · ⚔ 6,5,5,5,4,4,4
+- 🔧 **Engenheiro + 🩺 Médico** — ⛺ 8,7,6,6,5 · ♥ 5,4,4,4,4,4,3 · ⚔ 5,5,4,4,4,3,3
+- 🔧 **Engenheiro + 🪓 Berserker** — ⛺ 7,7,6,6,5 · ♥ 6,5,5,5,4,4,3 · ⚔ 5,5,4,4,4,4,3
+- 🔧 **Engenheiro + 🏹 Arqueiro** — ⛺ 7,7,6,6,5 · ♥ 5,5,4,4,4,4,3 · ⚔ 5,5,4,4,4,4,3
+- 🔧 **Engenheiro + 📯 Recrutador** — ⛺ 8,7,7,6,6,6 · ♥ 5,4,4,4,4,4,3 · ⚔ 5,5,4,4,4,4
+### Base 🪓 Berserker
+- 🪓 **Berserker + ⚔️ Espadachim** — ⛺ 8,7,7,7,6,5 · ♥ 6,6,5,5,5,4,4 · ⚔ 6,5,5,5,4,4
+- 🪓 **Berserker + 🩺 Médico** — ⛺ 8,8,7,7,7,6 · ♥ 6,6,6,5,5,5,4 · ⚔ 5,4,4,3,3,3
+- 🪓 **Berserker + 🔧 Engenheiro** — ⛺ 8,7,7,7,7,6 · ♥ 6,5,5,5,5,5,4 · ⚔ 5,4,4,3,3,3
+- 🪓 **Berserker + 🏹 Arqueiro** — ⛺ 8,7,7,7,6,6 · ♥ 6,6,6,6,5,5,5 · ⚔ 5,4,4,3,3,3
+- 🪓 **Berserker + 📯 Recrutador** — ⛺ 8,8,7,7,6,6 · ♥ 6,6,5,5,5,4,3 · ⚔ 5,4,4,4,3,3
+### Base 🏹 Arqueiro
+- 🏹 **Arqueiro + ⚔️ Espadachim** — ⛺ 7,7,7,6,5 · ♥ 5,5,5,5,5,4,4,4 · ⚔ 6,6,5,5,4,4
+- 🏹 **Arqueiro + 🩺 Médico** — ⛺ 8,7,7,6,6 · ♥ 5,5,5,5,5,4,4,4 · ⚔ 6,5,5,4,3,3
+- 🏹 **Arqueiro + 🔧 Engenheiro** — ⛺ 7,7,7,7,6 · ♥ 5,5,5,5,5,4,4,4 · ⚔ 6,5,5,4,3,3
+- 🏹 **Arqueiro + 🪓 Berserker** — ⛺ 7,7,7,6,6 · ♥ 6,5,5,5,5,4,4,4 · ⚔ 6,5,5,4,3,3
+- 🏹 **Arqueiro + 📯 Recrutador** — ⛺ 8,7,7,7,6,6 · ♥ 5,5,5,5,5,4,3 · ⚔ 6,5,5,4,4,3
+### Base 📯 Recrutador
+- 📯 **Recrutador + ⚔️ Espadachim** — ⛺ 8,8,7,7,7,6 · ♥ 5,5,4,4,4,4,3 · ⚔ 6,5,5,5,4,4
+- 📯 **Recrutador + 🩺 Médico** — ⛺ 8,8,8,7,7,7 · ♥ 5,5,4,4,4,4,3 · ⚔ 5,5,4,4,3,3
+- 📯 **Recrutador + 🔧 Engenheiro** — ⛺ 8,8,7,7,7,7 · ♥ 5,5,4,4,4,4,3 · ⚔ 5,5,4,4,3,3
+- 📯 **Recrutador + 🪓 Berserker** — ⛺ 8,8,7,7,7,7,7 · ♥ 6,5,5,5,4,4 · ⚔ 5,5,4,4,3,3
+- 📯 **Recrutador + 🏹 Arqueiro** — ⛺ 8,8,7,7,7,7 · ♥ 5,5,5,5,4,4,3 · ⚔ 5,5,4,4,3,3

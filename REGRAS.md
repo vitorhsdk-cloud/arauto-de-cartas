@@ -67,8 +67,15 @@ Consultar junto com `GUIA-DO-CODIGO.md` (setores do código) e `IDENTIDADE.md` (
   Lenda multiclasse (chefes 2 classes) — o chefão é uma classe só.
 - **Jogador multiclasse no Veterano (2027-01-02):** só no 🔥 Veterano,
   nas fases 7 e 8, o jogador escolhe **duas classes** contra o chefão
-  (cada uma com dado/cooldown próprios; deck da classe = o da primeira).
-  Resto do Veterano e a Lenda inteira seguem com 1 classe.
+  (cada uma com dado/cooldown próprios). Resto do Veterano e a Lenda
+  inteira seguem com 1 classe.
+- **Decks mistos multiclasse (2027-01-02):** **30 decks**, um pra cada
+  combinação **ordenada** das 6 classes normais (6×5; a ordem importa —
+  primeira = base ⅔ da receita, segunda = tempero ⅓ + assinatura).
+  Na escolha de deck do multiclasse (Veterano fases 7–8 e Multiclasses
+  do multiplayer) as opções são: **deck misto** da combinação, deck da
+  primeira classe, deck padrão, deck personalizado e 🤖 deck automático
+  (ajuste das duas classes). Receitas em `DECKS.md`.
 - **😈 Demônio** (fase 7, penúltimo): 🩸 **Pacto de Sangue** 🎲5-6 —
   sacrifica um minion próprio, outro ganha **+3 ⚔ permanente**;
   🔥 **Chama do Inferno** 🎲6 — **1 de dano** em todos os minions inimigos

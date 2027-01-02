@@ -16,6 +16,26 @@ direito). Este arquivo é o espelho em texto do `CHANGELOG` que mora no
 
 ---
 
+## v2.4 — 2 de janeiro de 2027 · 🎖🎖 30 decks mistos multiclasse
+
+- Agora cada combinação de duas classes tem um deck próprio: são
+  **30 decks mistos** — 6 escolhas pra primeira classe × 5 pra segunda.
+  A **ordem importa**: a primeira é a **base** do deck (⅔ da receita) e
+  a segunda é o **tempero** (⅓ + a assinatura dela). Espadachim +
+  Médico é um deck; Médico + Espadachim é outro.
+- 🔥 No **Veterano**, contra o 😈 Demônio e o 👼 Anjo: escolheu as duas
+  classes, a tela de deck abre com o **deck misto** da sua combinação
+  no topo — ao lado do deck da primeira classe, do deck padrão, do
+  personalizado e do 🤖 automático (que agora soma o ajuste das duas
+  classes).
+- 🎖🎖 No **Multiclasses do multiplayer** é igual: escolheu as duas
+  classes na sala, aparece a escolha do deck (misto, da primeira
+  classe, padrão, personalizado ou automático) — a partida só começa
+  depois que os dois escolherem classe e deck.
+- Quer mexer no misto? No personalizado, criar um deck novo já nasce
+  da receita do deck misto da sua combinação, pra ajustar carta por
+  carta e salvar em Meus decks.
+
 ## v2.3 — 2 de janeiro de 2027 · 😈👼 Chefões com ritmo novo — e você de 2 classes no Veterano
 
 - Demônio e Anjo não rolam mais os 3 dados de uma vez: cada um tem 3

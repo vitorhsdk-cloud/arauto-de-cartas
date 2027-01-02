@@ -399,8 +399,23 @@ comentário do setor mexido.
   escolha em `renderCampaignClassPick` com `campaignPickedClasses`,
   desfazer e aleatória que completa; `campaignDeckPick.classes` →
   `beginCampaignPhase(...,classes)` → `playerClasses` → `startMatch`
-  `setSideClasses`). Deck da classe = primeira. Resto do Veterano e
-  Lenda: 1 classe.
+  `setSideClasses`). Resto do Veterano e Lenda: 1 classe.
+- **Decks mistos multiclasse (2027-01-02):** `MIXED_DECKS` (§11) com os
+  **30 decks ordenados** das 6 classes normais (kind
+  `mixed:primeira>segunda`, `mixedDeckKind`/`parseMixedDeckKind`;
+  `deckRecipe` resolve misto/classe/padrão/personalizado/veterano num
+  lugar só). Campanha: `renderCampaignDeckPick` mostra misto (topo),
+  classe, padrão, personalizado e 🤖 automático quando há 2 classes;
+  `beginCampaignPhase` só aceita o misto que casa com a ordem escolhida.
+  Multiplayer Multiclasses: `mpChooseClass` **não** marca pronto com as
+  2 classes — abre `mpDeckPickHTML` na sala e `mpChooseDeck` marca
+  pronto (pickId novo, `deckTotal` viaja com ack); `mpDeckRecipe` usa
+  `MP.myDeckKind`. Personalizado/automático na sala usam contexto `mp`
+  (`showMpCustomPopup`, `saveCustomDeck`/`autoDeckBack`/`deckEditorBack`/
+  `deckImportBack`); `renderMpRoomPanel` não redesenha com modal aberto.
+  Automático soma o ajuste das duas classes
+  (`generateAutoDeck(...,cls2)`); criar personalizado no multiclasse
+  nasce da receita do misto. Receitas em `DECKS.md`.
 - Cenário: `body.boss-demon` (mesa preta carvão, relâmpagos, brasas neon
   vermelhas nas bordas) e `body.boss-angel` (**branco limpo** celestial,
   dourado discreto, partículas sutis — refeito 2027-01-02, sem fundo

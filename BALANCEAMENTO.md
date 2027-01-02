@@ -47,3 +47,14 @@ Ajustes de 2027-01-01 (deck B do Berserker + nerf do Arqueiro, abaixo) ainda sem
   **2 classes** contra o chefão. **Sem simulação nova** — os % acima são
   do ritmo antigo (3 dados, jogador 1 classe); conferir no playtest se
   o conjunto não pendeu demais pro jogador.
+
+- **Decks mistos multiclasse (2027-01-02, pedido do Vitor)**: 30 decks
+  ordenados (6×5), todos 31 cartas. Construção: mistura ponderada das
+  receitas das duas classes (primeira ⅔, segunda ⅓, quantidades e
+  valores arredondados) + assinatura da segunda classe deslocando
+  1 ponto (sobe o traço dela, tira de outro lugar) — sem inflar o
+  total; soma numérica entre 88 (Engenheiro+Médico) e 104
+  (Berserker+Espadachim / Recrutador+Berserker), na faixa dos decks de
+  classe (88–102). **Sem simulação ainda** — conferir no playtest
+  contra os chefões do Veterano (deck +1) se o misto acompanha sem
+  passar do ponto; receitas em `DECKS.md`.
