@@ -11,6 +11,7 @@ Consultar junto com `GUIA-DO-CODIGO.md` (setores do código) e `IDENTIDADE.md` (
 - Até 3 acampamentos por turno; substituição só com 3 slots ocupados.
 - Minion convocado com arma entra em standby e ataca no próximo turno, mas bloqueia. Guerreiro já em campo ganhando arma ataca no mesmo turno.
 - Compra 2 por turno; primeiro não compra no turno 1, segundo compra 3 no turno 1. Mão máx. 6 no fim do próprio turno.
+- **Mulligan (2027-01-02):** mão inicial é sorteio puro de 6 (sem combo montado). Antes da primeira carta, trocar a mão inteira (mesmo tamanho): **até 3× no Aprendiz/Casual** da Campanha, **1× no Veterano/Lenda**, nos outros modos solo e no multiplayer. IA troca 1× sozinha se a mão não convoca minion. **Status da mão só no Aprendiz/Casual** (selo no meio da tela ~0,7s ao abrir o turno 1 e a cada mulligan): 🚫 Impossível (sem acampamento+guerreiro+arma cabendo, nem defesa), ⚠️ Fraca (não convoca minion, só Repelir/guerreiro sozinho), ✅ Boa (1 par completo = minion convocável), 🌟 Excelente (2 pares, ou par + Repelir/armadilha). Veterano/Lenda/multiplayer sem status.
 - Deck zerado: −1 ♥ a cada turno encerrado (fadiga). Não reembaralha, exceto Loucura.
 - Dano fica marcado. Regeneração 1 ♥/turno só na Campanha (e opção de teste).
 

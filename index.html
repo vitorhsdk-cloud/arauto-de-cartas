@@ -519,6 +519,25 @@
   .event-banner.good{border-color:#51cf66}
   .event-banner.wild{border-color:#e08cff}
   .event-banner.out,.big-reveal.out{opacity:0}
+  /* status da mao inicial (so Aprendiz/Casual): selo legivel no
+     meio da tela por ~0,7s ao abrir o turno 1 e a cada mulligan,
+     pra decidir se troca a mao. Nao bloqueia toque. */
+  .hand-status{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+    min-width:min(78vw,320px);max-width:88vw;text-align:center;
+    background:rgba(10,14,12,.94);border:3px solid var(--gold);border-radius:18px;
+    padding:14px 20px 12px;color:#fff;pointer-events:none;
+    box-shadow:0 18px 44px rgba(0,0,0,.55);
+    animation:eventIn .22s cubic-bezier(.2,1.35,.4,1);
+    transition:opacity .16s ease}
+  .hand-status.out{opacity:0}
+  .hand-status .hs-label{font-family:Fredoka,sans-serif;font-weight:700;
+    font-size:clamp(30px,9vw,42px);line-height:1.05;letter-spacing:.5px}
+  .hand-status .hs-hint{font-weight:800;font-size:14.5px;line-height:1.3;
+    color:rgba(255,255,255,.88);margin-top:4px}
+  .hand-status.lv0{border-color:#ff6b6b}.hand-status.lv0 .hs-label{color:#ff8787}
+  .hand-status.lv1{border-color:#ffa94d}.hand-status.lv1 .hs-label{color:#ffc078}
+  .hand-status.lv2{border-color:#51cf66}.hand-status.lv2 .hs-label{color:#8ce99a}
+  .hand-status.lv3{border-color:#e08cff}.hand-status.lv3 .hs-label{color:#e8b3ff}
   @keyframes eventIn{from{opacity:0;transform:translate(-50%,-42%) scale(.82)}
     to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
   .fx-slot-flash{animation:slotFlash .95s ease}
@@ -526,7 +545,7 @@
     35%{box-shadow:0 0 0 5px rgba(245,179,1,.95),0 0 22px 7px rgba(245,179,1,.75)}}
   @media (prefers-reduced-motion: reduce){
     .targetable,.fx-target,#fx .arrow-line,.hand.discarding .card{animation:none}
-    .fx-toast,.big-reveal,.event-banner,.fx-slot-flash,.fx-pop,.fx-shake,.boss-bubble,.tut-tip{animation:none}
+    .fx-toast,.big-reveal,.event-banner,.hand-status,.fx-slot-flash,.fx-pop,.fx-shake,.boss-bubble,.tut-tip{animation:none}
     .floater{animation-duration:.01s}
   }
 
@@ -1408,6 +1427,7 @@
         <li>Deck de <b>20–40 cartas</b> montado por você, 1×1 contra a IA. <b>Decks balanceados:</b> a IA usa a <b>mesma receita</b> do seu deck (quantidades e curva de valores idênticas, só embaralha diferente) e os valores são de <b>curva fixa</b> por estilo, não sorteados carta a carta — ninguém perde porque rolou só carta baixa. Os presets têm <b>12 habilidades</b> (+2 e Volta em dobro, <b>Bloqueio só 1 de cada cor</b> — vermelho, amarelo e verde — e a bola preta ×1): <b>Leve 28</b> (4/6/6/12, espaço máx ⛺19), <b>Equilibrado 31</b> (6/7/6/12, ⛺21 — a receita do deck padrão, balanceada pra qualquer classe) e <b>Pesado 36</b> (6/9/9/12, ⛺25). No construtor, forçar habilidade além das 12 vagas <b>nunca duplica Bloqueio nem bola preta</b> (a vaga repetida vira +2). Comprando 2 por turno e com fadiga no deck vazio, deck maior cabe sem travar a partida.</li>
         <li><b>Deck não reembaralha:</b> cemitério não volta pro deck. A <b>contagem de cartas do deck dos dois lados fica visível na mesa</b> (🂠 N, ao lado do nome — solo e multiplayer), pra antecipar a fadiga: deck baixo acende em amarelo e zerado em vermelho. Se o <b>deck zerar</b>, o jogador <b>perde 1 ponto de vida a cada turno que encerrar</b> com o deck vazio — vale pra você e pra IA, até alguém cair ou fechar a partida antes de encerrar. <b>Exceção: na Loucura (multiplayer) o deck é infinito</b> — zerou no meio da compra, o <b>cemitério reembaralha de volta pro deck</b> e a compra continua, <b>sem fadiga</b> (o registro avisa o reembaralhamento).</li>
         <li><b>Compra de 2 cartas por turno</b> (em teste), você e a IA, no início do turno de cada um — menos o <b>primeiro jogador no turno 1</b>, que abre com a mão inicial de 6 sem comprar (o dado decide quem é), e <b>quem joga em segundo, que compra 3 cartas no turno 1 dele</b> pra compensar a vantagem do primeiro jogador (depois volta pra 2). Vale solo, contra a IA e no multiplayer. Com o limite de 6 na mão, segurar carta demais força gasto ou descarte — e o deck acaba em metade do tempo, então a fadiga vira relógio mais cedo.</li>
+        <li>🃏 <b>Mulligan:</b> a mão inicial é sorteio puro de 6 cartas. Antes de jogar a primeira carta, o botão <b>Mulligan</b> troca a mão inteira (mesmo tamanho): até <b>3 vezes no Aprendiz e no Casual</b> da Campanha, <b>1 vez no Veterano, na Lenda</b>, nos outros modos solo e no <b>multiplayer</b>. A IA também troca 1 vez se a mão dela não convoca minion. No <b>Aprendiz e no Casual</b>, o <b>status da mão</b> aparece no meio da tela ao abrir o turno 1 e a cada mulligan, em 4 níveis: 🚫 <b>Impossível</b> (sem acampamento + guerreiro + arma que caiba), ⚠️ <b>Fraca</b> (não convoca minion, só Repelir/guerreiro sozinho), ✅ <b>Boa</b> (1 minion pronto) e 🌟 <b>Excelente</b> (2 minions, ou minion + Repelir/armadilha). Veterano, Lenda e multiplayer não mostram o status — lá é olho na mão.</li>
         <li><b>Limite de 6 cartas na mão.</b> Comprou a sétima, um minion voltou pra mão ou <b>ficou sem acampamento e tudo voltou pra mão</b> (ex.: <b>Bloqueio verde</b> baniu o único acampamento), ninguém descarta na hora: o excesso se resolve <b>no fim do turno do dono da mão</b> — gastando as cartas em jogo ou <b>descartando pro cemitério até ficar com 6</b>. Não dá pra encerrar o turno com mais de 6. Vale pra você e pra IA.</li>
         <li>🎖 <b>Classes (6):</b> Médico, Arqueiro, Recrutador, Espadachim, Engenheiro e Berserker — ícone ao lado do nome, toque no seu turno pra usar (dado/cooldown próprios por classe). <b>Convidado: todas liberadas.</b> Na conta, classe se desbloqueia vencendo ela na 🏰 Campanha (🔒 enquanto não vence) — vale pras próximas lutas da própria Campanha, pro Herói e pro 🏆 Ranqueado. No 🎮 Arcade tudo é liberado: 1 classe, Multiclasses (2) ou Loucura (3, ⛺ fixo 30, cartas até 9/9, ♻️ deck infinito sem fadiga). <b>Cada classe tem um deck otimizado próprio</b> (31 cartas, mesmas 12 habilidades): ⚔️ Espadachim de <b>7 guerreiros e 7 armas altas</b>, 🩺 Médico de <b>pares médios que cabem no acampamento</b> e valem reviver, 🔧 Engenheiro de <b>corpos firmes com 5 acampamentos</b> pra fundir (a fusão cura), 🪓 Berserker de <b>vida alta</b> pra apanhar e sobreviver, 🏹 Arqueiro de <b>controle/Repelir</b> e 📯 Recrutador de <b>acampamentos altos</b>. As alternativas são o <b>deck padrão</b> (receita equilibrada) e um <b>deck personalizado</b> de <b>Meus decks</b> no Perfil — montado por você, com receita copiável pra mandar pra outro jogador colar e importar. Na Campanha a escolha é antes de cada luta; no multiplayer ela fica salva no <b>👤 Perfil</b>, classe por classe, com <b>(?)</b> mostrando funcionamento e receita.</li>
         <li>🩺 <b>Médico</b> — 🎲 <b>5 ou 6</b>, cooldown <b>3</b>: revive <b>só a última tropa que caiu em campo</b> (o último guerreiro+arma que foi pro cemitério como tropa — o histórico fica registrado na partida e no registro; <b>não escolhe a melhor</b> e <b>carta descartada da mão não conta</b>), <b>sem ocupar acampamento</b>. Se <b>nenhum par caiu ainda, não ativa</b> (nem gasta a tentativa). Volta com a <b>arma cheia, mas só ♥1 de vida</b> (voltou dos mortos: qualquer lasca derruba; buff de ♥ vale por cima, como em qualquer minion), <b>em prontidão</b> — <b>ataca já no turno em que revive</b> —, dura <b>3 turnos seus</b> (marcados 🩺 na carta) e depois <b>desfalece</b>, voltando ao cemitério. <b>O histórico não zera:</b> se a tropa revivida <b>cair de novo</b> (morta em combate ou desfalecida), ela volta pro cemitério e <b>pode ser revivida outra vez</b>, repetidas vezes — cada queda vira o novo histórico. Com o <b>campo cheio (5/5)</b>, também não revive até abrir vaga.</li>
@@ -4615,30 +4635,113 @@ function discardFromHand(side,card){
       "</b> "+(card.recruit?"(soldado recrutado sai do jogo)":"pro cemitério")+
       " (mão "+side.hand.length+"/"+settings.maxHand+").");
 }
+/* mao inicial = sorteio puro de 6 cartas do deck embaralhado
+   (2027-01-02: nao vem mais combo montado — e o mulligan que
+   conserta mao ruim, igual jogo de carta de verdade) */
 function openingHand(side){
-  function take(pred){ var i=side.deck.findIndex(pred); return i>=0?side.deck.splice(i,1)[0]:null; }
-  var hand=[], best=null;
-  side.deck.filter(function(c){return c.type==="green";}).forEach(function(g){
-    side.deck.filter(function(c){return c.type==="red";}).forEach(function(r){
-      side.deck.filter(function(c){return c.type==="yellow";}).forEach(function(y){
-        if(r.value+y.value<=g.value&&(!best||r.value+y.value>best[1].value+best[2].value)) best=[g,r,y];
-      });
-    });
+  side.hand=[]; draw(side,settings.maxHand);
+}
+/* ================= mulligan + status da mao =================
+   Antes de jogar a primeira carta, o jogador pode trocar a mao
+   inteira (mesmo tamanho): ate 3x no Aprendiz/Casual da Campanha,
+   1x no Veterano, na Lenda, nos outros modos solo e no
+   multiplayer. A IA troca 1x sozinha se a mao dela nao convoca
+   minion (status abaixo de Boa).
+   Status da mao em 4 niveis, SO no Aprendiz/Casual (Veterano/
+   Lenda/multiplayer nao mostram): selo no meio da tela por ~0,7s
+   ao abrir o turno 1 e a cada mulligan, pra decidir se troca.
+   Base: acampamento + guerreiro + arma que caiba no espaco =
+   1 par completo (minion convocavel no turno 1). */
+function mulliganLimit(){
+  if(!MP.active&&gameMode==="campanha"&&
+     (campaignRunDiff==="novice"||campaignRunDiff==="medium")) return 3;
+  return 1;
+}
+function handStatusVisible(){
+  return !MP.active&&gameMode==="campanha"&&
+    (campaignRunDiff==="novice"||campaignRunDiff==="medium");
+}
+function handStatus(side){
+  var greens=[],reds=[],yellows=[],traps=0;
+  side.hand.forEach(function(c){
+    if(c.type==="green") greens.push(c.value);
+    else if(c.type==="red") reds.push(c.value);
+    else if(c.type==="yellow") yellows.push(c.value);
+    else if(isTrap(c)) traps++;
   });
-  if(best){
-    hand.push(take(function(c){return c.id===best[0].id;}));
-    hand.push(take(function(c){return c.id===best[1].id;}));
-    hand.push(take(function(c){return c.id===best[2].id;}));
-  }else{
-    var green=take(function(c){ return c.type==="green"; });
-    if(green) hand.push(green);
-    else{ /* Loucura: sem verde, garante guerreiro+arma na mao */
-      var r=take(function(c){ return c.type==="red"; });
-      var y=take(function(c){ return c.type==="yellow"; });
-      if(r) hand.push(r); if(y) hand.push(y);
+  /* Loucura: acampamento fixo 30, sem carta verde — par e so
+     guerreiro+arma */
+  var fixed=side.fixedCamp!==null&&side.fixedCamp!==undefined;
+  /* espaco TOTAL do turno 1: soma dos acampamentos da mao (max. 3
+     slots, ate 3 por turno) — minion nao precisa caber num
+     acampamento so, e a soma que manda */
+  var space=fixed?side.fixedCamp:greens.slice()
+    .sort(function(a,b){return b-a;}).slice(0,3)
+    .reduce(function(s,v){return s+v;},0);
+  /* melhor plano dentro do espaco: quantos pares completos
+     (guerreiro+arma) cabem, e se sobra espaco pra um Repelir
+     junto de um par. Busca pequena: mao tem no maximo 9 cartas. */
+  var pairs=0,pairPlusRepel=false;
+  (function plan(ri,ys,cost,np,nr){
+    if(cost>space) return;
+    if(np>pairs) pairs=np;
+    if(np>=1&&nr>=1) pairPlusRepel=true;
+    if(ri>=reds.length) return;
+    plan(ri+1,ys,cost,np,nr); /* guerreiro fica na mao */
+    plan(ri+1,ys,cost+reds[ri],np,nr+1); /* vira Repelir */
+    for(var yi=0;yi<ys.length;yi++){
+      var y2=ys.slice(); y2.splice(yi,1);
+      plan(ri+1,y2,cost+reds[ri]+ys[yi],np+1,nr); /* par completo */
     }
-  }
-  side.hand=hand; draw(side,settings.maxHand-hand.length); shuffle(side.hand);
+  })(0,yellows,0,0,0);
+  if(pairs>=2)
+    return {level:3,label:"Excelente",icon:"🌟",
+      hint:pairs+" minions prontos pra convocar"};
+  if(pairs>=1&&(pairPlusRepel||traps>0))
+    return {level:3,label:"Excelente",icon:"🌟",
+      hint:"minion pronto + "+(pairPlusRepel?"Repelir":"armadilha")+" na mão"};
+  if(pairs>=1)
+    return {level:2,label:"Boa",icon:"✅",
+      hint:"1 minion pronto pra convocar"};
+  /* sem par: da pra pelo menos defender? guerreiro cabendo no
+     espaco total = Repelir ou guerreiro sozinho */
+  var defende=space>0&&reds.some(function(r){ return r<=space; });
+  if(defende)
+    return {level:1,label:"Fraca",icon:"⚠️",
+      hint:"não convoca minion — só Repelir ou guerreiro sozinho"};
+  return {level:0,label:"Impossível",icon:"🚫",
+    hint:"sem acampamento + guerreiro + arma — vale trocar"};
+}
+var handStatusTimer=null;
+function showHandStatus(){
+  if(!handStatusVisible()||!G||G.over) return;
+  var layer=document.getElementById("event-fx")||document.getElementById("fx");
+  if(!layer) return;
+  var old=layer.querySelector(".hand-status");
+  if(old&&old.parentNode) old.parentNode.removeChild(old);
+  if(handStatusTimer) clearTimeout(handStatusTimer);
+  var st=handStatus(G.me);
+  var restam=mulliganLimit()-(G.mulligansUsed||0);
+  var d=document.createElement("div");
+  d.className="hand-status lv"+st.level;
+  d.setAttribute("role","status");
+  d.innerHTML='<div class="hs-label">'+st.icon+" Mão "+st.label+"</div>"+
+    '<div class="hs-hint">'+st.hint+
+    (restam>0?" · mulligan: "+restam+" restante"+(restam>1?"s":"")
+             :" · sem mulligan restante")+"</div>";
+  layer.appendChild(d);
+  handStatusTimer=setTimeout(function(){
+    d.classList.add("out");
+    setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); },180);
+  },700);
+}
+/* troca a mao inteira mantendo o tamanho (quem joga em segundo ja
+   comprou as 3 do turno 1: mulligan nao muda a contagem) */
+function doMulligan(side){
+  var handSize=side.hand.length;
+  side.deck=shuffle(side.deck.concat(side.hand)); side.hand=[];
+  openingHand(side);
+  if(handSize>side.hand.length) draw(side,handSize-side.hand.length);
 }
 /* dado de abertura: um d6 pra cada lado, maior numero e o primeiro
    jogador; empate lanca de novo ate desempatar. O primeiro jogador
@@ -4670,12 +4773,16 @@ function startMatch(){
         :buildDeck(deckCfg.counts,deckCfg.style),
         foeBoss?foeBoss.name:aiModeName()),
      turn:1,phase:dice.first==="ai"?"ai":"main",over:false,started:false,attackedThisTurn:false,
+     mulligansUsed:0,
      dice:dice,showDice:true,myTurnStarted:dice.first==="me",skipAiDraw:dice.first==="ai",
      aiTurnStarted:dice.first==="ai"};
   if(gameMode==="campanha"&&campaignRunDiff==="survivor"){ /* modo Lenda: voce com 1 */
     G.me.hp=1; G.ai.hp=6; G.survivor=true; /* golpe direto acaba */
   }
   openingHand(G.me); openingHand(G.ai);
+  /* IA tambem tem mulligan: 1x, so se a mao nao convoca minion */
+  var aiMulligan=handStatus(G.ai).level<2;
+  if(aiMulligan) doMulligan(G.ai);
   setSideClasses(G.me,playerClass?[playerClass]:[]);
   setSideClasses(G.ai,[foeCls].filter(Boolean));
   sel={red:null,yellow:null}; targeting=null; attackSel=null; classPending=null;
@@ -4705,6 +4812,12 @@ function startMatch(){
       "</b> (deck "+G.me.deck.length+").");
   log("🃏 <b>"+esc(G.ai.name)+"</b> comprou a mão inicial de "+G.ai.hand.length+
       " cartas (deck "+G.ai.deck.length+").");
+  if(aiMulligan)
+    log("🃏 <b>"+esc(G.ai.name)+"</b> fez <b>mulligan</b>: trocou a mão inicial inteira (1×, mão não convocava minion).");
+  log("🃏 <b>Mulligan:</b> antes de jogar a primeira carta, troque a mão inteira "+
+      (mulliganLimit()>1?"até <b>3 vezes</b>":"<b>1 vez</b>")+
+      " no botão Mulligan"+(handStatusVisible()
+        ?" — o <b>status da mão</b> (Impossível/Fraca/Boa/Excelente) aparece no meio da tela pra ajudar a decidir":"")+".");
   if(gameMode==="classico")
     log("🃏 <b>Modo Clássico</b> — sem classe dos dois lados, só as cartas decidem.");
   else if(gameMode==="campanha"&&campaignPhase!==null&&CAMPAIGN[campaignPhase]){
@@ -4745,7 +4858,7 @@ function startMatch(){
     if(!G||G.id!==mid||G.over) return;
     bossSay("open",{force:true,ms:4600}); /* abertura do chefe (Veterano/Lenda) */
     if(dice.first==="ai") aiTurn();
-    else { busy=false; render(); }
+    else { busy=false; render(); showHandStatus(); }
   });
 }
 /* ==========================================================================
@@ -5609,8 +5722,12 @@ function showAuthInfo(){
    na nuvem; convidado/aparelho: localStorage). Abrir o log marca como
    vista e o pontinho some ate a proxima versao.
    ====================================================================== */
-var GAME_VERSION="1.7";
+var GAME_VERSION="1.8";
 var CHANGELOG=[
+ {v:"1.8",date:"2 de janeiro de 2027",title:"🃏 Mulligan e status da mão",items:[
+   "A mão inicial agora é sorteio puro, sem combo montado — e o botão Mulligan troca a mão inteira antes da primeira carta: até 3 vezes no Aprendiz e no Casual, 1 vez no Veterano, na Lenda e no multiplayer.",
+   "No Aprendiz e no Casual, o status da mão aparece no meio da tela ao abrir o turno 1 e a cada mulligan: Impossível, Fraca, Boa ou Excelente — pra saber se vale trocar.",
+   "A IA também faz mulligan 1 vez se a mão dela não convoca minion."]},
  {v:"1.7",date:"2 de janeiro de 2027",title:"🔔 Sininho de atualizações",items:[
    "Novo botão 🔔 no canto superior direito do menu: toque pra ver tudo que mudou no jogo, da atualização mais recente pra mais antiga.",
    "Quando sair uma versão nova que você ainda não viu, o sininho ganha um pontinho vermelho."]},
@@ -7781,6 +7898,9 @@ function startMyTurn(){
       :"🂠 Deck vazio: ao encerrar este turno, <b>−1 ♥</b>.");
   sfx("turn");
   render();
+  /* turno 1 de quem joga em segundo: status da mao (Aprendiz/
+     Casual) pra decidir o mulligan antes da primeira carta */
+  if(meuPrimeiroTurno&&!G.started) showHandStatus();
 }
 function applyUpgrade(card,target,stat){
   /* trava do balanceamento: +2 direto no maximo 1 por minion —
@@ -9719,13 +9839,18 @@ function render(){
     :"✨ Preparação";
   var canAct=myTurn();
   var readyCount=monsters(G.me).filter(function(m){return m.ready&&!m.attacked;}).length;
+  /* mulligan disponivel = ainda nao jogou carta: o botao Atacar
+     (desabilitado, sem minion) sai da fileira pra nao estourar */
+  var showMulligan=!G.started&&canAct&&(G.mulligansUsed||0)<mulliganLimit();
   var tableHTML=
     sideHead(G.ai,false)+backRowHTML(G.ai,false)+frontRowHTML(G.ai,false)+
     '<div class="divider" aria-label="Turno '+G.turn+'"><span class="turn-num" aria-hidden="true">'+G.turn+'</span></div>'+
     frontRowHTML(G.me,true)+backRowHTML(G.me,true)+sideHead(G.me,true)+
     '<div class="dock">'+bannerHTML()+'<div class="controls"><span class="phase">'+phaseTxt+'</span><span class="spacer"></span>'+
-    (!G.started&&canAct?'<button class="btn ghost" data-act="mulligan">Mulligan</button>':'')+
-    (canAct&&G.phase==="main"?'<button class="btn primary" data-act="to-attack" '+(readyCount?"":"disabled")+'>⚔ Atacar'+(readyCount?" ("+readyCount+")":"")+'</button>':'')+
+    (showMulligan
+      ?'<button class="btn ghost" data-act="mulligan">Mulligan'+
+        (mulliganLimit()>1?" ("+(mulliganLimit()-(G.mulligansUsed||0))+")":"")+'</button>':'')+
+    (canAct&&G.phase==="main"&&!showMulligan?'<button class="btn primary" data-act="to-attack" '+(readyCount?"":"disabled")+'>⚔ Atacar'+(readyCount?" ("+readyCount+")":"")+'</button>':'')+
     (canAct&&G.phase==="attack"&&!G.attackedThisTurn?'<button class="btn ghost" data-act="to-main">↩ Preparação</button>':'')+
     (canAct?'<button class="btn" data-act="'+(discarding?"cancel-discard":"end-turn")+'">'+
       (discarding?'↩ Voltar ('+G.me.hand.length+'/'+settings.maxHand+')'
@@ -10190,16 +10315,19 @@ document.body.addEventListener("click",function(e){
   else if(act==="to-main"){ if(!G.attackedThisTurn){ sfx("tick"); G.phase="main"; attackSel=null; render(); } }
   else if(act==="end-turn") endMyTurn();
   else if(act==="mulligan"){
+    if(G.started||(G.mulligansUsed||0)>=mulliganLimit()){ sfx("error"); render(); return; }
     sfx("shuffle");
-    /* quem joga em segundo ja comprou as 2: mulligan mantem o tamanho da mao */
-    var handSize=G.me.hand.length;
-    G.me.deck=shuffle(G.me.deck.concat(G.me.hand)); G.me.hand=[];
-    openingHand(G.me);
-    if(handSize>G.me.hand.length) draw(G.me,handSize-G.me.hand.length);
+    G.mulligansUsed=(G.mulligansUsed||0)+1;
+    doMulligan(G.me);
     sel={red:null,yellow:null};
-    log("Mulligan: mão nova de "+G.me.hand.length+" cartas: <b>"+
-        G.me.hand.map(function(c){return esc(cardName(c));}).join(", ")+"</b>.",null,
-        "🃏 <b>"+esc(myDisplayName())+"</b> fez mulligan (mão de "+G.me.hand.length+")."); render();
+    log("Mulligan ("+G.mulligansUsed+"/"+mulliganLimit()+"): mão nova de "+
+        G.me.hand.length+" cartas: <b>"+
+        G.me.hand.map(function(c){return esc(cardName(c));}).join(", ")+"</b>."+
+        (handStatusVisible()?" Status da mão: <b>"+handStatus(G.me).label+"</b>.":""),null,
+        "🃏 <b>"+esc(myDisplayName())+"</b> fez mulligan ("+G.mulligansUsed+"/"+
+        mulliganLimit()+", mão de "+G.me.hand.length+").");
+    render();
+    showHandStatus(); /* status da mao NOVA, ~0,7s no meio da tela */
   }
 });
 
@@ -11981,7 +12109,7 @@ function mpSetupMatch(dice,matchId){
      me:newSide(mpDeckCards(),MP.myName),
      ai:mpPlaceholderSide(MP.foeName,MP.foeDeckTotal,MP.foeClasses),
      turn:1,phase:dice.first==="me"?"main":"ai",over:false,started:false,
-     attackedThisTurn:false,dice:dice,showDice:true,
+     attackedThisTurn:false,mulligansUsed:0,dice:dice,showDice:true,
      myTurnStarted:dice.first==="me",skipAiDraw:false,
      firstIsMe:dice.first==="me",turnsPlayed:dice.first==="me"?1:0};
   openingHand(G.me);
@@ -12011,6 +12139,7 @@ function mpSetupMatch(dice,matchId){
   log("🃏 Sua mão inicial: <b>"+G.me.hand.map(function(c){return esc(cardName(c));}).join(", ")+
       "</b> (deck "+G.me.deck.length+").");
   log("🃏 <b>"+esc(MP.foeName)+"</b> comprou a mão inicial de 6 cartas.");
+  log("🃏 <b>Mulligan:</b> antes de jogar a primeira carta, cada um pode trocar a mão inteira <b>1 vez</b> no botão Mulligan.");
   if(settings.regen!=="none")
     log("🛠 <b>Regeneração (teste) ligada pelo anfitrião</b>: guerreiros recuperam 1 ♥ por turno nesta partida.");
   MP.suppressLogSync=false;

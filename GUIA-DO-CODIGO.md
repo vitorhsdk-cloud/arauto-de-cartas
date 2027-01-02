@@ -100,6 +100,7 @@ Não há §09 de propósito: §01–§08 é a parte "que se vê" (visual/telas) 
 | Sala online, código, desconexão, sincronização | §29 |
 | Texto do registro da partida | onde o fato acontece: busque o trecho e ajuste o `log(...)` junto (§20 explica o formato) |
 | Publicar atualização (log do sininho 🔔) | §19 `CHANGELOG`/`GAME_VERSION` + `ATUALIZACOES.md` (raiz e `assets/`) — entrada no topo, versão sobe |
+| Mulligan / status da mão inicial | §18 `openingHand`/`handStatus`/`mulliganLimit`/`showHandStatus`/`doMulligan` + botão em §26 `render()` + CSS §06 `.hand-status` |
 
 ## 4. Como o jogo funciona por dentro (resumo para ler o código)
 
@@ -160,6 +161,22 @@ turno), compra 2/turno (1º jogador não compra no turno 1; 2º compra 3),
 campo máx. 5 corpos, Repelir máx. 2 por lado, deck zerado = −1 ♥ por turno
 encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
 1 ♥/turno só na Campanha (desligada no resto).
+
+- **Mulligan + status da mão (2027-01-02):** mão inicial é sorteio puro
+  de 6 (`openingHand` não monta mais combo). Antes da primeira carta
+  (`!G.started`), botão Mulligan troca a mão inteira mantendo o tamanho
+  (`doMulligan`): limite `mulliganLimit()` = **3× no Aprendiz/Casual**
+  da Campanha, **1×** no Veterano/Lenda, outros solos e multiplayer;
+  contador `G.mulligansUsed`. IA troca 1× em `startMatch` se
+  `handStatus(G.ai).level<2`. **Status só no Aprendiz/Casual**
+  (`handStatusVisible()`): `handStatus(side)` conta pares completos
+  (acampamento+guerreiro+arma cabendo no espaço, busca exata) →
+  Impossível (nem defende) / Fraca (só Repelir ou guerreiro sozinho) /
+  Boa (1 par) / Excelente (2 pares ou par+Repelir/armadilha);
+  `showHandStatus()` mostra o selo `.hand-status` no meio da tela por
+  ~0,7s ao abrir o turno 1 (dado ganho em `startMatch`, segundo jogador
+  em `startMyTurn`) e após cada mulligan. Veterano/Lenda/multiplayer
+  nunca mostram status.
 
 - **Armadilha** (1 por lado, trocar devolve a antiga pra mão): Bloqueio e
   Volta só ativam nela, respondendo a ataque. Verde **anula o ataque** e

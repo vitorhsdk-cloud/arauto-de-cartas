@@ -16,6 +16,16 @@ direito). Este arquivo é o espelho em texto do `CHANGELOG` que mora no
 
 ---
 
+## v1.8 — 2 de janeiro de 2027 · 🃏 Mulligan e status da mão
+
+- A mão inicial agora é sorteio puro, sem combo montado — e o botão
+  Mulligan troca a mão inteira antes da primeira carta: até 3 vezes no
+  Aprendiz e no Casual, 1 vez no Veterano, na Lenda e no multiplayer.
+- No Aprendiz e no Casual, o status da mão aparece no meio da tela ao
+  abrir o turno 1 e a cada mulligan: Impossível, Fraca, Boa ou
+  Excelente — pra saber se vale trocar.
+- A IA também faz mulligan 1 vez se a mão dela não convoca minion.
+
 ## v1.7 — 2 de janeiro de 2027 · 🔔 Sininho de atualizações
 
 - Novo botão 🔔 no canto superior direito do menu: toque pra ver tudo que
