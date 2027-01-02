@@ -119,6 +119,14 @@ Não há §09 de propósito: §01–§08 é a parte "que se vê" (visual/telas) 
   Use sempre `effAtk(m)`/`effLife(m)` (minion), `capacity(t)` (acampamento)
   e `repelLife(side,r)` (Repelir) — eles somam +2 direto, bola preta e
   passiva (§20/§21). Aura e imunidade de lendário seguem o valor **atual**.
+- **IA média/agressiva (§25):** `aiSmartChoosePlan` gera planos de descida
+  e `aiSmartEvaluate` pontua cada um: defesa simulada contra o próximo
+  turno do jogador + pressão de ataque (média = metade da escala da
+  agressiva) + completar parcial premiado e guerreiro sozinho novo
+  penalizado + crédito pelo golpe imediato de completar (ataca no mesmo
+  turno). Não voltar a premiar parcial sem arma: era o bug em que a IA
+  só baixava barreira de vida, nunca armava e descartava a arma órfã
+  (`aiKeepScore` agora protege a carta que completa parcial em campo).
 - **Registro:** `log(html, cls, pub)` (§20). O terceiro parâmetro é a versão
   pública para o multiplayer (esconde carta virada do oponente). O registro
   não aparece durante a partida; é copiado na tela de fim.

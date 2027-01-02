@@ -7848,6 +7848,10 @@ function aiChooseRepel(attacker){
    corpo+Repelir / completar parcial / upgrade) e escolhe pelo custo em
    cartas x pontos: tanqueia golpe direto pra juntar mao, baixa 2 corpos
    pra um sobreviver, e usa Repelir de 1 carta pra matar atacante.
+   A nota tambem tem pressao de ataque (media = metade da agressiva),
+   penalidade pra guerreiro sozinho novo e credito pelo golpe imediato
+   de completar parcial — sem isso ela so baixava barreira sem arma e
+   descartava a arma orfa (bug corrigido em 2027-01-01).
    So usa informacao publica: mesa do jogador e a propria mao. */
 /* quanto vale 1 ponto de vida em cartas: barato com vida cheia, caro no fim */
 function aiPointValue(){
@@ -8113,9 +8117,14 @@ function aiSmartEvaluate(plan,threats){
   var cardsUsed=plan.deploys.reduce(function(a,d){return a+d.cardsUsed;},0)+
     (plan.upgrades||[]).length;
   var elixirUsed=plan.deploys.reduce(function(a,d){return a+d.cost;},0);
-  var partialsLeft=G.ai.partials.length-
-    plan.deploys.filter(function(d){return d.kind==="complete";}).length+
-    plan.deploys.filter(function(d){return d.kind==="solo";}).length;
+  /* parcial sem arma NAO e premio: guerreiro sozinho novo e
+     penalizado (ocupa espaco, nao ataca e a arma fica orfa na mao
+     ate ser descartada) e completar um parcial e premiado.
+     Antes era partialsLeft*0.8, que premiava baixar solo e punia
+     armar — a IA media virava so barreira de vida sem ataque. */
+  var completes=plan.deploys.filter(function(d){return d.kind==="complete";}).length;
+  var solos=plan.deploys.filter(function(d){return d.kind==="solo";}).length;
+  var partialTerm=completes*0.8-solos*0.8;
   plan.outcome=outcome; plan.cardsUsed=cardsUsed; plan.elixirUsed=elixirUsed;
   /* repelir novo vai virado: jogador nao sabe o valor e pode bater e morrer,
      a simulacao de informacao perfeita nao captura a emboscada */
@@ -8130,25 +8139,75 @@ function aiSmartEvaluate(plan,threats){
     ambush=Math.min(ambush,0.9);
   }
   var handLeft=G.ai.hand.length-cardsUsed;
+  /* pressao: corpo com ataque em campo e ameaca pro proximo turno;
+     repelir sozinho e so defesa. A agressiva usa a escala cheia e
+     a MEDIA usa metade — sem termo nenhum ela so avaliava defesa
+     e nunca armava/atacava, so baixava barreira. */
+  var pressureScale=aiAggressive()?1:0.5;
   var pressure=0;
-  if(aiAggressive()){
-    /* convoca cedo mesmo sem defesa perfeita: corpo com ataque em
-       campo e ameaca pro proximo turno; repelir sozinho e so defesa */
-    plan.deploys.forEach(function(d){
-      if(d.kind==="minion") pressure+=0.55+d.atk*0.16;
-      else if(d.kind==="complete") pressure+=0.65+d.atk*0.16;
-      else if(d.kind==="solo") pressure+=0.3;
-      else if(d.kind==="repel") pressure-=0.3;
+  plan.deploys.forEach(function(d){
+    if(d.kind==="minion") pressure+=0.55+d.atk*0.16;
+    else if(d.kind==="complete") pressure+=0.65+d.atk*0.16;
+    else if(d.kind==="solo") pressure+=0.3;
+    else if(d.kind==="repel") pressure-=0.3;
+  });
+  if(!plan.deploys.length&&aiBestCombo()) pressure-=0.7; /* segurar, nao */
+  /* campo do jogador vazio ou fino: corpo novo vira golpe direto */
+  var foeDefs=monsters(G.me).length+G.me.partials.length+G.me.repels.length;
+  if(foeDefs<=1&&plan.deploys.some(function(d){return d.kind!=="repel";}))
+    pressure+=0.5;
+  pressure*=pressureScale;
+  /* completar parcial ataca JA neste turno (sem stand by): credita
+     o golpe imediato — mata ameaca (tira o ataque dela do proximo
+     turno) ou golpe direto se nao sobrar defensor. Com Repelir em
+     campo o golpe e obrigado nele: credita so derrubar/lascar a
+     defesa, pela crenca se virado. Armadilha do jogador pode
+     cancelar o primeiro golpe nao-lendario: metade do credito. */
+  var immediate=0;
+  var completeAtks=[];
+  plan.deploys.forEach(function(d,i){
+    if(d.kind!=="complete"||(d.partial&&d.partial.fresh)) return;
+    var atk=d.atk+passiveBonus(G.ai,"yellow");
+    (plan.upgrades||[]).forEach(function(u){
+      if(u.stat==="yellow"&&u.source.type==="deploy"&&u.source.index===i)
+        atk+=upValue(u.card);
     });
-    if(!plan.deploys.length&&aiBestCombo()) pressure-=0.7; /* segurar, nao */
-    /* campo do jogador vazio ou fino: corpo novo vira golpe direto */
-    var foeDefs=monsters(G.me).length+G.me.partials.length+G.me.repels.length;
-    if(foeDefs<=1&&plan.deploys.some(function(d){return d.kind!=="repel";}))
-      pressure+=0.5;
+    completeAtks.push({atk:atk,life:d.life+passiveBonus(G.ai,"red")});
+  });
+  if(completeAtks.length){
+    completeAtks.sort(function(a,b){return b.atk-a.atk;});
+    var foes=monsters(G.me).map(function(m){
+        return {life:effLife(m)-m.dmg,atk:effAtk(m)}; })
+      .concat(G.me.partials.map(function(part){
+        return {life:partialRemaining(G.me,part),atk:0}; }));
+    var repelLives=G.me.repels.map(function(r){return aiRepelBeliefLife(r);})
+      .sort(function(a,b){return a-b;});
+    completeAtks.forEach(function(c,ci){
+      var credit=0;
+      if(repelLives.length){
+        if(c.atk>=repelLives[0]){ credit=0.6; repelLives.shift(); }
+        else credit=0.15;
+      }else if(!foes.length){
+        credit=aiPointValue(); /* golpe direto: 1 ponto no PV */
+      }else{
+        var killable=foes.filter(function(f){return f.life<=c.atk;})
+          .sort(function(a,b){return b.atk-a.atk||a.life-b.life;});
+        if(killable.length){
+          credit=0.6+killable[0].atk*0.18;
+          foes.splice(foes.indexOf(killable[0]),1);
+        }else{
+          credit=0.2; /* lasca: dano fica marcado pro proximo golpe */
+          foes.sort(function(a,b){return b.atk-a.atk;});
+          foes[0].life-=c.atk;
+        }
+      }
+      if(ci===0&&G.me.trap&&c.atk<9&&c.life<9) credit*=0.5;
+      immediate+=credit;
+    });
   }
   plan.score=outcome.score+Math.min(handLeft,settings.maxHand)*0.3-
     Math.max(0,handLeft-settings.maxHand)*0.5-
-    elixirUsed*0.02+partialsLeft*0.8+aiSmartUpgradeAttackBonus(plan)+ambush+pressure;
+    elixirUsed*0.02+partialTerm+aiSmartUpgradeAttackBonus(plan)+ambush+pressure+immediate;
   return plan;
 }
 /* upgrade so entra se cruzar limiar: parede que passa a sobreviver,
@@ -8390,11 +8449,19 @@ function aiKeepScore(c){
     var smallest=Math.min.apply(null,G.ai.terrains.map(capacity));
     return c.value>smallest?6:1.5;
   }
+  /* carta que COMPLETA parcial ja em campo (arma pro guerreiro
+     sozinho, guerreiro pra arma esperando) e golpe imediato no
+     proximo turno: bonus grande pra nao descartar a arma orfa
+     enquanto a barreira espera em campo. So se couber no espaco. */
+  var completesPartial=(c.type==="red"||c.type==="yellow")&&
+    canAfford(G.ai,c.value)&&
+    G.ai.partials.some(function(p){return p.color!==c.type;});
   if(c.type==="red")
     return 4+c.value*0.7+(hand.some(function(x){return x.type==="yellow";})?2:0)+
-      (canAfford(G.ai,c.value)?1:0);
+      (canAfford(G.ai,c.value)?1:0)+(completesPartial?3:0);
   if(c.type==="yellow")
-    return 4+c.value*0.7+(hand.some(function(x){return x.type==="red";})?2:0);
+    return 4+c.value*0.7+(hand.some(function(x){return x.type==="red";})?2:0)+
+      (completesPartial?3:0);
   if(c.special==="skip"&&c.color==="red") return G.ai.trap?8:11; /* mata o atacante */
   if(c.special==="plus2"&&c.color==="yellow") return 10;
   if(c.special==="reverse") return G.ai.trap?7.5:9;
