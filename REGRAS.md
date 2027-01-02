@@ -18,14 +18,14 @@ Consultar junto com `GUIA-DO-CODIGO.md` (setores do código) e `IDENTIDADE.md` (
 - Atacante escolhe o alvo; com corpo inimigo em campo não há golpe direto. Repelir obriga o golpe nele.
 - Atacante não perde vida no combate normal. Excedente some, não vira direto (exceção: perfuração do fundido).
 - Repelir: vermelho virado, provoca. Na revelação compara ♥ com ⚔: menor morre, maior mata o atacante, igual os dois morrem, sem dano marcado. Revelado vira só defesa: dano subtrai, não devolve.
-- Aura pelo valor atual com buff: 7 raro, 8 épico, 9+ lendário. Lendário ⚔9+/♥9+ imune a armadilha; acampamento ⛺9+ imune a Bloqueio verde.
+- Aura pelo valor atual com buff: 7 raro, 8 épico, 9+ lendário. Lendário ⚔9+/♥9+ imune a Bloqueio amarelo/vermelho e a Volta — **exceção: Bloqueio verde ativa contra ele**, porque mira o acampamento, não o minion. Acampamento ⛺9+ imune a Bloqueio verde.
 
 ## Habilidades (12 por deck)
 - +2 amarelo/vermelho/verde ×2, Bloqueio vermelho/amarelo/verde ×1 cada, Volta amarelo ×2, bola preta ×1.
 - Bloqueio/Volta só na armadilha, nunca da mão. Trocar armadilha devolve a antiga pra mão.
-- Bloqueio verde: bane maior acampamento não-lendário; se não sustentar o campo, dono escolhe quem volta; sem acampamento tudo volta pra mão.
+- Bloqueio verde: **anula o ataque** (inclusive de lendário) e bane maior acampamento não-lendário; se não sustentar o campo, dono escolhe quem volta pra mão (**inclusive o lendário/fundido**); sem acampamento tudo volta pra mão. Só tendo acampamento lendário ⛺9+, não ativa.
 - Bloqueio amarelo: bane só a arma. Bloqueio vermelho: mata o minion completo.
-- Volta amarelo: espinho — alvo sofre normalmente, atacante sofre o mesmo valor. Não ativa contra Repelir nem lendário.
+- Volta amarelo: espinho — alvo sofre normalmente, atacante sofre o mesmo valor. Não ativa contra Repelir nem lendário (idem Bloqueio amarelo/vermelho).
 - +2 passiva: 2 turnos pra todos (verde = +2 espaço). +2 direto: permanente, máx. 1 por minion (ataque OU vida), não conta no espaço. +2 verde direto empilha sem limite.
 - Bola preta: passiva +1 em tudo por 6 turnos do dono (inclui Repelir), irremovível exceto oponente sacrificar a própria bola da mão. Direto: ⚔+1/♥+1 permanente, ou ⛺+1 em acampamento.
 

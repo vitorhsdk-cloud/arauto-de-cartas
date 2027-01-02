@@ -142,15 +142,21 @@ encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
 1 ♥/turno só na Campanha (desligada no resto).
 
 - **Armadilha** (1 por lado, trocar devolve a antiga pra mão): Bloqueio e
-  Volta só ativam nela, respondendo a ataque. Verde bane o maior
-  acampamento **não-lendário** do atacante; sem acampamento, tudo volta pra
-  mão (soldado temporário se retira). Amarelo bane a arma e o guerreiro fica
-  de prontidão. Vermelho mata o minion inteiro. Volta amarelo é espinho: o
-  alvo sofre o golpe e o atacante sofre o mesmo valor (golpe no Repelir não
-  gasta o Volta).
-- **Lendário** (valor atual 9+ com buff): imune a armadilha — atacante
-  ⚔9+/♥9+ não dispara Bloqueio/Volta; acampamento ⛺9+ não é banido pelo
-  verde. Aura: 7 raro dourado, 8 épico azul, 9+ lendário roxo.
+  Volta só ativam nela, respondendo a ataque. Verde **anula o ataque** e
+  bane o maior acampamento **não-lendário** do atacante; se o campo não
+  sustentar, o dono escolhe quem volta pra mão (inclusive o lendário);
+  sem acampamento, tudo volta pra mão (soldado temporário se retira).
+  Amarelo bane a arma e o guerreiro fica de prontidão. Vermelho mata o
+  minion inteiro. Volta amarelo é espinho: o alvo sofre o golpe e o
+  atacante sofre o mesmo valor (golpe no Repelir não gasta o Volta).
+- **Lendário** (valor atual 9+ com buff): imune a Bloqueio amarelo/
+  vermelho e a Volta — atacante ⚔9+/♥9+ não dispara essas armadilhas.
+  **Exceção (2027-01-01): o Bloqueio verde ativa contra lendário**,
+  porque mira o terreno, não o minion (`isGreenBlock`/
+  `legendaryBlocksTrap` no §20; todos os portões de armadilha — solo,
+  IA e multiplayer — passam por eles). Acampamento ⛺9+ não é banido
+  pelo verde; só tendo acampamento lendário, o verde nem ativa. Aura:
+  7 raro dourado, 8 épico azul, 9+ lendário roxo.
 - **+2:** direto é permanente, máx. 1 por minion, não conta no espaço
   (verde no acampamento empilha sem limite); no slot passivo vale pra todos
   por 2 turnos. **Bola preta** (1 por deck): passiva dá +1 em tudo por 6
