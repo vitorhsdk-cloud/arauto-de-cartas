@@ -16,6 +16,15 @@ direito). Este arquivo é o espelho em texto do `CHANGELOG` que mora no
 
 ---
 
+## v1.9 — 2 de janeiro de 2027 · 🛡🏹 Repelir: +2 depois de revelado e flecha que revela
+
+- Repelir já revelado agora aceita +2 vermelho direto: +2 ♥ permanente, no
+  máximo 1 por corpo, sem ocupar espaço extra.
+- A flecha do Arqueiro — a normal e a garantida — pode mirar o Repelir
+  virado: ela revela a carta e tira 1 ♥, sem repelir nada. É a estratégia
+  pra ver o valor antes de atacar; revelado pela flecha, ele não repele mais.
+- Vale pra você, pra IA e no multiplayer.
+
 ## v1.8 — 2 de janeiro de 2027 · 🃏 Mulligan e status da mão
 
 - A mão inicial agora é sorteio puro, sem combo montado — e o botão

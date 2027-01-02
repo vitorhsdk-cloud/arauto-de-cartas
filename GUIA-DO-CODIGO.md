@@ -195,8 +195,14 @@ encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
   pelo verde; só tendo acampamento lendário, o verde nem ativa. Aura:
   7 raro dourado, 8 épico azul, 9+ lendário roxo.
 - **+2:** direto é permanente, máx. 1 por minion, não conta no espaço
-  (verde no acampamento empilha sem limite); no slot passivo vale pra todos
-  por 2 turnos. **Bola preta** (1 por deck): passiva dá +1 em tudo por 6
+  (verde no acampamento empilha sem limite); **+2 vermelho direto também
+  vai num Repelir já revelado** (`r.upCards`, máx. 1 por corpo,
+  `repelCanReceivePlus2`/`repelLife` somam; virado não aceita —
+  entregaria o valor; `buryRepel`/`returnRepelToHand` mandam o +2 pro
+  cemitério; IA média/agressiva planeja em `aiSmartEnhance` com fonte
+  `existingRepel`, novata em `aiApplyUpgrade`; viaja no MP em
+  `mpSanitizeSide`, público porque só existe revelado) (2027-01-02);
+  no slot passivo vale pra todos por 2 turnos (passiva não buffa Repelir). **Bola preta** (1 por deck): passiva dá +1 em tudo por 6
   turnos do dono e só sai se o oponente sacrificar a dele; direta é
   ⚔+1/♥+1 permanente. Habilidades por deck: 12 (+2 e Volta em dobro,
   Bloqueio 1 de cada cor, bola preta).
@@ -210,10 +216,16 @@ encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
   alvo que sobrevive, ganha +1 ⚔ de fúria (`berserkerAttackFury` em
   `resolveAttack`/`resolveRepel`; direto/cancelado/mata o alvo não dá);
   sem arma, nada) · 🏹 Arqueiro (rola todo
-  turno, só 6 acerta, cd 3 só após acerto normal, 1 de dano direto ou em
-  tropa; anti-azar: 3 erros seguidos no dado → flecha garantida BÔNUS extra,
-  sem gastar a rolagem e sem cooldown, só em tropa, nunca direto no PV —
-  sem tropa fica guardada e o dado continua rolando; acerto zera o contador
+  turno, só 6 acerta, cd 3 só após acerto normal, 1 de dano direto, em
+  tropa ou em Repelir — **flecha no Repelir virado revela a carta e
+  subtrai 1 ♥, sem repelir nada** (`archerHit` marca `revealed`/
+  `firstHitUsed`, `bigReveal` do flip; depois não repele mais; vale pra
+  flecha normal e garantida, alvo em `foeArrowTargets`; IA sonda o
+  virado em `aiUseOneClass`/`aiFireGuaranteedArrow` sem ler o valor
+  real) (2027-01-02); anti-azar: 3 erros seguidos no dado → flecha
+  garantida BÔNUS extra, sem gastar a rolagem e sem cooldown, só em
+  tropa/Repelir, nunca direto no PV — sem alvo fica guardada e o dado
+  continua rolando; acerto zera o contador
   `st.misses` em `newClassState`/`archerGuaranteed`/`archerBonusReady`,
   badge no ícone, sincroniza no MP via `mpSanitizeSide`; jogador escolhe a
   ordem bônus/rolagem em `archer-bonus-choice`, IA dispara o bônus antes de
