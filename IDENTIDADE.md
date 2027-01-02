@@ -55,9 +55,11 @@ Consultar junto com o `GUIA-DO-CODIGO.md` (mapa dos setores do código).
   partículas de chama neon vermelho **bem sutis, só nas bordas** — nunca
   no meio da tela, nunca atrapalhando a leitura. Trilha **eletrônica
   épica de ~3 min**.
-- Anjo: cenário **branco, limpo, celestial**, detalhes **dourados** e
-  partículas de luz sutis passando pelas laterais. Trilha **épica com
-  trompetes de ~3 min**.
+- Anjo: cenário **branco limpo celestial** (refeito 2027-01-02: fundo
+  amarelado removido), dourado **discreto** em filete e partículas de
+  luz sutis nas bordas. Trilha **épica com trompetes de ~3 min**.
+  Epíteto **o Guardião do Limiar** e fase **O limiar de luz**: título e
+  textos pré-luta **não entregam o desfecho**.
 - Cada habilidade nova (Pacto, Chama, Alma, Bênção, Julgamento, Escudo)
   tem **animação visual própria e som próprio**, no padrão da casa:
   ação se anima (ícone/número na carta), detalhe textual fica no

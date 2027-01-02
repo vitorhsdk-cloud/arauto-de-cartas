@@ -57,9 +57,18 @@ Consultar junto com `GUIA-DO-CODIGO.md` (setores do código) e `IDENTIDADE.md` (
   for adicionado daqui em diante.** Demônio e Anjo são jogáveis só pelo
   admin; jogador comum e convidado não escolhem essas classes em nenhum
   modo (mas podem enfrentar o admin usando uma delas online).
-- Cada chefão é **uma classe com 3 habilidades e 3 dados por turno** (um
-  dado por habilidade), com animação e som próprios. Isso **não** é o
-  plano antigo de Lenda multiclasse (2 classes) — é uma classe só.
+- Cada chefão é **uma classe com 3 habilidades**, com animação e som
+  próprios — mas usa **uma habilidade por turno** (ajuste de playtest
+  2027-01-02): escolhe a melhor pro momento (chance × impacto), rola
+  **1 dado** e no turno seguinte **não repete** a anterior. Com **♥2 ou
+  menos**, tenta **duas** por turno (aí o turno seguinte só tem a
+  terceira disponível). Vale pra IA e pro admin jogando com a classe
+  (ele escolhe a habilidade na mesa). Isso **não** é o plano antigo de
+  Lenda multiclasse (chefes 2 classes) — o chefão é uma classe só.
+- **Jogador multiclasse no Veterano (2027-01-02):** só no 🔥 Veterano,
+  nas fases 7 e 8, o jogador escolhe **duas classes** contra o chefão
+  (cada uma com dado/cooldown próprios; deck da classe = o da primeira).
+  Resto do Veterano e a Lenda inteira seguem com 1 classe.
 - **😈 Demônio** (fase 7, penúltimo): 🩸 **Pacto de Sangue** 🎲5-6 —
   sacrifica um minion próprio, outro ganha **+3 ⚔ permanente**;
   🔥 **Chama do Inferno** 🎲6 — **1 de dano** em todos os minions inimigos
@@ -77,11 +86,11 @@ Consultar junto com `GUIA-DO-CODIGO.md` (setores do código) e `IDENTIDADE.md` (
   🛡️ **Escudo de Luz** 🎲6, cooldown 2 — Repelir **♥5 virado grátis**,
   sem gastar carta e sem ocupar acampamento (conta nos limites de
   2 Repelir e 5 corpos; se perder o acampamento, dissipa, não volta pra
-  mão). Cenário branco celestial limpo, detalhes dourados, partículas de
-  luz sutis. Trilha épica com trompetes de ~3 min. **O Anjo não morre:**
-  ao chegar a **♥1**, reconhece o esforço do jogador, entende que ele
-  não vai desistir, aceita a derrota e encerra a luta. Vencer:
-  título+emblema **Lutou com Anjo** (referência a Jacó).
+  mão). Cenário **branco limpo celestial**, dourado discreto, partículas
+  de luz sutis nas bordas (refeito 2027-01-02: nada de fundo amarelado).
+  Trilha épica com trompetes de ~3 min. Epíteto **o Guardião do Limiar**,
+  fase **O limiar de luz** — textos pré-luta **não entregam o desfecho**
+  da luta. Vencer: título+emblema **Lutou com Anjo** (referência a Jacó).
 - Vencer chefão **não** desbloqueia a classe pra jogador comum. Pontos de
   ranking normais: +5 no Veterano, +10 na Lenda, uma vez por fase.
   Deck do chefão: receita própria de 31 cartas; Veterano com curva +1

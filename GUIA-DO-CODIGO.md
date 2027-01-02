@@ -52,7 +52,7 @@ No topo do `index.html` há o mesmo mapa resumido.
 | 07 | Visual dos painéis e menus | Deck, regras, ranking, perfil, editor, menu inicial, sala online | `.menu-overlay`, `.overlay` |
 | 08 | Telas (HTML) | Esqueleto da página + texto fixo da aba Regras | `view-partida`, `view-deck`, `view-regras` |
 | 10 | Estado e config | Números gerais e variáveis globais da partida | `settings`, `G`, `MP`, `menuOpen` |
-| 11 | **Classes (definição) e decks (receitas)** | Nome/ícone/dado/cooldown/descrição de cada classe (6 jogáveis + Demônio/Anjo só do admin, 3 habilidades/3 dados); receita do deck padrão e de cada classe | `CLASSES`, `CLASS_IDS`, `BOSS_CLASS_IDS`, `playableClassIds`, `DECK01`, `CLASS_DECKS` |
+| 11 | **Classes (definição) e decks (receitas)** | Nome/ícone/dado/cooldown/descrição de cada classe (6 jogáveis + Demônio/Anjo só do admin, 3 habilidades, 1 dado/turno sem repetir a anterior (2 com ♥2 ou menos)); receita do deck padrão e de cada classe | `CLASSES`, `CLASS_IDS`, `BOSS_CLASS_IDS`, `playableClassIds`, `DECK01`, `CLASS_DECKS` |
 | 12 | **Campanha, chefes e diálogos** | 6 fases (Aprendiz/Casual) / 8 (Veterano/Lenda, com 😈 Demônio e 👼 Anjo), dificuldades, chefes com nome e falas, desbloqueios, títulos | `CAMPAIGN`, `campaignPhaseCount`, `CAMPAIGN_DIFFS`, `BOSSES`, `bossSay`, `SPECIAL_TITLES` |
 | 13 | Perfil e decks personalizados | Emblema (Fundador 2026, Beta Tester, concedidos), aura neon, título, editor/importar receita (código ADC1), concessões/estatísticas salvas no perfil | `playerProfile`, `FOUNDER_EMBLEM`, `BETA_EMBLEM`, `isFounderAccount`, `isBetaAccount`, `sanitizeGrants`, `sanitizeStats`, `customDecks`, `encodeDeckCode` |
 | 14 | Ranking, contas e nuvem | Pontos/tiers, login local, sincronização, ranking global clicável (popup de perfil/estatísticas) e painel administrativo | `RANK_TIERS`, `loadAccounts`, `SUPA_URL`, `sbRpc`, `grantFor`, `showPlayerProfile`, `adminMutate` |
@@ -281,8 +281,9 @@ encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
 - **Mod menu do admin na partida (2027-01-02):** botão discreto no menu
   ☰, só pra conta admin e só em partida solo (multiplayer fora). Painel
   com interruptores liga/desliga — ♻️ deck infinito (cemitério reembaralha,
-  sem fadiga), 🎲 dado sempre acerta (6; chefão, os 3 dados), ⏳ sem
-  cooldown (nem limite de 1×/turno) e 👁 revelar mão/armadilha/Repelir do
+  sem fadiga), 🎲 dado sempre acerta (6), ⏳ sem
+  cooldown (nem limite de 1×/turno; chefão: libera também a trava de
+  não repetir a habilidade do turno anterior) e 👁 revelar mão/armadilha/Repelir do
   oponente — e ações de teste (comprar 2, vida cheia, tropas prontas,
   vencer com confirmação; Anjo da fase 8 continua aceitando em ♥1).
   Estado em `modMenu`/`modActive` (§10), painel `renderModMenu` (§27);
@@ -367,9 +368,17 @@ comentário do setor mexido.
   Progresso salvo guarda 8 posições; posições 7/8 do Aprendiz/Casual são
   ignoradas na normalização. Título de zerar Aprendiz/Casual = 6 fases;
   Veterano/Lenda = 8. Abrir Veterano/Lenda = zerar as 6 do Casual.
-- Cada chefão: 1 classe, 3 habilidades, 3 dados/turno (`abilities` em
-  `CLASSES`, `runBossDice`, `advanceBossQueue` pro jogador admin,
-  `aiUseOneClass` pra IA). Demônio: Pacto 🎲5-6 (sacrifica minion, outro
+- Cada chefão: 1 classe, 3 habilidades, **1 tentativa/turno** sem
+  repetir a do turno anterior, **2 com ♥2 ou menos** (`abilities` em
+  `CLASSES`; estado `lastBossAbilities`/`bossUsedThisTurn` girado no
+  `tickClass`, viaja no MP via `sanitizeBossAbilityIds`; disponibilidade
+  em `bossAvailableAbilities`/`bossAbilityBlocked`, contagem em
+  `bossRollsFor`). IA escolhe por valor esperado (impacto × chance) em
+  `aiPickBossAbility`/`aiBossAbilityScore` dentro de `aiUseOneClass`;
+  jogador admin escolhe na mesa (`classPending` `boss-choose` →
+  `rollMyBossAbility` → `runBossDice` → `advanceBossQueue`, que reabre
+  a escolha se sobrou a segunda rolagem). Sem alvo válido a IA "queima"
+  a habilidade de menor valor futuro pra preservar as boas. Demônio: Pacto 🎲5-6 (sacrifica minion, outro
   +3 ⚔ via `extraAtk`), Chama 🎲6 (1 dano em minions inimigos completos),
   Alma 🎲4-6 (última tropa inimiga caída volta ♥1, stand by, sem
   acampamento, `soulStolen`). Anjo: Bênção 🎲4-6 (cura até 2 ♥ de minion,
@@ -385,11 +394,24 @@ comentário do setor mexido.
   ranking, perfil de outro jogador e painel admin. Vencer NÃO desbloqueia
   a classe pra jogador comum. Pontos: +5 Veterano / +10 Lenda por fase,
   uma vez.
+- **Jogador multiclasse no Veterano (2027-01-02):** só Veterano fases
+  7-8 o jogador escolhe **2 classes** (`campaignClassCount(phase,diff)`;
+  escolha em `renderCampaignClassPick` com `campaignPickedClasses`,
+  desfazer e aleatória que completa; `campaignDeckPick.classes` →
+  `beginCampaignPhase(...,classes)` → `playerClasses` → `startMatch`
+  `setSideClasses`). Deck da classe = primeira. Resto do Veterano e
+  Lenda: 1 classe.
 - Cenário: `body.boss-demon` (mesa preta carvão, relâmpagos, brasas neon
-  vermelhas nas bordas) e `body.boss-angel` (branco celestial dourado,
-  partículas de luz), via `syncBossScene()` + `.boss-scene` no render —
-  sempre sutil, nunca no centro, `pointer-events:none`, respeita
-  `prefers-reduced-motion`.
+  vermelhas nas bordas) e `body.boss-angel` (**branco limpo** celestial,
+  dourado discreto, partículas sutis — refeito 2027-01-02, sem fundo
+  amarelado; epíteto o Guardião do Limiar, fase O limiar de luz, textos
+  pré-luta sem entregar o desfecho), via `syncBossScene()` +
+  `.boss-scene` no render — sempre sutil, nunca no centro,
+  `pointer-events:none`, respeita `prefers-reduced-motion`.
+- Cabeçalho da mesa no celular (≤640px): duas linhas — avatar +
+  nome/título + classe(s) + vida, contadores centralizados embaixo
+  (`.side-head` flex-wrap + `.counts` flex 100%); nome/título com teto
+  em vw e reticências só em nome muito longo.
 - Música: trilhas épicas ~3 min geradas por seções (`buildEpicTrack`:
   Demônio eletrônica pesada, Anjo com trompetes/metais), agendadas em
   janelas de ~12s em `playCampaignSegment(phase,start,offset)` — nunca

@@ -149,37 +149,43 @@
     background:linear-gradient(90deg,transparent,rgba(255,70,70,.55),transparent)}
   body.boss-demon .turn-num{background:#160b0d;border-color:#ff3b3b;
     box-shadow:0 0 14px rgba(255,45,45,.55)}
-  body.boss-angel{background:#f7f2df}
-  body.boss-angel .table{color:#4a3a12;background:
-    radial-gradient(120% 70% at 50% -12%,rgba(255,224,130,.75),transparent 58%),
-    radial-gradient(90% 60% at 50% 112%,rgba(255,213,79,.35),transparent 58%),
-    linear-gradient(180deg,#fffdf4,#fbf6e7 48%,#fffaf0);
-    box-shadow:inset 0 0 0 1px rgba(184,134,11,.35),inset 0 0 70px rgba(245,179,1,.16)}
-  body.boss-angel .dock{background:linear-gradient(180deg,#fffaf0,#f7ecd2);
-    box-shadow:inset 0 1px 0 rgba(184,134,11,.45)}
-  body.boss-angel .side-head .name,body.boss-angel .counts{color:#4a3a12}
+  /* Anjo (refeito 2027-01-02): branco LIMPO celestial — nada de
+     fundo amarelado; dourado so em filete discreto e particula
+     sutil nas bordas. Texto escuro neutro pra ler no branco. */
+  body.boss-angel{background:#f4f6f8}
+  body.boss-angel .table{color:#33302a;background:
+    radial-gradient(110% 55% at 50% -14%,rgba(255,255,255,.95),transparent 60%),
+    radial-gradient(80% 45% at 50% 114%,rgba(232,238,244,.8),transparent 60%),
+    linear-gradient(180deg,#ffffff,#f7f9fb 48%,#fdfefe);
+    box-shadow:inset 0 0 0 1px rgba(176,148,84,.28),inset 0 0 60px rgba(190,200,214,.18)}
+  body.boss-angel .dock{background:linear-gradient(180deg,#ffffff,#f2f4f7);
+    box-shadow:inset 0 1px 0 rgba(176,148,84,.35)}
+  body.boss-angel .side-head .name,body.boss-angel .counts{color:#33302a}
+  body.boss-angel .side-head .p-title-sm{color:#96762a}
   body.boss-angel .divider::before,body.boss-angel .divider::after{
-    background:linear-gradient(90deg,transparent,rgba(184,134,11,.65),transparent)}
-  body.boss-angel .turn-num{background:#fff8e1;border-color:#b8860b;color:#6b4e00;
-    box-shadow:0 0 14px rgba(245,179,1,.45)}
-  body.boss-angel .minion{background:rgba(255,255,255,.72);color:#4a3a12;
-    border-color:rgba(184,134,11,.45)}
-  body.boss-angel .minion.empty{background:rgba(255,255,255,.45);
-    border-color:rgba(184,134,11,.4);color:#8a6d1f}
+    background:linear-gradient(90deg,transparent,rgba(176,148,84,.5),transparent)}
+  body.boss-angel .turn-num{background:#ffffff;border-color:#c3a55c;color:#7a5f1e;
+    box-shadow:0 2px 10px rgba(176,148,84,.25)}
+  body.boss-angel .minion{background:rgba(255,255,255,.85);color:#33302a;
+    border-color:rgba(176,148,84,.4)}
+  body.boss-angel .minion.empty{background:rgba(255,255,255,.6);
+    border-color:rgba(150,140,120,.4);color:#7d7666}
   body.boss-angel .terrain.empty,body.boss-angel .trap-slot.empty{
-    background:rgba(255,255,255,.55);border-color:rgba(184,134,11,.45);color:#8a6d1f}
-  body.boss-angel .banner{background:rgba(255,250,235,.92);color:#4a3a12;
-    border-color:rgba(184,134,11,.45)}
-  body.boss-angel .phase{background:rgba(184,134,11,.16);color:#6b4e00}
-  body.boss-angel .btn.ghost{color:#6b4e00;border-color:rgba(184,134,11,.65)}
+    background:rgba(255,255,255,.7);border-color:rgba(150,140,120,.4);color:#7d7666}
+  body.boss-angel .banner{background:rgba(255,255,255,.94);color:#33302a;
+    border-color:rgba(176,148,84,.4)}
+  body.boss-angel .phase{background:rgba(176,148,84,.13);color:#7a5f1e}
+  body.boss-angel .btn.ghost{color:#7a5f1e;border-color:rgba(176,148,84,.55)}
+  body.boss-angel .pause-btn{background:rgba(255,255,255,.75);color:#5c5340;
+    border-color:rgba(176,148,84,.5)}
   .boss-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
   .boss-scene i{position:absolute;display:block;border-radius:50%;opacity:0}
   body.boss-demon .boss-scene i{width:5px;height:5px;background:#ff5a2a;
     box-shadow:0 0 9px 2px rgba(255,45,45,.85),0 0 20px rgba(255,90,0,.5);
     animation:bossEmber 5.8s linear infinite}
-  body.boss-angel .boss-scene i{width:6px;height:6px;background:#fff3b0;
-    box-shadow:0 0 12px 3px rgba(255,213,79,.75),0 0 26px rgba(255,236,170,.55);
-    animation:bossLight 7.5s linear infinite}
+  body.boss-angel .boss-scene i{width:4px;height:4px;background:#e8cf8f;
+    box-shadow:0 0 8px 2px rgba(212,175,55,.4),0 0 18px rgba(230,205,140,.3);
+    animation:bossLight 9s linear infinite}
   .boss-scene i:nth-child(1){left:2%;bottom:-4%;animation-delay:0s}
   .boss-scene i:nth-child(2){left:6%;bottom:-6%;animation-delay:1.7s;transform:scale(.7)}
   .boss-scene i:nth-child(3){left:11%;bottom:-3%;animation-delay:3.4s;transform:scale(.55)}
@@ -190,16 +196,16 @@
   .boss-scene i:nth-child(8){right:4%;top:-5%;animation-delay:5s;transform:scale(.65)}
   @keyframes bossEmber{0%{opacity:0;translate:0 0}12%{opacity:.9}
     55%{opacity:.55}100%{opacity:0;translate:14px -46vh}}
-  @keyframes bossLight{0%{opacity:0;translate:0 0}15%{opacity:.85}
-    60%{opacity:.45}100%{opacity:0;translate:-12px 42vh}}
+  @keyframes bossLight{0%{opacity:0;translate:0 0}15%{opacity:.55}
+    60%{opacity:.3}100%{opacity:0;translate:-12px 42vh}}
   body.boss-demon .boss-scene::before{content:"";position:absolute;inset:0;
     background:linear-gradient(180deg,rgba(210,225,255,.5),transparent 42%);
     opacity:0;animation:bossLightning 11s linear infinite}
   @keyframes bossLightning{0%,91%,94.5%,100%{opacity:0}
     92%{opacity:.55}93%{opacity:.08}94%{opacity:.38}}
   body.boss-angel .boss-scene::before{content:"";position:absolute;inset:-20% -10%;
-    background:linear-gradient(105deg,transparent 42%,rgba(255,224,130,.28) 50%,transparent 58%);
-    animation:bossRays 13s ease-in-out infinite alternate}
+    background:linear-gradient(105deg,transparent 44%,rgba(255,252,240,.5) 50%,transparent 56%);
+    animation:bossRays 16s ease-in-out infinite alternate}
   @keyframes bossRays{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
   .table>*{position:relative;z-index:2}
   /* animações das habilidades dos chefões: ícone/número na carta,
@@ -875,7 +881,7 @@
   .side-head .who{display:flex;flex-direction:column;line-height:1.12;min-width:0;flex:0 1 auto}
   .side-head .p-title-sm{font-size:10px;font-weight:900;color:#ffd34d;
     letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;
-    overflow:hidden;text-overflow:ellipsis}
+    overflow:hidden;text-overflow:ellipsis;max-width:22vw}
   .rank-player .rp-title{display:block;font-size:11px;font-weight:900;color:var(--muted);
     letter-spacing:.04em;text-transform:uppercase;line-height:1.2}
   /* Campanha: titulo "Modo de jogo" tocavel que desce em cascata
@@ -1567,13 +1573,26 @@
      nome, pra linha continuar uma so */
   .side-head:has(.class-icon~.class-icon) .class-icon{width:27px;height:27px;font-size:14px;border-radius:8px}
   .side-head:has(.class-icon~.class-icon) .name{max-width:14vw}
+  /* cabecalho no celular (2027-01-02): nome/titulo cortados e
+     contadores espremidos na linha unica — agora sao DUAS linhas:
+     avatar + nome/titulo + classe(s) + vida em cima, contadores
+     centralizados embaixo, sem cortar nada (vale tambem com as
+     2 classes do Veterano contra os chefões) */
+  @media (max-width:640px){
+    .side-head{flex-wrap:wrap;justify-content:flex-start;row-gap:3px;
+      column-gap:6px;padding:0 4px}
+    .side-head .who{flex:1 1 auto;min-width:0}
+    .side-head .name{max-width:42vw}
+    .side-head .p-title-sm{max-width:42vw}
+    .side-head .class-icon{margin-right:7px} /* dado 3D gira pra fora da caixa */
+    .counts{flex:1 1 100%;justify-content:center;font-size:11.5px;gap:12px}
+  }
   @media (max-width:380px){
-    .side-head{gap:4px}
     .side-head .avatar,.side-head .profile-avatar{width:27px;height:27px;font-size:14px}
-    .side-head .name{font-size:13.5px;max-width:19vw}
+    .side-head .name{font-size:13.5px}
     .side-head .class-icon{width:29px;height:29px;font-size:15px}
     .side-head .hp{font-size:13px;padding-right:7px}
-    .counts{font-size:10.5px;gap:4px}
+    .counts{font-size:11px;gap:10px}
   }
   @media (prefers-reduced-motion: reduce){ .class-icon.ready{animation:none} }
   @media (prefers-reduced-motion: reduce){
@@ -1670,8 +1689,8 @@
         <li>⚔️ <b>Espadachim</b> — 🎲 <b>4, 5 ou 6</b>, cooldown <b>2</b>: escolha um <b>soldado seu em campo</b> pra <b>atacar duas vezes no turno</b>, escolhendo o alvo de cada golpe. <b>Primeiro golpe não matou?</b> Pode bater <b>no mesmo de novo</b>. <b>Matou?</b> Segundo golpe <b>em outro guerreiro</b> — ou <b>direto no jogador</b>, se era o único defensor. Vale também depois que ele já atacou: a habilidade devolve o segundo golpe. Se a armadilha cancelar o primeiro golpe, o segundo ainda acontece (se o soldado sobreviver).</li>
         <li>🔧 <b>Engenheiro</b> — <b>sem dado</b>, cooldown <b>2</b>: <b>funde dois minions seus em campo num só</b>, <b>somando ⚔ e ♥ com buffs e tudo</b> (⚔5/♥4 + ⚔2/♥3 = <b>⚔7/♥7</b>; +2, bola preta e fúria entram na soma). Se <b>os dois já estavam em prontidão</b>, o fundido <b>continua em prontidão e ataca já no turno da fusão</b> (sem ganhar golpe extra se um deles já tinha atacado); se <b>algum estava em stand by</b>, o fundido <b>entra em stand by</b> e não ataca no turno da fusão. Ocupa o <b>espaço dos dois juntos</b> e a <b>fusão cura</b>: o fundido nasce com a <b>vida cheia da soma</b> — o dano marcado dos dois <b>some</b> (fundir minion machucado é o conserto da forja). Fundir pode <b>fabricar um lendário</b> (⚔9+ ou ♥9+, imune a Bloqueio amarelo/vermelho e a Volta — só o <b>Bloqueio verde</b> pega ele, mirando o acampamento: anula o ataque e, se não couber, o fundido volta pra mão). O fundido ganha <b>🔧 perfuração</b> (espadão gigante varrendo a fileira): atacando um <b>guerreiro</b> — minion ou sem arma, <b>nunca o Repelir</b> —, o <b>dano excedente além da vida restante do alvo atinge a carta vizinha</b> na fileira inimiga (⚔10 em ♥6 → <b>4 na vizinha</b>; vizinha é a adjacente, a da <b>direita</b> ou, sem direita, a da <b>esquerda</b>; Repelir não conta como vizinha). <b>Sem vizinha, o excedente vaza pro PV do oponente: 1 ponto</b> (não o excedente inteiro) — e a perfuração é <b>um salto só</b>: o que sobrar depois da vizinha some. <b>Golpe direto do fundido (campo vazio) tira 2 pontos</b> em vez de 1. Contra Repelir não perfura nem vaza: <b>Repelir segura o fundido</b> (mesmo um Repelir 3 obriga o golpe nele), e o <b>Bloqueio verde</b> desmonta o acampamento dele. Desarmado pelo Bloqueio amarelo, a fusão se desfaz: armas banidas, guerreiro fundido volta pra mão. Se um dos dois era tropa revivida do Médico, o fundido desfalece junto no prazo dela.</li>
         <li>🪓 <b>Berserker</b> — <b>passivo, sempre ativo, sem dado e sem cooldown</b>: o guerreiro <b>recebe o dano normalmente: subtrai da vida dele</b> (♥ cai de verdade, dano marcado na carta) e, <b>se sobreviver e estiver completo, com arma</b>, o valor subtraído <b>aumenta o ataque dele</b> — <b>−X ♥ vira +X ⚔</b> (fúria permanente, marca 🪓+N) e <b>contra-ataca quem bateu nele com dano igual ao sofrido</b> — mesmo em stand by. E <b>fúria ao atacar</b>: guerreiro com arma que ataca e o <b>alvo sobrevive</b> (guerreiro ou Repelir já revelado) ganha <b>+1 ⚔</b> de fúria, se ele mesmo seguir vivo depois do contra-ataque; golpe que mata o alvo, golpe direto e ataque cancelado por Bloqueio não dão esse +1. <b>Guerreiro sem arma não ganha fúria nem devolve golpe</b>: só apanha, como barreira. Flecha do Arqueiro e o espinho do Volta geram fúria (só em guerreiro com arma), mas sem contra-ataque. <b>Dano de contra-ataque não gera fúria nem outro contra-ataque</b> (sem loop entre dois Berserkers). Repelir não é guerreiro: não ganha fúria nem contra-ataca (mas o atacante Berserker ganha o +1 se a defesa já revelada sobreviver). Contra ele, a saída é <b>matar de uma vez</b> — golpe que não mata só deixa ele mais forte.</li>
-        <li>🏰 <b>Modo Campanha:</b> antes de cada luta você <b>escolhe a sua classe</b> entre as já desbloqueadas vencendo fases anteriores (na primeira luta, sem nada desbloqueado, a tela mostra tudo 🔒 e você vai de <b>Sem classe</b>; dá pra ir sem classe ou de aleatória entre as desbloqueadas, e vale refazendo fase e na Lenda) e em seguida <b>escolhe o seu deck</b>: o <b>deck otimizado da classe</b>, o <b>deck padrão</b> (receita equilibrada, 31 cartas) ou um <b>deck personalizado</b> de Meus decks (sem classe, padrão ou personalizado) — cada opção tem <b>(?)</b> com funcionamento e receita, e no personalizado dá pra criar um deck ou colar uma receita na hora. O inimigo mantém a <b>classe da fase</b>: <b>6 fases</b> no Aprendiz/Casual — <b>1 ⚔️ Espadachim</b>, <b>2 🩺 Médico</b>, <b>3 🔧 Engenheiro</b>, <b>4 🪓 Berserker</b>, <b>5 🏹 Arqueiro</b> e <b>6 📯 Recrutador</b> — e <b>8 fases</b> no Veterano/Lenda, com os chefões finais <b>7 😈 Demônio</b> (penúltimo) e <b>8 👼 Anjo</b> (final), em sequência depois da fase 6. A fase seguinte só abre vencendo a anterior; fase vencida dá pra <b>refazer</b> quando quiser. <b>Modo de jogo</b> em cascata no topo da Campanha (toca no título e as opções descem): 🌱 <b>Aprendiz</b> (IA novata), 🧠 <b>Casual</b> (IA média), 🔥 <b>Veterano</b> (IA agressiva, ♥6 × ♥6) e 💀 <b>Lenda</b> (IA agressiva, você com <b>1 ♥</b>, chefe com <b>6 ♥</b>: <b>tomou um golpe direto, acabou</b>). <b>Veterano e Lenda ficam bloqueados até zerar a campanha no Casual</b> — e são <b>campanha contínua em sequência</b>: a próxima luta só abre vencendo a anterior <b>naquela dificuldade</b> (progresso separado por dificuldade), com <b>todas as classes normais liberadas</b> pra escolher antes de cada luta (Demônio e Anjo são exclusivas dos chefões, não jogáveis). Eles são a <b>campanha principal</b> (a que pontua): cada fase tem um <b>chefe com nome próprio</b> — ⚔️ <b>Ruan</b>, a Lâmina do Vale; 🩺 <b>Anselmo</b>, o Curandeiro da Ponte; 🔧 <b>Bento Ferraço</b>, o Mestre da Forja; 🪓 <b>Ricko</b>, a Fúria do Norte; 🏹 <b>Sira</b>, a Flecha Certeira; 📯 <b>Vesper</b>, o Arauto do Exército; 😈 <b>Demônio</b>, o Senhor do Pacto; 👼 <b>Anjo</b>, o Juiz da Luz — que <b>fala com você durante a luta</b> em balões de texto (abertura, atacando, defendendo/Repelir, perdendo carta ou minion, usando a habilidade da classe, tomando golpe direto, com pouca vida e vencendo/perdendo; <b>só o chefe fala</b>, o jogador não), cada um com a personalidade dele e várias falas por situação, sem travar a partida. E cada luta do Veterano/Lenda tem <b>trilha sonora própria mais intensa</b> que a da fase no Aprendiz/Casual (mais rápida, com variação e percussão mais pesada). Vencer fase no <b>Veterano</b> soma <b>+5 pts</b> e na <b>Lenda +10 pts</b> no ranking, uma única vez por fase (Aprendiz/Casual não pontuam; refazer não farma). No <b>Aprendiz</b> o inimigo usa o <b>deck padrão</b> (equilibrado, pra aprender) e a luta tem <b>tutorial na tela</b>: nas <b>2 primeiras partidas</b> dicas das cartas aparecem durante o jogo (acampamento, minion, stand by, Repelir, armadilha, +2/bola, mão cheia, fadiga); da <b>3ª em diante</b>, só dicas das <b>classes</b> (a do chefe e a sua). No <b>Casual</b> e na <b>Lenda</b> ele usa o <b>deck otimizado da classe dele</b>; no <b>Veterano</b>, o mesmo deck com a <b>curva +1</b> (números mais altos em tudo) — é pra forçar você a <b>montar seu próprio deck</b> em vez de viver do padrão. Zerar um modo rende o <b>título dele</b> (<b>Aprendiz/Casual</b>: 6 fases; <b>Veterano/Lenda</b>: 8 fases, incluindo os chefões) — no Perfil você escolhe qual título conquistado mostrar embaixo do nome (ou nenhum), no ranking e na partida online. <b>Venceu a fase, desbloqueou aquela classe</b> pra usar já na <b>próxima luta da Campanha</b>, no <b>Modo Herói</b> e no <b>multiplayer</b> e <b>ganhou o emblema do inimigo vencido</b> 🎖 pra usar como ícone no <b>Perfil</b> — lá um card compacto reúne <b>emblema</b>, <b>cor da aura</b> e <b>título</b> (toca, escolhe no popup, salva e fecha), você configura o <b>deck de cada classe pro multiplayer</b> (deck da classe, padrão ou personalizado, com (?) e receita) e monta seus decks em <b>Meus decks</b>. O progresso fica <b>salvo na conta</b> (nuvem; sem internet, no aparelho e sincroniza depois).</li>
-        <li>😈👼 <b>Chefões finais (só Veterano/Lenda):</b> cada um é uma classe com <b>3 habilidades e 3 dados por turno</b> (um dado por habilidade), com animação e som próprios. <b>😈 Demônio</b> — 🩸 <b>Pacto de Sangue</b> (🎲5 ou 6: sacrifica um minion próprio e outro ganha <b>+3 ⚔</b> permanente), 🔥 <b>Chama do Inferno</b> (🎲6: <b>1 de dano</b> em todos os minions inimigos completos) e 👻 <b>Alma Roubada</b> (🎲4, 5 ou 6: a última tropa inimiga caída volta do lado dele com arma cheia e só <b>♥1</b>, em stand by, sem ocupar acampamento). Mesa <b>preta carvão</b>, relâmpagos e brasas neon vermelhas sutis nas bordas; trilha <b>eletrônica épica de ~3 min</b>. Vencer rende título e emblema <b>Matador de Demônios</b>. <b>👼 Anjo</b> — ✨ <b>Bênção</b> (🎲4, 5 ou 6: cura até <b>2 ♥</b> de um minion; <b>não cura PV</b>), ⚖️ <b>Julgamento</b> (🎲6: bane a arma do minion inimigo mais forte) e 🛡️ <b>Escudo de Luz</b> (🎲6, cooldown 2: Repelir <b>♥5 virado grátis</b>, sem gastar carta e sem ocupar acampamento; conta nos limites de 2 Repelir e 5 corpos). Cenário <b>branco celestial com detalhes dourados</b> e partículas de luz sutis; trilha <b>épica com trompetes de ~3 min</b>. O Anjo <b>não morre</b>: ao chegar a <b>♥1</b>, reconhece o esforço do jogador, aceita a derrota e encerra a luta. Vencer rende título e emblema <b>Lutou com Anjo</b>. As classes dos chefões <b>não liberam pra jogar</b> — são exclusivas deles.</li>
+        <li>🏰 <b>Modo Campanha:</b> antes de cada luta você <b>escolhe a sua classe</b> entre as já desbloqueadas vencendo fases anteriores (na primeira luta, sem nada desbloqueado, a tela mostra tudo 🔒 e você vai de <b>Sem classe</b>; dá pra ir sem classe ou de aleatória entre as desbloqueadas, e vale refazendo fase e na Lenda) e em seguida <b>escolhe o seu deck</b>: o <b>deck otimizado da classe</b>, o <b>deck padrão</b> (receita equilibrada, 31 cartas) ou um <b>deck personalizado</b> de Meus decks (sem classe, padrão ou personalizado) — cada opção tem <b>(?)</b> com funcionamento e receita, e no personalizado dá pra criar um deck ou colar uma receita na hora. O inimigo mantém a <b>classe da fase</b>: <b>6 fases</b> no Aprendiz/Casual — <b>1 ⚔️ Espadachim</b>, <b>2 🩺 Médico</b>, <b>3 🔧 Engenheiro</b>, <b>4 🪓 Berserker</b>, <b>5 🏹 Arqueiro</b> e <b>6 📯 Recrutador</b> — e <b>8 fases</b> no Veterano/Lenda, com os chefões finais <b>7 😈 Demônio</b> (penúltimo) e <b>8 👼 Anjo</b> (final), em sequência depois da fase 6. A fase seguinte só abre vencendo a anterior; fase vencida dá pra <b>refazer</b> quando quiser. <b>Modo de jogo</b> em cascata no topo da Campanha (toca no título e as opções descem): 🌱 <b>Aprendiz</b> (IA novata), 🧠 <b>Casual</b> (IA média), 🔥 <b>Veterano</b> (IA agressiva, ♥6 × ♥6) e 💀 <b>Lenda</b> (IA agressiva, você com <b>1 ♥</b>, chefe com <b>6 ♥</b>: <b>tomou um golpe direto, acabou</b>). <b>Veterano e Lenda ficam bloqueados até zerar a campanha no Casual</b> — e são <b>campanha contínua em sequência</b>: a próxima luta só abre vencendo a anterior <b>naquela dificuldade</b> (progresso separado por dificuldade), com <b>todas as classes normais liberadas</b> pra escolher antes de cada luta (Demônio e Anjo são exclusivas dos chefões, não jogáveis). Eles são a <b>campanha principal</b> (a que pontua): cada fase tem um <b>chefe com nome próprio</b> — ⚔️ <b>Ruan</b>, a Lâmina do Vale; 🩺 <b>Anselmo</b>, o Curandeiro da Ponte; 🔧 <b>Bento Ferraço</b>, o Mestre da Forja; 🪓 <b>Ricko</b>, a Fúria do Norte; 🏹 <b>Sira</b>, a Flecha Certeira; 📯 <b>Vesper</b>, o Arauto do Exército; 😈 <b>Demônio</b>, o Senhor do Pacto; 👼 <b>Anjo</b>, o Guardião do Limiar — que <b>fala com você durante a luta</b> em balões de texto (abertura, atacando, defendendo/Repelir, perdendo carta ou minion, usando a habilidade da classe, tomando golpe direto, com pouca vida e vencendo/perdendo; <b>só o chefe fala</b>, o jogador não), cada um com a personalidade dele e várias falas por situação, sem travar a partida. E cada luta do Veterano/Lenda tem <b>trilha sonora própria mais intensa</b> que a da fase no Aprendiz/Casual (mais rápida, com variação e percussão mais pesada). Vencer fase no <b>Veterano</b> soma <b>+5 pts</b> e na <b>Lenda +10 pts</b> no ranking, uma única vez por fase (Aprendiz/Casual não pontuam; refazer não farma). No <b>Aprendiz</b> o inimigo usa o <b>deck padrão</b> (equilibrado, pra aprender) e a luta tem <b>tutorial na tela</b>: nas <b>2 primeiras partidas</b> dicas das cartas aparecem durante o jogo (acampamento, minion, stand by, Repelir, armadilha, +2/bola, mão cheia, fadiga); da <b>3ª em diante</b>, só dicas das <b>classes</b> (a do chefe e a sua). No <b>Casual</b> e na <b>Lenda</b> ele usa o <b>deck otimizado da classe dele</b>; no <b>Veterano</b>, o mesmo deck com a <b>curva +1</b> (números mais altos em tudo) — é pra forçar você a <b>montar seu próprio deck</b> em vez de viver do padrão. Zerar um modo rende o <b>título dele</b> (<b>Aprendiz/Casual</b>: 6 fases; <b>Veterano/Lenda</b>: 8 fases, incluindo os chefões) — no Perfil você escolhe qual título conquistado mostrar embaixo do nome (ou nenhum), no ranking e na partida online. <b>Venceu a fase, desbloqueou aquela classe</b> pra usar já na <b>próxima luta da Campanha</b>, no <b>Modo Herói</b> e no <b>multiplayer</b> e <b>ganhou o emblema do inimigo vencido</b> 🎖 pra usar como ícone no <b>Perfil</b> — lá um card compacto reúne <b>emblema</b>, <b>cor da aura</b> e <b>título</b> (toca, escolhe no popup, salva e fecha), você configura o <b>deck de cada classe pro multiplayer</b> (deck da classe, padrão ou personalizado, com (?) e receita) e monta seus decks em <b>Meus decks</b>. O progresso fica <b>salvo na conta</b> (nuvem; sem internet, no aparelho e sincroniza depois).</li>
+        <li>😈👼 <b>Chefões finais (só Veterano/Lenda):</b> cada um é uma classe com <b>3 habilidades</b>, mas usa <b>uma por turno</b>: escolhe a melhor pro momento, rola <b>1 dado</b> e <b>não repete</b> a do turno anterior — com <b>♥2 ou menos</b>, tenta <b>duas</b> por turno (aí o turno seguinte só tem a terceira). Animação e som próprios. No <b>Veterano</b>, contra os chefões você escolhe <b>duas classes</b> (multiclasse, cada uma com seu dado/cooldown; o deck da classe é o da primeira) — resto do Veterano e a Lenda seguem com 1 classe. <b>😈 Demônio</b> — 🩸 <b>Pacto de Sangue</b> (🎲5 ou 6: sacrifica um minion próprio e outro ganha <b>+3 ⚔</b> permanente), 🔥 <b>Chama do Inferno</b> (🎲6: <b>1 de dano</b> em todos os minions inimigos completos) e 👻 <b>Alma Roubada</b> (🎲4, 5 ou 6: a última tropa inimiga caída volta do lado dele com arma cheia e só <b>♥1</b>, em stand by, sem ocupar acampamento). Mesa <b>preta carvão</b>, relâmpagos e brasas neon vermelhas sutis nas bordas; trilha <b>eletrônica épica de ~3 min</b>. Vencer rende título e emblema <b>Matador de Demônios</b>. <b>👼 Anjo</b> — ✨ <b>Bênção</b> (🎲4, 5 ou 6: cura até <b>2 ♥</b> de um minion; <b>não cura PV</b>), ⚖️ <b>Julgamento</b> (🎲6: bane a arma do minion inimigo mais forte) e 🛡️ <b>Escudo de Luz</b> (🎲6, cooldown 2: Repelir <b>♥5 virado grátis</b>, sem gastar carta e sem ocupar acampamento; conta nos limites de 2 Repelir e 5 corpos). Cenário <b>branco limpo celestial</b>, dourado discreto e partículas de luz sutis nas bordas; trilha <b>épica com trompetes de ~3 min</b>. Vencer rende título e emblema <b>Lutou com Anjo</b>. As classes dos chefões <b>não liberam pra jogar</b> — são exclusivas deles.</li>
         <li><b>Três modos de IA</b> (nas <b>Opções</b> do menu inicial — durante a partida a mesa fica limpa, sem menus no topo; só o botão ☰ no canto pra <b>ligar/desligar o som e a trilha</b>, continuar, reiniciar ou sair — sem sair da partida. Padrão <b>Médio</b>): 🌱 <b>Novato</b> convoca sempre que dá, sem segurar carta. 🧠 <b>Médio</b> defende bem: segura guerreiro que morreria, tanqueia ponto pra juntar carta, baixa 2 corpos de uma vez e usa Repelir e armadilha com critério. 🔥 <b>Agressiva</b> parte da Média mas pressiona: convoca cedo mesmo sem defesa perfeita, ataca sempre que a troca for razoável em vez de segurar com medo do Repelir, prioriza matar o defensor que abre caminho pro golpe direto, usa +2 ofensivo e a classe de forma ativa.</li>
       </ul>
     </div>
@@ -1842,16 +1861,18 @@ var CLASSES={
     desc:"Sem dado, só cooldown 2: funde dois minions seus em campo num só, somando ⚔ e ♥ com buffs e tudo (⚔5/♥4 + ⚔2/♥3 = ⚔7/♥7) — e a fusão CURA: o fundido nasce com a vida cheia da soma, o dano marcado dos dois some. Se os dois já estavam em prontidão, o fundido continua em prontidão e ataca já no turno da fusão (sem ganhar golpe extra se um deles já atacou); se algum estava em stand by, o fundido entra em stand by. Ocupa o espaço dos dois juntos e ganha PERFURAÇÃO: atacando um guerreiro, o dano excedente além da vida restante do alvo atinge a carta vizinha (⚔10 em ♥6 → 4 na vizinha). Sem vizinha, o excedente vaza pro PV do oponente: 1 ponto. Golpe direto do fundido tira 2 pontos. Contra Repelir não perfura nem vaza."},
   berserker:{icon:"🪓",name:"Berserker",need:null,cd:0,passive:true,
     desc:"Passivo, sempre ativo, sem dado: o guerreiro RECEBE o dano normalmente — subtrai da vida dele — e, se sobreviver E estiver completo, com arma, o valor subtraído aumenta o ataque dele (fúria permanente) e ele contra-ataca quem bateu nele com dano igual ao sofrido. Fúria ao atacar: guerreiro com arma que ataca e o alvo sobrevive ganha +1 ⚔ de fúria (golpe que mata, direto ou cancelado não dá). Guerreiro sem arma não ganha fúria nem devolve golpe. Dano de contra-ataque não gera fúria nem outro contra-ataque."},
-  /* CHEFÕES FINAIS (2027-01-02): uma classe cada, TRÊS habilidades
-     e TRÊS dados por turno (um dado por habilidade). Não são
+  /* CHEFÕES FINAIS (2027-01-02): uma classe cada, TRÊS habilidades.
+     Ritmo (ajuste do Vitor no playtest, 2027-01-02): UMA habilidade
+     por turno — o chefão escolhe a melhor pro momento (chance ×
+     impacto) e rola UM dado; no turno seguinte NÃO pode repetir a
+     anterior. Com ♥2 ou menos, rola DUAS habilidades por turno
+     (aí o turno seguinte só tem a terceira disponível). Não são
      jogáveis por jogadores comuns nem pelo convidado — só a conta
      admin usa (regra permanente: tudo que for adicionado daqui em
-     diante nasce liberado pro admin). Balanceamento aprovado:
-     Anjo só um pouco mais forte que o Demônio (55,4% × 44,6% em
-     2.000 simulações relatadas) — Bênção NÃO cura PV e o Escudo
-     de Luz só sai no 🎲6, com cooldown 2. */
-  demon:{icon:"😈",name:"Demônio",need:"3 dados",cd:0,bossClass:true,
-    desc:"Classe de chefão (exclusiva do chefão, não jogável): rola 3 dados por turno, um por habilidade. 🩸 Pacto de Sangue (🎲5 ou 6): sacrifica um minion próprio e outro ganha +3 ⚔ permanente. 🔥 Chama do Inferno (🎲6): 1 de dano em todos os minions inimigos completos. 👻 Alma Roubada (🎲4, 5 ou 6): a última tropa inimiga caída volta do lado do Demônio com a arma cheia e só ♥1, em stand by, sem ocupar acampamento.",
+     diante nasce liberado pro admin). Bênção NÃO cura PV e o
+     Escudo de Luz só sai no 🎲6, com cooldown 2. */
+  demon:{icon:"😈",name:"Demônio",need:"1 dado/turno",cd:0,bossClass:true,
+    desc:"Classe de chefão (exclusiva do chefão, não jogável): 3 habilidades, mas só UMA por turno — ele escolhe a melhor pro momento e rola 1 dado; no turno seguinte não repete a anterior. Com ♥2 ou menos, rola duas por turno. 🩸 Pacto de Sangue (🎲5 ou 6): sacrifica um minion próprio e outro ganha +3 ⚔ permanente. 🔥 Chama do Inferno (🎲6): 1 de dano em todos os minions inimigos completos. 👻 Alma Roubada (🎲4, 5 ou 6): a última tropa inimiga caída volta do lado do Demônio com a arma cheia e só ♥1, em stand by, sem ocupar acampamento.",
     abilities:[
       {id:"pact",icon:"🩸",name:"Pacto de Sangue",need:"5 ou 6",min:5,
        desc:"sacrifica um minion próprio e outro ganha +3 ⚔"},
@@ -1859,8 +1880,8 @@ var CLASSES={
        desc:"1 de dano em todos os minions inimigos"},
       {id:"soul",icon:"👻",name:"Alma Roubada",need:"4, 5 ou 6",min:4,
        desc:"a última tropa inimiga caída volta do seu lado com ♥1"}]},
-  angel:{icon:"👼",name:"Anjo",need:"3 dados",cd:0,bossClass:true,
-    desc:"Classe de chefão (exclusiva do chefão, não jogável): rola 3 dados por turno, um por habilidade. ✨ Bênção (🎲4, 5 ou 6): cura até 2 ♥ de dano marcado de um minion próprio — nunca cura PV. ⚖️ Julgamento (🎲6): bane a arma do minion inimigo mais forte (o guerreiro fica sem arma, em prontidão). 🛡️ Escudo de Luz (🎲6, cooldown 2): cria um Repelir ♥5 virado grátis, sem gastar carta e sem ocupar acampamento (conta nos limites de 2 Repelir e 5 corpos).",
+  angel:{icon:"👼",name:"Anjo",need:"1 dado/turno",cd:0,bossClass:true,
+    desc:"Classe de chefão (exclusiva do chefão, não jogável): 3 habilidades, mas só UMA por turno — ele escolhe a melhor pro momento e rola 1 dado; no turno seguinte não repete a anterior. Com ♥2 ou menos, rola duas por turno. ✨ Bênção (🎲4, 5 ou 6): cura até 2 ♥ de dano marcado de um minion próprio — nunca cura PV. ⚖️ Julgamento (🎲6): bane a arma do minion inimigo mais forte (o guerreiro fica sem arma, em prontidão). 🛡️ Escudo de Luz (🎲6, cooldown 2): cria um Repelir ♥5 virado grátis, sem gastar carta e sem ocupar acampamento (conta nos limites de 2 Repelir e 5 corpos).",
     abilities:[
       {id:"blessing",icon:"✨",name:"Bênção",need:"4, 5 ou 6",min:4,
        desc:"cura até 2 ♥ de um minion (não cura PV)"},
@@ -2014,8 +2035,35 @@ function bossAbilitySuccess(clsId,abilityId,roll){
 function newClassState(id){
   if(!id||!CLASSES[id]) return null;
   var st={id:id,cooldown:0,attempted:false,misses:0};
-  if(isBossClass(id)) st.abilityCooldowns={shield:0};
+  if(isBossClass(id)){
+    st.abilityCooldowns={shield:0};
+    /* rotacao dos chefões: habilidade(s) tentada(s) no turno
+       anterior nao repetem; as deste turno viram a trava do proximo */
+    st.lastBossAbilities=[]; st.bossUsedThisTurn=[];
+  }
   return st;
+}
+/* quantas habilidades o chefão tenta neste turno: 1 normalmente,
+   2 com ♥2 ou menos (fim da luta aperta) */
+function bossRollsFor(side){ return side&&side.hp<=2?2:1; }
+function bossAbilityBlocked(side,cls,abilityId){
+  /* motivo de a habilidade nao poder ser escolhida agora (null = pode).
+     O mod menu "sem cooldown" do admin libera a trava de repeticao. */
+  if(G&&side===G.me&&modActive("noCooldown")) return null;
+  if((cls.bossUsedThisTurn||[]).indexOf(abilityId)>=0)
+    return "já tentou neste turno";
+  if((cls.lastBossAbilities||[]).indexOf(abilityId)>=0)
+    return "foi a do turno anterior — não repete";
+  if(abilityId==="shield"&&cls.abilityCooldowns&&cls.abilityCooldowns.shield>0)
+    return "Escudo de Luz em cooldown ("+cls.abilityCooldowns.shield+")";
+  return null;
+}
+function bossAvailableAbilities(side,cls){
+  var def=CLASSES[cls.id];
+  if(!def||!def.abilities) return [];
+  return def.abilities.filter(function(ab){
+    return !bossAbilityBlocked(side,cls,ab.id);
+  });
 }
 /* 🏹 anti-azar: 3 erros seguidos no dado = flecha garantida BONUS extra */
 function archerGuaranteed(st){ return !!st&&st.id==="archer"&&(st.misses||0)>=3; }
@@ -2109,11 +2157,12 @@ var CAMPAIGN=[
      Classes não jogáveis (só admin); vencer rende título+emblema,
      não a classe. */
   {cls:"demon",ai:"aggressive",title:"O pacto de sangue",bossOnly:true,
-   desc:"Penúltimo chefão, só no Veterano e na Lenda: o Demônio rola 3 dados por turno — sacrifica os próprios minions pra fortalecer outro, queima todos os seus minions de uma vez e rouba a alma da última tropa sua que cair. Vença e ganhe o título e o emblema Matador de Demônios (a classe dele não libera pra jogar)."},
-  {cls:"angel",ai:"aggressive",title:"O julgamento final",bossOnly:true,
-   desc:"Chefão final, só no Veterano e na Lenda: o Anjo rola 3 dados por turno — abençoa e cura os minions dele, bane a arma do seu minion mais forte e levanta um Escudo de Luz grátis. Ele não morre: ao chegar a ♥1, reconhece o seu esforço e aceita a derrota. Vença e ganhe o título e o emblema Lutou com Anjo (a classe dele não libera pra jogar)."}];
+   desc:"Penúltimo chefão, só no Veterano e na Lenda: o Demônio tem 3 habilidades, mas usa UMA por turno (escolhe a melhor pro momento e rola 1 dado; não repete a do turno anterior — com ♥2 ou menos, rola duas) — sacrifica os próprios minions pra fortalecer outro, queima todos os seus minions de uma vez e rouba a alma da última tropa sua que cair. No Veterano, contra ele você escolhe DUAS classes. Vença e ganhe o título e o emblema Matador de Demônios (a classe dele não libera pra jogar)."},
+  {cls:"angel",ai:"aggressive",title:"O limiar de luz",bossOnly:true,
+   desc:"Chefão final, só no Veterano e na Lenda: o Anjo tem 3 habilidades, mas usa UMA por turno (escolhe a melhor pro momento e rola 1 dado; não repete a do turno anterior — com ♥2 ou menos, rola duas) — abençoa e cura os minions dele, bane a arma do seu minion mais forte e levanta um Escudo de Luz grátis. No Veterano, contra ele você escolhe DUAS classes. Vença e ganhe o título e o emblema Lutou com Anjo (a classe dele não libera pra jogar)."}];
 var campaignPhase=null; /* fase em andamento (null fora da campanha) */
 var campaignClassPick=null; /* fase aguardando a escolha da SUA classe (null = nenhuma) */
+var campaignPickedClasses=[]; /* classes ja tocadas na escolha (2 no Veterano fases 7-8) */
 var campaignDeckPick=null; /* {phase,cls,random} aguardando a escolha do deck */
 var campaignDiffOpen=false; /* cascata "Modo de jogo" aberta na tela da Campanha */
 var campaignPlayerDeck=null,campaignEnemyDeck=null; /* {kind,cls} da luta em andamento */
@@ -2134,7 +2183,7 @@ var CAMPAIGN_DIFFS=[
   {id:"medium",icon:"🧠",label:"Casual",ai:"medium",hp:6,title:"Casual",
    sub:"IA média · você ♥6 × chefe ♥6 · inimigo de deck da classe"},
   {id:"aggressive",icon:"🔥",label:"Veterano",ai:"aggressive",hp:6,title:"Veterano",
-   sub:"8 fases · IA agressiva · você ♥6 × chefe ♥6 · chefe de deck com números altos (curva +1) · nome, falas e trilha intensa · fases 7–8: 😈 Demônio e 👼 Anjo · +5 pts/fase"},
+   sub:"8 fases · IA agressiva · você ♥6 × chefe ♥6 · chefe de deck com números altos (curva +1) · nome, falas e trilha intensa · fases 7–8: 😈 Demônio e 👼 Anjo, e nelas você escolhe DUAS classes · +5 pts/fase"},
   {id:"survivor",icon:"💀",label:"Lenda",ai:"aggressive",hp:1,title:"Lenda",
    sub:"8 fases · IA agressiva · você ♥1 × chefe ♥6 · chefe com nome, falas e trilha intensa · fases 7–8: 😈 Demônio e 👼 Anjo · +10 pts/fase no ranking"}];
 function campaignDiff(id){
@@ -2330,7 +2379,7 @@ var BOSSES=[
   ability:["Pacto de Sangue! Um cai, outro fica gigante!",
            "Chama do Inferno! Todo mundo queimando juntinho!",
            "Alma Roubada! O seu morto agora trabalha pra mim!",
-           "Três dados, três maldades. É assim que se joga."],
+           "Um dado só — mas eu escolho bem onde apostar."],
   hurt:["Você me acertou?! Ninguém acerta o Demônio!",
         "Argh! Isso vai entrar na conta — com juros!",
         "Um golpe em mim... Tá bom, agora eu fiquei bravo."],
@@ -2340,7 +2389,7 @@ var BOSSES=[
        "Você lutou bem... mas o inferno sempre cobra no final."],
   defeat:["Tá bom, tá bom! Eu desisto! Que saco... Você venceu, campeão. Mas eu volto — demônio sempre volta pra revanche!",
           "Não acredito que perdi pra você! Reclamo, protesto... e aceito. O título de Matador de Demônios é seu."]}},
- {name:"Anjo",epithet:"o Juiz da Luz",acc:"#d9a400",lines:{
+ {name:"Anjo",epithet:"o Guardião do Limiar",acc:"#b8912f",lines:{
   open:["Você chegou longe, viajante. Agora, respire fundo: a luz também sabe lutar.",
         "Não vim punir ninguém. Vim ver se o seu coração aguenta até o fim.",
         "Que a batalha seja justa. E que vença quem não desistir."],
@@ -2362,14 +2411,14 @@ var BOSSES=[
   ability:["Bênção! Levanta, guerreiro da luz!",
            "Julgamento! A arma mais forte cai diante da luz!",
            "Escudo de Luz! Ninguém passa sem merecer!",
-           "Três dados, três graças. O céu está atento."],
+           "Uma graça por vez, escolhida com calma."],
   hurt:["Você me alcançou... Impressionante, viajante.",
         "Um golpe na luz. Fazia séculos que ninguém conseguia.",
         "Argh. Seu coração é mais forte do que eu pensava."],
   low:["Ainda estou de pé... e você também. Que luta bonita.",
-       "Se eu cair, caio reconhecendo: você não desistiu."],
+       "Meu coração aperta, viajante. E o seu, aguenta?"],
   win:["A luz venceu desta vez. Volte quando seu coração estiver pronto.",
-       "Você lutou com honra. Mas hoje, o julgamento foi meu."],
+       "Você lutou com honra. Mas hoje a luz ficou de pé."],
   defeat:["Chega. Você me deixou com ♥1 e mesmo assim não recuou um passo. Reconheço o seu esforço, viajante — entendo que você não vai desistir. Aceito a derrota. Eu não morro: apenas me curvo. Como Jacó, você lutou com um anjo... e venceu.",
           "Pare. Meu coração chegou a ♥1 e o seu continua firme. Você provou o que precisava provar. Aceito a derrota, sem cair — a luz reconhece quem não desiste. Lutou com Anjo, e o título é seu."]}}];
 function bossDiff(diffId){ return diffId==="aggressive"||diffId==="survivor"; }
@@ -2378,6 +2427,12 @@ function isHardDiff(diffId){ return bossDiff(diffId); }
    O progresso salvo guarda sempre 8 posições; as duas últimas só
    valem no Veterano/Lenda. */
 function campaignPhaseCount(diffId){ return isHardDiff(diffId)?CAMPAIGN.length:6; }
+/* quantas classes o JOGADOR leva na fase: DUAS so no Veterano,
+   nas fases finais 7 (Demônio) e 8 (Anjo) — multiclasse contra o
+   chefão. Resto do Veterano e a Lenda inteira seguem com 1. */
+function campaignClassCount(phase,diffId){
+  return diffId==="aggressive"&&phase>=6?2:1;
+}
 function campaignPhaseValid(phase,diffId){
   return phase>=0&&phase<campaignPhaseCount(diffId);
 }
@@ -6091,7 +6146,8 @@ function startMatch(){
   /* IA tambem tem mulligan: 1x, so se a mao nao convoca minion */
   var aiMulligan=handStatus(G.ai).level<2;
   if(aiMulligan) doMulligan(G.ai);
-  setSideClasses(G.me,playerClass?[playerClass]:[]);
+  setSideClasses(G.me,playerClasses&&playerClasses.length
+    ?playerClasses:(playerClass?[playerClass]:[]));
   setSideClasses(G.ai,[foeCls].filter(Boolean));
   sel={red:null,yellow:null}; targeting=null; attackSel=null; classPending=null;
   bossState=null; hideBossBubble(); /* chefe novo, falas do zero */
@@ -6133,7 +6189,11 @@ function startMatch(){
     var diff=campaignDiff(campaignRunDiff);
     log("🏰 <b>Campanha — Fase "+(campaignPhase+1)+" de "+campaignPhaseCount(diff.id)+": "+esc(fase.title)+"</b> "+
       "("+diff.icon+" <b>"+diff.label+"</b>). "+
-      "<b>"+esc(G.me.name)+"</b> "+(G.me.cls?CLASSES[G.me.cls.id].icon+" <b>"+CLASSES[G.me.cls.id].name+"</b>"+
+      "<b>"+esc(G.me.name)+"</b> "+(G.me.classes&&G.me.classes.length>1
+        ?classIdsLabel(G.me.classes.map(function(c){return c.id;}))+
+         " <b>(2 classes — multiclasse do Veterano contra o chefão)</b>"+
+         (playerClassRandom?" 🎲":"")
+        :G.me.cls?CLASSES[G.me.cls.id].icon+" <b>"+CLASSES[G.me.cls.id].name+"</b>"+
         (playerClassRandom?" (aleatória)":""):"<b>sem classe</b>")+
       " × <b>"+esc(G.ai.name)+"</b> "+fc.icon+" <b>"+fc.name+"</b>. "+
       esc(fase.desc)+(fase.bossOnly
@@ -6153,7 +6213,7 @@ function startMatch(){
         :tutorialMode==="class"?" (🌱 <b>tutorial</b>: dica das classes na tela no começo da luta)":"")+
       "."+
       (diff.id==="survivor"?" 💀 <b>Lenda: você tem 1 ♥ e o chefe 6 ♥ — tomou um golpe direto, acabou.</b> Vença as 8 fases assim pro título <b>Lenda</b>.":"")+
-      (campaignPhase===7?" 👼 <b>O Anjo não morre:</b> ao chegar a ♥1, ele reconhece o seu esforço, aceita a derrota e encerra a luta.":""));
+      (campaignPhase===7?" 👼 <b>O Guardião do Limiar espera.</b> Lute sem recuar.":""));
   }else
     log("🎖 <b>Modo Herói</b> — classes (escolhidas depois do Iniciar): <b>"+esc(G.me.name)+"</b> "+
       (G.me.cls?CLASSES[G.me.cls.id].icon+" <b>"+CLASSES[G.me.cls.id].name+"</b>"+
@@ -6331,7 +6391,7 @@ var MODES={
   campanha:{pre:"Modo",name:"Campanha",slots:["🏰"],soon:false,
     info:["<b>Antes de cada luta, você escolhe a sua classe</b> entre as que já desbloqueou vencendo fases anteriores — na primeira luta, sem nada desbloqueado, a tela mostra tudo 🔒 e você vai de <b>Sem classe</b>. O inimigo mantém a classe da fase: <b>6 fases</b> no Aprendiz/Casual e <b>8 no Veterano/Lenda</b>, com a IA subindo de nível junto.",
       "<b>Venceu a fase, desbloqueou a classe do inimigo</b>: ela libera pra você usar já na <b>próxima luta da Campanha</b> (e refazendo fase, e na Lenda), no <b>Modo Herói</b> e no <b>multiplayer</b> — e você <b>ganha o emblema</b> dela pro Perfil, com aura neon customizável. Classe ainda não vencida aparece com <b>🔒 cadeado</b> na lista.",
-      "<b>Modo de jogo</b> em cascata no topo: 🌱 <b>Aprendiz</b>, 🧠 <b>Casual</b>, 🔥 <b>Veterano</b> e 💀 <b>Lenda</b> (você ♥1 × chefe ♥6) — Veterano e Lenda só abrem <b>zerando no Casual</b>, são <b>campanha contínua em sequência</b> (a próxima luta só abre vencendo a anterior naquela dificuldade, progresso separado) com <b>todas as classes normais liberadas</b> pra escolher, e zerar num modo rende o <b>título dele</b>. No Veterano/Lenda entram os <b>chefões finais</b>: fase 7 😈 <b>Demônio</b> e fase 8 👼 <b>Anjo</b>, cada um com <b>3 habilidades e 3 dados por turno</b> — as classes deles <b>não são jogáveis</b> (exclusivas dos chefões); vencer rende <b>título e emblema</b> (Matador de Demônios / Lutou com Anjo) e o Anjo <b>não morre</b>: em ♥1 ele aceita a derrota. No Aprendiz o inimigo usa o <b>Deck padrão</b> e a luta tem <b>tutorial na tela</b> (2 primeiras partidas: dicas das cartas; depois, só das classes). Casual/Lenda: <b>deck otimizado da classe dele</b>; Veterano: esse deck com a <b>curva +1</b> — monte seu deck pra acompanhar. Antes de cada luta você escolhe <b>sua classe e seu deck</b> (deck da classe, padrão ou personalizado). Vencer fase no <b>Veterano</b> soma <b>+5 pts</b> e na <b>Lenda +10 pts</b> no ranking, uma vez por fase (Aprendiz/Casual não pontuam)."],
+      "<b>Modo de jogo</b> em cascata no topo: 🌱 <b>Aprendiz</b>, 🧠 <b>Casual</b>, 🔥 <b>Veterano</b> e 💀 <b>Lenda</b> (você ♥1 × chefe ♥6) — Veterano e Lenda só abrem <b>zerando no Casual</b>, são <b>campanha contínua em sequência</b> (a próxima luta só abre vencendo a anterior naquela dificuldade, progresso separado) com <b>todas as classes normais liberadas</b> pra escolher, e zerar num modo rende o <b>título dele</b>. No Veterano/Lenda entram os <b>chefões finais</b>: fase 7 😈 <b>Demônio</b> e fase 8 👼 <b>Anjo</b>, cada um com <b>3 habilidades</b>, mas usando <b>uma por turno</b> (escolhe a melhor, rola 1 dado, não repete a anterior; com ♥2 ou menos, duas) — as classes deles <b>não são jogáveis</b> (exclusivas dos chefões); no <b>Veterano</b>, contra eles você escolhe <b>duas classes</b>; vencer rende <b>título e emblema</b> (Matador de Demônios / Lutou com Anjo). No Aprendiz o inimigo usa o <b>Deck padrão</b> e a luta tem <b>tutorial na tela</b> (2 primeiras partidas: dicas das cartas; depois, só das classes). Casual/Lenda: <b>deck otimizado da classe dele</b>; Veterano: esse deck com a <b>curva +1</b> — monte seu deck pra acompanhar. Antes de cada luta você escolhe <b>sua classe e seu deck</b> (deck da classe, padrão ou personalizado). Vencer fase no <b>Veterano</b> soma <b>+5 pts</b> e na <b>Lenda +10 pts</b> no ranking, uma vez por fase (Aprendiz/Casual não pontuam)."],
     chips:["🏰 6 fases · 8 no Veterano/Lenda","😈👼 chefões finais","🎖 sua classe desbloqueada"]},
   arcade:{pre:"Arcade",name:"1 classe",slots:["🎮"],soon:false,
     info:["<b>Uma classe por jogador</b>, com <b>todas liberadas</b> — sem cadeado da Campanha, qualquer classe vale.",
@@ -6671,7 +6731,7 @@ function soloClassChosen(id,random){
     classPick=null; hideMenu(); startMatch();
     return;
   }
-  playerClass=id; playerClassRandom=!!random;
+  playerClass=id; playerClasses=id?[id]:[]; playerClassRandom=!!random;
   if(aiClassMode==="manual"){
     classPick={step:"ai"};
     renderSoloClassPick();
@@ -6710,7 +6770,7 @@ function renderCampaign(){
       c.icon+" "+c.name+" · "+
       (diffDone?"vencida no "+diff.label+" ✓ — toca pra refazer"
         :!playable?"🔒 vença a fase "+i+" no "+diff.label+" pra abrir"
-        :fase.bossOnly?"chefão final · 3 dados/turno · vença e ganhe título + emblema "+specialTitleForPhase(i).title
+        :fase.bossOnly?"chefão final · 1 habilidade/turno"+(campaignClassCount(i,diff.id)>1?" · você com 2 classes":"")+" · vença e ganhe título + emblema "+specialTitleForPhase(i).title
         :sequential?"próxima luta da sequência do "+diff.label
         :done?"classe + emblema desbloqueados"
         :"vença e ganhe a classe + o emblema "+c.icon);
@@ -6830,12 +6890,14 @@ function showCampaignModeInfo(id){
     'escolher antes de cada luta — vale pra todo mundo que zerou o Casual.</p>'+
     '<p>😈👼 <b>Chefões finais (só Veterano/Lenda):</b> fase 7 <b>Demônio</b> '+
     '(mesa preta carvão, relâmpagos e brasas nas bordas; trilha eletrônica '+
-    'épica de ~3 min) e fase 8 <b>Anjo</b> (cenário branco celestial '+
-    'dourado; trilha épica com trompetes de ~3 min). Cada um é uma classe '+
-    'com <b>3 habilidades e 3 dados por turno</b>, <b>não jogável</b> pra '+
-    'jogadores comuns (exclusivas dos chefões). Vencer rende <b>título + emblema</b>: '+
-    '<b>Matador de Demônios</b> e <b>Lutou com Anjo</b>. O Anjo <b>não '+
-    'morre</b>: em ♥1 ele reconhece o seu esforço e aceita a derrota.</p>'+
+    'épica de ~3 min) e fase 8 <b>Anjo</b> (cenário branco limpo celestial, '+
+    'dourado discreto; trilha épica com trompetes de ~3 min). Cada um é uma '+
+    'classe com <b>3 habilidades</b>, mas usa <b>uma por turno</b> — escolhe a '+
+    'melhor pro momento, rola <b>1 dado</b> e <b>não repete</b> a do turno '+
+    'anterior (com <b>♥2 ou menos</b>, tenta <b>duas</b>). <b>Não jogável</b> '+
+    'pra jogadores comuns (exclusivas dos chefões). No <b>Veterano</b>, contra '+
+    'eles você escolhe <b>duas classes</b> (multiclasse). Vencer rende '+
+    '<b>título + emblema</b>: <b>Matador de Demônios</b> e <b>Lutou com Anjo</b>.</p>'+
     '<p><b>Deck do inimigo:</b> no <b>Aprendiz</b> ele usa o '+
     '<b>Deck padrão</b> (a receita equilibrada, pra aprender) e a luta tem '+
     '<b>tutorial na tela</b> — 2 primeiras partidas com dicas das cartas, '+
@@ -6876,7 +6938,10 @@ function showPhaseInfo(i){
       :c.icon+' <b>'+c.name+'</b> ')+'no modo '+
     diff.icon+' <b>'+diff.label+'</b> ('+diff.sub+'), de '+
     deckRecipeLabel(enemyKind,fase.cls)+'. '+
-    (campaignSequentialDiff(diff.id)
+    (campaignClassCount(i,diff.id)>1
+      ?'🔥 <b>No Veterano, contra o chefão você escolhe DUAS classes</b> (multiclasse, '+
+       'todas as normais liberadas) — e o <b>seu deck</b> (o da primeira classe, padrão ou personalizado).'
+      :campaignSequentialDiff(diff.id)
       ?'Antes da luta você <b>escolhe a sua classe</b> — no '+diff.label+
        ' <b>todas as normais estão liberadas</b> — e o <b>seu deck</b> (deck da classe, padrão ou personalizado).'
       :unlockedClassIds().length
@@ -6892,7 +6957,7 @@ function showPhaseInfo(i){
         :'🔓 recompensa: título + emblema '+specialTitleForPhase(i).icon+' '+specialTitleForPhase(i).title+' (classe exclusiva do chefão)')
       :done?'✅ fase vencida — classe + emblema '+c.icon+' desbloqueados'
       :'🔓 recompensa: classe + emblema '+c.icon+' '+c.name+' pro Perfil')+'</span>'+
-    '<span class="mode-chip">'+(c.abilities?"🎲 3 dados/turno — uma habilidade por dado"
+    '<span class="mode-chip">'+(c.abilities?"🎲 3 habilidades, 1 por turno (2 com ♥2 ou menos), sem repetir a anterior"
       :c.passive?"🪓 passivo — sempre ativo"
       :c.need?"🎲 ativa no "+c.need:"sem dado — ativa direto")+'</span></div>'+
     '<div class="mode-info-actions">'+
@@ -6920,6 +6985,7 @@ function startCampaignPhase(i){
   menuOpen=true; busy=true;
   syncMusicMode(); /* na escolha ainda e menu: taverna; a trilha da fase entra na luta */
   classPick=null; modeScreen="campanha"; campaignClassPick=i; campaignDeckPick=null;
+  campaignPickedClasses=[];
   renderCampaignClassPick();
 }
 function renderCampaignClassPick(){
@@ -6927,16 +6993,26 @@ function renderCampaignClassPick(){
   if(!fase){ renderCampaign(); return; }
   menuView="campaign-pick"; modeScreen="campanha";
   var c=CLASSES[fase.cls],diff=campaignDiff(campaignDifficulty);
+  var need=campaignClassCount(i,diff.id);
+  var picked=campaignPickedClasses.filter(function(id){ return CLASSES[id]; });
   var ov=document.getElementById("menu-overlay");
   ov.innerHTML='<div class="menu-overlay"><div class="menu-panel pick" role="dialog" '+
-    'aria-label="Escolha sua classe pra fase '+(i+1)+' da Campanha">'+
-    '<h2>Escolha sua classe</h2>'+
+    'aria-label="Escolha '+(need>1?"suas 2 classes":"sua classe")+' pra fase '+(i+1)+' da Campanha">'+
+    '<h2>'+(need>1?"Escolha suas 2 classes":"Escolha sua classe")+'</h2>'+
     '<p class="pick-sub">🏰 <b>Fase '+(i+1)+' de '+campaignPhaseCount(diff.id)+': '+esc(fase.title)+'</b> '+
     '('+diff.icon+' <b>'+diff.label+'</b>) — inimigo '+
     (bossForPhase(i,diff.id)?'<b>'+esc(bossForPhase(i,diff.id).name)+'</b>, '+
       esc(bossForPhase(i,diff.id).epithet)+' ('+c.icon+' <b>'+c.name+'</b>)'
       :c.icon+' <b>'+c.name+'</b>')+'. '+
-    (campaignSequentialDiff(diff.id)
+    (need>1
+      ?'🔥 <b>Veterano contra chefão: você leva DUAS classes</b> (multiclasse), '+
+       'cada uma com seu dado/cooldown — toca em duas classes diferentes. '+
+       (picked.length
+         ?'Já escolhida: '+classIdsLabel(picked)+' (<b>'+picked.length+'/2</b>) — '+
+          'agora a segunda. '
+         :'')+
+       'Em seguida você escolhe o <b>deck</b> (o da primeira classe, padrão ou personalizado).'
+      :campaignSequentialDiff(diff.id)
       ?'No '+diff.icon+' <b>'+diff.label+'</b> <b>todas as classes normais estão liberadas</b> '+
        'pra escolher — o <b>?</b> explica cada uma e, em seguida, você escolhe o '+
        '<b>deck</b> (da classe, padrão ou personalizado).'
@@ -6949,16 +7025,24 @@ function renderCampaignClassPick(){
        'vencendo a fase, a classe do inimigo libera aqui pra próxima luta.':"")+'</p>'+
     classGridHTML("campaign-pick-class","campaign-pick-random",
       !campaignSequentialDiff(diff.id),
-      {randomLabel:campaignSequentialDiff(diff.id)
+      {noNone:need>1,exclude:picked,
+       randomLabel:need>1
+        ?(picked.length?"🎲 Completar com uma aleatória":"🎲 Duas classes aleatórias")
+        :campaignSequentialDiff(diff.id)
         ?"🎲 Classe aleatória (normais liberadas)"
         :"🎲 Classe aleatória (entre as desbloqueadas)"})+
+    (picked.length
+      ?'<button class="btn outline menu-back" data-menu="campaign-pick-undo">↩ Desfazer escolha ('+classIdsLabel(picked)+')</button>'
+      :"")+
     '<button class="btn outline menu-back" data-menu="campaign-pick-back">← Voltar às fases</button>'+
     '</div></div>';
 }
 /* escolhida a classe, escolhe o deck: deck otimizado da classe ou
    Deck padrão — cada opcao com (?) de funcionamento e receita */
 function openCampaignDeckPick(cls,random){
-  campaignDeckPick={phase:campaignClassPick,cls:cls,random:!!random};
+  var classes=sanitizeClassIds(Array.isArray(cls)?cls:(cls?[cls]:[]),2);
+  campaignDeckPick={phase:campaignClassPick,cls:classes[0]||null,
+    classes:classes,random:!!random};
   renderCampaignDeckPick();
 }
 function renderCampaignDeckPick(){
@@ -7011,12 +7095,18 @@ function renderCampaignDeckPick(){
     '<h2>Escolha seu deck</h2>'+
     '<p class="pick-sub">🏰 <b>Fase '+(i+1)+': '+esc(fase.title)+'</b> ('+
     diff.icon+' <b>'+diff.label+'</b>) — você '+
-    (mine?(pick.random?"🎲 <b>classe aleatória</b>":mine.icon+" <b>"+mine.name+"</b>")
+    ((pick.classes||[]).length>1
+      ?classIdsLabel(pick.classes)+(pick.random?" 🎲":"")+
+       ' <b>(2 classes)</b>'
+      :mine?(pick.random?"🎲 <b>classe aleatória</b>":mine.icon+" <b>"+mine.name+"</b>")
          :"<b>sem classe</b>")+
     ' × '+(bossForPhase(i,diff.id)?'<b>'+esc(bossForPhase(i,diff.id).name)+'</b> ('+
       foe.icon+' <b>'+foe.name+'</b>)':foe.icon+' <b>'+foe.name+'</b>')+' de '+
     deckRecipeLabel(enemyKind,fase.cls)+'. '+
     (mine?'Toca num deck pra começar — o <b>?</b> mostra o funcionamento e a receita. '+
+          ((pick.classes||[]).length>1
+            ?'O <b>deck da classe</b> é o da <b>primeira</b> classe ('+mine.icon+' '+mine.name+'). '
+            :"")+
           'No <b>personalizado</b> você escolhe um de Meus decks, cria um novo ou cola uma receita.'
          :'Sem classe, vai de <b>deck padrão</b> ou de <b>deck personalizado</b> — toca pra começar.')+
     (diff.id==="survivor"?' 💀 <b>Lenda: você com 1 ♥</b>, chefe com 6 ♥.':"")+'</p>'+
@@ -7025,17 +7115,24 @@ function renderCampaignDeckPick(){
     '<button class="btn outline menu-back" data-menu="campaign-deck-back">← Voltar pra classe</button>'+
     '</div></div>';
 }
-function beginCampaignPhase(i,cls,random,deckKind){
+function beginCampaignPhase(i,cls,random,deckKind,classes){
   var fase=CAMPAIGN[i]; if(!fase||!campaignPlayable(i)) return;
   ensureCampaignDifficulty();
   closeInfoModal();
   gameMode="campanha"; campaignPhase=i; modeScreen=null; classPick=null;
   campaignClassPick=null; campaignDeckPick=null;
   /* so classe desbloqueada entra — no Veterano/Lenda todas estao
-     liberadas pra escolher (defesa: id invalido/trancado vira sem classe) */
-  playerClass=cls&&(isClassUnlocked(cls)||
-    (campaignSequentialDiff(campaignDifficulty)&&
-     CLASS_IDS.indexOf(cls)>=0))?cls:null;
+     liberadas pra escolher (defesa: id invalido/trancado sai da lista).
+     Veterano fases 7-8: DUAS classes (multiclasse contra o chefão) */
+  var want=sanitizeClassIds(
+    Array.isArray(classes)&&classes.length?classes:(cls?[cls]:[]),
+    campaignClassCount(i,campaignDifficulty));
+  playerClasses=want.filter(function(id){
+    return isClassUnlocked(id)||
+      (campaignSequentialDiff(campaignDifficulty)&&
+       CLASS_IDS.indexOf(id)>=0);
+  });
+  playerClass=playerClasses[0]||null;
   playerClassRandom=!!random&&!!playerClass;
   aiClassMode="manual"; aiClassChoice=fase.cls; /* inimigo: classe da fase, sempre */
   campaignRunDiff=campaignDifficulty;
@@ -7098,17 +7195,22 @@ function showAuthInfo(){
    NUNCA citar login/senha de nenhuma conta aqui nem em
    ATUALIZACOES.md — no maximo "painel administrativo" generico.
    ====================================================================== */
-var GAME_VERSION="2.2";
+var GAME_VERSION="2.3";
 var CHANGELOG=[
+ {v:"2.3",date:"2 de janeiro de 2027",title:"😈👼 Chefões com ritmo novo — e você de 2 classes no Veterano",items:[
+   "Demônio e Anjo não rolam mais os 3 dados de uma vez: cada um tem 3 habilidades, mas usa UMA por turno — ele escolhe a melhor pro momento (chance × impacto), rola 1 dado e no turno seguinte não pode repetir a anterior. Quando ele estiver com ♥2 ou menos, aí sim tenta duas habilidades por turno: o finalzinho aperta.",
+   "🔥 No Veterano, nas fases 7 (😈 Demônio) e 8 (👼 Anjo), você escolhe DUAS classes pra lutar (multiclasse, cada uma com seu dado/cooldown; o deck da classe é o da primeira). O resto do Veterano e a 💀 Lenda seguem com 1 classe.",
+   "Cenário do Anjo refeito: branco limpo celestial, dourado discreto e partículas de luz sutis nas bordas — sem aquele fundo amarelado. Ele agora é o Guardião do Limiar, e a fase 8 virou O limiar de luz.",
+   "Cabeçalho da mesa corrigido no celular: nome e título não cortam mais e os contadores (deck, mão, campo, Repelir, cemitério) ficam numa linha própria, alinhados."]},
  {v:"2.2",date:"2 de janeiro de 2027",title:"🤖 Deck automático pelo seu estilo",items:[
    "Novo 🤖 Deck automático em Perfil → Meus decks (e nas telas de escolha de deck da Campanha e do multiplayer): em vez de montar carta por carta, você escolhe o ritmo (🔥 agressivo, ⚖️ equilibrado ou 🛡 defensivo), o foco (🦣 minions grandes, 👥 muitos corpos ou 🪤 controle) e a classe — e o jogo gera a receita na hora, com nome, dentro dos limites de sempre (20 a 40 cartas, Bloqueio 1 de cada cor, bola preta 1).",
    "Dá pra gerar outra variação com um toque, ajustar a receita gerada no editor carta por carta e salvar em Meus decks pra usar na Campanha e no multiplayer, igual a qualquer deck personalizado.",
    "Quem já jogou partidas na conta recebe uma sugestão pelo próprio jogo: a classe mais usada, a duração média das partidas (partida longa pede deck direto, pra fechar antes da fadiga) e o aproveitamento já vêm pré-selecionados — é só mudar o que quiser."]},
  {v:"2.1",date:"2 de janeiro de 2027",title:"😈👼 Chefões finais: Demônio e Anjo",items:[
-   "A Campanha ganhou dois chefões finais, só no 🔥 Veterano e na 💀 Lenda (agora são 8 fases nesses modos, em sequência depois da fase 6; Aprendiz/Casual seguem com 6): fase 7 😈 Demônio, o Senhor do Pacto, e fase 8 👼 Anjo, o Juiz da Luz. Os dois falam durante a luta, com diálogos próprios.",
+   "A Campanha ganhou dois chefões finais, só no 🔥 Veterano e na 💀 Lenda (agora são 8 fases nesses modos, em sequência depois da fase 6; Aprendiz/Casual seguem com 6): fase 7 😈 Demônio, o Senhor do Pacto, e fase 8 👼 Anjo, o Guardião do Limiar. Os dois falam durante a luta, com diálogos próprios.",
    "Cada chefão é uma classe com 3 habilidades e 3 dados por turno (um dado por habilidade), com animação e som próprios. Demônio: 🩸 Pacto de Sangue (🎲5-6, sacrifica um minion e outro ganha +3 ⚔), 🔥 Chama do Inferno (🎲6, 1 de dano em todos os seus minions) e 👻 Alma Roubada (🎲4-6, sua última tropa caída volta do lado dele com ♥1). Anjo: ✨ Bênção (🎲4-6, cura 2 ♥ de um minion — não cura PV), ⚖️ Julgamento (🎲6, bane a arma do seu minion mais forte) e 🛡️ Escudo de Luz (🎲6, cooldown 2, Repelir ♥5 grátis virado).",
    "Cenários e músicas próprios: contra o Demônio a mesa fica preta carvão, com relâmpagos e brasas neon vermelhas sutis nas bordas, e a trilha é eletrônica e épica, com cerca de 3 minutos. Contra o Anjo o cenário é branco celestial com detalhes dourados e partículas de luz, e a trilha é épica com trompetes, também com cerca de 3 minutos.",
-   "O Anjo não morre: ao chegar a ♥1 ele reconhece o seu esforço, aceita a derrota e encerra a luta. O Demônio desiste reclamando no final (sem xingamento pesado — jogo de família).",
+   "Os dois têm diálogos próprios até o fim da luta — e o Demônio desiste reclamando (sem xingamento pesado: jogo de família).",
    "Vencer os chefões rende título e emblema novos: 😈 Matador de Demônios e 👼 Lutou com Anjo (como Jacó, que lutou com o anjo) — aparecem no Perfil, no ranking e no perfil do jogador. As classes Demônio e Anjo são exclusivas dos chefões: não são jogáveis."]},
  {v:"2.0",date:"2 de janeiro de 2027",title:"🧪 Perfil no ranking e Beta Tester",items:[
    "Novo emblema exclusivo 🧪 Beta Tester pra quem testou o jogo no começo (Vitor e Mateus): selo ao lado do nome no ranking, no perfil e no menu, selecionável no Perfil igual ao Fundador 2026.",
@@ -7655,12 +7757,44 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
   }
   else if(act==="campaign-play"){ sfx("select"); startCampaignPhase(parseInt(b.dataset.v,10)); }
   else if(act==="campaign-pick-class"){
-    /* escolheu a classe: agora escolhe o deck (classe, padrão ou personalizado) */
     sfx("select"); closeInfoModal();
-    openCampaignDeckPick(b.dataset.v==="none"?null:validClassId(b.dataset.v),false);
+    var needCls=campaignClassCount(campaignClassPick,campaignDifficulty);
+    var pickedId=b.dataset.v==="none"?null:validClassId(b.dataset.v);
+    if(needCls>1){
+      /* Veterano contra chefão: toca em DUAS classes diferentes */
+      if(!pickedId||campaignPickedClasses.indexOf(pickedId)>=0){
+        renderCampaignClassPick(); return;
+      }
+      campaignPickedClasses.push(pickedId);
+      if(campaignPickedClasses.length<needCls){
+        renderCampaignClassPick(); return;
+      }
+      var two=campaignPickedClasses.slice();
+      campaignPickedClasses=[];
+      openCampaignDeckPick(two,false);
+      return;
+    }
+    /* escolheu a classe: agora escolhe o deck (classe, padrão ou personalizado) */
+    openCampaignDeckPick(pickedId,false);
+  }
+  else if(act==="campaign-pick-undo"){
+    sfx("tick"); campaignPickedClasses.pop(); renderCampaignClassPick();
   }
   else if(act==="campaign-pick-random"){
     sfx("dice"); closeInfoModal();
+    var needRnd=campaignClassCount(campaignClassPick,campaignDifficulty);
+    if(needRnd>1){
+      var pool=playableClassIds().filter(function(id){
+        return campaignPickedClasses.indexOf(id)<0; });
+      while(campaignPickedClasses.length<needRnd&&pool.length){
+        var draw=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+        campaignPickedClasses.push(draw);
+      }
+      var twoRnd=campaignPickedClasses.slice();
+      campaignPickedClasses=[];
+      openCampaignDeckPick(twoRnd,true);
+      return;
+    }
     openCampaignDeckPick(campaignSequentialDiff(campaignDifficulty)
       ?randomClassId():randomUnlockedClassId(),true);
   }
@@ -7668,10 +7802,11 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
     if(!campaignDeckPick) return;
     sfx("select"); closeInfoModal();
     beginCampaignPhase(campaignDeckPick.phase,campaignDeckPick.cls,
-      campaignDeckPick.random,b.dataset.v);
+      campaignDeckPick.random,b.dataset.v,campaignDeckPick.classes);
   }
   else if(act==="campaign-deck-back"){
-    sfx("tick"); campaignDeckPick=null; renderCampaignClassPick();
+    sfx("tick"); campaignDeckPick=null; campaignPickedClasses=[];
+    renderCampaignClassPick();
   }
   else if(act==="deck-info"){
     sfx("tick");
@@ -7679,7 +7814,8 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
       b.dataset.random==="1");
   }
   else if(act==="campaign-pick-back"){
-    sfx("tick"); campaignClassPick=null; campaignDeckPick=null; renderCampaign();
+    sfx("tick"); campaignClassPick=null; campaignDeckPick=null;
+    campaignPickedClasses=[]; renderCampaign();
   }
   else if(act==="phase-info"){ sfx("tick"); showPhaseInfo(parseInt(b.dataset.v,10)); }
   else if(act==="campaign-back"){ sfx("tick"); modeScreen=null; renderModePick(); }
@@ -7731,7 +7867,8 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
       if(!campaignDeckPick) return;
       closeInfoModal();
       beginCampaignPhase(campaignDeckPick.phase,campaignDeckPick.cls,
-        campaignDeckPick.random,"custom:"+b.dataset.v);
+        campaignDeckPick.random,"custom:"+b.dataset.v,
+        campaignDeckPick.classes);
     }else if(b.dataset.context==="profile"&&b.dataset.cls){
       setProfileDeck(b.dataset.cls,"custom:"+b.dataset.v);
     }
@@ -11562,6 +11699,28 @@ function bannerHTML(){
         :'<div class="banner">🏹 Toque na <b>tropa ou no Repelir inimigo</b> que leva 1 de dano — no Repelir virado a flecha <b>revela a carta</b>.</div>';
     if(classPending.kind==="swordsman")
       return '<div class="banner">⚔️ Toque no <b>soldado seu</b> que ataca duas vezes.</div>';
+    if(classPending.kind==="boss-choose"){
+      var bcls=sideClassStates(G.me).filter(function(st){
+        return st.id===classPending.clsId; })[0];
+      var bdef=bcls?CLASSES[bcls.id]:null;
+      if(!bdef) return "";
+      return '<div class="banner">'+bdef.icon+' <b>'+bdef.name+'</b>: escolha '+
+        (classPending.rollsLeft>1
+          ?'a <b>primeira de 2 habilidades</b> deste turno (♥2 ou menos) — '
+          :'a <b>habilidade deste turno</b> — ')+
+        'rola <b>1 dado</b> e no turno seguinte ela <b>não repete</b>.'+
+        '<div class="acts">'+bdef.abilities.map(function(ab){
+          var blocked=bossAbilityBlocked(G.me,bcls,ab.id);
+          var ready=bossAbilityReady(G.me,bcls,ab.id);
+          return '<button class="btn'+(ready&&!blocked?" primary":"")+
+            '" data-act="class-boss-choose" data-v="'+ab.id+'"'+
+            (blocked?" disabled":"")+'>'+ab.icon+' '+ab.name+' 🎲'+ab.need+
+            (blocked?' ('+blocked+')':ready?'':' (sem alvo agora)')+
+            '<br><small>'+esc(ab.desc)+'</small></button>';
+        }).join("")+
+        '<button class="btn ghost" data-act="class-boss-cancel">Agora não</button>'+
+        '</div></div>';
+    }
     if(classPending.kind==="boss-pact-sacrifice")
       return '<div class="banner">🩸 <b>Pacto de Sangue</b>: toque no <b>minion seu que será sacrificado</b>.</div>';
     if(classPending.kind==="boss-pact-buff")
@@ -11925,7 +12084,7 @@ var MOD_TOGGLES=[
   {key:"infiniteDeck",icon:"♻️",name:"Deck infinito",
    sub:"deck zerou, o cemitério reembaralha de volta — sem fadiga"},
   {key:"alwaysHit",icon:"🎲",name:"Dado sempre acerta",
-   sub:"o dado da habilidade sempre cai no 6 (chefão: os 3 dados)"},
+   sub:"o dado da habilidade sempre cai no 6"},
   {key:"noCooldown",icon:"⏳",name:"Sem cooldown",
    sub:"habilidade libera na hora e pode usar de novo no mesmo turno"},
   {key:"reveal",icon:"👁",name:"Revelar o oponente",
@@ -12137,6 +12296,15 @@ document.body.addEventListener("click",function(e){
     var fusedM=firstM?fuseMonsters(G.me,firstM,em):null;
     render(); if(fusedM) popFx("m-"+fusedM.id);
     return;
+  }
+  if(act==="class-boss-cancel"&&classPending&&
+     classPending.kind==="boss-choose"){
+    sfx("tick"); classPending=null; render(); return;
+  }
+  if(act==="class-boss-choose"&&classPending&&
+     classPending.kind==="boss-choose"){
+    var bcp=classPending; classPending=null;
+    rollMyBossAbility(bcp.clsId,b.dataset.v,bcp.rollsLeft); return;
   }
   if(act==="class-boss-pick"&&classPending&&
      (classPending.kind==="boss-pact-sacrifice"||
@@ -12368,9 +12536,11 @@ function classIconHTML(side,isMe){
           :" · 🎯 rola todo turno; 3 erros seguidos = flecha garantida bônus extra, só em tropa/Repelir")
         :"")+
       (def.abilities
-        ?" · "+def.abilities.map(function(ab){
+        ?" · 1 habilidade por turno (escolhe a melhor e rola 1 dado; não repete a do turno anterior; com ♥2 ou menos, 2 por turno): "+
+          def.abilities.map(function(ab){
             return ab.icon+" "+ab.name+" 🎲"+ab.need+
-              (ab.id==="shield"&&shieldCd>0?" (cooldown "+shieldCd+")":"");
+              (ab.id==="shield"&&shieldCd>0?" (cooldown "+shieldCd+")":"")+
+              ((st.lastBossAbilities||[]).indexOf(ab.id)>=0?" (turno anterior — travada)":"");
           }).join(" · ")
         :"")+
       (st.id==="medic"
@@ -12380,7 +12550,7 @@ function classIconHTML(side,isMe){
             (medicPair(side)?"":" (fora do cemitério agora — revive quando cair de novo)")
           :" · nenhuma tropa caiu ainda")
         :"");
-    var inner=def.icon+(def.abilities?'<span class="archer-miss" aria-hidden="true">🎲×3</span>':"")+
+    var inner=def.icon+(def.abilities?'<span class="archer-miss" aria-hidden="true">🎲×'+bossRollsFor(side)+'</span>':"")+
       (st.id==="archer"&&archerMisses(st)>0
       ?'<span class="archer-miss'+(archerGuaranteed(st)?" guaranteed":"")+'" aria-hidden="true">'+
         (archerGuaranteed(st)?"🎯":archerMisses(st)+"/3")+'</span>'
@@ -12401,6 +12571,11 @@ function tickClass(side){
       Object.keys(st.abilityCooldowns).forEach(function(k){
         if(st.abilityCooldowns[k]>0) st.abilityCooldowns[k]--;
       });
+    if(isBossClass(st.id)){
+      /* o que tentou no turno passado vira a trava deste turno */
+      st.lastBossAbilities=(st.bossUsedThisTurn||[]).slice();
+      st.bossUsedThisTurn=[];
+    }
     st.attempted=false;
     st.warnedFor=null; /* aviso de pre-requisito: 1x por turno */
   });
@@ -12701,11 +12876,15 @@ function swordsmanPick(side,m){
   }
   eventBanner("⚔️",950);
 }
-/* ================= chefões finais: 3 habilidades, 3 dados =================
-   Demônio e Anjo rolam um dado por habilidade no turno do dono.
-   Cada habilidade tem animação e som próprios; o detalhe fica no
-   registro. Classes só do admin pra jogar; os chefes da Campanha
-   usam as mesmas regras pela IA. */
+/* ================= chefões finais: 3 habilidades, 1 dado =================
+   Demônio e Anjo têm 3 habilidades, mas tentam UMA por turno:
+   escolhem a melhor pro momento (chance × impacto) e rolam 1 dado;
+   no turno seguinte a anterior fica travada (não repete). Com ♥2
+   ou menos tentam DUAS por turno — e aí o turno seguinte só tem a
+   terceira disponível. Cada habilidade tem animação e som
+   próprios; o detalhe fica no registro. Classes só do admin pra
+   jogar (ele escolhe a habilidade na mesa); os chefes da Campanha
+   usam as mesmas regras pela IA, que pontua cada opção. */
 function foeOf(side){ return side===G.me?G.ai:G.me; }
 function bossAbilityReady(side,cls,abilityId){
   var foe=foeOf(side);
@@ -12872,12 +13051,54 @@ function aiBossChoice(side,abilityId){
   }
   return {};
 }
+/* a IA do chefão escolhe a habilidade pelo valor esperado:
+   impacto no momento × chance do dado. Sem alvo valido, ela
+   "queima" a de menor valor futuro pra preservar as boas pro
+   turno seguinte (a tentada fica travada). */
+function aiBossAbilityScore(side,cls,ab){
+  var foe=foeOf(side),prob=(7-ab.min)/6,value=0;
+  if(ab.id==="soul"){
+    var pair=medicPair(foe);
+    value=pair?4+pair.yellowCard.value:7;
+  }else if(ab.id==="pact"){
+    var ch=aiBossChoice(side,"pact");
+    if(ch&&ch.buffed&&ch.sacrifice){
+      var rest=effAtk(ch.sacrifice)+Math.max(0,effLife(ch.sacrifice)-ch.sacrifice.dmg);
+      value=Math.max(.5,3+(ch.buffed.ready&&!ch.buffed.attacked?2:0)-rest*.45);
+    }else value=2;
+  }else if(ab.id==="flame"){
+    var ts=monsters(foe);
+    value=ts.length*1.2+ts.filter(function(m){
+      return effLife(m)-m.dmg<=1; }).length*3.5;
+  }else if(ab.id==="blessing"){
+    var hurt=monsters(side).filter(function(m){return m.dmg>0;})
+      .sort(function(a,b){return b.dmg-a.dmg;})[0];
+    value=hurt?Math.min(2,hurt.dmg)*1.6+effAtk(hurt)*.15:3;
+  }else if(ab.id==="judgment"){
+    var strong=monsters(foe).slice()
+      .sort(function(a,b){return effAtk(b)-effAtk(a);})[0];
+    value=strong?effAtk(strong)*.9+(strong.ready&&!strong.attacked?2:0):4;
+  }else if(ab.id==="shield"){
+    value=4.5+(side.hp<=2?2:0)
+      +(monsters(foe).some(function(m){return m.ready&&!m.attacked;})?1.5:0)
+      -(side.repels.length?1:0);
+  }
+  if(!bossAbilityReady(side,cls,ab.id)) return -20-value*prob;
+  return value*prob+Math.random()*.15;
+}
+function aiPickBossAbility(side,cls){
+  var opts=bossAvailableAbilities(side,cls);
+  if(!opts.length) return null;
+  return opts.slice().sort(function(a,b){
+    return aiBossAbilityScore(side,cls,b)-aiBossAbilityScore(side,cls,a);
+  })[0];
+}
 async function runBossDice(def,results){
   diceStageActive=true; diceSkip=false;
   var ov=document.getElementById("dice-overlay");
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   ov.innerHTML='<div class="dice-overlay"><div class="dice-stage rolling" role="dialog" '+
-    'aria-label="Três dados da classe '+esc(def.name)+'">'+
+    'aria-label="Dado da habilidade do '+esc(def.name)+'">'+
     '<h2>'+def.icon+' '+esc(def.name)+'</h2>'+
     '<div class="boss-dice-row">'+results.map(function(r,i){
       return '<div class="dice-player" id="stage-boss-'+i+'">'+
@@ -12887,7 +13108,7 @@ async function runBossDice(def,results){
         '<span class="dice-who">'+r.ab.icon+' '+esc(r.ab.name)+'<br>🎲 '+esc(r.ab.need)+'</span>'+
         '<span class="dice-value" id="stage-boss-val-'+i+'">…</span></div>';
     }).join("")+'</div>'+
-    '<p class="dice-verdict" aria-live="polite">Rolando os 3 dados…</p>'+
+    '<p class="dice-verdict" aria-live="polite">Rolando o dado…</p>'+
     '<p class="dice-skip">Toque pra pular</p></div></div>';
   sfx("dice");
   var spin=null;
@@ -12995,12 +13216,14 @@ async function advanceBossQueue(){
     }
     if(abilityId==="pact"){
       classPending={kind:"boss-pact-sacrifice",clsId:cls.id,
-        queue:classPending.queue.slice(1)};
+        queue:classPending.queue.slice(1),
+        rollsLeft:classPending.rollsLeft||0};
       render(); return;
     }
     if(abilityId==="blessing"){
       classPending={kind:"boss-blessing",clsId:cls.id,
-        queue:classPending.queue.slice(1)};
+        queue:classPending.queue.slice(1),
+        rollsLeft:classPending.rollsLeft||0};
       render(); return;
     }
     classPending.queue.shift();
@@ -13009,7 +13232,17 @@ async function advanceBossQueue(){
     await sleep(650);
     if(!G||G.over){ classPending=null; return; }
   }
-  if(classPending&&classPending.kind==="boss-queue") classPending=null;
+  if(classPending&&classPending.kind==="boss-queue"){
+    var left=classPending.rollsLeft||0,leftCls=classPending.clsId;
+    classPending=null;
+    if(left>0&&G&&!G.over&&myTurn()){
+      var lcls=sideClassStates(G.me).filter(function(st){
+        return st.id===leftCls; })[0];
+      if(lcls&&bossAvailableAbilities(G.me,lcls).length){
+        classPending={kind:"boss-choose",clsId:leftCls,rollsLeft:left};
+      }
+    }
+  }
   render();
 }
 async function bossPickMonster(mid){
@@ -13021,20 +13254,22 @@ async function bossPickMonster(mid){
   if(!cls){ classPending=null; render(); return; }
   if(classPending.kind==="boss-pact-sacrifice"){
     classPending={kind:"boss-pact-buff",clsId:cls.id,
-      queue:classPending.queue,sacrificeId:m.id};
+      queue:classPending.queue,sacrificeId:m.id,
+      rollsLeft:classPending.rollsLeft||0};
     log("🩸 <b>Pacto de Sangue</b>: "+m.face+" será sacrificado — "+
         "agora toque em quem ganha <b>+3 ⚔</b>.",null,"");
     render(); return;
   }
   if(classPending.kind==="boss-pact-buff"){
     var sacrifice=(findMonster(G.me,classPending.sacrificeId)||{}).monster;
-    var queue=classPending.queue;
+    var queue=classPending.queue,rollsLeft=classPending.rollsLeft||0;
     if(!sacrifice||sacrifice===m){
       sfx("error");
       log("🩸 O <b>+3 ⚔</b> precisa ir pra <b>outro</b> minion, não pro sacrificado.",null,"");
       render(); return;
     }
-    classPending={kind:"boss-queue",clsId:cls.id,queue:queue};
+    classPending={kind:"boss-queue",clsId:cls.id,queue:queue,
+      rollsLeft:rollsLeft};
     applyPact(G.me,sacrifice,m);
     render();
     await sleep(500);
@@ -13043,13 +13278,46 @@ async function bossPickMonster(mid){
   }
   if(classPending.kind==="boss-blessing"){
     if(!(m.dmg>0)){ sfx("error"); return; }
-    var q=classPending.queue;
-    classPending={kind:"boss-queue",clsId:cls.id,queue:q};
+    var q=classPending.queue,rollsLeft2=classPending.rollsLeft||0;
+    classPending={kind:"boss-queue",clsId:cls.id,queue:q,
+      rollsLeft:rollsLeft2};
     applyBlessing(G.me,m);
     render();
     await sleep(500);
     await advanceBossQueue();
   }
+}
+/* rolagem da habilidade escolhida pelo jogador chefão (admin):
+   1 dado; acertou, resolve (Pacto/Bênção pausam pra alvo); com
+   ♥2 ou menos sobra a segunda escolha, sem repetir nenhuma */
+async function rollMyBossAbility(clsId,abilityId,rollsLeft){
+  if(!G||G.over||busy||!myTurn()) return;
+  var cls=sideClassStates(G.me).filter(function(st){
+    return st.id===clsId; })[0];
+  if(!cls) return;
+  var def=CLASSES[cls.id],ab=bossAbilityDef(cls.id,abilityId);
+  if(!ab||bossAbilityBlocked(G.me,cls,abilityId)){ sfx("error"); render(); return; }
+  cls.attempted=true; G.started=true;
+  cls.bossUsedThisTurn=(cls.bossUsedThisTurn||[]).concat(abilityId);
+  var midBoss=G.id;
+  busy=true; render();
+  var roll=modActive("alwaysHit")?6:rollDie();
+  var ok=bossAbilitySuccess(cls.id,abilityId,roll);
+  log("🎲 "+ab.icon+" <b>"+esc(myDisplayName())+"</b> escolheu <b>"+ab.name+
+      "</b> e rolou <b>"+DIE_FACES[roll-1]+" "+roll+"</b> (precisa "+
+      ab.need+") — "+(ok?"<b>ativou!</b>":"não ativou."));
+  await runBossDice(def,[{ab:ab,roll:roll,ok:ok}]);
+  if(!G||G.id!==midBoss) return;
+  busy=false;
+  var left=Math.max(0,(rollsLeft||1)-1);
+  if(!ok){
+    if(left>0&&bossAvailableAbilities(G.me,cls).length)
+      classPending={kind:"boss-choose",clsId:cls.id,rollsLeft:left};
+    render(); return;
+  }
+  classPending={kind:"boss-queue",clsId:cls.id,queue:[abilityId],
+    rollsLeft:left};
+  await advanceBossQueue();
 }
 async function useMyClass(classId){
   if(!G||G.over||busy||G.phase==="ai"||pendingBlock||pendingFit||classPending) return;
@@ -13098,30 +13366,23 @@ async function useMyClass(classId){
   }
   var pre=classPrereq(G.me,cls);
   if(pre){ warnOnce(pre); return; }
-  cls.attempted=true; G.started=true;
   sel={red:null,yellow:null}; targeting=null; attackSel=null;
   if(def.abilities){
-    var midBoss=G.id;
-    busy=true; render();
-    var results=def.abilities.map(function(ab){
-      var roll=modActive("alwaysHit")?6:rollDie();
-      return {ab:ab,roll:roll,ok:bossAbilitySuccess(cls.id,ab.id,roll)};
-    });
-    results.forEach(function(r){
-      log("🎲 "+r.ab.icon+" <b>"+esc(myDisplayName())+"</b> rolou <b>"+
-          DIE_FACES[r.roll-1]+" "+r.roll+"</b> pra <b>"+r.ab.name+"</b> (precisa "+
-          r.ab.need+") — "+(r.ok?"<b>ativou!</b>":"não ativou."));
-    });
-    await runBossDice(def,results);
-    if(!G||G.id!==midBoss) return;
-    busy=false;
-    var queue=results.filter(function(r){ return r.ok; })
-      .map(function(r){ return r.ab.id; });
-    if(!queue.length){ render(); return; }
-    classPending={kind:"boss-queue",clsId:cls.id,queue:queue};
-    await advanceBossQueue();
+    /* chefão do jogador (admin): escolhe UMA habilidade (2 com
+       ♥2 ou menos), sem repetir a do turno anterior — a tentativa
+       so conta quando ele escolhe e rola */
+    if(!bossAvailableAbilities(G.me,cls).length){
+      warnOnce(def.icon+" <b>"+def.name+"</b>: nenhuma habilidade disponível agora "+
+        "(a do turno anterior não repete"+(cls.id==="angel"?" e o Escudo pode estar em cooldown":"")+").");
+      return;
+    }
+    classPending={kind:"boss-choose",clsId:cls.id,
+      rollsLeft:Math.min(bossRollsFor(G.me),
+        bossAvailableAbilities(G.me,cls).length)};
+    render();
     return;
   }
+  cls.attempted=true; G.started=true;
   if(cls.id==="recruiter"){
     var rm=recruitSoldier(G.me);
     if(rm) /* sem cooldown: attempted ja limita a 1x por turno */
@@ -13239,29 +13500,42 @@ async function aiUseOneClass(cls,mid){
                     agressiva recruta sempre que da: soldado pronto pressiona */
   cls.attempted=true;
   if(def.abilities){
-    var results=def.abilities.map(function(ab){
-      var roll=rollDie();
-      return {ab:ab,roll:roll,ok:bossAbilitySuccess(cls.id,ab.id,roll)};
-    });
-    results.forEach(function(r){
-      log("🎲 "+r.ab.icon+" <b>"+G.ai.name+"</b> rolou <b>"+
-          DIE_FACES[r.roll-1]+" "+r.roll+"</b> pra <b>"+r.ab.name+"</b> (precisa "+
-          r.ab.need+") — "+(r.ok?"<b>ativou!</b>":"não ativou."));
-    });
+    /* 1 habilidade por turno (2 com ♥2 ou menos), sem repetir a
+       do turno anterior: a IA escolhe a melhor pro momento */
+    var rolls=Math.min(bossRollsFor(G.ai),
+      bossAvailableAbilities(G.ai,cls).length);
+    if(!cls.bossRuleLogged){
+      cls.bossRuleLogged=true;
+      log(def.icon+" <b>"+G.ai.name+"</b> tem <b>3 habilidades</b>, mas tenta "+
+          "<b>uma por turno</b> — escolhe a melhor pro momento e rola <b>1 dado</b>; "+
+          "no turno seguinte <b>não repete</b> a anterior. Com <b>♥2 ou menos</b>, "+
+          "tenta <b>duas</b> por turno.");
+    }
+    if(rolls>1)
+      log(def.icon+" <b>"+G.ai.name+"</b> está com <b>♥"+Math.max(0,G.ai.hp)+
+          "</b> — tenta <b>2 habilidades</b> neste turno!");
     render();
     (function(){ var e=fxEl("face-ai");
-      if(e) floaterAt(centerOf(e),def.icon+" 🎲×3"); })();
-    await sleep(850); if(G.id!==mid) return false;
-    for(var bi=0;bi<results.length;bi++){
-      var r=results[bi];
-      if(!r.ok||G.over) continue;
-      if(!bossAbilityReady(G.ai,cls,r.ab.id)){
-        log(r.ab.icon+" <b>"+r.ab.name+"</b> de <b>"+G.ai.name+
-            "</b> não resolveu: "+bossAbilitySkipReason(G.ai,cls,r.ab.id)+".");
+      if(e) floaterAt(centerOf(e),def.icon+" 🎲×"+rolls); })();
+    for(var bi=0;bi<rolls;bi++){
+      if(G.over) break;
+      var ab=aiPickBossAbility(G.ai,cls);
+      if(!ab) break;
+      cls.bossUsedThisTurn=(cls.bossUsedThisTurn||[]).concat(ab.id);
+      var roll=rollDie(),ok=bossAbilitySuccess(cls.id,ab.id,roll);
+      log("🎲 "+ab.icon+" <b>"+G.ai.name+"</b> escolheu <b>"+ab.name+
+          "</b> e rolou <b>"+DIE_FACES[roll-1]+" "+roll+"</b> (precisa "+
+          ab.need+") — "+(ok?"<b>ativou!</b>":"não ativou."));
+      render();
+      await sleep(850); if(G.id!==mid) return false;
+      if(!ok||G.over) continue;
+      if(!bossAbilityReady(G.ai,cls,ab.id)){
+        log(ab.icon+" <b>"+ab.name+"</b> de <b>"+G.ai.name+
+            "</b> não resolveu: "+bossAbilitySkipReason(G.ai,cls,ab.id)+".");
         continue;
       }
-      var choice=aiBossChoice(G.ai,r.ab.id);
-      if(applyBossAbility(G.ai,cls,r.ab.id,choice)){
+      var choice=aiBossChoice(G.ai,ab.id);
+      if(applyBossAbility(G.ai,cls,ab.id,choice)){
         render(); bossSay("ability",{chance:.95,priority:true});
         await sleep(750); if(G.id!==mid) return false;
       }
@@ -14645,6 +14919,13 @@ function mpBroadcast(turnPassed,force,opts){
     g:g});
 }
 function mpNum(v,d){ v=Number(v); return isFinite(v)?v:(d||0); }
+function sanitizeBossAbilityIds(list){
+  var valid=["pact","flame","soul","blessing","judgment","shield"],seen={},out=[];
+  (Array.isArray(list)?list:[]).forEach(function(id){
+    if(valid.indexOf(id)>=0&&!seen[id]&&out.length<2){ seen[id]=true; out.push(id); }
+  });
+  return out;
+}
 function mpSanitizeCard(c){
   if(!c||typeof c!=="object"||c.hidden) return {hidden:true};
   var out={id:mpNum(c.id,0),
@@ -14748,6 +15029,9 @@ function mpSanitizeSide(side,isFoe){
       attempted:!!c.attempted,
       abilityCooldowns:{shield:Math.max(0,Math.min(9,
         mpNum(c.abilityCooldowns&&c.abilityCooldowns.shield,0)))},
+      /* trava de repeticao dos chefões viaja com a mesa */
+      lastBossAbilities:sanitizeBossAbilityIds(c.lastBossAbilities),
+      bossUsedThisTurn:sanitizeBossAbilityIds(c.bossUsedThisTurn),
       /* contador anti-azar do Arqueiro viaja com a mesa (0-3) */
       misses:c.id==="archer"?Math.max(0,Math.min(3,mpNum(c.misses,0))):0};
   });

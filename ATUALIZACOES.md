@@ -16,6 +16,24 @@ direito). Este arquivo é o espelho em texto do `CHANGELOG` que mora no
 
 ---
 
+## v2.3 — 2 de janeiro de 2027 · 😈👼 Chefões com ritmo novo — e você de 2 classes no Veterano
+
+- Demônio e Anjo não rolam mais os 3 dados de uma vez: cada um tem 3
+  habilidades, mas usa UMA por turno — ele escolhe a melhor pro momento
+  (chance × impacto), rola 1 dado e no turno seguinte não pode repetir a
+  anterior. Quando ele estiver com ♥2 ou menos, aí sim tenta duas
+  habilidades por turno: o finalzinho aperta.
+- 🔥 No Veterano, nas fases 7 (😈 Demônio) e 8 (👼 Anjo), você escolhe
+  DUAS classes pra lutar (multiclasse, cada uma com seu dado/cooldown; o
+  deck da classe é o da primeira). O resto do Veterano e a 💀 Lenda
+  seguem com 1 classe.
+- Cenário do Anjo refeito: branco limpo celestial, dourado discreto e
+  partículas de luz sutis nas bordas — sem aquele fundo amarelado. Ele
+  agora é o Guardião do Limiar, e a fase 8 virou O limiar de luz.
+- Cabeçalho da mesa corrigido no celular: nome e título não cortam mais
+  e os contadores (deck, mão, campo, Repelir, cemitério) ficam numa
+  linha própria, alinhados.
+
 ## v2.2 — 2 de janeiro de 2027 · 🤖 Deck automático pelo seu estilo
 
 - Novo 🤖 Deck automático em Perfil → Meus decks (e nas telas de escolha
@@ -37,7 +55,7 @@ direito). Este arquivo é o espelho em texto do `CHANGELOG` que mora no
 - A Campanha ganhou dois chefões finais, só no 🔥 Veterano e na 💀 Lenda
   (agora são 8 fases nesses modos, em sequência depois da fase 6;
   Aprendiz/Casual seguem com 6): fase 7 😈 Demônio, o Senhor do Pacto, e
-  fase 8 👼 Anjo, o Juiz da Luz. Os dois falam durante a luta, com
+  fase 8 👼 Anjo, o Guardião do Limiar. Os dois falam durante a luta, com
   diálogos próprios.
 - Cada chefão é uma classe com 3 habilidades e 3 dados por turno (um dado
   por habilidade), com animação e som próprios. Demônio: 🩸 Pacto de
@@ -52,9 +70,8 @@ direito). Este arquivo é o espelho em texto do `CHANGELOG` que mora no
   eletrônica e épica, com cerca de 3 minutos. Contra o Anjo o cenário é
   branco celestial com detalhes dourados e partículas de luz, e a trilha
   é épica com trompetes, também com cerca de 3 minutos.
-- O Anjo não morre: ao chegar a ♥1 ele reconhece o seu esforço, aceita a
-  derrota e encerra a luta. O Demônio desiste reclamando no final (sem
-  xingamento pesado — jogo de família).
+- Os dois têm diálogos próprios até o fim da luta — e o Demônio
+  desiste reclamando (sem xingamento pesado: jogo de família).
 - Vencer os chefões rende título e emblema novos: 😈 Matador de Demônios
   e 👼 Lutou com Anjo (como Jacó, que lutou com o anjo) — aparecem no
   Perfil, no ranking e no perfil do jogador. As classes Demônio e Anjo

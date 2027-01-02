@@ -38,3 +38,12 @@ Ajustes de 2027-01-01 (deck B do Berserker + nerf do Arqueiro, abaixo) ainda sem
   classes normais: Demônio ~**66%** e Anjo ~**69%** (chefão de verdade,
   Anjo um pouco acima). Números do relato do teste de 2027-01-02;
   conferir em playtest real antes de qualquer novo ajuste.
+- **Ritmo dos chefões + jogador multiclasse (2027-01-02, playtest do
+  Vitor)**: no teste real o Demônio ativava habilidade quase todo turno
+  (3 dados) e o deck limitado do jogador não recuperava. Ajuste: chefão
+  tenta **1 habilidade/turno** (escolhe a melhor por chance × impacto,
+  rola 1 dado, **não repete** a do turno anterior) e **2/turno com ♥2
+  ou menos**. Em compensação, no **Veterano** (fases 7-8) o jogador leva
+  **2 classes** contra o chefão. **Sem simulação nova** — os % acima são
+  do ritmo antigo (3 dados, jogador 1 classe); conferir no playtest se
+  o conjunto não pendeu demais pro jogador.
