@@ -506,6 +506,9 @@
     background:conic-gradient(var(--red) 0 25%,#2b6cb0 0 50%,var(--green) 0 75%,var(--yellow) 0)}
   .card.special.wildball .kind{font-size:11px}
   .card .kind{font-size:13px;background:rgba(0,0,0,.55);border-radius:99px;padding:1px 7px;line-height:1.35}
+  .card.fused{background:linear-gradient(135deg,var(--yellow) 0 50%,var(--red) 50% 100%)}
+  .card.fused .num{color:#1b1b1b;font-size:clamp(19px,6vw,24px)}
+  .card.fused .kind{font-size:11px}
   .card.sel{outline:4px solid var(--gold);z-index:20!important;
     transform:rotate(var(--rot,0deg)) translateY(calc(var(--lift,0px) - 15px)) scale(1.07)}
   .card.dim{opacity:.45}
@@ -1687,7 +1690,7 @@
         <li>🏹 <b>Arqueiro</b> — 🎲 <b>rola todo turno, só 6 acerta</b>, cooldown <b>3 só depois de acerto no dado</b>: <b>1 de dano direto no jogador inimigo</b> (tira 1 ponto, mesmo com defensores em campo), <b>1 de dano numa tropa inimiga</b> (minion ou guerreiro sem arma) <b>ou 1 de dano num Repelir inimigo</b> — no <b>virado, a flecha revela a carta (flip) e subtrai 1 ♥, sem repelir nada</b>: é a estratégia pra ver o valor antes de atacar (depois de revelado pela flecha, ele não repele mais — vira só defesa); no já revelado, só subtrai 1 ♥. <b>Azar tem limite:</b> depois de <b>3 erros seguidos no dado (1–5 três vezes — tudo que não é 6 é erro)</b>, dispara uma <b>🎯 flecha garantida BÔNUS</b> — <b>extra</b>: não substitui a rolagem, não bloqueia rolar e <b>não gera cooldown</b>; mas ela <b>só pode mirar tropa ou Repelir inimigo, nunca direto no PV</b> (no Repelir virado também revela e tira 1 ♥). Sem tropa/Repelir inimigo na hora, ela fica <b>guardada até aparecer alvo</b> — e o dado <b>continua rolando normalmente</b> nos turnos seguintes. O contador de erros aparece no cantinho do ícone 🏹 e <b>zera ao acertar no dado</b> ou ao disparar a garantida.</li>
         <li>📯 <b>Recrutador</b> — <b>sem dado e sem cooldown</b>, <b>1× por turno</b>, <b>só com acampamento em campo</b> (sem acampamento, não recruta): <b>diminui 1 ponto de uma carta de acampamento em campo</b> (a de menor valor que tenha pelo menos 1; o número menor fica <b>visível na própria carta</b> — acampamentos <b>7,7,7 viram 7,7,6</b>, outro recruta <b>7,7,5</b>) pra recrutar um <b>soldado ⚔1/♥1 temporário em prontidão</b> — <b>sem stand by</b>: ataca já no mesmo turno, <b>não ocupa acampamento</b> e <b>se retira de campo no fim do turno do dono</b> (não bloqueia no turno do oponente, não vai pro cemitério e não vira tropa caída pro Médico; marca <b>📯</b> na carta). O espaço total é a <b>soma das cartas como estão</b>, sem penalidade separada; <b>trocar o acampamento drenado por carta nova</b> entra com o <b>valor cheio dela</b>. Só recruta se o espaço total continuar sustentando o campo e se houver <b>vaga no campo (máx. 5 corpos no total)</b> — campo cheio, não recruta. Se perder o <b>último acampamento</b> no meio do turno, o soldado temporário <b>se retira na hora</b> (o resto do campo volta pra mão e o dono descarta até ficar com 6 no fim do turno dele).</li>
         <li>⚔️ <b>Espadachim</b> — 🎲 <b>4, 5 ou 6</b>, cooldown <b>2</b>: escolha um <b>soldado seu em campo</b> pra <b>atacar duas vezes no turno</b>, escolhendo o alvo de cada golpe. <b>Primeiro golpe não matou?</b> Pode bater <b>no mesmo de novo</b>. <b>Matou?</b> Segundo golpe <b>em outro guerreiro</b> — ou <b>direto no jogador</b>, se era o único defensor. Vale também depois que ele já atacou: a habilidade devolve o segundo golpe. Se a armadilha cancelar o primeiro golpe, o segundo ainda acontece (se o soldado sobreviver).</li>
-        <li>🔧 <b>Engenheiro</b> — <b>sem dado</b>, cooldown <b>2</b>: <b>funde dois minions seus em campo num só</b>, <b>somando ⚔ e ♥ com buffs e tudo</b> (⚔5/♥4 + ⚔2/♥3 = <b>⚔7/♥7</b>; +2, bola preta e fúria entram na soma). Se <b>os dois já estavam em prontidão</b>, o fundido <b>continua em prontidão e ataca já no turno da fusão</b> (sem ganhar golpe extra se um deles já tinha atacado); se <b>algum estava em stand by</b>, o fundido <b>entra em stand by</b> e não ataca no turno da fusão. Ocupa o <b>espaço dos dois juntos</b> e a <b>fusão cura</b>: o fundido nasce com a <b>vida cheia da soma</b> — o dano marcado dos dois <b>some</b> (fundir minion machucado é o conserto da forja). Fundir pode <b>fabricar um lendário</b> (⚔9+ ou ♥9+, imune a Bloqueio amarelo/vermelho e a Volta — só o <b>Bloqueio verde</b> pega ele, mirando o acampamento: anula o ataque e, se não couber, o fundido volta pra mão). O fundido ganha <b>🔧 perfuração</b> (espadão gigante varrendo a fileira): atacando um <b>guerreiro</b> — minion ou sem arma, <b>nunca o Repelir</b> —, o <b>dano excedente além da vida restante do alvo atinge a carta vizinha</b> na fileira inimiga (⚔10 em ♥6 → <b>4 na vizinha</b>; vizinha é a adjacente, a da <b>direita</b> ou, sem direita, a da <b>esquerda</b>; Repelir não conta como vizinha). <b>Sem vizinha, o excedente vaza pro PV do oponente: 1 ponto</b> (não o excedente inteiro) — e a perfuração é <b>um salto só</b>: o que sobrar depois da vizinha some. <b>Golpe direto do fundido (campo vazio) tira 2 pontos</b> em vez de 1. Contra Repelir não perfura nem vaza: <b>Repelir segura o fundido</b> (mesmo um Repelir 3 obriga o golpe nele), e o <b>Bloqueio verde</b> desmonta o acampamento dele. Desarmado pelo Bloqueio amarelo, a fusão se desfaz: armas banidas, guerreiro fundido volta pra mão. Se um dos dois era tropa revivida do Médico, o fundido desfalece junto no prazo dela.</li>
+        <li>🔧 <b>Engenheiro</b> — <b>sem dado</b>, cooldown <b>2</b>: <b>funde dois minions seus em campo num só</b>, <b>somando ⚔ e ♥ com buffs e tudo</b> (⚔5/♥4 + ⚔2/♥3 = <b>⚔7/♥7</b>; +2, bola preta e fúria entram na soma). Se <b>os dois já estavam em prontidão</b>, o fundido <b>continua em prontidão e ataca já no turno da fusão</b> (sem ganhar golpe extra se um deles já tinha atacado); se <b>algum estava em stand by</b>, o fundido <b>entra em stand by</b> e não ataca no turno da fusão. Ocupa o <b>espaço dos dois juntos</b> e a <b>fusão cura</b>: o fundido nasce com a <b>vida cheia da soma</b> — o dano marcado dos dois <b>some</b> (fundir minion machucado é o conserto da forja). Fundir pode <b>fabricar um lendário</b> (⚔9+ ou ♥9+, imune a Bloqueio amarelo/vermelho e a Volta — só o <b>Bloqueio verde</b> pega ele, mirando o acampamento: anula o ataque e, se não couber, o fundido volta pra mão <b>fundido, como carta única ⚔/♥ somados</b> — não desmonta: é 1 carta na mão, e baixar de novo paga o <b>espaço total</b> dele, em stand by, mantendo <b>perfuração e golpe direto de 2 pontos</b>). O fundido ganha <b>🔧 perfuração</b> (espadão gigante varrendo a fileira): atacando um <b>guerreiro</b> — minion ou sem arma, <b>nunca o Repelir</b> —, o <b>dano excedente além da vida restante do alvo atinge a carta vizinha</b> na fileira inimiga (⚔10 em ♥6 → <b>4 na vizinha</b>; vizinha é a adjacente, a da <b>direita</b> ou, sem direita, a da <b>esquerda</b>; Repelir não conta como vizinha). <b>Sem vizinha, o excedente vaza pro PV do oponente: 1 ponto</b> (não o excedente inteiro) — e a perfuração é <b>um salto só</b>: o que sobrar depois da vizinha some. <b>Golpe direto do fundido (campo vazio) tira 2 pontos</b> em vez de 1. Contra Repelir não perfura nem vaza: <b>Repelir segura o fundido</b> (mesmo um Repelir 3 obriga o golpe nele), e o <b>Bloqueio verde</b> desmonta o acampamento dele — se o fundido tiver que voltar pra mão (verde, sem acampamento ou espaço que estourou), ele volta <b>como carta única fundida ⚔/♥ somados</b>, sem virar 4 cartas e sem forçar descarte: pra baixar de novo é só pagar o <b>espaço total</b> dele (entra em stand by, com perfuração e direto de 2 pontos). Descartar a carta fundida manda as cartas que a formam pro cemitério. Desarmado pelo Bloqueio amarelo, aí sim a fusão se desfaz: armas banidas, guerreiro fundido volta pra mão. Se um dos dois era tropa revivida do Médico, o fundido desfalece junto no prazo dela.</li>
         <li>🪓 <b>Berserker</b> — <b>passivo, sempre ativo, sem dado e sem cooldown</b>: o guerreiro <b>recebe o dano normalmente: subtrai da vida dele</b> (♥ cai de verdade, dano marcado na carta) e, <b>se sobreviver e estiver completo, com arma</b>, o valor subtraído <b>aumenta o ataque dele</b> — <b>−X ♥ vira +X ⚔</b> (fúria permanente, marca 🪓+N) e <b>contra-ataca quem bateu nele com dano igual ao sofrido</b> — mesmo em stand by. E <b>fúria ao atacar</b>: guerreiro com arma que ataca e o <b>alvo sobrevive</b> (guerreiro ou Repelir já revelado) ganha <b>+1 ⚔</b> de fúria, se ele mesmo seguir vivo depois do contra-ataque; golpe que mata o alvo, golpe direto e ataque cancelado por Bloqueio não dão esse +1. <b>Guerreiro sem arma não ganha fúria nem devolve golpe</b>: só apanha, como barreira. Flecha do Arqueiro e o espinho do Volta geram fúria (só em guerreiro com arma), mas sem contra-ataque. <b>Dano de contra-ataque não gera fúria nem outro contra-ataque</b> (sem loop entre dois Berserkers). Repelir não é guerreiro: não ganha fúria nem contra-ataca (mas o atacante Berserker ganha o +1 se a defesa já revelada sobreviver). Contra ele, a saída é <b>matar de uma vez</b> — golpe que não mata só deixa ele mais forte.</li>
         <li>🏰 <b>Modo Campanha:</b> antes de cada luta você <b>escolhe a sua classe</b> entre as já desbloqueadas vencendo fases anteriores (na primeira luta, sem nada desbloqueado, a tela mostra tudo 🔒 e você vai de <b>Sem classe</b>; dá pra ir sem classe ou de aleatória entre as desbloqueadas, e vale refazendo fase e na Lenda) e em seguida <b>escolhe o seu deck</b>: o <b>deck otimizado da classe</b>, o <b>deck padrão</b> (receita equilibrada, 31 cartas), um <b>deck personalizado</b> de Meus decks ou o <b>🤖 deck automático</b> pelo seu estilo (sem classe, padrão, personalizado ou automático; no multiclasse do Veterano contra os chefões, também o <b>deck misto</b> das duas classes) — cada opção tem <b>(?)</b> com funcionamento e receita, e no personalizado dá pra criar um deck ou colar uma receita na hora. O inimigo mantém a <b>classe da fase</b>: <b>6 fases</b> no Aprendiz/Casual — <b>1 ⚔️ Espadachim</b>, <b>2 🩺 Médico</b>, <b>3 🔧 Engenheiro</b>, <b>4 🪓 Berserker</b>, <b>5 🏹 Arqueiro</b> e <b>6 📯 Recrutador</b> — e <b>8 fases</b> no Veterano/Lenda, com os chefões finais <b>7 😈 Demônio</b> (penúltimo) e <b>8 👼 Anjo</b> (final), em sequência depois da fase 6. A fase seguinte só abre vencendo a anterior; fase vencida dá pra <b>refazer</b> quando quiser. <b>Modo de jogo</b> em cascata no topo da Campanha (toca no título e as opções descem): 🌱 <b>Aprendiz</b> (IA novata), 🧠 <b>Casual</b> (IA média), 🔥 <b>Veterano</b> (IA agressiva, ♥6 × ♥6) e 💀 <b>Lenda</b> (IA agressiva, você com <b>1 ♥</b>, chefe com <b>6 ♥</b>: <b>tomou um golpe direto, acabou</b>). <b>Veterano e Lenda ficam bloqueados até zerar a campanha no Casual</b> — e são <b>campanha contínua em sequência</b>: a próxima luta só abre vencendo a anterior <b>naquela dificuldade</b> (progresso separado por dificuldade), com <b>todas as classes normais liberadas</b> pra escolher antes de cada luta (Demônio e Anjo são exclusivas dos chefões, não jogáveis). Eles são a <b>campanha principal</b> (a que pontua): cada fase tem um <b>chefe com nome próprio</b> — ⚔️ <b>Ruan</b>, a Lâmina do Vale; 🩺 <b>Anselmo</b>, o Curandeiro da Ponte; 🔧 <b>Bento Ferraço</b>, o Mestre da Forja; 🪓 <b>Ricko</b>, a Fúria do Norte; 🏹 <b>Sira</b>, a Flecha Certeira; 📯 <b>Vesper</b>, o Arauto do Exército; 😈 <b>Demônio</b>, o Senhor do Pacto; 👼 <b>Anjo</b>, o Guardião do Limiar — que <b>fala com você durante a luta</b> em balões de texto (abertura, atacando, defendendo/Repelir, perdendo carta ou minion, usando a habilidade da classe, tomando golpe direto, com pouca vida e vencendo/perdendo; <b>só o chefe fala</b>, o jogador não), cada um com a personalidade dele e várias falas por situação, sem travar a partida. E cada luta do Veterano/Lenda tem <b>trilha sonora própria mais intensa</b> que a da fase no Aprendiz/Casual (mais rápida, com variação e percussão mais pesada). Vencer fase no <b>Veterano</b> soma <b>+5 pts</b> e na <b>Lenda +10 pts</b> no ranking, uma única vez por fase (Aprendiz/Casual não pontuam; refazer não farma). No <b>Aprendiz</b> o inimigo usa o <b>deck padrão</b> (equilibrado, pra aprender) e a luta tem <b>tutorial na tela</b>: nas <b>2 primeiras partidas</b> dicas das cartas aparecem durante o jogo (acampamento, minion, stand by, Repelir, armadilha, +2/bola, mão cheia, fadiga); da <b>3ª em diante</b>, só dicas das <b>classes</b> (a do chefe e a sua). No <b>Casual</b> e na <b>Lenda</b> ele usa o <b>deck otimizado da classe dele</b>; no <b>Veterano</b>, o mesmo deck com a <b>curva +1</b> (números mais altos em tudo) — é pra forçar você a <b>montar seu próprio deck</b> em vez de viver do padrão. Zerar um modo rende o <b>título dele</b> (<b>Aprendiz/Casual</b>: 6 fases; <b>Veterano/Lenda</b>: 8 fases, incluindo os chefões) — no Perfil você escolhe qual título conquistado mostrar embaixo do nome (ou nenhum), no ranking e na partida online. <b>Venceu a fase, desbloqueou aquela classe</b> pra usar já na <b>próxima luta da Campanha</b>, no <b>Modo Herói</b> e no <b>multiplayer</b> e <b>ganhou o emblema do inimigo vencido</b> 🎖 pra usar como ícone no <b>Perfil</b> — lá um card compacto reúne <b>emblema</b>, <b>cor da aura</b> e <b>título</b> (toca, escolhe no popup, salva e fecha), você configura o <b>deck de cada classe pro multiplayer</b> (deck da classe, padrão ou personalizado, com (?) e receita) e monta seus decks em <b>Meus decks</b>. O progresso fica <b>salvo na conta</b> (nuvem; sem internet, no aparelho e sincroniza depois).</li>
         <li>😈👼 <b>Chefões finais (só Veterano/Lenda):</b> cada um é uma classe com <b>3 habilidades</b>, mas usa <b>uma por turno</b>: escolhe a melhor pro momento, rola <b>1 dado</b> e <b>não repete</b> a do turno anterior — com <b>♥2 ou menos</b>, tenta <b>duas</b> por turno (aí o turno seguinte só tem a terceira). Animação e som próprios. No <b>Veterano</b>, contra os chefões você escolhe <b>duas classes</b> (multiclasse, cada uma com seu dado/cooldown) e em seguida o <b>deck</b>: <b>misto</b> da combinação (são <b>30 decks mistos</b>, um pra cada ordem das 6 classes — a primeira é a base, a segunda o tempero; inverter muda o deck), o da primeira classe, padrão, personalizado ou 🤖 automático — resto do Veterano e a Lenda seguem com 1 classe. <b>😈 Demônio</b> — 🩸 <b>Pacto de Sangue</b> (🎲5 ou 6: sacrifica um minion próprio e outro ganha <b>+3 ⚔</b> permanente), 🔥 <b>Chama do Inferno</b> (🎲6: <b>1 de dano</b> em todos os minions inimigos completos) e 👻 <b>Alma Roubada</b> (🎲4, 5 ou 6: a última tropa inimiga caída volta do lado dele com arma cheia e só <b>♥1</b>, em stand by, sem ocupar acampamento). Mesa <b>preta carvão</b>, relâmpagos e brasas neon vermelhas sutis nas bordas; trilha <b>eletrônica épica de ~3 min</b>. Vencer rende título e emblema <b>Matador de Demônios</b>. <b>👼 Anjo</b> — ✨ <b>Bênção</b> (🎲4, 5 ou 6: cura até <b>2 ♥</b> de um minion; <b>não cura PV</b>), ⚖️ <b>Julgamento</b> (🎲6: bane a arma do minion inimigo mais forte) e 🛡️ <b>Escudo de Luz</b> (🎲6, cooldown 2: Repelir <b>♥5 virado grátis</b>, sem gastar carta e sem ocupar acampamento; conta nos limites de 2 Repelir e 5 corpos). Cenário <b>branco limpo celestial</b>, dourado discreto e partículas de luz sutis nas bordas; trilha <b>épica com trompetes de ~3 min</b>. Vencer rende título e emblema <b>Lutou com Anjo</b>. As classes dos chefões <b>não liberam pra jogar</b> — são exclusivas deles.</li>
@@ -1764,7 +1767,9 @@ function allUnlocked(){ return guestMode||isAdmin(); }
    mao/armadilha do outro nem viajam pro aparelho). Interruptores
    liga/desliga valem na hora e ficam na sessao; acoes de teste
    (comprar, vida cheia, tropas prontas, vencer) ficam no mesmo
-   painel. Regra permanente: ferramenta nova de teste nasce aqui. */
+   painel (inclui restaurar a vida dos minions proprios e +1 ♥
+   permanente neles). Regra permanente: ferramenta nova de teste
+   nasce aqui. */
 var modMenu={infiniteDeck:false,alwaysHit:false,noCooldown:false,reveal:false};
 var modWinConfirm=false;
 function modActive(key){ return !!(isAdmin()&&!MP.active&&modMenu[key]); }
@@ -5999,11 +6004,32 @@ function buildRecipeDeck(kind,cls){
   }
   return cards;
 }
+/* carta FUNDIDA na mao (2027-01-02): o fundido do Engenheiro que
+   volta pra mao (Bloqueio verde, sem acampamento, espaco que
+   estourou) NAO desmonta — vira UMA carta so, com o ⚔/♥ somados
+   guardados nela (snapshot da fusao: bases, +2/bola preta que ja
+   estavam nele, furia e extras). Baixar de novo paga o espaco
+   total (value) e ele volta fundido: perfuracao e direto -2.
+   Descartar a carta fundida manda as cartas que a formam pro
+   cemiterio (toCemetery desmonta so ai). */
+function isFusedCard(c){ return !!c&&c.type==="fused"; }
+function fusedCardAtk(c){
+  return (c.atkBase||0)+upSum(c.atkUpCards)+(c.wildUpCards||[]).length+
+    (c.extraAtk||0)+(c.berserk||0);
+}
+function fusedCardLife(c){
+  return (c.lifeBase||0)+upSum(c.lifeUpCards)+(c.wildUpCards||[]).length+
+    (c.extraLife||0);
+}
 function cardName(c){
+  if(isFusedCard(c)) return "Fundido ⚔"+fusedCardAtk(c)+"/♥"+fusedCardLife(c);
   if(c.type==="special") return SPECIALS[c.special].name+(c.color?" "+COLOR_NAME[c.color]:"");
   return TYPES[c.type].label+" "+c.value;
 }
-function cardColor(c){ return c.type==="special"?(c.color||"special"):c.type; }
+function cardColor(c){
+  if(isFusedCard(c)) return "special";
+  return c.type==="special"?(c.color||"special"):c.type;
+}
 function cloneCard(c){ return {id:nid(),type:c.type,value:c.value,special:c.special,color:c.color}; }
 
 /* ==========================================================================
@@ -6019,7 +6045,18 @@ function newSide(deckCards,name){
 }
 /* carta sintetica do soldado recrutado (voltou pra mao sem acampamento
    ou foi descartada) nunca entra no cemiterio: sai do jogo */
-function toCemetery(side,card){ if(card&&!card.recruit&&!card.lightShield) side.cemetery[cardColor(card)].push(card); }
+function toCemetery(side,card){
+  if(!card||card.recruit||card.lightShield) return;
+  /* carta fundida descartada/morta na mao: as cartas que a formam
+     (guerreiros, armas e upgrades guardados nela) vao pro cemiterio */
+  if(isFusedCard(card)){
+    [card.redCard,card.yellowCard].concat(card.fusedCards||[],
+      card.lifeUpCards||[],card.atkUpCards||[],card.wildUpCards||[])
+      .forEach(function(c){ toCemetery(side,c); });
+    return;
+  }
+  side.cemetery[cardColor(card)].push(card);
+}
 /* deck nao reembaralha: cemiterio nao volta. Deck zerado = fadiga:
    -1 ponto de vida a cada turno encerrado com o deck vazio.
    EXCECAO Loucura (multiplayer): deck infinito — zerou no meio da
@@ -6105,7 +6142,9 @@ function discardFromHand(side,card){
   toCemetery(side,card);
   sfx("discard");
   log("🗑 <b>"+side.name+"</b> descartou <b>"+esc(cardName(card))+
-      "</b> "+(card.recruit?"(soldado recrutado sai do jogo)":"pro cemitério")+
+      "</b> "+(card.recruit?"(soldado recrutado sai do jogo)"
+        :isFusedCard(card)?"(as cartas que formam a fusão foram pro cemitério)"
+        :"pro cemitério")+
       " (mão "+side.hand.length+"/"+settings.maxHand+").");
 }
 /* mao inicial = sorteio puro de 6 cartas do deck embaralhado
@@ -7352,8 +7391,12 @@ function showAuthInfo(){
    NUNCA citar login/senha de nenhuma conta aqui nem em
    ATUALIZACOES.md — no maximo "painel administrativo" generico.
    ====================================================================== */
-var GAME_VERSION="2.4";
+var GAME_VERSION="2.5";
 var CHANGELOG=[
+ {v:"2.5",date:"2 de janeiro de 2027",title:"🔧 Fundido volta fundido pra mão",items:[
+   "O minion fundido do 🔧 Engenheiro não desmonta mais quando volta pra mão: se o Bloqueio verde banir o acampamento dele (ou o espaço estourar, ou ficar sem acampamento), ele volta como UMA carta só, já com o ⚔ e o ♥ somados — tipo ⚔12/♥11 numa carta metade amarela, metade vermelha. Nada de virar 4 cartas na mão e ter que descartar um monte.",
+   "Pra baixar ele de novo, é só tocar na carta fundida e convocar pagando o espaço total dele: entra em stand by, igual a um minion novo, e continua fundido — perfuração na vizinha, vazamento pro PV sem vizinha e golpe direto tirando 2 pontos.",
+   "Se você descartar a carta fundida, aí sim as cartas que formam ela vão pro cemitério. E o Bloqueio amarelo continua desarmando: arma banida, fusão desfeita. Vale pra você, pra IA e no multiplayer."]},
  {v:"2.4",date:"2 de janeiro de 2027",title:"🎖🎖 30 decks mistos multiclasse",items:[
    "Agora cada combinação de duas classes tem um deck próprio: são 30 decks mistos — 6 escolhas pra primeira classe × 5 pra segunda. A ordem importa: a primeira é a base do deck (⅔ da receita) e a segunda é o tempero (⅓ + a assinatura dela). Espadachim + Médico é um deck; Médico + Espadachim é outro.",
    "🔥 No Veterano, contra o 😈 Demônio e o 👼 Anjo: escolheu as duas classes, a tela de deck abre com o deck misto da sua combinação no topo — ao lado do deck da primeira classe, do deck padrão, do personalizado e do 🤖 automático (que agora soma o ajuste das duas classes).",
@@ -8744,7 +8787,7 @@ function partialLife(side,part){
   var base=(part.lifeBase!==null&&part.lifeBase!==undefined)
     ?part.lifeBase:part.card.value;
   return base+upSum(part.upCards)+(part.wildUpCards||[]).length
-       + passiveBonus(side,"red");
+       + (part.extraLife||0)+passiveBonus(side,"red");
 }
 function partialRemaining(side,part){ return partialLife(side,part)-(part.dmg||0); }
 /* com minion, guerreiro sem arma ou Repelir em campo, nao existe dano direto */
@@ -9252,7 +9295,8 @@ function disarmMonster(victimSide,m){
      com o guerreiro valendo +1 na vida dele */
   victimSide.partials.push({id:nid(),isPartial:true,color:"red",card:m.redCard,face:m.face,
     dmg:m.dmg,upCards:m.lifeUpCards.slice(),wildUpCards:(m.wildUpCards||[]).slice(),fresh:false,
-    berserk:m.berserk||0,extraAtk:m.extraAtk||0,soulStolen:!!m.soulStolen,
+    berserk:m.berserk||0,extraAtk:m.extraAtk||0,extraLife:m.extraLife||0,
+    soulStolen:!!m.soulStolen,
     lifeBase:m.revivedBase1?1:undefined,revivedBase1:!!m.revivedBase1,
     free:!!m.free,revived:!!m.revived,reviveTurnsLeft:m.reviveTurnsLeft||0,recruited:!!m.recruited});
   log("⊘ Arma ⚔ <b>"+m.yellowCard.value+"</b> de "+m.face+
@@ -9261,10 +9305,38 @@ function disarmMonster(victimSide,m){
       (fusedBack.length?" 🔧 A <b>fusão se desfez</b>: guerreiro fundido voltou pra mão.":""));
   if(G&&victimSide===G.ai) bossSay("lose",{chance:.7,priority:true});
 }
+/* snapshot do fundido como carta unica da mao: guarda a fusao
+   inteira (cartas, bases somadas, upgrades que ja estavam nele,
+   furia/extras, custo total) pra baixar de novo igualzinho */
+function makeFusedHandCard(m){
+  return {id:nid(),type:"fused",value:monsterCost(m),face:m.face,
+    redCard:m.redCard,yellowCard:m.yellowCard,
+    fusedCards:(m.fusedCards||[]).slice(),
+    lifeBase:m.lifeBase,atkBase:m.atkBase,
+    lifeUpCards:(m.lifeUpCards||[]).slice(),
+    atkUpCards:(m.atkUpCards||[]).slice(),
+    wildUpCards:(m.wildUpCards||[]).slice(),
+    berserk:m.berserk||0,extraAtk:m.extraAtk||0,extraLife:m.extraLife||0,
+    revived:!!m.revived,reviveTurnsLeft:m.reviveTurnsLeft||0,
+    revivedBase1:!!m.revivedBase1,soulStolen:!!m.soulStolen};
+}
 /* minion sem acampamento suficiente pra sustentar o espaço dele:
-   guerreiro e arma voltam juntos pra mao do dono; os upgrades caem */
+   guerreiro e arma voltam juntos pra mao do dono; os upgrades caem.
+   EXCECAO fundido (2027-01-02): volta FUNDIDO, como carta unica
+   ⚔/♥ somados — nao desmonta em 4 cartas nem forca descarte;
+   baixar de novo paga o espaco total e mantem perfuracao/direto -2 */
 function returnMonsterToHand(side,m,why){
   side.monsters=side.monsters.filter(function(x){return x.id!==m.id;});
+  if(isFused(m)){
+    var fc=makeFusedHandCard(m);
+    side.hand.push(fc);
+    log("⛺ "+(why||"Sem acampamento suficiente")+", "+m.face+
+        " voltou pra mão de <b>"+side.name+"</b> <b>fundido, como carta única "+
+        "⚔"+fusedCardAtk(fc)+"/♥"+fusedCardLife(fc)+"</b> — não desmontou. "+
+        "Pra baixar de novo paga o <b>espaço total ⛺"+fc.value+"</b> "+
+        "(stand by, perfuração e direto −2 mantidos). "+spaceText(side)+".");
+    return;
+  }
   /* carta sintetica do recruta temporario nao volta pra mao: se retira */
   if(!m.redCard.recruit) side.hand.push(m.redCard);
   if(!m.yellowCard.recruit) side.hand.push(m.yellowCard);
@@ -9716,6 +9788,33 @@ function summonSolo(side,red){
       ") — barreira humana: impede golpe direto, esperando uma arma.");
   return part;
 }
+/* baixar a carta fundida da mao de novo: paga o espaco TOTAL dela,
+   entra em stand by igual a minion novo e volta fundido de verdade
+   (perfuracao, direto -2, stats somados guardados na carta) */
+function summonFused(side,card){
+  if(fieldFull(side)||!isFusedCard(card)) return null;
+  removeFromHand(side,card.id);
+  var m=makeMonster(card.redCard,card.yellowCard,
+    (card.lifeUpCards||[]).slice(),(card.atkUpCards||[]).slice());
+  if(card.face) m.face=card.face;
+  m.lifeBase=card.lifeBase; m.atkBase=card.atkBase;
+  m.wildUpCards=(card.wildUpCards||[]).slice();
+  m.fusedCards=(card.fusedCards||[]).slice();
+  m.pierce=true; /* fundido perfura: excedente vaza pra vizinha */
+  m.berserk=card.berserk||0;
+  m.extraAtk=card.extraAtk||0; m.extraLife=card.extraLife||0;
+  m.revived=!!card.revived; m.reviveTurnsLeft=card.reviveTurnsLeft||0;
+  m.revivedBase1=!!card.revivedBase1; m.soulStolen=!!card.soulStolen;
+  m.costOverride=card.value; m.free=card.value===0;
+  m.dmg=0; m.ready=false; m.attacked=false;
+  side.monsters.push(m);
+  sfx("forge");
+  log("<b>"+side.name+"</b> baixou o <b>fundido</b> "+m.face+
+      " ⚔"+effAtk(m)+"/♥"+effLife(m)+" da mão, ocupando ⛺"+card.value+
+      " ("+spaceText(side)+", stand by) — 🔧 <b>perfuração</b> e "+
+      "<b>golpe direto de 2 pontos</b> mantidos.");
+  return m;
+}
 function completeMonster(side,card,partial){
   if(!partial) return null;
   removeFromHand(side,card.id);
@@ -9732,6 +9831,7 @@ function completeMonster(side,card,partial){
   m.reviveTurnsLeft=partial.reviveTurnsLeft||0; m.recruited=!!partial.recruited;
   m.berserk=partial.berserk||0; /* furia do Berserker segue com o guerreiro */
   m.extraAtk=partial.extraAtk||0; /* Pacto de Sangue guardado no guerreiro */
+  m.extraLife=partial.extraLife||0; /* +♥ guardado no guerreiro (mod menu) */
   m.soulStolen=!!partial.soulStolen;
   m.wildUpCards=(partial.wildUpCards||[]).slice();
   /* guerreiro que ja estava em campo e ganha arma nova ataca no MESMO
@@ -10277,6 +10377,13 @@ function aiBestCombo(){
   }
   if(fieldFull(G.ai)) return null; /* campo cheio: so completar, acima */
   var best=null;
+  /* carta fundida na mao: baixa inteira pagando o espaco total */
+  G.ai.hand.filter(isFusedCard).forEach(function(c){
+    if(canAfford(G.ai,c.value)){
+      var fscore=fusedCardAtk(c)+fusedCardLife(c)+2;
+      if(!best||fscore>best.score) best={fused:c,score:fscore};
+    }
+  });
   G.ai.hand.filter(function(c){return c.type==="red";}).forEach(function(r){
     G.ai.hand.filter(function(c){return c.type==="yellow";}).forEach(function(y){
       if(canAfford(G.ai,r.value+y.value)){
@@ -10288,6 +10395,7 @@ function aiBestCombo(){
   return best;
 }
 function aiSummonStep(combo){
+  if(combo.fused) return summonFused(G.ai,combo.fused);
   return combo.complete?completeMonster(G.ai,combo.complete,combo.partial)
                        :summon(G.ai,combo.red,combo.yellow);
 }
@@ -10657,6 +10765,29 @@ function aiSmartCandidates(){
           card.value,base);
     });
   });
+  /* carta fundida na mao entra nos planos como corpo unico:
+     variantes de cada plano + o fundido, se couber vaga e espaco */
+  var fusedCards=G.ai.hand.filter(isFusedCard);
+  if(fusedCards.length){
+    var basePlans=plans.slice();
+    fusedCards.forEach(function(fc){
+      basePlans.forEach(function(plan){
+        if(plans.length>=900) return;
+        var bodies=plan.deploys.filter(function(d){
+          return d.kind!=="complete"; }).length;
+        var cost=plan.deploys.reduce(function(a,d){return a+d.cost;},0);
+        if(bodies>=slots||fc.value>free-cost) return;
+        addPlan(plan.deploys.concat([{kind:"fused",card:fc,
+          atk:fusedCardAtk(fc),life:fusedCardLife(fc),cost:fc.value,
+          cardsUsed:1,
+          cardsLost:2+(fc.fusedCards||[]).length+
+            (fc.lifeUpCards||[]).length+(fc.atkUpCards||[]).length+
+            (fc.wildUpCards||[]).length,
+          canPlus2:!(fc.lifeUpCards||[]).length&&
+            !(fc.atkUpCards||[]).length}]));
+      });
+    });
+  }
   return plans;
 }
 function aiSmartUpgradeAttackBonus(plan){
@@ -10701,7 +10832,8 @@ function aiSmartEvaluate(plan,threats){
       firstHitUsed:false,source:{type:"deploy",index:i}});
     else defenders.push({kind:"monster",
       atk:d.kind==="solo"?0:d.atk+passiveBonus(G.ai,"yellow"),
-      life:d.life+passiveBonus(G.ai,"red"),cards:d.kind==="solo"?1:2,
+      life:d.life+passiveBonus(G.ai,"red"),
+      cards:d.cardsLost||(d.kind==="solo"?1:2),
       source:{type:"deploy",index:i}});
   });
   (plan.upgrades||[]).forEach(function(u){
@@ -10747,7 +10879,7 @@ function aiSmartEvaluate(plan,threats){
   var pressureScale=aiAggressive()?1:0.5;
   var pressure=0;
   plan.deploys.forEach(function(d){
-    if(d.kind==="minion") pressure+=0.55+d.atk*0.16;
+    if(d.kind==="minion"||d.kind==="fused") pressure+=0.55+d.atk*0.16;
     else if(d.kind==="complete") pressure+=0.65+d.atk*0.16;
     else if(d.kind==="solo") pressure+=0.3;
     else if(d.kind==="repel") pressure-=0.3;
@@ -10840,7 +10972,8 @@ function aiSmartEnhance(plan,threats){
         /* so minion completo recebe +2 direto: guerreiro sozinho
            (solo) e Repelir nao tem atkUpCards/lifeUpCards — planejar
            upgrade neles quebrava aiSmartDeploy e congelava a partida */
-        if(d.kind==="minion"||d.kind==="complete")
+        if(d.kind==="minion"||d.kind==="complete"||
+           (d.kind==="fused"&&d.canPlus2))
           sources.push({type:"deploy",index:i});
       });
       sources.forEach(function(source){
@@ -10946,6 +11079,9 @@ async function aiSmartDeploy(mid){
       render(); if(obj) popFx("p-"+obj.id);
     }else if(d.kind==="complete"){
       obj=completeMonster(G.ai,d.card,d.partial);
+      render(); if(obj) popFx("m-"+obj.id);
+    }else if(d.kind==="fused"){
+      obj=summonFused(G.ai,d.card);
       render(); if(obj) popFx("m-"+obj.id);
     }else{
       obj=summon(G.ai,d.red,d.yellow);
@@ -11064,6 +11200,7 @@ function askBlock(attacker,repelTarget,target){
 /* fim do turno da IA: mao acima de 6 descarta as piores cartas */
 function aiKeepScore(c){
   if(c.recruit) return 0.5; /* soldado recrutado que voltou pra mao: descarta primeiro */
+  if(isFusedCard(c)) return 16+fusedCardAtk(c)+fusedCardLife(c); /* fundido: ultima carta a sair */
   var hand=G.ai.hand;
   if(c.type==="green"){
     if(G.ai.terrains.length<settings.maxTerr) return 10+c.value;
@@ -11810,13 +11947,18 @@ function sideHead(side,isMe){
 function cardHTML(c,i,n){
   var isSel=sel.red===c.id||sel.yellow===c.id||(targeting&&targeting.cardId===c.id);
   var usable=myTurn()&&G.phase==="main";
-  var num=c.type==="special"?SPECIALS[c.special].sym:c.value;
-  var kind=c.type==="special"?(c.special==="skip"?"🪤":c.special==="reverse"?"🪤":c.special==="plus2"?"+2":"+1 tudo"):TYPES[c.type].icon;
+  var fused=isFusedCard(c);
+  var num=fused?"⚔"+fusedCardAtk(c)+"/♥"+fusedCardLife(c)
+    :c.type==="special"?SPECIALS[c.special].sym:c.value;
+  var kind=fused?"🔧 fundido ⛺"+c.value
+    :c.type==="special"?(c.special==="skip"?"🪤":c.special==="reverse"?"🪤":c.special==="plus2"?"+2":"+1 tudo"):TYPES[c.type].icon;
+  var topVal=fused?Math.max(fusedCardAtk(c),fusedCardLife(c)):c.value;
   var cls=c.type+(c.type==="special"&&c.color?" s-"+c.color:"")+(c.special==="wild"?" wildball":"")+
-    (c.type==="special"?"":rarityClass(c.value));
+    (c.type==="special"?"":rarityClass(topVal));
   var off=i-(n-1)/2, rot=(off*5).toFixed(1), lift=Math.round(Math.abs(off)*4.5);
-  var rar=c.type==="special"?"":rarityName(c.value);
-  var label=cardName(c)+(rar?" · "+rar:"");
+  var rar=c.type==="special"?"":rarityName(topVal);
+  var label=cardName(c)+(fused?" · carta única · custo ⛺"+c.value+
+    " · perfura, direto −2":"")+(rar?" · "+rar:"");
   return '<button class="card '+cls+(isSel?" sel":"")+(usable||discarding?"":" dim")+'" data-act="hand" data-id="'+c.id+'" '+
     'style="--rot:'+rot+'deg;--lift:'+lift+'px;z-index:'+(rar?7+i:i+1)+'" '+
     'aria-label="'+esc(label)+'" title="'+esc(label)+'"><span class="inner">'+
@@ -11928,6 +12070,19 @@ function bannerHTML(){
   if(targeting){
     var card=targetingCard();
     if(card){
+      if(isFusedCard(card)){
+        var fFree=Math.max(0,freeElixir(G.me)),
+            fOk=canAfford(G.me,card.value)&&!fieldFull(G.me);
+        return '<div class="banner">🔧 <b>Fundido ⚔'+fusedCardAtk(card)+
+          '/♥'+fusedCardLife(card)+'</b> · carta única · ⛺'+card.value+
+          ' · livre '+fFree+
+          (fieldFull(G.me)?' — <b>campo cheio ('+fieldCount(G.me)+'/'+settings.maxField+')</b>'
+            :canAfford(G.me,card.value)?' — entra em stand by, perfura e direto tira 2.'
+            :' — <b>sem acampamento livre</b>')+
+          '<div class="acts"><button class="btn primary" data-act="summon-fused" '+
+          (fOk?"":"disabled")+'>Convocar fundido (⛺'+card.value+')</button>'+
+          '<button class="btn ghost" data-act="cancel-target">Cancelar</button></div></div>';
+      }
       if(card.type==="green"){
         var canNew=G.me.terrains.length<settings.maxTerr;
         var anySwap=G.me.terrains.some(function(t){return canSwapTerrain(G.me,card,t);});
@@ -12305,6 +12460,8 @@ function renderModMenu(){
     '<div class="pause-acts" style="margin-top:0">'+
     '<button class="btn dark" data-act="mod-draw">🃏 Comprar 2 cartas</button>'+
     '<button class="btn dark" data-act="mod-heal">♥ Vida cheia</button>'+
+    '<button class="btn dark" data-act="mod-heal-minions">🩺 Restaurar vida dos minions</button>'+
+    '<button class="btn dark" data-act="mod-plus-life">♥ +1 de vida nos minions</button>'+
     '<button class="btn dark" data-act="mod-ready">⚔ Tropas prontas de novo</button>'+
     '<button class="btn '+(modWinConfirm?"danger":"outline")+
       '" data-act="mod-win">'+
@@ -12357,7 +12514,7 @@ document.body.addEventListener("click",function(e){
   var overlayAct=["rematch","campaign-next","campaign-retry","campaign-list",
     "goto-menu","pause-exit","pause-continue","pause-sound","pause-music",
     "goto-deck","copy-log","mod-open","mod-back","mod-toggle","mod-draw",
-    "mod-heal","mod-ready","mod-win"].indexOf(act)>=0;
+    "mod-heal","mod-heal-minions","mod-plus-life","mod-ready","mod-win"].indexOf(act)>=0;
   if((menuOpen||diceStageActive)&&!overlayAct) return;
   if(act==="rematch"){
     /* reiniciar: menu ☰ da partida e telas de fim (Revanche/Jogar
@@ -12408,6 +12565,34 @@ document.body.addEventListener("click",function(e){
     hideOverlay();
     G.me.hp=6; sfx("heal");
     log("🛠 <b>Mod menu:</b> vida cheia — ♥<b>6/6</b>.",null,"");
+    render(); return;
+  }
+  if(act==="mod-heal-minions"){
+    if(!modAvailable()) return;
+    hideOverlay();
+    var healedMinions=0;
+    monsters(G.me).forEach(function(m){
+      if(m.dmg>0){ healedMinions+=m.dmg; m.dmg=0; } });
+    G.me.partials.forEach(function(part){
+      if((part.dmg||0)>0){ healedMinions+=part.dmg; part.dmg=0; } });
+    sfx("heal");
+    log("🛠 <b>Mod menu:</b> vida dos seus minions <b>restaurada</b>"+
+        (healedMinions?" (+"+healedMinions+" ♥ de dano marcado removido)"
+                      :" (ninguém estava machucado)")+".",null,"");
+    render(); return;
+  }
+  if(act==="mod-plus-life"){
+    if(!modAvailable()) return;
+    hideOverlay();
+    var plusCount=0;
+    monsters(G.me).forEach(function(m){
+      m.extraLife=(m.extraLife||0)+1; plusCount++; });
+    G.me.partials.forEach(function(part){
+      part.extraLife=(part.extraLife||0)+1; plusCount++; });
+    sfx("heal");
+    log("🛠 <b>Mod menu:</b> <b>+1 ♥ permanente</b> nos seus minions"+
+        (plusCount?" ("+plusCount+" corpo"+(plusCount>1?"s":"")+" em campo)"
+                  :" (nenhum minion em campo)")+".",null,"");
     render(); return;
   }
   if(act==="mod-ready"){
@@ -12541,7 +12726,11 @@ document.body.addEventListener("click",function(e){
     }
     if(G.phase!=="main") return;
     targeting=null;
-    if(card.type==="green"){
+    if(isFusedCard(card)){
+      sfx("select"); sel={red:null,yellow:null};
+      targeting={cardId:card.id,mode:"fused"}; render();
+    }
+    else if(card.type==="green"){
       if(G.me.terrainsPlayedThisTurn>=settings.maxTerrainPerTurn){ sfx("error"); log("Já foram 3 acampamentos neste turno.",null,""); }
       /* menos de 3 acampamentos: baixa direto, quantos couberem (1, 2 ou 3).
          Substituir so com os 3 em campo. */
@@ -12577,6 +12766,25 @@ document.body.addEventListener("click",function(e){
     render(); if(nr) popFx("r-"+nr.id);
   }
   else if(act==="summon") trySummon();
+  else if(act==="summon-fused"){
+    var fc2=targetingCard(); targeting=null;
+    if(fc2&&isFusedCard(fc2)){
+      if(fieldFull(G.me)){
+        sfx("error");
+        log("⚔ <b>Campo cheio ("+fieldCount(G.me)+"/"+settings.maxField+"):</b> não convoca até abrir vaga.",null,"");
+        render();
+      }else if(canAfford(G.me,fc2.value)){
+        var fm=summonFused(G.me,fc2);
+        sel={red:null,yellow:null}; G.started=true;
+        render(); if(fm) popFx("m-"+fm.id);
+      }else{
+        sfx("error");
+        log("⛺ Sem acampamento livre: fundido custa "+fc2.value+
+            ", livre só "+Math.max(0,freeElixir(G.me))+".",null,"");
+        render();
+      }
+    }else render();
+  }
   else if(act==="summon-solo"){
     var sr=G.me.hand.find(function(c){return c.id===sel.red;});
     if(sr&&fieldFull(G.me)){
@@ -12993,7 +13201,9 @@ function archerHit(side,foe,target){
    stand by. Ocupa o espaço dos dois juntos e a fusao CURA: o fundido
    nasce com a vida CHEIA da soma (dmg=0), o dano marcado dos dois some. As cartas
    do segundo minion ficam guardadas em fusedCards: morrendo, vao
-   pro cemiterio; voltando pra mao, voltam junto; desarmado pelo
+   pro cemiterio; voltando pra mao, volta FUNDIDO como carta unica
+   ⚔/♥ somados (returnMonsterToHand/makeFusedHandCard) e baixa de
+   novo pagando o espaco total (summonFused); desarmado pelo
    Bloqueio amarelo, a fusao se desfaz. Se um dos dois era tropa
    revivida, o fundido desfalece junto no prazo dela. */
 function fuseMonsters(side,a,b){
@@ -15267,6 +15477,7 @@ function mpSanitizeSide(side,isFoe){
         revivedBase1:!!part.revivedBase1,
         recruited:!!part.recruited,reviveTurnsLeft:mpNum(part.reviveTurnsLeft,0),
         extraAtk:Math.max(0,Math.min(99,mpNum(part.extraAtk,0))),
+        extraLife:Math.max(0,Math.min(99,mpNum(part.extraLife,0))),
         soulStolen:!!part.soulStolen,
         berserk:Math.max(0,Math.min(99,mpNum(part.berserk,0)))};
     }),

@@ -210,7 +210,12 @@ encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
   soldado ataca 2×) · 🩺 Médico (5–6, cd 3, revive só a última tropa caída,
   arma cheia e ♥1, prontidão 3 turnos) · 🔧 Engenheiro (sem dado, cd 2,
   funde 2 minions curando; fundido perfura pra vizinha, sem vizinha vaza
-  1 no PV, direto tira 2, contra Repelir não perfura) · 🪓 Berserker
+  1 no PV, direto tira 2, contra Repelir não perfura; **voltando pra mão
+  volta fundido como carta única** `type:"fused"` ⚔/♥ somados —
+  `makeFusedHandCard`/`returnMonsterToHand` guardam o snapshot da fusão,
+  `summonFused` baixa de novo pagando o espaço total em stand by;
+  descartar desmonta pro cemitério em `toCemetery`; IA baixa a carta
+  fundida em `aiBestCombo`/`aiSmartCandidates` kind `fused`) · 🪓 Berserker
   (passivo: guerreiro **com arma** que sobrevive ao dano ganha o valor como
   fúria permanente, contra-ataca igual ao dano sofrido e, atacando
   alvo que sobrevive, ganha +1 ⚔ de fúria (`berserkerAttackFury` em
@@ -284,8 +289,10 @@ encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
   sem fadiga), 🎲 dado sempre acerta (6), ⏳ sem
   cooldown (nem limite de 1×/turno; chefão: libera também a trava de
   não repetir a habilidade do turno anterior) e 👁 revelar mão/armadilha/Repelir do
-  oponente — e ações de teste (comprar 2, vida cheia, tropas prontas,
-  vencer com confirmação; Anjo da fase 8 continua aceitando em ♥1).
+  oponente — e ações de teste (comprar 2, vida cheia, **restaurar a
+  vida dos minions próprios** zerando o dano marcado, **+1 ♥ permanente
+  nos minions próprios** via `extraLife`, tropas prontas, vencer com
+  confirmação; Anjo da fase 8 continua aceitando em ♥1).
   Estado em `modMenu`/`modActive` (§10), painel `renderModMenu` (§27);
   cada uso entra no registro com 🛠. Ferramenta nova de teste nasce aqui.
 - **Deck automático:** ver DECKS.md; código em §13

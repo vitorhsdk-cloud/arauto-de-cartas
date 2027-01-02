@@ -16,6 +16,23 @@ direito). Este arquivo é o espelho em texto do `CHANGELOG` que mora no
 
 ---
 
+## v2.5 — 2 de janeiro de 2027 · 🔧 Fundido volta fundido pra mão
+
+- O minion fundido do 🔧 Engenheiro não desmonta mais quando volta
+  pra mão: se o Bloqueio verde banir o acampamento dele (ou o espaço
+  estourar, ou ficar sem acampamento), ele volta como **uma carta
+  só**, já com o ⚔ e o ♥ somados — tipo ⚔12/♥11 numa carta metade
+  amarela, metade vermelha. Nada de virar 4 cartas na mão e ter que
+  descartar um monte.
+- Pra baixar ele de novo, é só tocar na carta fundida e convocar
+  pagando o **espaço total** dele: entra em stand by, igual a um
+  minion novo, e continua fundido — perfuração na vizinha,
+  vazamento pro PV sem vizinha e golpe direto tirando 2 pontos.
+- Se você descartar a carta fundida, aí sim as cartas que formam
+  ela vão pro cemitério. E o Bloqueio amarelo continua desarmando:
+  arma banida, fusão desfeita. Vale pra você, pra IA e no
+  multiplayer.
+
 ## v2.4 — 2 de janeiro de 2027 · 🎖🎖 30 decks mistos multiclasse
 
 - Agora cada combinação de duas classes tem um deck próprio: são
