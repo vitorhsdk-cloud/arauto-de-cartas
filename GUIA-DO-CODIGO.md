@@ -54,8 +54,8 @@ No topo do `index.html` há o mesmo mapa resumido.
 | 10 | Estado e config | Números gerais e variáveis globais da partida | `settings`, `G`, `MP`, `menuOpen` |
 | 11 | **Classes (definição) e decks (receitas)** | Nome/ícone/dado/cooldown/descrição de cada classe; receita do deck padrão e de cada classe | `CLASSES`, `CLASS_IDS`, `DECK01`, `CLASS_DECKS` |
 | 12 | **Campanha, chefes e diálogos** | 6 fases, dificuldades, chefes com nome e falas, desbloqueios, títulos | `CAMPAIGN`, `CAMPAIGN_DIFFS`, `BOSSES`, `bossSay` |
-| 13 | Perfil e decks personalizados | Emblema (incl. Fundador 2026), aura neon, título, editor/importar receita (código ADC1) | `playerProfile`, `FOUNDER_EMBLEM`, `isFounderAccount`, `customDecks`, `encodeDeckCode` |
-| 14 | Ranking, contas e nuvem | Pontos/tiers, login local, sincronização e ranking global | `RANK_TIERS`, `loadAccounts`, `SUPA_URL`, `sbRpc` |
+| 13 | Perfil e decks personalizados | Emblema (Fundador 2026, Beta Tester, concedidos), aura neon, título, editor/importar receita (código ADC1), concessões/estatísticas salvas no perfil | `playerProfile`, `FOUNDER_EMBLEM`, `BETA_EMBLEM`, `isFounderAccount`, `isBetaAccount`, `sanitizeGrants`, `sanitizeStats`, `customDecks`, `encodeDeckCode` |
+| 14 | Ranking, contas e nuvem | Pontos/tiers, login local (incl. admin/admin), sincronização, ranking global clicável (popup de perfil/estatísticas) e painel administrativo | `RANK_TIERS`, `loadAccounts`, `SUPA_URL`, `sbRpc`, `grantFor`, `showPlayerProfile`, `adminMutate` |
 | 15 | **Sons** | Efeitos por ação e por classe (WebAudio, sem arquivos de áudio) | `sfx(`, `attackSfx`, `chainRattle`, `metalRing` |
 | 16 | **Trilhas** | Taverna, fases, trilhas intensas, perseguição da fadiga | `TRACKS`, `CAMPAIGN_TRACKS`, `CAMPAIGN_TRACKS_HARD`, `syncMusicMode` |
 | 17 | Montagem de deck | Curvas de valores, pool de habilidades, embaralhar | `CURVES`, `SPECIAL_POOL`, `buildDeck`, `buildRecipeDeck` |
@@ -259,6 +259,41 @@ encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
   não tem) e selo dourado fixo ao lado do nome no ranking e na partida
   (`founderTagHTML`, viaja no payload do multiplayer como `founder`).
   Fundador sem emblema escolhido entra com ele equipado.
+- **Beta Tester:** emblema exclusivo `betatester` de quem testou no começo
+  (lista conhecida: vitor, mateus/matheus), mesmo desenho do Fundador:
+  selecionável no Perfil, selo ao lado do nome (ranking/perfil/menu/partida),
+  convidado não tem. `BETA_EMBLEM`, `isBetaAccount`, `betaTagHTML` (§13).
+- **Conta admin (admin/admin):** desenvolvedor com tudo liberado sem fingir
+  progresso — `isAdmin()`/`allUnlocked()` abrem Campanha (fases e
+  dificuldades), classes, emblemas, títulos e multiplayer. Painel
+  administrativo dentro do jogo (menu principal/Perfil, só pro admin):
+  lista todos os usuários do ranking, tocar abre a gestão (dar/remover
+  emblema, dar título da Campanha ou customizado, ajustar pontos bônus
+  🎁) e botões de teste (atalhos, sincronizar, +25 pts, zerar/liberar
+  progresso da própria conta). As concessões moram em
+  `playerProfile.grants` da conta admin e sincronizam na nuvem com ela;
+  todo aparelho lê as concessões da linha `admin` ao buscar o ranking
+  (`cloudGrants`/`effectiveGrants`/`grantFor`, §14) e aplica no jogador —
+  emblema concedido libera no Perfil dele, título aparece embaixo do nome
+  e o bônus soma no total. Remover grava tombstone (`removed:true`) pra
+  vencer cópia antiga da nuvem. Se já existir `admin` na nuvem com outra
+  senha, entra local e o painel avisa que não sincroniza.
+- **Perfil no ranking + estatísticas:** tocar num nome do ranking abre
+  `showPlayerProfile` (posição/patente/pontos, partidas/vitórias/
+  aproveitamento, campanha por dificuldade, classes desbloqueadas e mais
+  usadas, histórico recente, emblemas). Estatísticas novas contam em
+  `playerProfile.stats` via `recordStats` no fim de toda partida da conta
+  (solo/campanha/online, classe usada, turnos); a busca do ranking traz
+  `campaign`/`history`/`stats` da nuvem (com fallback pra busca simples).
+- **Veterano/Lenda em sequência (2027-01-02):** campanha contínua igual ao
+  Casual — `campaignPlayable(i,diffId)`/`campaignSequentialDiff` (§12): no
+  Veterano/Lenda a fase só abre vencendo a anterior **naquela dificuldade**
+  (`diffBeaten`, progresso separado; vencida dá pra refazer; convidado/admin
+  seguem com tudo aberto). Na escolha de classe dessas dificuldades **todas
+  as classes estão liberadas pra todo mundo** que zerou o Casual (gate
+  desligado em `renderCampaignClassPick`, aleatória entre todas, validação
+  em `beginCampaignPhase`) — usar lá não desbloqueia classe/emblema fora
+  dali. Aprendiz/Casual inalterados.
 - **Multiplayer:** Ranqueado (só conta, classes da Campanha, +25/−15) e
   Arcade tudo liberado (1 classe; Multiclasses 2; Loucura 3, acampamento
   fixo 30, cartas 9/9, deck infinito sem fadiga).

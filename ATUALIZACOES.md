@@ -16,6 +16,28 @@ direito). Este arquivo é o espelho em texto do `CHANGELOG` que mora no
 
 ---
 
+## v2.0 — 2 de janeiro de 2027 · 🛠 Painel admin, perfil no ranking e Beta Tester
+
+- Novo emblema exclusivo 🧪 Beta Tester pra quem testou o jogo no começo
+  (Vitor e Mateus): selo ao lado do nome no ranking, no perfil e no menu,
+  selecionável no Perfil igual ao Fundador 2026.
+- No 🏆 Ranking, tocar num nome abre o perfil do jogador: posição, patente,
+  pontos, estatísticas de gameplay (partidas, vitórias, aproveitamento,
+  campanha por dificuldade, classes desbloqueadas e mais usadas, histórico
+  recente) e todos os emblemas dele.
+- O cartão do perfil no menu foi reorganizado: avatar, nome, selos e título
+  numa leitura limpa, com o atalho Perfil à direita.
+- 🔥 Veterano e 💀 Lenda agora são campanha contínua em sequência, igual ao
+  Casual: a próxima luta só abre vencendo a anterior naquela dificuldade
+  (progresso separado por dificuldade) — e, em compensação, todas as classes
+  ficam liberadas pra escolher antes de cada luta, pra todo mundo que zerou
+  o Casual.
+- Conta de desenvolvedor admin (login e senha admin) com tudo liberado pra
+  testar — Campanha inteira em todas as dificuldades, classes, emblemas,
+  títulos e multiplayer — e painel administrativo dentro do jogo: lista de
+  todos os usuários, dar/remover emblema, dar título e ajustar pontos, mais
+  botões de teste.
+
 ## v1.9 — 2 de janeiro de 2027 · 🛡🏹 Repelir: +2 depois de revelado e flecha que revela
 
 - Repelir já revelado agora aceita +2 vermelho direto: +2 ♥ permanente, no

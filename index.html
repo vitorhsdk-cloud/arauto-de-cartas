@@ -618,6 +618,92 @@
     .rank-table .founder-tag .ft-mini{display:inline}
   }
   .rank-player .rp-founder{display:block;margin-top:2px}
+  /* emblema BETA TESTER: selo verde-azulado, irmao do Fundador */
+  .profile-avatar.beta{background:radial-gradient(circle at 50% 35%,#063f3a,#041a17 74%)}
+  .beta-tag{display:inline-flex;align-items:center;gap:3px;flex:none;
+    background:linear-gradient(180deg,#5eead4,#14b8a6);color:#04211d;
+    border:1.5px solid #0f766e;border-radius:999px;padding:1px 8px;
+    font-family:Fredoka,sans-serif;font-weight:700;font-size:11px;
+    letter-spacing:.03em;line-height:1.5;white-space:nowrap;
+    box-shadow:0 1px 5px rgba(20,184,166,.45)}
+  .beta-tag.mini{font-size:9.5px;padding:0 5px;line-height:1.45}
+  .beta-tag .bt-mini{display:none}
+  @media (max-width:480px){
+    .rank-table .beta-tag{font-size:9.5px;padding:0 5px}
+    .rank-table .beta-tag .bt-full{display:none}
+    .rank-table .beta-tag .bt-mini{display:inline}
+  }
+  .rank-player .rp-beta{display:block;margin-top:2px}
+  .emblem-pick.beta-pick{border-color:#0f766e;
+    background:linear-gradient(180deg,rgba(20,184,166,.20),rgba(20,184,166,.06))}
+  .emblem-pick.beta-pick.on{border-color:#14b8a6;
+    background:linear-gradient(180deg,rgba(20,184,166,.34),rgba(20,184,166,.12))}
+  /* nome no ranking = botao que abre o perfil do jogador */
+  button.rank-name-btn{border:0;background:transparent;color:inherit;font:inherit;
+    cursor:pointer;padding:2px 0;text-align:left;display:flex;width:100%;
+    align-items:center;gap:7px;max-width:100%;min-height:0}
+  button.rank-name-btn .rp-name{flex:1;min-width:0}
+  button.rank-name-btn:active{opacity:.65}
+  button.rank-name-btn:focus-visible{outline:3px solid var(--gold);
+    outline-offset:2px;border-radius:8px}
+  .rank-name-btn .rp-chev{color:var(--muted);font-weight:900;flex:none}
+  /* popup de perfil de outro jogador (ranking) */
+  .player-pop-head{display:flex;flex-direction:column;align-items:center;
+    text-align:center;gap:4px;padding:2px 0 4px}
+  .player-pop-head .p-name{font-family:Fredoka,sans-serif;font-weight:700;
+    font-size:26px;line-height:1.1;margin-top:6px;max-width:100%;
+    overflow:hidden;text-overflow:ellipsis}
+  .player-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  .stat-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .stat-grid .pr{flex:1 1 92px;border:2px solid var(--line);border-radius:14px;
+    padding:9px 6px;text-align:center}
+  .stat-grid .pr b{display:block;font-family:Fredoka,sans-serif;font-weight:700;
+    font-size:18px;line-height:1.15}
+  .stat-grid .pr span{color:var(--muted);font-size:11px;font-weight:900;
+    text-transform:uppercase;letter-spacing:.05em}
+  .owned-emblems{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+  .owned-emblem{display:inline-flex;align-items:center;gap:6px;
+    border:2px solid var(--line);border-radius:999px;padding:3px 11px 3px 4px;
+    font-weight:900;font-size:13px}
+  .owned-emblem.equipped{border-color:var(--gold);background:rgba(245,179,1,.14)}
+  /* painel administrativo (so a conta admin ve) */
+  .menu-panel.admin{width:min(560px,96vw)}
+  .admin-msg{background:rgba(46,158,79,.14);border:1.5px solid rgba(46,158,79,.55);
+    border-radius:12px;padding:10px 13px;font-weight:800;font-size:14px;
+    line-height:1.45;margin:10px 0}
+  .admin-warn{background:rgba(217,35,35,.12);border:1.5px solid rgba(217,35,35,.55);
+    border-radius:12px;padding:10px 13px;font-weight:800;font-size:14px;
+    line-height:1.45;margin:10px 0}
+  .admin-user-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .admin-user-row{width:100%;display:flex;align-items:center;gap:10px;
+    text-align:left;border:2.5px solid var(--line);background:transparent;
+    color:var(--ink);border-radius:15px;padding:9px 12px;cursor:pointer;font:inherit}
+  .admin-user-row:active{transform:scale(.99)}
+  .admin-user-row .au-main{flex:1;min-width:0}
+  .admin-user-row .au-name{font-family:Fredoka,sans-serif;font-weight:600;
+    font-size:17px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap}
+  .admin-user-row .au-sub{display:block;color:var(--muted);font-size:12px;
+    font-weight:800;margin-top:1px}
+  .admin-user-row .au-pts{font-family:Fredoka,sans-serif;font-weight:700;
+    font-size:16px;flex:none;text-align:right}
+  .admin-user-row .au-pts span{display:block;color:var(--muted);font-size:11px;
+    font-family:Nunito,sans-serif;font-weight:900}
+  .grant-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  @media (max-width:480px){ .grant-grid{grid-template-columns:repeat(2,1fr)} }
+  .grant-pick{border:2.5px solid var(--line);background:transparent;color:var(--ink);
+    border-radius:14px;padding:10px 4px 8px;cursor:pointer;display:flex;
+    flex-direction:column;align-items:center;gap:5px;font:inherit}
+  .grant-pick .e-name{font-family:Fredoka,sans-serif;font-weight:600;font-size:13.5px;
+    line-height:1.1;text-align:center}
+  .grant-pick .e-sub{color:var(--muted);font-size:11px;font-weight:800;text-align:center}
+  .grant-pick.on{border-color:var(--gold);background:rgba(245,179,1,.16)}
+  .grant-pick:active{transform:scale(.97)}
+  .admin-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .admin-actions .btn{flex:1 1 140px;padding:12px 8px;font-size:15px}
+  .admin-inline{display:flex;gap:8px;margin-top:9px}
+  .admin-inline .mp-input{flex:1;min-width:0;margin:0}
+  .admin-inline .btn{flex:none;padding:11px 16px;font-size:15px}
   .side-head .name-row{display:flex;align-items:center;gap:4px;min-width:0}
   .side-head .name-row .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .emblem-pick.founder-pick{border-color:#b8860b;
@@ -862,10 +948,19 @@
   .recipe .r-vals{color:var(--muted)}
   .rank-player{display:inline-flex;align-items:center;gap:7px;max-width:100%}
   .rank-player .rp-name{overflow:hidden;text-overflow:ellipsis}
-  button.who-chip{cursor:pointer;font:inherit;display:inline-flex;align-items:center;
-    gap:10px;padding:6px 18px 6px 7px;font-size:16px}
-  .who-chip .who-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
-  .who-chip .who-sub{font-size:11.5px;font-weight:800;opacity:.85}
+  button.who-chip{cursor:pointer;font:inherit;display:flex;align-items:center;
+    gap:12px;width:100%;padding:10px 14px 10px 10px;text-align:left}
+  .who-chip .who-txt{flex:1;min-width:0;display:flex;flex-direction:column;
+    align-items:flex-start;gap:2px;line-height:1.15}
+  .who-chip .who-name{font-family:Fredoka,sans-serif;font-weight:600;font-size:21px;
+    line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap}
+  .who-chip .who-sub{display:flex;flex-wrap:wrap;align-items:center;gap:5px;
+    font-size:12px;font-weight:800;opacity:.92;line-height:1.3}
+  .who-chip .who-go{flex:none;display:flex;flex-direction:column;align-items:center;
+    gap:1px;color:#ffd34d;font-size:11px;font-weight:900;letter-spacing:.04em;
+    text-transform:uppercase}
+  .who-chip .who-go .chev{font-size:22px;line-height:1;color:#fff}
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
   .panel h2{font-family:Fredoka,sans-serif;margin:0 0 6px;font-size:22px}
   .panel p{color:var(--muted);font-weight:600;line-height:1.5;margin:0}
@@ -1042,7 +1137,10 @@
   .auth-err.on{display:block}
   .auth-actions{display:flex;gap:9px}.auth-actions .btn{flex:1;padding:13px 8px;font-size:16px}
   .who-chip{background:rgba(10,32,19,.72);color:#fff;border:2px solid rgba(255,255,255,.6);
-    border-radius:999px;padding:7px 16px;font-weight:900;font-size:14.5px}
+    border-radius:20px;font-weight:900;font-size:14.5px;
+    box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  button.who-chip:active{transform:scale(.985)}
+  button.who-chip:focus-visible{outline:4px solid #fff;outline-offset:3px}
   .hist-list{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px;font-weight:700;color:var(--muted)}
   .hist-list li{padding:6px 0;border-top:1px dashed var(--line)}
   /* ---------- classes + multiplayer ---------- */
@@ -1411,7 +1509,7 @@
       <ul class="rules">
         <li><span class="dot" style="background:var(--red)"></span> <b>Vermelho = o guerreiro</b> (a vida dele ♥) · <span class="dot" style="background:var(--yellow)"></span> <b>amarelo = a arma</b> que ele usa (⚔) · <span class="dot" style="background:var(--green)"></span> <b>verde = acampamento</b> (espaço total ⛺). Azul fora por enquanto. As cartas de efeito são <b>habilidades</b>: Bloqueio, Volta, +2 e a bola preta.</li>
         <li>✨ <b>Aura de raridade:</b> carta de valor <b>7</b> é <b>Rara</b> (aura <b>dourada</b>), <b>8</b> é <b>Épica</b> (aura <b>azul diamante</b>) e <b>9 ou mais</b> é <b>Lendária</b> (aura <b>roxa forte pulsando</b>). Vale pelo <b>valor atual, já com buff</b> — guerreiro, arma e acampamento, na mão e no campo: um <b>6 com +2 vira 8 e ganha aura épica</b> — <b>+2 direto é no máximo 1 por minion</b> (não empilha dois no mesmo), mas <b>bola preta e passiva somam por cima</b> e podem levar a <b>lendário</b>. Dá pra <b>fabricar carta rara durante a partida</b> combinando buffs. <b>Exceção: Repelir virado não brilha</b> (entregaria o valor) — a aura dele só aparece depois de revelado. Nos decks prontos, guerreiro/arma vão até 6 e acampamento até 8; num <b>deck personalizado</b> de Meus decks os valores vão de 1 a 9. 👑 <b>Lendário é imune a armadilha — com uma exceção:</b> minion com <b>arma ⚔9+ ou guerreiro ♥9+</b> (valor atual, já com buff) <b>não dispara nem pode ser alvo de Bloqueio amarelo/vermelho nem de Volta</b> — o defensor nem recebe a opção de ativar, o ataque resolve direto e a armadilha fica armada, com aviso no registro. <b>O Bloqueio verde ativa contra lendário</b>, porque ele mira o <b>terreno</b>, não o minion: <b>anula o ataque</b> e bane o <b>maior acampamento não-lendário</b> do atacante — se o campo não sustentar o espaço, <b>o dono escolhe quem volta pra mão, inclusive o lendário/fundido</b>; sem acampamento, <b>tudo volta pra mão</b>. <b>Acampamento lendário ⛺9+ não pode ser banido</b>: se o atacante só tiver acampamento lendário, o Bloqueio verde <b>não ativa</b> contra esse ataque. Vale pros dois lados, contra a IA e no multiplayer.</li>
-        <li>🎲 <b>Início da partida:</b> ao abrir, escolha <b>🎭 Jogar como convidado</b> (tudo liberado, sem salvar) ou <b>👤 Entrar com conta</b> (usuário + senha que você cria; salva Campanha, classes, ranking, emblema/aura do perfil e histórico na nuvem — vale em qualquer aparelho). Solo: <b>Clássico</b>, <b>Herói</b> (1 classe) e <b>Campanha</b> (6 fases, vencer desbloqueia a classe e ganha o emblema dela). <b>👤 Perfil do jogador</b> fica no menu principal (avatar + nome, fora das Opções): ranking, emblema e aura neon. Quem começou em 2026 tem o emblema exclusivo <b>🃏✦ Fundador 2026</b> (selecionável no Perfil, com selo dourado ao lado do nome no ranking e na partida) — conta criada até 31/12/2026; depois disso, ninguém mais ganha. Multiplayer: só <b>🏆 Ranqueado</b> e <b>🎮 Arcade</b> — dentro do Arcade, <b>1 classe</b>, <b>Multiclasses</b> (2 juntas) ou <b>Loucura</b> (3 juntas, ⛺ fixo 30, cartas até 9/9, ♻️ deck infinito sem fadiga). Escolheu o modo, a sala abre. <b>Maior dado começa</b>; quem joga em segundo compra 3 no turno 1.</li>
+        <li>🎲 <b>Início da partida:</b> ao abrir, escolha <b>🎭 Jogar como convidado</b> (tudo liberado, sem salvar) ou <b>👤 Entrar com conta</b> (usuário + senha que você cria; salva Campanha, classes, ranking, emblema/aura do perfil e histórico na nuvem — vale em qualquer aparelho). Solo: <b>Clássico</b>, <b>Herói</b> (1 classe) e <b>Campanha</b> (6 fases, vencer desbloqueia a classe e ganha o emblema dela). <b>👤 Perfil do jogador</b> fica no menu principal (avatar + nome, fora das Opções): ranking, emblema e aura neon. Quem começou em 2026 tem o emblema exclusivo <b>🃏✦ Fundador 2026</b> (selecionável no Perfil, com selo dourado ao lado do nome no ranking e na partida) — conta criada até 31/12/2026; depois disso, ninguém mais ganha. Quem testou o jogo no começo tem o emblema exclusivo <b>🧪 Beta Tester</b> (Vitor e Mateus), também selecionável no Perfil e com selo ao lado do nome. Multiplayer: só <b>🏆 Ranqueado</b> e <b>🎮 Arcade</b> — dentro do Arcade, <b>1 classe</b>, <b>Multiclasses</b> (2 juntas) ou <b>Loucura</b> (3 juntas, ⛺ fixo 30, cartas até 9/9, ♻️ deck infinito sem fadiga). Escolheu o modo, a sala abre. <b>Maior dado começa</b>; quem joga em segundo compra 3 no turno 1.</li>
         <li>🎲 <b>Dado 3D só em duas contagens</b>, pra não bagunçar o cenário: a <b>vida do jogador</b> e <b>quantos turnos a carta passiva ainda fica em campo</b>. <b>Minion e Repelir não têm dado</b> — a vida deles fica nos números da própria carta. Perdeu PV ou passou o turno, o dado <b>gira pra face de número inferior</b>. A passiva +2 entra com o dado no <b>2</b>, gira pra <b>1</b> no turno do oponente e sai no início do seu próximo turno; a <b>bola preta</b> na passiva entra com o dado no <b>6</b> e gira pra baixo a cada turno do dono.</li>
         <li><b>Acampamento = espaço total da mesa.</b> Máx. 3 em campo, até 3 por turno (toque no verde e baixa direto). A <b>soma dos acampamentos</b> é o teto: acampamentos 9+8 = ⛺17 de espaço. São passivos, ficam atrás separados dos minions e continuam quando algo morre. <b>Substituir só com os 3 em campo</b> (velho vai pro cemitério verde) e o total novo não pode ficar abaixo do espaço já usado. O espaço total é a soma dos acampamentos <b>como estão em campo</b>: carta <b>drenada pelo Recrutador</b> vale o número menor que ela mostra (7 vira 6, depois 5…), e <b>substituir por carta nova entra com o valor cheio dela</b>. <b>Sem nenhum acampamento em campo, tudo volta pra mão do dono</b> — minions, guerreiros sem arma e Repelir (o <b>soldado temporário do Recrutador se retira</b>, não volta pra mão) — e ele <b>descarta até ficar com 6</b> no fim do turno dele.</li>
         <li><b>Minion</b> = guerreiro vermelho + arma amarela, e <b>custa ♥+⚔ do espaço total</b> enquanto estiver em campo (ex.: guerreiro 5 com arma 5 ocupa ⛺10). Quantos couberem no espaço livre, até o <b>limite de campo: máximo 5 corpos por lado no total</b>, contando <b>tudo</b> — minion com arma, guerreiro sem arma, Repelir e soldado recrutado (revivido também). O contador <b>⚔ X/5</b> fica ao lado do nome dos dois lados. Com <b>5 em campo não convoca, não recruta, não arma Repelir nem revive</b> até abrir vaga (completar um guerreiro sem arma com arma nova não aumenta a contagem e continua permitido). Vale pra você, pra IA e no multiplayer. Nasce em <b>stand by</b>: já pode ser alvo e impede golpe direto, mas ataca só no próximo turno do dono. Quando morre, o espaço libera. <b>Dá pra convocar o guerreiro sozinho, sem arma, de propósito</b> — ele vira uma <b>barreira humana</b> em posição normal: <b>impede golpe direto</b> e ocupa só o ♥ dele no espaço, esperando uma arma. <b>Quando ganha arma nova, ataca no mesmo turno</b> (sem stand by — só fica em stand by se ele mesmo acabou de ser convocado sozinho naquele turno).</li>
@@ -1436,7 +1534,7 @@
         <li>⚔️ <b>Espadachim</b> — 🎲 <b>4, 5 ou 6</b>, cooldown <b>2</b>: escolha um <b>soldado seu em campo</b> pra <b>atacar duas vezes no turno</b>, escolhendo o alvo de cada golpe. <b>Primeiro golpe não matou?</b> Pode bater <b>no mesmo de novo</b>. <b>Matou?</b> Segundo golpe <b>em outro guerreiro</b> — ou <b>direto no jogador</b>, se era o único defensor. Vale também depois que ele já atacou: a habilidade devolve o segundo golpe. Se a armadilha cancelar o primeiro golpe, o segundo ainda acontece (se o soldado sobreviver).</li>
         <li>🔧 <b>Engenheiro</b> — <b>sem dado</b>, cooldown <b>2</b>: <b>funde dois minions seus em campo num só</b>, <b>somando ⚔ e ♥ com buffs e tudo</b> (⚔5/♥4 + ⚔2/♥3 = <b>⚔7/♥7</b>; +2, bola preta e fúria entram na soma). Se <b>os dois já estavam em prontidão</b>, o fundido <b>continua em prontidão e ataca já no turno da fusão</b> (sem ganhar golpe extra se um deles já tinha atacado); se <b>algum estava em stand by</b>, o fundido <b>entra em stand by</b> e não ataca no turno da fusão. Ocupa o <b>espaço dos dois juntos</b> e a <b>fusão cura</b>: o fundido nasce com a <b>vida cheia da soma</b> — o dano marcado dos dois <b>some</b> (fundir minion machucado é o conserto da forja). Fundir pode <b>fabricar um lendário</b> (⚔9+ ou ♥9+, imune a Bloqueio amarelo/vermelho e a Volta — só o <b>Bloqueio verde</b> pega ele, mirando o acampamento: anula o ataque e, se não couber, o fundido volta pra mão). O fundido ganha <b>🔧 perfuração</b> (espadão gigante varrendo a fileira): atacando um <b>guerreiro</b> — minion ou sem arma, <b>nunca o Repelir</b> —, o <b>dano excedente além da vida restante do alvo atinge a carta vizinha</b> na fileira inimiga (⚔10 em ♥6 → <b>4 na vizinha</b>; vizinha é a adjacente, a da <b>direita</b> ou, sem direita, a da <b>esquerda</b>; Repelir não conta como vizinha). <b>Sem vizinha, o excedente vaza pro PV do oponente: 1 ponto</b> (não o excedente inteiro) — e a perfuração é <b>um salto só</b>: o que sobrar depois da vizinha some. <b>Golpe direto do fundido (campo vazio) tira 2 pontos</b> em vez de 1. Contra Repelir não perfura nem vaza: <b>Repelir segura o fundido</b> (mesmo um Repelir 3 obriga o golpe nele), e o <b>Bloqueio verde</b> desmonta o acampamento dele. Desarmado pelo Bloqueio amarelo, a fusão se desfaz: armas banidas, guerreiro fundido volta pra mão. Se um dos dois era tropa revivida do Médico, o fundido desfalece junto no prazo dela.</li>
         <li>🪓 <b>Berserker</b> — <b>passivo, sempre ativo, sem dado e sem cooldown</b>: o guerreiro <b>recebe o dano normalmente: subtrai da vida dele</b> (♥ cai de verdade, dano marcado na carta) e, <b>se sobreviver e estiver completo, com arma</b>, o valor subtraído <b>aumenta o ataque dele</b> — <b>−X ♥ vira +X ⚔</b> (fúria permanente, marca 🪓+N) e <b>contra-ataca quem bateu nele com dano igual ao sofrido</b> — mesmo em stand by. E <b>fúria ao atacar</b>: guerreiro com arma que ataca e o <b>alvo sobrevive</b> (guerreiro ou Repelir já revelado) ganha <b>+1 ⚔</b> de fúria, se ele mesmo seguir vivo depois do contra-ataque; golpe que mata o alvo, golpe direto e ataque cancelado por Bloqueio não dão esse +1. <b>Guerreiro sem arma não ganha fúria nem devolve golpe</b>: só apanha, como barreira. Flecha do Arqueiro e o espinho do Volta geram fúria (só em guerreiro com arma), mas sem contra-ataque. <b>Dano de contra-ataque não gera fúria nem outro contra-ataque</b> (sem loop entre dois Berserkers). Repelir não é guerreiro: não ganha fúria nem contra-ataca (mas o atacante Berserker ganha o +1 se a defesa já revelada sobreviver). Contra ele, a saída é <b>matar de uma vez</b> — golpe que não mata só deixa ele mais forte.</li>
-        <li>🏰 <b>Modo Campanha:</b> antes de cada luta você <b>escolhe a sua classe</b> entre as já desbloqueadas vencendo fases anteriores (na primeira luta, sem nada desbloqueado, a tela mostra tudo 🔒 e você vai de <b>Sem classe</b>; dá pra ir sem classe ou de aleatória entre as desbloqueadas, e vale refazendo fase e na Lenda) e em seguida <b>escolhe o seu deck</b>: o <b>deck otimizado da classe</b>, o <b>deck padrão</b> (receita equilibrada, 31 cartas) ou um <b>deck personalizado</b> de Meus decks (sem classe, padrão ou personalizado) — cada opção tem <b>(?)</b> com funcionamento e receita, e no personalizado dá pra criar um deck ou colar uma receita na hora. O inimigo mantém a <b>classe da fase</b>, em <b>6 fases do fácil ao difícil</b>: <b>1 ⚔️ Espadachim</b>, <b>2 🩺 Médico</b>, <b>3 🔧 Engenheiro</b>, <b>4 🪓 Berserker</b>, <b>5 🏹 Arqueiro</b> e <b>6 📯 Recrutador</b> (o chefe final). A fase seguinte só abre vencendo a anterior; fase vencida dá pra <b>refazer</b> quando quiser. <b>Modo de jogo</b> em cascata no topo da Campanha (toca no título e as opções descem): 🌱 <b>Aprendiz</b> (IA novata), 🧠 <b>Casual</b> (IA média), 🔥 <b>Veterano</b> (IA agressiva, ♥6 × ♥6) e 💀 <b>Lenda</b> (IA agressiva, você com <b>1 ♥</b>, chefe com <b>6 ♥</b>: <b>tomou um golpe direto, acabou</b>). <b>Veterano e Lenda ficam bloqueados até zerar a campanha no Casual.</b> Eles são a <b>campanha principal</b> (a que pontua): cada fase tem um <b>chefe com nome próprio</b> — ⚔️ <b>Ruan</b>, a Lâmina do Vale; 🩺 <b>Anselmo</b>, o Curandeiro da Ponte; 🔧 <b>Bento Ferraço</b>, o Mestre da Forja; 🪓 <b>Ricko</b>, a Fúria do Norte; 🏹 <b>Sira</b>, a Flecha Certeira; 📯 <b>Vesper</b>, o Arauto do Exército — que <b>fala com você durante a luta</b> em balões de texto (abertura, atacando, defendendo/Repelir, perdendo carta ou minion, usando a habilidade da classe, tomando golpe direto, com pouca vida e vencendo/perdendo; <b>só o chefe fala</b>, o jogador não), cada um com a personalidade dele e várias falas por situação, sem travar a partida. E cada luta do Veterano/Lenda tem <b>trilha sonora própria mais intensa</b> que a da fase no Aprendiz/Casual (mais rápida, com variação e percussão mais pesada). Vencer fase no <b>Veterano</b> soma <b>+5 pts</b> e na <b>Lenda +10 pts</b> no ranking, uma única vez por fase (Aprendiz/Casual não pontuam; refazer não farma). No <b>Aprendiz</b> o inimigo usa o <b>deck padrão</b> (equilibrado, pra aprender) e a luta tem <b>tutorial na tela</b>: nas <b>2 primeiras partidas</b> dicas das cartas aparecem durante o jogo (acampamento, minion, stand by, Repelir, armadilha, +2/bola, mão cheia, fadiga); da <b>3ª em diante</b>, só dicas das <b>classes</b> (a do chefe e a sua). No <b>Casual</b> e na <b>Lenda</b> ele usa o <b>deck otimizado da classe dele</b>; no <b>Veterano</b>, o mesmo deck com a <b>curva +1</b> (números mais altos em tudo) — é pra forçar você a <b>montar seu próprio deck</b> em vez de viver do padrão. Zerar as 6 fases num modo rende o <b>título dele</b> (<b>Aprendiz/Casual/Veterano/Lenda</b>) — no Perfil você escolhe qual título conquistado mostrar embaixo do nome (ou nenhum), no ranking e na partida online. <b>Venceu a fase, desbloqueou aquela classe</b> pra usar já na <b>próxima luta da Campanha</b>, no <b>Modo Herói</b> e no <b>multiplayer</b> e <b>ganhou o emblema do inimigo vencido</b> 🎖 pra usar como ícone no <b>Perfil</b> — lá um card compacto reúne <b>emblema</b>, <b>cor da aura</b> e <b>título</b> (toca, escolhe no popup, salva e fecha), você configura o <b>deck de cada classe pro multiplayer</b> (deck da classe, padrão ou personalizado, com (?) e receita) e monta seus decks em <b>Meus decks</b>. O progresso fica <b>salvo na conta</b> (nuvem; sem internet, no aparelho e sincroniza depois).</li>
+        <li>🏰 <b>Modo Campanha:</b> antes de cada luta você <b>escolhe a sua classe</b> entre as já desbloqueadas vencendo fases anteriores (na primeira luta, sem nada desbloqueado, a tela mostra tudo 🔒 e você vai de <b>Sem classe</b>; dá pra ir sem classe ou de aleatória entre as desbloqueadas, e vale refazendo fase e na Lenda) e em seguida <b>escolhe o seu deck</b>: o <b>deck otimizado da classe</b>, o <b>deck padrão</b> (receita equilibrada, 31 cartas) ou um <b>deck personalizado</b> de Meus decks (sem classe, padrão ou personalizado) — cada opção tem <b>(?)</b> com funcionamento e receita, e no personalizado dá pra criar um deck ou colar uma receita na hora. O inimigo mantém a <b>classe da fase</b>, em <b>6 fases do fácil ao difícil</b>: <b>1 ⚔️ Espadachim</b>, <b>2 🩺 Médico</b>, <b>3 🔧 Engenheiro</b>, <b>4 🪓 Berserker</b>, <b>5 🏹 Arqueiro</b> e <b>6 📯 Recrutador</b> (o chefe final). A fase seguinte só abre vencendo a anterior; fase vencida dá pra <b>refazer</b> quando quiser. <b>Modo de jogo</b> em cascata no topo da Campanha (toca no título e as opções descem): 🌱 <b>Aprendiz</b> (IA novata), 🧠 <b>Casual</b> (IA média), 🔥 <b>Veterano</b> (IA agressiva, ♥6 × ♥6) e 💀 <b>Lenda</b> (IA agressiva, você com <b>1 ♥</b>, chefe com <b>6 ♥</b>: <b>tomou um golpe direto, acabou</b>). <b>Veterano e Lenda ficam bloqueados até zerar a campanha no Casual</b> — e são <b>campanha contínua em sequência</b>: a próxima luta só abre vencendo a anterior <b>naquela dificuldade</b> (progresso separado por dificuldade), com <b>todas as classes liberadas</b> pra escolher antes de cada luta. Eles são a <b>campanha principal</b> (a que pontua): cada fase tem um <b>chefe com nome próprio</b> — ⚔️ <b>Ruan</b>, a Lâmina do Vale; 🩺 <b>Anselmo</b>, o Curandeiro da Ponte; 🔧 <b>Bento Ferraço</b>, o Mestre da Forja; 🪓 <b>Ricko</b>, a Fúria do Norte; 🏹 <b>Sira</b>, a Flecha Certeira; 📯 <b>Vesper</b>, o Arauto do Exército — que <b>fala com você durante a luta</b> em balões de texto (abertura, atacando, defendendo/Repelir, perdendo carta ou minion, usando a habilidade da classe, tomando golpe direto, com pouca vida e vencendo/perdendo; <b>só o chefe fala</b>, o jogador não), cada um com a personalidade dele e várias falas por situação, sem travar a partida. E cada luta do Veterano/Lenda tem <b>trilha sonora própria mais intensa</b> que a da fase no Aprendiz/Casual (mais rápida, com variação e percussão mais pesada). Vencer fase no <b>Veterano</b> soma <b>+5 pts</b> e na <b>Lenda +10 pts</b> no ranking, uma única vez por fase (Aprendiz/Casual não pontuam; refazer não farma). No <b>Aprendiz</b> o inimigo usa o <b>deck padrão</b> (equilibrado, pra aprender) e a luta tem <b>tutorial na tela</b>: nas <b>2 primeiras partidas</b> dicas das cartas aparecem durante o jogo (acampamento, minion, stand by, Repelir, armadilha, +2/bola, mão cheia, fadiga); da <b>3ª em diante</b>, só dicas das <b>classes</b> (a do chefe e a sua). No <b>Casual</b> e na <b>Lenda</b> ele usa o <b>deck otimizado da classe dele</b>; no <b>Veterano</b>, o mesmo deck com a <b>curva +1</b> (números mais altos em tudo) — é pra forçar você a <b>montar seu próprio deck</b> em vez de viver do padrão. Zerar as 6 fases num modo rende o <b>título dele</b> (<b>Aprendiz/Casual/Veterano/Lenda</b>) — no Perfil você escolhe qual título conquistado mostrar embaixo do nome (ou nenhum), no ranking e na partida online. <b>Venceu a fase, desbloqueou aquela classe</b> pra usar já na <b>próxima luta da Campanha</b>, no <b>Modo Herói</b> e no <b>multiplayer</b> e <b>ganhou o emblema do inimigo vencido</b> 🎖 pra usar como ícone no <b>Perfil</b> — lá um card compacto reúne <b>emblema</b>, <b>cor da aura</b> e <b>título</b> (toca, escolhe no popup, salva e fecha), você configura o <b>deck de cada classe pro multiplayer</b> (deck da classe, padrão ou personalizado, com (?) e receita) e monta seus decks em <b>Meus decks</b>. O progresso fica <b>salvo na conta</b> (nuvem; sem internet, no aparelho e sincroniza depois).</li>
         <li><b>Três modos de IA</b> (nas <b>Opções</b> do menu inicial — durante a partida a mesa fica limpa, sem menus no topo; só o botão ☰ no canto pra <b>ligar/desligar o som e a trilha</b>, continuar, reiniciar ou sair — sem sair da partida. Padrão <b>Médio</b>): 🌱 <b>Novato</b> convoca sempre que dá, sem segurar carta. 🧠 <b>Médio</b> defende bem: segura guerreiro que morreria, tanqueia ponto pra juntar carta, baixa 2 corpos de uma vez e usa Repelir e armadilha com critério. 🔥 <b>Agressiva</b> parte da Média mas pressiona: convoca cedo mesmo sem defesa perfeita, ataca sempre que a troca for razoável em vez de segurar com medo do Repelir, prioriza matar o defensor que abre caminho pro golpe direto, usa +2 ofensivo e a classe de forma ativa.</li>
       </ul>
     </div>
@@ -1446,7 +1544,7 @@
         <li><b>Como jogar:</b> no menu, <b>Multiplayer online</b> → toque em <b>🏆 Ranqueado</b> (só conta, classe desbloqueada, vale pontos) ou <b>🎮 Arcade</b> e escolha 1 classe / Multiclasses / Loucura — a sala abre com <b>código de 6 letras</b> pra mandar pro outro, que entra com o código embaixo. Seu nome vem da conta (ou Convidado). Cada um escolhe a(s) classe(s) na sala, no botão em cascata (toca e as classes descem), e a partida começa quando os dois escolheram. O deck de cada um vem da <b>config do Perfil</b> pra classe escolhida — <b>deck otimizado da classe, deck padrão ou deck personalizado</b> de Meus decks (em Multiclasses/Loucura vale o da primeira classe; na Loucura a receita é adaptada, sem verde e cartas até 9). Revanche mantém o modo.</li>
         <li><b>Como funciona por baixo:</b> o jogo continua <b>100% estático</b> — os dois navegadores conversam <b>via WebRTC</b> (biblioteca PeerJS; o broker público gratuito só apresenta um ao outro). Se a rede de um dos dois bloquear a ligação direta — comum no <b>4G/CGNAT</b> e em Wi-Fi fechado — a partida passa por um <b>relay TURN público gratuito</b> (OpenRelay, portas 80/443), com o tráfego criptografado. Se os dois estão no <b>mesmo Wi-Fi</b> e não conecta — roteador com <b>isolamento de clientes</b> bloqueia a rota local entre os aparelhos — as <b>tentativas finais de quem entra já forçam só o relay</b> automaticamente, e o botão <b>📶 Mesmo Wi-Fi</b> na tela do multiplayer força isso desde o início, <b>nos dois celulares</b>: o tráfego sai pra internet e volta pelo relay, ignorando a rede local. Quem entra <b>tenta automaticamente algumas vezes</b> antes de mostrar erro, e o anfitrião <b>mantém a sala aberta e se reconecta sozinho</b> se a ligação com o servidor de salas cair — mas precisa <b>deixar a tela do jogo aberta</b> até o outro entrar. Quem está no turno transmite a <b>mesa completa a cada ação, com versão</b>, e o outro lado espelha e confirma; um <b>heartbeat</b> confere as versões dos dois lados e quem ficou pra trás recebe a mesa atual, então mão, campo e stand by batem nos dois aparelhos mesmo se a rede travar no meio. <b>Mão, deck e armadilha virada nunca são enviados</b> — só as contagens. Ativar armadilha e escolher quem volta pra mão são pedidos <b>reenviados até o defensor confirmar que viu</b>; sem resposta em <b>30 segundos</b>, o ataque resolve sem armadilha e os dois são avisados, em vez de congelar.</li>
         <li><b>Publicar (GitHub + Vercel):</b> suba este <code>index.html</code> num repositório e importe na Vercel como site estático — <b>sem build, sem variáveis de ambiente, sem backend</b>. O multiplayer já funciona assim, de graça, inclusive só pelo celular.</li>
-        <li><b>Limites:</b> os dois precisam estar <b>online ao mesmo tempo</b> (se um sair ou cair, a partida encerra). Se não conectar, o erro diz o motivo: <b>sala não encontrada</b> = código errado ou anfitrião sem a sala aberta; <b>falha de rede/conexão não fechou</b> = a rede de um dos lados está bloqueando mesmo com relay — se estão no mesmo Wi-Fi, ativem o <b>📶 Mesmo Wi-Fi</b> nos dois celulares e tentem de novo; se ainda não fechar, troquem um dos lados de rede (Wi-Fi ⇄ 4G/5G). A <b>tabela do ranking lista todas as contas do jogo</b> (servidor na nuvem) (mesmo com 0 pts, sem nunca ter jogado ranqueado) — nome, pontos totais (<b>🏆 Ranqueado: vitória +25, derrota −15</b>, mínimo 0; <b>🏰 Campanha: Veterano +5 e Lenda +10 por fase vencida</b>, uma única vez por fase — Aprendiz/Casual não pontuam e refazer não farma), a origem dos pontos (🏰 campanha · 🏆 ranqueado), vitórias/derrotas e patente, ordenada por pontos — e fica em <b>tela própria</b>: botão <b>🏆 Ranking</b> no multiplayer e no <b>👤 Perfil do jogador</b> (que mostra sua posição, pontos, vitórias/derrotas e patente). A conta e o ranking moram na nuvem: o mesmo usuário entra em qualquer aparelho, o progresso sincroniza fora da partida (sem lag durante o jogo) e, sem internet, tudo segue salvo no aparelho e sincroniza depois.</li>
+        <li><b>Limites:</b> os dois precisam estar <b>online ao mesmo tempo</b> (se um sair ou cair, a partida encerra). Se não conectar, o erro diz o motivo: <b>sala não encontrada</b> = código errado ou anfitrião sem a sala aberta; <b>falha de rede/conexão não fechou</b> = a rede de um dos lados está bloqueando mesmo com relay — se estão no mesmo Wi-Fi, ativem o <b>📶 Mesmo Wi-Fi</b> nos dois celulares e tentem de novo; se ainda não fechar, troquem um dos lados de rede (Wi-Fi ⇄ 4G/5G). A <b>tabela do ranking lista todas as contas do jogo</b> (servidor na nuvem) (mesmo com 0 pts, sem nunca ter jogado ranqueado) — nome, pontos totais (<b>🏆 Ranqueado: vitória +25, derrota −15</b>, mínimo 0; <b>🏰 Campanha: Veterano +5 e Lenda +10 por fase vencida</b>, uma única vez por fase — Aprendiz/Casual não pontuam e refazer não farma), a origem dos pontos (🏰 campanha · 🏆 ranqueado), vitórias/derrotas e patente, ordenada por pontos — <b>tocar num nome abre o perfil do jogador</b> (estatísticas de gameplay: partidas, vitórias, campanha por dificuldade, classes e histórico recente, mais os emblemas dele) — e fica em <b>tela própria</b>: botão <b>🏆 Ranking</b> no multiplayer e no <b>👤 Perfil do jogador</b> (que mostra sua posição, pontos, vitórias/derrotas e patente). A conta e o ranking moram na nuvem: o mesmo usuário entra em qualquer aparelho, o progresso sincroniza fora da partida (sem lag durante o jogo) e, sem internet, tudo segue salvo no aparelho e sincroniza depois.</li>
       </ul>
     </div>
   </section>
@@ -1497,6 +1595,13 @@ var rankingReturn="mp"; /* tela propria do ranking: voltar pra onde veio */
 var mpClassCascadeOpen=false; /* cascata de classe na sala online (fechada por padrao) */
 /* abertura: convidado (tudo liberado, nao salva) ou conta local */
 var account=null, guestMode=false;
+/* conta de desenvolvedor (admin/admin, pedido do Vitor em
+   2027-01-02): tudo liberado pra testar (Campanha inteira em todas
+   as dificuldades, classes, emblemas, titulos, multiplayer) e o
+   painel administrativo dentro do jogo. Sem informacao importante
+   nela — e conta de teste/gestao, nao de jogador. */
+function isAdmin(){ return !!(account&&account.key==="admin"); }
+function allUnlocked(){ return guestMode||isAdmin(); }
 /* classes: NADA listado antes do play. Contra a IA, a escolha abre
    ao tocar em Iniciar (revanche/deck idem) e so depois rolam os
    dados; no multiplayer, so depois de criar/entrar na sala, e a
@@ -1512,7 +1617,7 @@ var gameMode="heroi", modeScreen=null, modePickContext="solo";
 var classPending=null; /* escolha em andamento: alvo do Arqueiro, tropa do Medico, soldado do Espadachim */
 /* multiplayer online: salas por codigo via WebRTC (PeerJS) */
 var MP={active:false,role:null,peer:null,conn:null,code:null,joinCode:"",
-  myName:"",foeName:"",foeEmblem:null,foeAura:"dourado",foeTitle:null,foeFounder:false,foeDeckTotal:34,foeClass:null,foeClasses:[],connected:false,started:false,
+  myName:"",foeName:"",foeEmblem:null,foeAura:"dourado",foeTitle:null,foeFounder:false,foeBeta:false,foeDeckTotal:34,foeClass:null,foeClasses:[],connected:false,started:false,
   /* escolha de classe pos-sala: ready separa "ainda nao escolheu" de
      "escolheu Sem classe" (cls null); pickId/ack + reenvio ate o
      outro confirmar, igual ao pedido de defesa */
@@ -2259,15 +2364,21 @@ function campaignTitleFor(camp){
 }
 /* titulo exibido: o escolhido no Perfil entre os conquistados,
    "none" = nenhum; sem escolha, vale o maior conquistado */
-function chosenTitle(camp,choice){
+function chosenTitle(camp,choice,key){
   if(choice==="none") return null;
-  var titles=earnedTitles(camp),picked=sanitizeTitle(choice);
-  if(picked&&titles.indexOf(picked)>=0) return picked;
+  var titles=earnedTitles(camp);
+  if(key==="admin") titles=CAMPAIGN_DIFFS.map(function(d){ return d.title; });
+  var grant=typeof grantFor==="function"?grantFor(key):null;
+  var picked=typeof choice==="string"?choice.trim().slice(0,24):null;
+  if(picked&&(titles.indexOf(picked)>=0||(grant&&grant.title===picked)))
+    return picked;
+  if(grant&&grant.title) return grant.title;
   return titles.length?titles[titles.length-1]:null;
 }
 function myTitle(){
   return chosenTitle(campaignProgress,
-    typeof playerProfile!=="undefined"&&playerProfile?playerProfile.title:null);
+    typeof playerProfile!=="undefined"&&playerProfile?playerProfile.title:null,
+    account?account.key:null);
 }
 function sanitizeTitle(t){
   /* titulos de versoes antigas migram pro nome novo do modo */
@@ -2279,6 +2390,7 @@ function sanitizeTitle(t){
 }
 /* Veterano e Lenda so abrem zerando a campanha no Casual */
 function campaignDiffUnlocked(id,camp){
+  if(isAdmin()) return true; /* admin: todas as dificuldades abertas */
   if(id!=="aggressive"&&id!=="survivor") return true;
   var c=camp?normalizeCampaign(camp):campaignProgress;
   return c.diffBeaten.medium.every(Boolean);
@@ -2302,17 +2414,45 @@ try{
 }catch(e){}
 function saveCampaign(){ persistProgress(); }
 function campaignBeaten(i){ return !!campaignProgress.beaten[i]; }
-function campaignPlayable(i){ return guestMode||i===0||campaignBeaten(i)||campaignBeaten(i-1); }
+/* VETERANO e LENDA (decisao do Vitor em 2027-01-02): campanha
+   CONTINUA em sequencia, igual ao Casual — a proxima luta so abre
+   vencendo a anterior NAQUELA dificuldade, com progresso separado
+   por dificuldade (diffBeaten). Vale pra todo mundo que zerou o
+   Casual (a trava de entrada do Veterano/Lenda). Fase ja vencida
+   na dificuldade da pra refazer. Em compensacao, na escolha de
+   classe do Veterano/Lenda TODAS as classes estao liberadas pra
+   todo mundo (sem cadeado) — usar la nao desbloqueia fora dali.
+   Aprendiz/Casual seguem como estavam (progresso geral). */
+function campaignSequentialDiff(id){
+  return id==="aggressive"||id==="survivor";
+}
+function campaignBeatenIn(i,diffId){
+  var arr=campaignProgress.diffBeaten[diffId];
+  return !!(arr&&arr[i]);
+}
+function campaignPlayable(i,diffId){
+  if(allUnlocked()) return true; /* convidado/admin: tudo aberto */
+  diffId=diffId||campaignDifficulty;
+  if(campaignSequentialDiff(diffId))
+    return i===0||campaignBeatenIn(i,diffId)||campaignBeatenIn(i-1,diffId);
+  return i===0||campaignBeaten(i)||campaignBeaten(i-1);
+}
 function campaignCurrent(){
   for(var i=0;i<CAMPAIGN.length;i++) if(!campaignBeaten(i)) return i;
   return -1; /* campanha zerada */
+}
+function campaignCurrentIn(diffId){
+  if(!campaignSequentialDiff(diffId)) return campaignCurrent();
+  for(var i=0;i<CAMPAIGN.length;i++)
+    if(!campaignBeatenIn(i,diffId)) return i;
+  return -1; /* zerou nessa dificuldade */
 }
 function phaseForClass(id){
   for(var i=0;i<CAMPAIGN.length;i++) if(CAMPAIGN[i].cls===id) return i;
   return -1;
 }
 function isClassUnlocked(id){
-  if(guestMode) return !!CLASSES[id]; /* convidado: tudo liberado */
+  if(allUnlocked()) return !!CLASSES[id]; /* convidado/admin: tudo liberado */
   var i=phaseForClass(id);
   return i>=0&&campaignBeaten(i);
 }
@@ -2332,6 +2472,10 @@ function randomUnlockedClassId(){
    AURA neon, cor escolhida pelo jogador, brilhando/pulsando.
    Salvo na conta; convidado tem tudo liberado, so na sessao.
    Emblema+cor viajam no multiplayer pro oponente ver.
+   BETA TESTER (pedido do Vitor em 2027-01-02): emblema exclusivo
+   de quem testou o jogo no comeco — lista conhecida (Vitor e
+   Mateus), selecionavel no Perfil e com selo ao lado do nome no
+   ranking/perfil/menu, igual ao Fundador. Convidado nao tem.
    FUNDADOR 2026 (pedido do Vitor em 2026-12-31): emblema exclusivo
    de quem comecou em 2026 — conta criada ate 31/12/2026 (createdAt
    salvo na conta e na nuvem) ou a lista conhecida de quem ja jogava
@@ -2349,9 +2493,12 @@ var AURA_COLORS=[
   {id:"rosa",name:"Rosa neon",hex:"#ff5fd2"},
   {id:"ciano",name:"Ciano",hex:"#00f5ff"},
   {id:"branco",name:"Branco",hex:"#ffffff"}];
-var playerProfile={emblem:null,aura:"dourado",title:null,decks:{},customDecks:[],seenVersion:null};
+var playerProfile={emblem:null,aura:"dourado",title:null,decks:{},customDecks:[],
+  seenVersion:null,grants:{},stats:null};
 var FOUNDER_EMBLEM="fundador2026";
+var BETA_EMBLEM="betatester";
 var FOUNDER_KNOWN={vitor:1,jheny:1,mateus:1}; /* ja jogavam em 2026, sem data salva */
+var BETA_KNOWN={vitor:1,mateus:1,matheus:1}; /* beta testers (Vitor e Mateus) */
 var FOUNDER_CUTOFF=new Date(2027,0,1).getTime(); /* criada ate 31/12/2026 */
 function isFounderAccount(key,createdAt){
   if(key&&FOUNDER_KNOWN[String(key).trim().toLowerCase()]) return true;
@@ -2359,15 +2506,28 @@ function isFounderAccount(key,createdAt){
   return t>0&&t<FOUNDER_CUTOFF;
 }
 function isFounder(){ return !!(account&&account.founder); }
+function isBetaAccount(key){
+  return !!(key&&BETA_KNOWN[String(key).trim().toLowerCase()]);
+}
+function isBeta(){ return !!(account&&(account.beta||isBetaAccount(account.key))); }
 function validEmblemId(id){
-  return id===FOUNDER_EMBLEM?id:validClassId(id);
+  return (id===FOUNDER_EMBLEM||id===BETA_EMBLEM)?id:validClassId(id);
 }
 function emblemName(id){
   return id===FOUNDER_EMBLEM?"Fundador 2026"
+    :id===BETA_EMBLEM?"Beta Tester"
     :CLASSES[id]?CLASSES[id].name:"Sem emblema";
 }
 function emblemIcon(id){
-  return id===FOUNDER_EMBLEM?"🃏✦":CLASSES[id]?CLASSES[id].icon:"";
+  return id===FOUNDER_EMBLEM?"🃏✦":id===BETA_EMBLEM?"🧪"
+    :CLASSES[id]?CLASSES[id].icon:"";
+}
+/* selo fixo do beta tester (ranking, perfil, menu) */
+function betaTagHTML(mini){
+  return '<span class="beta-tag'+(mini?" mini":"")+'" '+
+    'title="Beta Tester — testou o Arauto de Cartas no começo">'+
+    (mini?"🧪β":'<span class="bt-full">🧪 Beta Tester</span>'+
+      '<span class="bt-mini">🧪β</span>')+'</span>';
 }
 /* selo fixo do fundador (ranking, partida, perfil) */
 function founderTagHTML(mini){
@@ -2411,8 +2571,55 @@ function sanitizeProfile(p){
   return {seenVersion:(p&&typeof p.seenVersion==="string")?p.seenVersion:null,
     emblem:(p&&validEmblemId(p.emblem))||null,
     aura:auraColor(p&&p.aura).id,
-    title:p&&p.title==="none"?"none":sanitizeTitle(p&&p.title),
-    decks:decks,customDecks:customDecks};
+    /* titulo escolhido: da Campanha, concedido pelo admin ou
+       customizado (texto curto); "none" = nenhum */
+    title:p&&p.title==="none"?"none"
+      :(p&&typeof p.title==="string"&&p.title.trim()
+        ?p.title.trim().slice(0,24):null),
+    decks:decks,customDecks:customDecks,
+    /* concessoes do painel admin (emblemas/titulo/pontos pra outros
+       jogadores) moram no perfil da conta admin e viajam na nuvem
+       com ela — os outros aparelhos leem de la (ver §14) */
+    grants:sanitizeGrants(p&&p.grants),
+    stats:sanitizeStats(p&&p.stats)};
+}
+/* concessao do admin pra um jogador: {emblems:[ids],title,points} */
+function sanitizeGrants(g){
+  var out={};
+  if(!g||typeof g!=="object") return out;
+  Object.keys(g).slice(0,300).forEach(function(key){
+    var k=String(key).trim().toLowerCase().slice(0,16),raw=g[key]||{};
+    if(!k) return;
+    var emblems=[];
+    (Array.isArray(raw.emblems)?raw.emblems:[]).forEach(function(id){
+      id=validEmblemId(id);
+      if(id&&emblems.indexOf(id)<0) emblems.push(id);
+    });
+    var title=typeof raw.title==="string"&&raw.title.trim()
+      ?raw.title.trim().slice(0,24):null;
+    var points=Math.max(-100000,Math.min(100000,
+      Math.floor(Number(raw.points)||0)));
+    if(raw.removed) out[k]={emblems:[],title:null,points:0,removed:true};
+    else if(emblems.length||title||points)
+      out[k]={emblems:emblems,title:title,points:points};
+  });
+  return out;
+}
+/* estatisticas de gameplay da conta (contadas a partir da v2.0;
+   quem ja jogava mantem campanha/historico antigos no popup) */
+function sanitizeStats(st){
+  if(!st||typeof st!=="object") return null;
+  function n(v){ return Math.max(0,Math.floor(Number(v)||0)); }
+  var classUse={};
+  CLASS_IDS.forEach(function(id){
+    var v=n(st.classUse&&st.classUse[id]);
+    if(v) classUse[id]=v;
+  });
+  return {matches:n(st.matches),wins:n(st.wins),losses:n(st.losses),
+    campaignMatches:n(st.campaignMatches),campaignWins:n(st.campaignWins),
+    mpMatches:n(st.mpMatches),mpWins:n(st.mpWins),
+    turns:n(st.turns),classUse:classUse,
+    lastPlayed:Number(st.lastPlayed)||null};
 }
 /* deck configurado no Perfil pra cada classe (vale pro
    multiplayer): "class" = deck otimizado da classe (padrao),
@@ -2435,8 +2642,12 @@ function setProfileDeck(cls,kind){
 }
 function applyProfile(p){ playerProfile=sanitizeProfile(p); }
 function emblemUnlocked(id){
+  if(!validEmblemId(id)) return false;
+  if(isAdmin()) return true; /* admin: todos os emblemas liberados */
+  var grant=account&&typeof grantFor==="function"?grantFor(account.key):null;
+  if(grant&&grant.emblems.indexOf(id)>=0) return true; /* dado pelo admin */
   if(id===FOUNDER_EMBLEM) return isFounder(); /* convidado nao e fundador */
-  if(!CLASSES[id]) return false;
+  if(id===BETA_EMBLEM) return isBeta(); /* convidado nao e beta tester */
   if(guestMode) return true; /* convidado: emblemas da Campanha liberados */
   var i=phaseForClass(id);
   return i>=0&&campaignBeaten(i);
@@ -2446,13 +2657,17 @@ function effectiveEmblem(){
 }
 function myProfilePayload(){
   return {emblem:effectiveEmblem(),aura:playerProfile.aura,title:myTitle(),
-    founder:isFounder()};
+    founder:isFounder(),beta:isBeta()};
 }
 function profileAvatarHTML(emblem,aura,name,size,attrs){
   if(emblem===FOUNDER_EMBLEM)
     return '<span class="profile-avatar founder pa-'+(size||"sm")+
       '" style="--aura:'+auraColor(aura).hex+'" aria-hidden="true"'+
       (attrs||"")+'>'+founderMarkSVG()+'</span>';
+  if(emblem===BETA_EMBLEM)
+    return '<span class="profile-avatar beta pa-'+(size||"sm")+
+      '" style="--aura:'+auraColor(aura).hex+'" aria-hidden="true"'+
+      (attrs||"")+'>🧪</span>';
   var icon=emblem&&CLASSES[emblem]?CLASSES[emblem].icon
     :esc(((name||"?").trim().charAt(0)||"?").toUpperCase());
   return '<span class="profile-avatar pa-'+(size||"sm")+'" style="--aura:'+
@@ -2477,7 +2692,13 @@ function setAura(id){
   renderMenu("profile");
 }
 function setTitleChoice(choice){
-  if(choice!=="none"&&earnedTitles(campaignProgress).indexOf(choice)<0){
+  var grant=account&&typeof grantFor==="function"?grantFor(account.key):null;
+  var allowed=isAdmin()
+    ?CAMPAIGN_DIFFS.map(function(d){ return d.title; })
+    :earnedTitles(campaignProgress);
+  if(grant&&grant.title&&allowed.indexOf(grant.title)<0)
+    allowed=allowed.concat([grant.title]);
+  if(choice!=="none"&&allowed.indexOf(choice)<0){
     sfx("error"); return;
   }
   playerProfile.title=choice; persistProgress(); sfx("select");
@@ -2810,7 +3031,19 @@ function showEmblemPopup(){
     '<span class="e-name">🃏✦ Fundador 2026</span>'+
     '<span class="e-sub">'+(fOn?"✓ em uso":fUn?"exclusivo · toque pra usar"
       :"🔒 só quem começou em 2026")+'</span></button>';
-  var emblems=founder+CLASS_IDS.map(function(id){
+  var bUn=emblemUnlocked(BETA_EMBLEM),bOn=effectiveEmblem()===BETA_EMBLEM;
+  var beta='<button type="button" class="emblem-pick beta-pick'+
+    (bOn?" on":"")+(bUn?"":" locked")+'" '+
+    (bUn?'data-menu="emblem-pick" data-v="'+BETA_EMBLEM+'"'
+        :'disabled aria-disabled="true"')+
+    ' aria-pressed="'+(bOn?"true":"false")+'" aria-label="Emblema Beta Tester'+
+    (bUn?(bOn?", em uso":", usar como ícone de perfil")
+        :", exclusivo de quem testou o jogo no começo")+'">'+
+    profileAvatarHTML(BETA_EMBLEM,playerProfile.aura,"Beta Tester","md")+
+    '<span class="e-name">🧪 Beta Tester</span>'+
+    '<span class="e-sub">'+(bOn?"✓ em uso":bUn?"exclusivo · toque pra usar"
+      :"🔒 só quem testou no começo")+'</span></button>';
+  var emblems=founder+beta+CLASS_IDS.map(function(id){
     var c=CLASSES[id],un=emblemUnlocked(id),on=effectiveEmblem()===id;
     return '<button type="button" class="emblem-pick'+(on?" on":"")+(un?"":" locked")+'" '+
       (un?'data-menu="emblem-pick" data-v="'+id+'"':'disabled aria-disabled="true"')+
@@ -2824,10 +3057,12 @@ function showEmblemPopup(){
   }).join("");
   showInfoModal(popupShell("Emblema","Editar perfil","🎖",
     '<p>Venceu uma fase da 🏰 Campanha, ganhou o emblema do inimigo dela. '+
-    'O <b>🃏✦ Fundador 2026</b> é exclusivo de quem começou em 2026'+
-    (fUn?" — <b>você tem!</b>":"")+'. Toca num liberado pra usar como seu '+
-    'ícone — <b>salva e fecha</b>'+
-    (guestMode?" (convidado: os da Campanha liberados)":"")+'.</p>'+
+    'O <b>🃏✦ Fundador 2026</b> é de quem começou em 2026'+
+    (fUn?" — <b>você tem!</b>":"")+' e o <b>🧪 Beta Tester</b> de quem '+
+    'testou o jogo no começo'+(bUn?" — <b>você tem!</b>":"")+
+    '. Toca num liberado pra usar como seu ícone — <b>salva e fecha</b>'+
+    (isAdmin()?" (admin: todos liberados)"
+      :guestMode?" (convidado: os da Campanha liberados)":"")+'.</p>'+
     '<div class="emblem-grid" role="group" aria-label="Emblemas do perfil">'+
     emblems+'</div>'));
 }
@@ -2848,7 +3083,10 @@ function showAuraPopup(){
     auras+'</div>'));
 }
 function showTitlePopup(){
-  var earned=earnedTitles(campaignProgress),current=myTitle();
+  var earned=isAdmin()
+    ?CAMPAIGN_DIFFS.map(function(d){ return d.title; })
+    :earnedTitles(campaignProgress),current=myTitle();
+  var grant=account&&typeof grantFor==="function"?grantFor(account.key):null;
   var rows='<button type="button" class="title-pick'+(!current?" on":"")+
     '" data-menu="title-pick" data-v="none" aria-pressed="'+(!current)+'">'+
     '<span class="ci" aria-hidden="true">∅</span>'+
@@ -2866,9 +3104,20 @@ function showTitlePopup(){
       (on?"✓ em uso · ":has?"toque pra usar · ":"🔒 ")+
       "zerar no "+d.label+" · "+n+"/"+CAMPAIGN.length+" fases</span></span></button>";
   }).join("");
+  if(grant&&grant.title&&earned.indexOf(grant.title)<0){
+    var gOn=current===grant.title;
+    rows+='<button type="button" class="title-pick'+(gOn?" on":"")+
+      '" data-menu="title-pick" data-v="'+esc(grant.title)+
+      '" aria-pressed="'+gOn+'">'+
+      '<span class="ci" aria-hidden="true">🎁</span>'+
+      '<span class="cn">'+esc(grant.title)+'<span class="csub">'+
+      (gOn?"✓ em uso · ":"toque pra usar · ")+
+      'título concedido pelo admin</span></span></button>';
+  }
   showInfoModal(popupShell("Título","Editar perfil","🏅",
-    '<p>Zerar as 6 fases da Campanha num modo rende o <b>título dele</b>. '+
-    'Escolhe entre os já conquistados (ou nenhum) pra mostrar embaixo do nome '+
+    '<p>Zerar as 6 fases da Campanha num modo rende o <b>título dele</b>'+
+    (isAdmin()?" — no admin, todos liberados pra testar":"")+
+    '. Escolhe entre os já conquistados (ou nenhum) pra mostrar embaixo do nome '+
     'no Perfil, no ranking e na partida online — <b>salva e fecha</b>.</p>'+
     '<div class="title-pick-list" role="group" aria-label="Títulos conquistados">'+
     rows+'</div>'));
@@ -3244,7 +3493,14 @@ function campaignRankPoints(camp){
 function myCampaignRankPoints(){
   return account?campaignRankPoints(campaignProgress):0; /* convidado nao pontua */
 }
-function myTotalRankPoints(){ return rankedProgress.points+myCampaignRankPoints(); }
+function myBonusPoints(){
+  if(!account) return 0;
+  var g=grantFor(account.key);
+  return g?g.points:0; /* 🎁 concedido pelo admin no painel */
+}
+function myTotalRankPoints(){
+  return Math.max(0,rankedProgress.points+myCampaignRankPoints()+myBonusPoints());
+}
 function rankTier(points){
   for(var i=0;i<RANK_TIERS.length;i++)
     if(points>=RANK_TIERS[i].min) return RANK_TIERS[i];
@@ -3260,7 +3516,9 @@ function rankBadgeHTML(){
   return '<div class="rank-badge"><span class="ri" aria-hidden="true">'+tier.icon+'</span>'+
     '<span class="rn">Ranking · '+tier.name+' · '+total+' pts'+
     '<span class="rs">🏰 '+myCampaignRankPoints()+' campanha · 🏆 '+
-    rankedProgress.points+' ranqueado · '+rankedProgress.wins+' vitória'+
+    rankedProgress.points+' ranqueado'+
+    (myBonusPoints()?' · 🎁 '+(myBonusPoints()>0?"+":"")+myBonusPoints()+' bônus':"")+
+    ' · '+rankedProgress.wins+' vitória'+
     (rankedProgress.wins===1?"":"s")+
     ' · '+rankedProgress.losses+' derrota'+(rankedProgress.losses===1?"":"s")+
     (next?' · faltam '+(next.min-total)+' pts pra '+next.icon+' '+next.name
@@ -3272,6 +3530,34 @@ function rankBadgeHTML(){
    fica junto das contas, mais abaixo */
 var cloudRows=null,cloudState="idle",cloudConflict=false,
     cloudSyncTimer=null,cloudRankAt=0,cloudRankBusy=false;
+/* concessoes do painel admin: moram no perfil da conta admin
+   (playerProfile.grants) e sincronizam na nuvem com ela; todo
+   aparelho le as concessoes da linha "admin" ao buscar o ranking
+   e aplica emblema/titulo/pontos bonus no jogador certo. Assim o
+   admin concede sem precisar da senha de ninguem — e quem recebeu
+   ve o emblema liberado no proprio Perfil. */
+var cloudGrants={};
+function effectiveGrants(){
+  var out={},k;
+  function apply(src){
+    for(k in src){
+      if(src[k].removed) delete out[k]; /* removida no painel */
+      else out[k]=src[k];
+    }
+  }
+  apply(cloudGrants);
+  try{ /* copia local da conta admin neste aparelho (offline) */
+    var rec=loadAccounts()["admin"];
+    apply(sanitizeGrants(rec&&rec.profile&&rec.profile.grants));
+  }catch(e){}
+  if(isAdmin()) /* logado como admin: a copia em uso e a mais nova */
+    apply(sanitizeGrants(playerProfile.grants));
+  return out;
+}
+function grantFor(key){
+  if(!key) return null;
+  return effectiveGrants()[String(key).trim().toLowerCase()]||null;
+}
 function cloudNoteHTML(){
   if(cloudConflict)
     return ' ⚠️ Esse nome já existe na nuvem com outra senha — '+
@@ -3291,16 +3577,25 @@ function cloudNoteHTML(){
    ja ordenado. */
 function rankingRows(){
   var byKey={};
+  var grants=effectiveGrants();
   (cloudRows||[]).forEach(function(c){
     var rankedPts=Math.max(0,Math.floor(Number(c.rank_points)||0)),
         campPts=Math.max(0,Math.floor(Number(c.campaign_points)||0));
-    byKey[c.username]={name:c.display_name||c.username,
-      points:rankedPts+campPts,campaignPoints:campPts,rankedPoints:rankedPts,
+    var grant=grants[c.username]||null,bonus=grant?grant.points:0;
+    byKey[c.username]={key:c.username,name:c.display_name||c.username,
+      points:Math.max(0,rankedPts+campPts+bonus),campaignPoints:campPts,
+      rankedPoints:rankedPts,bonusPoints:bonus,
       wins:Math.max(0,Math.floor(Number(c.wins)||0)),
       losses:Math.max(0,Math.floor(Number(c.losses)||0)),
-      emblem:c.emblem||null,aura:c.aura||"dourado",title:c.title||null,
+      emblem:c.emblem||null,aura:c.aura||"dourado",
+      title:c.title||(grant?grant.title:null),
       founder:!!c.founder||isFounderAccount(c.username,c.created_at)||
         c.emblem===FOUNDER_EMBLEM,
+      beta:isBetaAccount(c.username)||c.emblem===BETA_EMBLEM,
+      createdAt:Number(c.created_at)||null,
+      campaign:c.campaign?normalizeCampaign(c.campaign):null,
+      history:Array.isArray(c.history)?c.history:[],
+      stats:sanitizeStats(c.stats),grant:grant,
       me:!!(account&&account.key===c.username)};
   });
   var all=loadAccounts();
@@ -3314,13 +3609,27 @@ function rankingRows(){
       :sanitizeProfile(rec.profile);
     var rankedPts=Math.max(0,Math.floor(Number(r.points)||0)),
         campPts=campaignRankPoints(camp);
-    byKey[key]={name:rec.name||key,
-      points:rankedPts+campPts,campaignPoints:campPts,rankedPoints:rankedPts,
+    var grant=grants[key]||null,bonus=grant?grant.points:0;
+    byKey[key]={key:key,name:rec.name||key,
+      points:Math.max(0,rankedPts+campPts+bonus),campaignPoints:campPts,
+      rankedPoints:rankedPts,bonusPoints:bonus,
       wins:Math.max(0,Math.floor(Number(r.wins)||0)),
       losses:Math.max(0,Math.floor(Number(r.losses)||0)),
-      emblem:prof.emblem,aura:prof.aura,
+      emblem:(account&&account.key===key)?effectiveEmblem():prof.emblem,
+      aura:prof.aura,
       founder:isFounderAccount(key,rec.createdAt)||prof.emblem===FOUNDER_EMBLEM,
-      title:(account&&account.key===key)?myTitle():chosenTitle(rec.campaign,prof.title),
+      beta:isBetaAccount(key)||prof.emblem===BETA_EMBLEM,
+      createdAt:Number(rec.createdAt)||null,
+      campaign:normalizeCampaign(account&&account.key===key
+        ?campaignProgress:rec.campaign),
+      history:Array.isArray(account&&account.key===key
+        ?account.history:rec.history)
+        ?(account&&account.key===key?account.history:rec.history):[],
+      stats:sanitizeStats(account&&account.key===key
+        ?playerProfile.stats:prof.stats),
+      grant:grant,
+      title:(account&&account.key===key)?myTitle()
+        :chosenTitle(rec.campaign,prof.title,key),
       me:!!(account&&account.key===key)};
   });
   var rows=Object.keys(byKey).map(function(k){ return byKey[k]; });
@@ -3345,20 +3654,25 @@ function rankingTableHTML(){
     '<tbody>'+rows.map(function(r,i){
       var tier=rankTier(r.points);
       return '<tr'+(r.me?' class="me"':'')+'><td class="pos">'+(i+1)+'º</td>'+
-        '<td><span class="rank-player">'+
+        '<td><button type="button" class="rank-player rank-name-btn" data-menu="rank-profile" '+
+        'data-v="'+esc(r.key)+'" aria-label="Ver o perfil de '+esc(r.name)+
+        ': estatísticas e emblemas">'+
         profileAvatarHTML(r.emblem,r.aura,r.name,"xs")+
         '<span class="rp-name">'+esc(r.name)+(r.me?" (você)":"")+
         (r.founder?'<span class="rp-founder">'+founderTagHTML()+'</span>':"")+
+        (r.beta?'<span class="rp-beta">'+betaTagHTML()+'</span>':"")+
         (r.title?'<span class="rp-title">'+esc(r.title)+'</span>':"")+
-        '<span class="rp-src">🏰 '+r.campaignPoints+' · 🏆 '+r.rankedPoints+'</span>'+
-        '</span></span></td>'+
+        '<span class="rp-src">🏰 '+r.campaignPoints+' · 🏆 '+r.rankedPoints+
+        (r.bonusPoints?' · 🎁 '+(r.bonusPoints>0?"+":"")+r.bonusPoints:"")+'</span>'+
+        '</span><span class="rp-chev" aria-hidden="true">›</span></button></td>'+
         '<td class="pts">'+r.points+'</td>'+
         '<td class="wl">'+r.wins+'V–'+r.losses+'D</td>'+
         '<td>'+tier.icon+' '+tier.name+'</td></tr>';
     }).join("")+'</tbody></table></div>'+
     '<p class="rank-note">Total = 🏰 Campanha (Veterano +5/fase · Lenda +10/fase, '+
     'uma vez por fase; Aprendiz/Casual não pontuam) + 🏆 Ranqueado '+
-    '(vitória +25 · derrota −15, mínimo 0).'+cloudNoteHTML()+'</p>';
+    '(vitória +25 · derrota −15, mínimo 0). Toca num nome pra ver o '+
+    'perfil, as estatísticas e os emblemas do jogador.'+cloudNoteHTML()+'</p>';
 }
 function myRankPosition(){
   if(!account) return null;
@@ -3454,7 +3768,7 @@ function cloudRowFromLocal(key,rec){
     campaign_points:campaignRankPoints(rec.campaign),
     wins:Math.max(0,Math.floor(Number(r.wins)||0)),
     losses:Math.max(0,Math.floor(Number(r.losses)||0)),
-    title:chosenTitle(rec.campaign,prof.title),
+    title:chosenTitle(rec.campaign,prof.title,key),
     emblem:prof.emblem,aura:prof.aura,
     updated_at:new Date(rec.updatedAt||Date.now()).toISOString()};
 }
@@ -3534,8 +3848,17 @@ function refreshCloudRanking(force){
   cloudRankBusy=true;
   var rankCols="username,rank_points,campaign_points,wins,"+
     "losses,title,emblem,aura,display_name";
+  /* busca rica: campanha, historico e estatisticas pro popup de
+     perfil, e as concessoes guardadas na conta admin; se a nuvem
+     recusar, cai pra busca simples de sempre */
   sbFetch("players?select="+rankCols+
-      ",created_at:data->>createdAt,founder:data->founder&limit=200")
+      ",created_at:data->>createdAt,founder:data->founder"+
+      ",campaign:data->campaign,history:data->history"+
+      ",stats:data->profile->stats,grants:data->profile->grants&limit=200")
+    .then(function(res){
+      return res.ok?res:sbFetch("players?select="+rankCols+
+        ",created_at:data->>createdAt,founder:data->founder&limit=200");
+    })
     .then(function(res){
       return res.ok?res
         :sbFetch("players?select="+rankCols+"&limit=200");
@@ -3545,10 +3868,15 @@ function refreshCloudRanking(force){
       if(res.ok&&Array.isArray(res.json)){
         var changed=JSON.stringify(res.json)!==JSON.stringify(cloudRows);
         cloudRows=res.json; cloudRankAt=Date.now();
+        var adminRow=cloudRows.filter(function(c){
+          return c.username==="admin"; })[0];
+        if(adminRow&&adminRow.grants)
+          cloudGrants=sanitizeGrants(adminRow.grants);
         if(!cloudConflict) cloudState="ok";
         var ae=document.activeElement;
         if(changed&&menuOpen&&!inMatch()&&
-           (menuView==="profile"||menuView==="ranking")&&
+           (menuView==="profile"||menuView==="ranking"||
+            menuView==="admin"||menuView==="admin-user")&&
            !document.getElementById("info-modal")&&
            !(ae&&/INPUT|TEXTAREA/.test(ae.tagName))){
           var code=document.getElementById("mp-code-input");
@@ -3572,6 +3900,24 @@ function persistProgress(){
   rec.updatedAt=Date.now();
   storeAccounts(all);
   scheduleCloudSync(); /* nuvem: debounce, fora da partida */
+}
+function recordStats(win){
+  if(!account||!G) return; /* convidado nao salva */
+  var st=sanitizeStats(playerProfile.stats)||{matches:0,wins:0,losses:0,
+    campaignMatches:0,campaignWins:0,mpMatches:0,mpWins:0,turns:0,
+    classUse:{},lastPlayed:null};
+  st.matches++; if(win) st.wins++; else st.losses++;
+  st.turns+=Math.max(0,Math.floor(Number(G.turn)||0));
+  if(gameMode==="campanha"&&campaignPhase!==null){
+    st.campaignMatches++; if(win) st.campaignWins++;
+  }
+  if(MP.active){ st.mpMatches++; if(win) st.mpWins++; }
+  sideClassStates(G.me).forEach(function(c){
+    if(c&&CLASSES[c.id]) st.classUse[c.id]=(st.classUse[c.id]||0)+1;
+  });
+  st.lastPlayed=Date.now();
+  playerProfile.stats=st;
+  persistProgress();
 }
 function recordHistory(entry){
   if(!account) return;
@@ -3598,12 +3944,16 @@ function enterAccount(key,rec){
   guestMode=false;
   account={key:key,name:rec.name,createdAt:rec.createdAt||null,
     founder:isFounderAccount(key,rec.createdAt),
+    beta:isBetaAccount(key),
     history:Array.isArray(rec.history)?rec.history:[]};
   applyProgress(rec.campaign,rec.ranked);
   applyProfile(rec.profile);
-  /* fundador sem emblema escolhido ja entra com o Fundador 2026 */
-  if(account.founder&&!playerProfile.emblem){
+  /* fundador sem emblema escolhido ja entra com o Fundador 2026;
+     beta tester idem com o dele; admin entra com o Fundador */
+  if(!playerProfile.emblem&&(account.founder||isAdmin())){
     playerProfile.emblem=FOUNDER_EMBLEM; persistProgress();
+  }else if(!playerProfile.emblem&&account.beta){
+    playerProfile.emblem=BETA_EMBLEM; persistProgress();
   }
   MP.myName=rec.name;
 }
@@ -3627,6 +3977,41 @@ async function authSubmit(create){
   if(pw.length<4){ authError("Senha com pelo menos 4 caracteres."); return; }
   var key=u.toLowerCase(),all=loadAccounts(),rec=all[key];
   cloudConflict=false;
+  if(key==="admin"){
+    /* conta de desenvolvedor: login e senha "admin" (pedido do
+       Vitor). Entrar e Criar conta fazem o mesmo: cria na primeira
+       vez e entra com tudo liberado + painel administrativo. */
+    if(pw!=="admin"){ authError("Senha errada pra esse usuário."); return; }
+    if(!rec){
+      var aSalt=Array.from(crypto.getRandomValues(new Uint8Array(16)))
+        .map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+      var aStrong=await hashPassStrong(pw,aSalt);
+      rec={name:"admin",salt:aSalt,hash:aStrong||hashPass(pw,aSalt),
+        kdf:aStrong?"pbkdf2":"simples",
+        campaign:normalizeCampaign(null),
+        ranked:{points:0,wins:0,losses:0},history:[],
+        profile:{emblem:FOUNDER_EMBLEM,aura:"dourado",title:null,
+          decks:{},customDecks:[],grants:{},stats:null},
+        createdAt:Date.now(),updatedAt:Date.now(),cloudKnown:false};
+      all[key]=rec; storeAccounts(all);
+    }
+    var aCloud=await cloudLogin(key,pw);
+    if(aCloud.state==="ok"){
+      if(aCloud.rec.updatedAt>(rec.updatedAt||0)) rec=aCloud.rec;
+      else { rec.cloudKnown=true; rec.cloudHash=aCloud.rec.cloudHash; }
+      all=loadAccounts(); all[key]=rec; storeAccounts(all);
+    }else if(aCloud.state==="wrong"){
+      /* ja existe um "admin" na nuvem com outra senha: entra local
+         mesmo assim, mas as concessoes nao sincronizam */
+      cloudConflict=true; cloudState="conflict";
+    }else if(aCloud.state==="offline") cloudState="offline";
+    enterAccount(key,rec);
+    sfx("select");
+    showMenu("main");
+    scheduleCloudSync(600);
+    refreshCloudRanking(true);
+    return;
+  }
   if(create){
     if(rec){ authError("Esse usuário já existe neste aparelho — toca em Entrar."); return; }
     var salt=Array.from(crypto.getRandomValues(new Uint8Array(16)))
@@ -3697,6 +4082,178 @@ function logoutAccount(){
 }
 function whoLabel(){
   return account?esc(account.name):"Convidado";
+}
+/* ================= perfil de outro jogador (ranking) =================
+   Tocar num nome do ranking abre este popup: estatisticas de
+   gameplay (partidas, vitorias, campanha por dificuldade, classes
+   usadas/desbloqueadas, ranqueado, historico recente) e os
+   emblemas que o jogador tem. Os dados vem da linha do ranking
+   (nuvem: campanha/historico/stats; aparelho: conta local). */
+function ownedEmblemIds(row){
+  if(row.key==="admin")
+    return [FOUNDER_EMBLEM,BETA_EMBLEM].concat(CLASS_IDS);
+  var out=[];
+  function add(id){ if(id&&out.indexOf(id)<0) out.push(id); }
+  if(row.founder) add(FOUNDER_EMBLEM);
+  if(row.beta) add(BETA_EMBLEM);
+  if(row.campaign) CAMPAIGN.forEach(function(f,i){
+    if(row.campaign.beaten[i]) add(f.cls);
+  });
+  if(row.grant) row.grant.emblems.forEach(add);
+  add(validEmblemId(row.emblem));
+  return out;
+}
+function unlockedClassIdsFor(row){
+  if(row.key==="admin") return CLASS_IDS.slice();
+  if(!row.campaign) return [];
+  return CAMPAIGN.filter(function(f,i){
+    return row.campaign.beaten[i];
+  }).map(function(f){ return f.cls; });
+}
+function showPlayerProfile(key){
+  var rows=rankingRows(),row=null,pos=0;
+  rows.forEach(function(r,i){ if(r.key===key){ row=r; pos=i+1; } });
+  if(!row){ sfx("error"); return; }
+  var tier=rankTier(row.points),st=row.stats;
+  var matches=st?st.matches:0,wins=st?st.wins:0,losses=st?st.losses:0;
+  var rate=matches?Math.round(wins/matches*100)+"%":"—";
+  var camp=row.campaign;
+  var campChips=camp?CAMPAIGN_DIFFS.map(function(d){
+    var n=camp.diffBeaten[d.id].filter(Boolean).length;
+    return '<span class="mode-chip">'+d.icon+' '+d.label+' '+n+'/'+
+      CAMPAIGN.length+(n>=CAMPAIGN.length?" 🏅":"")+'</span>';
+  }).join(""):'<span class="mode-chip">🏰 Campanha: sem dados neste aparelho</span>';
+  var classes=unlockedClassIdsFor(row);
+  var classChips=CLASS_IDS.map(function(id){
+    var c=CLASSES[id],un=classes.indexOf(id)>=0;
+    return '<span class="mode-chip">'+(un?"✅ ":"🔒 ")+c.icon+' '+c.name+'</span>';
+  }).join("");
+  var used=st?CLASS_IDS.filter(function(id){
+    return st.classUse&&st.classUse[id];
+  }).sort(function(a,b){ return st.classUse[b]-st.classUse[a]; }):[];
+  var usedHTML=used.length
+    ?'<div class="user-sec">🎭 Classes mais usadas</div><div class="profile-classes">'+
+      used.map(function(id){
+        return '<span class="mode-chip">'+CLASSES[id].icon+' '+CLASSES[id].name+
+          ' ×'+st.classUse[id]+'</span>';
+      }).join("")+'</div>':"";
+  var emblems=ownedEmblemIds(row);
+  var emblemHTML=emblems.length
+    ?'<div class="owned-emblems">'+emblems.map(function(id){
+        var equipped=row.emblem===id;
+        return '<span class="owned-emblem'+(equipped?" equipped":"")+'">'+
+          profileAvatarHTML(id,row.aura,emblemName(id),"xs")+
+          emblemIcon(id)+' '+emblemName(id)+(equipped?" ✓":"")+'</span>';
+      }).join("")+'</div>'
+    :'<p class="rank-note">Nenhum emblema ainda — vencer fase da Campanha '+
+     'ganha o emblema do inimigo dela.</p>';
+  var hist=(row.history||[]).slice(0,5);
+  var since=row.createdAt
+    ?' · conta desde '+new Date(row.createdAt).toLocaleDateString("pt-BR"):"";
+  var last=st&&st.lastPlayed
+    ?' · última partida em '+new Date(st.lastPlayed).toLocaleDateString("pt-BR"):"";
+  showInfoModal(popupShell(row.name,"Perfil do jogador",
+    row.emblem?emblemIcon(row.emblem):"👤",
+    '<div class="player-pop-head">'+
+    profileAvatarHTML(row.emblem,row.aura,row.name,"lg")+
+    '<span class="p-name">'+esc(row.name)+(row.me?" (você)":"")+'</span>'+
+    '<span class="player-tags">'+
+    (row.founder?founderTagHTML():"")+(row.beta?betaTagHTML():"")+
+    (row.key==="admin"?'<span class="beta-tag">🛠 Admin</span>':"")+'</span>'+
+    (row.title?'<span class="p-title">'+esc(row.title)+'</span>':"")+
+    '<span class="p-sub" style="color:var(--muted);font-weight:800;font-size:13px">'+
+    pos+'º no ranking · '+tier.icon+' '+tier.name+since+last+'</span></div>'+
+    '<div class="stat-grid">'+
+    '<div class="pr"><b>'+row.points+' pts</b><span>pontos</span></div>'+
+    '<div class="pr"><b>'+(matches||"—")+'</b><span>partidas</span></div>'+
+    '<div class="pr"><b>'+(matches?wins+"V–"+losses+"D":"—")+'</b><span>vitórias–derrotas</span></div>'+
+    '<div class="pr"><b>'+rate+'</b><span>aproveitamento</span></div>'+
+    '<div class="pr"><b>'+row.wins+'V–'+row.losses+'D</b><span>ranqueado</span></div>'+
+    '<div class="pr"><b>'+classes.length+'/'+CLASS_IDS.length+'</b><span>classes</span></div>'+
+    '</div>'+
+    '<p class="rank-note">🏰 '+row.campaignPoints+' pts da Campanha · 🏆 '+
+    row.rankedPoints+' pts do Ranqueado'+
+    (row.bonusPoints?' · 🎁 '+(row.bonusPoints>0?"+":"")+row.bonusPoints+
+      ' pts de bônus':'')+
+    (st&&st.campaignMatches?' · 🏰 '+st.campaignWins+' vitória'+
+      (st.campaignWins===1?"":"s")+' em '+st.campaignMatches+
+      ' luta'+(st.campaignMatches===1?"":"s")+' de Campanha':'')+
+    (st&&st.mpMatches?' · 👥 '+st.mpWins+' vitória'+(st.mpWins===1?"":"s")+
+      ' em '+st.mpMatches+' online':'')+'.</p>'+
+    (matches?"":'<p class="rank-note">📊 As estatísticas de partidas começam '+
+      'a contar das próximas lutas dele; campanha, ranking e emblemas '+
+      'abaixo já valem.</p>')+
+    '<div class="user-sec">🏰 Campanha</div>'+
+    '<div class="profile-classes">'+campChips+'</div>'+
+    '<div class="user-sec">🎖 Classes desbloqueadas</div>'+
+    '<div class="profile-classes">'+classChips+'</div>'+usedHTML+
+    '<div class="user-sec">🏅 Emblemas ('+emblems.length+')</div>'+emblemHTML+
+    (hist.length?'<div class="user-sec">📜 Histórico recente</div>'+
+      '<ul class="hist-list">'+hist.map(function(h){
+        return '<li>'+esc(h)+'</li>'; }).join("")+'</ul>':""),
+    isAdmin()&&row.key!=="admin"
+      ?'<button class="btn dark" data-menu="admin-manage" data-v="'+
+        esc(row.key)+'">🛠 Gerenciar no painel admin</button>':""));
+}
+/* ================= painel administrativo (admin/admin) =================
+   So a conta admin ve. Lista todos os usuarios do jogo (o ranking
+   inteiro); tocar num nome abre a gestao: dar/remover emblema, dar
+   titulo (da Campanha ou customizado) e ajustar pontos bonus.
+   As concessoes salvam no perfil da conta admin e sincronizam na
+   nuvem com ela — os outros aparelhos aplicam ao abrir o ranking.
+   Embaixo, botoes de desenvolvedor/teste da propria conta admin. */
+var adminTargetKey=null,adminMsg="",adminConfirm=null,adminSearch="";
+function adminGrantSummary(row){
+  var g=row.grant; if(!g) return "";
+  var parts=[];
+  if(g.emblems.length) parts.push("🎖 "+g.emblems.map(emblemIcon).join(" "));
+  if(g.title) parts.push("🏅 "+g.title);
+  if(g.points) parts.push("🎁 "+(g.points>0?"+":"")+g.points+" pts");
+  return parts.length?" · concedido: "+parts.join(" · "):"";
+}
+function adminUserListHTML(filter){
+  var q=String(filter||"").trim().toLowerCase();
+  var rows=rankingRows().filter(function(r){
+    return !q||r.name.toLowerCase().indexOf(q)>=0||r.key.indexOf(q)>=0;
+  });
+  if(!rows.length)
+    return '<p class="rank-note">Nenhum usuário encontrado'+
+      (q?' pra "'+esc(filter)+'"':"")+'.</p>';
+  return '<div class="admin-user-list">'+rows.map(function(r){
+    var tier=rankTier(r.points);
+    return '<button type="button" class="admin-user-row" data-menu="admin-manage" '+
+      'data-v="'+esc(r.key)+'" aria-label="Gerenciar '+esc(r.name)+'">'+
+      profileAvatarHTML(r.emblem,r.aura,r.name,"sm")+
+      '<span class="au-main"><span class="au-name">'+esc(r.name)+
+      (r.me?" (você)":"")+'</span>'+
+      '<span class="au-sub">'+(r.title?esc(r.title)+" · ":"")+
+      (r.founder?"🃏✦ Fundador 2026 · ":"")+(r.beta?"🧪 Beta Tester · ":"")+
+      r.wins+'V–'+r.losses+'D ranqueado'+esc(adminGrantSummary(r))+'</span></span>'+
+      '<span class="au-pts">'+r.points+' pts<span>'+tier.icon+' '+tier.name+
+      '</span></span><span class="rp-chev" aria-hidden="true">›</span></button>';
+  }).join("")+'</div>';
+}
+function adminMutate(key,fn,msg){
+  if(!isAdmin()) return;
+  /* parte das concessoes que valem hoje (nuvem + aparelho) pra nao
+     apagar concessao antiga feita em outro aparelho */
+  var base=effectiveGrants();
+  playerProfile.grants=JSON.parse(JSON.stringify(base));
+  var g=playerProfile.grants[key]||{emblems:[],title:null,points:0};
+  fn(g);
+  g.emblems=(g.emblems||[]).filter(function(id){ return validEmblemId(id); });
+  if(!g.emblems.length&&!g.title&&!g.points)
+    playerProfile.grants[key]={emblems:[],title:null,points:0,removed:true};
+  else playerProfile.grants[key]=g;
+  playerProfile.grants=sanitizeGrants(playerProfile.grants);
+  persistProgress(); scheduleCloudSync(300);
+  adminMsg=msg; adminConfirm=null; sfx("select");
+  renderMenu(menuView==="admin-user"?"admin-user":"admin");
+}
+function adminRowFor(key){
+  var found=null;
+  rankingRows().forEach(function(r){ if(r.key===key) found=r; });
+  return found;
 }
 /* tres modos de IA: novato = simples (convoca sempre que da);
    medio = esperta (defende, segura carta, criterio); agressiva =
@@ -5014,7 +5571,7 @@ var MODES={
   campanha:{pre:"Modo",name:"Campanha",slots:["🏰"],soon:false,
     info:["<b>Antes de cada luta, você escolhe a sua classe</b> entre as que já desbloqueou vencendo fases anteriores — na primeira luta, sem nada desbloqueado, a tela mostra tudo 🔒 e você vai de <b>Sem classe</b>. O inimigo mantém a classe da fase, em <b>6 fases</b> do fácil ao difícil, com a IA subindo de nível junto.",
       "<b>Venceu a fase, desbloqueou a classe do inimigo</b>: ela libera pra você usar já na <b>próxima luta da Campanha</b> (e refazendo fase, e na Lenda), no <b>Modo Herói</b> e no <b>multiplayer</b> — e você <b>ganha o emblema</b> dela pro Perfil, com aura neon customizável. Classe ainda não vencida aparece com <b>🔒 cadeado</b> na lista.",
-      "<b>Modo de jogo</b> em cascata no topo: 🌱 <b>Aprendiz</b>, 🧠 <b>Casual</b>, 🔥 <b>Veterano</b> e 💀 <b>Lenda</b> (você ♥1 × chefe ♥6) — Veterano e Lenda só abrem <b>zerando no Casual</b>, e zerar num modo rende o <b>título dele</b>. No Aprendiz o inimigo usa o <b>Deck padrão</b> e a luta tem <b>tutorial na tela</b> (2 primeiras partidas: dicas das cartas; depois, só das classes). Casual/Lenda: <b>deck otimizado da classe dele</b>; Veterano: esse deck com a <b>curva +1</b> — monte seu deck pra acompanhar. Antes de cada luta você escolhe <b>sua classe e seu deck</b> (deck da classe, padrão ou personalizado). Vencer fase no <b>Veterano</b> soma <b>+5 pts</b> e na <b>Lenda +10 pts</b> no ranking, uma vez por fase (Aprendiz/Casual não pontuam)."],
+      "<b>Modo de jogo</b> em cascata no topo: 🌱 <b>Aprendiz</b>, 🧠 <b>Casual</b>, 🔥 <b>Veterano</b> e 💀 <b>Lenda</b> (você ♥1 × chefe ♥6) — Veterano e Lenda só abrem <b>zerando no Casual</b>, são <b>campanha contínua em sequência</b> (a próxima luta só abre vencendo a anterior naquela dificuldade, progresso separado) com <b>todas as classes liberadas</b> pra escolher, e zerar num modo rende o <b>título dele</b>. No Aprendiz o inimigo usa o <b>Deck padrão</b> e a luta tem <b>tutorial na tela</b> (2 primeiras partidas: dicas das cartas; depois, só das classes). Casual/Lenda: <b>deck otimizado da classe dele</b>; Veterano: esse deck com a <b>curva +1</b> — monte seu deck pra acompanhar. Antes de cada luta você escolhe <b>sua classe e seu deck</b> (deck da classe, padrão ou personalizado). Vencer fase no <b>Veterano</b> soma <b>+5 pts</b> e na <b>Lenda +10 pts</b> no ranking, uma vez por fase (Aprendiz/Casual não pontuam)."],
     chips:["🏰 6 fases","🎖 sua classe desbloqueada","🔓 vence e desbloqueia a classe"]},
   arcade:{pre:"Arcade",name:"1 classe",slots:["🎮"],soon:false,
     info:["<b>Uma classe por jogador</b>, com <b>todas liberadas</b> — sem cadeado da Campanha, qualquer classe vale.",
@@ -5379,25 +5936,30 @@ function openCampaign(){
 function renderCampaign(){
   menuView="campaign"; modeScreen="campanha";
   ensureCampaignDifficulty();
-  var ov=document.getElementById("menu-overlay"),cur=campaignCurrent();
   var diff=campaignDiff(campaignDifficulty);
+  var sequential=campaignSequentialDiff(diff.id);
+  var ov=document.getElementById("menu-overlay"),cur=campaignCurrentIn(diff.id);
   var rows=CAMPAIGN.map(function(fase,i){
     var c=CLASSES[fase.cls],done=campaignBeaten(i),playable=campaignPlayable(i);
-    var state=done?"✅":(i===cur?"▶":"🔒");
-    var diffDone=campaignProgress.diffBeaten[diff.id][i];
+    var diffDone=campaignBeatenIn(i,diff.id);
+    /* no Veterano/Lenda o ✅/▶ segue o progresso DAQUELA dificuldade */
+    var shownDone=sequential?diffDone:done;
+    var state=shownDone?"✅":(playable?"▶":"🔒");
     var boss=bossForPhase(i,diff.id);
     var sub="Fase "+(i+1)+" · "+(boss?"<b>"+esc(boss.name)+"</b>, "+esc(boss.epithet)+" · ":"")+
       c.icon+" "+c.name+" · "+
-      (diffDone?"vencida no "+diff.label+" ✓"
+      (diffDone?"vencida no "+diff.label+" ✓ — toca pra refazer"
+        :!playable?"🔒 vença a fase "+i+" no "+diff.label+" pra abrir"
+        :sequential?"próxima luta da sequência do "+diff.label
         :done?"classe + emblema desbloqueados"
-        :playable?"vença e ganhe a classe + o emblema "+c.icon
-        :"vença a fase "+i+" pra abrir");
+        :"vença e ganhe a classe + o emblema "+c.icon);
     return '<div class="class-row-wrap">'+
-      '<button class="phase-row'+(done?" done":i===cur?" current":playable?"":" locked")+'" '+
+      '<button class="phase-row'+(shownDone?" done":i===cur&&playable?" current":playable?"":" locked")+'" '+
       (playable?'data-menu="campaign-play" data-v="'+i+'"':'disabled aria-disabled="true"')+
       ' aria-label="Fase '+(i+1)+': '+esc(fase.title)+' — '+
       (boss?esc(boss.name)+', '+esc(boss.epithet)+', ':'')+c.name+
-      (done?", vencida":playable?", jogar":", bloqueada")+'">'+
+      (shownDone?", vencida no "+diff.label:playable?", jogar"
+        :", bloqueada — vença a fase "+i+" no "+diff.label+" pra abrir")+'">'+
       '<span class="ci" aria-hidden="true">'+c.icon+'</span>'+
       '<span class="cn">'+esc(fase.title)+'<span class="csub">'+sub+'</span></span>'+
       '<span class="phase-state" aria-hidden="true">'+state+'</span></button>'+
@@ -5456,8 +6018,13 @@ function renderCampaign(){
       :"")+
     '<p class="pick-sub">'+
     (guestMode?'🎭 Convidado: fases e classes liberadas, sem salvar'
+      :sequential
+      ?diff.icon+' <b>'+diff.label+':</b> campanha contínua — uma fase de cada vez, '+
+       'a próxima só abre vencendo a anterior aqui. Progresso: <b>'+
+       diffBeatenCount(diff.id)+'/'+CAMPAIGN.length+' fases</b> · '+
+       '<b>todas as classes liberadas</b> pra escolher'
       :'Progresso: <b>'+unlocked+'/'+CAMPAIGN.length+' classes</b>')+
-    (cur===-1?' — <b>campanha zerada! 🏆</b>':'')+
+    (cur===-1?' — <b>'+(sequential?"zerou no "+diff.label+"! 🏅":"campanha zerada! 🏆")+'</b>':'')+
     ' · antes de cada luta você escolhe <b>classe e deck</b>.</p>'+
     '<div class="phase-list" role="group" aria-label="Fases da campanha">'+rows+'</div>'+
     '<button class="btn outline menu-back" data-menu="campaign-back">← Voltar aos modos</button>'+
@@ -5495,6 +6062,11 @@ function showCampaignModeInfo(id){
     '(abertura, atacando, defendendo, perdendo carta, usando a habilidade, '+
     'tomando golpe direto e no fim; só ele fala), com <b>trilha sonora intensa '+
     'própria de cada luta</b>, mais pesada que a da fase no Aprendiz/Casual.</p>'+
+    '<p>🔥💀 No <b>Veterano</b> e na <b>Lenda</b> a campanha é <b>contínua, em '+
+    'sequência</b>: a próxima luta só abre <b>vencendo a anterior naquela '+
+    'dificuldade</b> (progresso separado por dificuldade; fase vencida dá pra '+
+    'refazer). Em compensação, <b>todas as classes ficam liberadas</b> pra você '+
+    'escolher antes de cada luta — vale pra todo mundo que zerou o Casual.</p>'+
     '<p><b>Deck do inimigo:</b> no <b>Aprendiz</b> ele usa o '+
     '<b>Deck padrão</b> (a receita equilibrada, pra aprender) e a luta tem '+
     '<b>tutorial na tela</b> — 2 primeiras partidas com dicas das cartas, '+
@@ -5535,7 +6107,10 @@ function showPhaseInfo(i){
       :c.icon+' <b>'+c.name+'</b> ')+'no modo '+
     diff.icon+' <b>'+diff.label+'</b> ('+diff.sub+'), de '+
     deckRecipeLabel(enemyKind,fase.cls)+'. '+
-    (unlockedClassIds().length
+    (campaignSequentialDiff(diff.id)
+      ?'Antes da luta você <b>escolhe a sua classe</b> — no '+diff.label+
+       ' <b>todas estão liberadas</b> — e o <b>seu deck</b> (deck da classe, padrão ou personalizado).'
+      :unlockedClassIds().length
       ?'Antes da luta você <b>escolhe a sua classe e o seu deck</b> (deck da classe, padrão ou personalizado).'
       :'Na tela de escolha tudo está 🔒 por enquanto — toca em <b>∅ Sem classe</b> e luta de <b>deck padrão</b> ou <b>personalizado</b>; vença pra desbloquear '+c.icon+' '+c.name+' e usar nas próximas lutas.')+
     (diff.id==="survivor"?' Na <b>Lenda</b> você tem <b>1 ♥</b> — golpe direto acaba a batalha.':"")+'</p>'+
@@ -5549,8 +6124,10 @@ function showPhaseInfo(i){
     '<div class="mode-info-actions">'+
     (playable
       ?'<button class="btn primary" data-menu="campaign-play" data-v="'+i+'">'+
-       (done?'↺ Refazer a fase ':'▶ Jogar a fase ')+(i+1)+'</button>'
-      :'<button class="btn primary" data-menu="info-close">🔒 Vença a fase '+i+' pra abrir</button>')+
+       ((campaignSequentialDiff(diff.id)?campaignBeatenIn(i,diff.id):done)
+         ?'↺ Refazer a fase ':'▶ Jogar a fase ')+(i+1)+'</button>'
+      :'<button class="btn primary" data-menu="info-close">🔒 Vença a fase '+i+
+       (campaignSequentialDiff(diff.id)?' no '+diff.label:'')+' pra abrir</button>')+
     '<button class="btn outline" data-menu="info-close">Voltar</button>'+
     '</div></div></div>');
 }
@@ -5585,15 +6162,22 @@ function renderCampaignClassPick(){
     (bossForPhase(i,diff.id)?'<b>'+esc(bossForPhase(i,diff.id).name)+'</b>, '+
       esc(bossForPhase(i,diff.id).epithet)+' ('+c.icon+' <b>'+c.name+'</b>)'
       :c.icon+' <b>'+c.name+'</b>')+'. '+
-    'Toca numa classe <b>já desbloqueada</b> — o <b>?</b> explica cada uma e, em seguida, '+
-    'você escolhe o <b>deck</b> (da classe, padrão ou personalizado).'+
+    (campaignSequentialDiff(diff.id)
+      ?'No '+diff.icon+' <b>'+diff.label+'</b> <b>todas as classes estão liberadas</b> '+
+       'pra escolher — o <b>?</b> explica cada uma e, em seguida, você escolhe o '+
+       '<b>deck</b> (da classe, padrão ou personalizado).'
+      :'Toca numa classe <b>já desbloqueada</b> — o <b>?</b> explica cada uma e, em seguida, '+
+       'você escolhe o <b>deck</b> (da classe, padrão ou personalizado).')+
     (diff.id==="survivor"?' 💀 <b>Lenda: você com 1 ♥</b>, chefe com 6 ♥.':"")+
     (guestMode?' 🎭 Convidado: <b>todas liberadas</b>.':"")+
-    (!unlockedClassIds().length
+    (!campaignSequentialDiff(diff.id)&&!unlockedClassIds().length
       ?' <b>Nenhuma classe desbloqueada ainda:</b> toca em <b>∅ Sem classe</b> pra lutar — '+
        'vencendo a fase, a classe do inimigo libera aqui pra próxima luta.':"")+'</p>'+
-    classGridHTML("campaign-pick-class","campaign-pick-random",true,
-      {randomLabel:"🎲 Classe aleatória (entre as desbloqueadas)"})+
+    classGridHTML("campaign-pick-class","campaign-pick-random",
+      !campaignSequentialDiff(diff.id),
+      {randomLabel:campaignSequentialDiff(diff.id)
+        ?"🎲 Classe aleatória (todas liberadas)"
+        :"🎲 Classe aleatória (entre as desbloqueadas)"})+
     '<button class="btn outline menu-back" data-menu="campaign-pick-back">← Voltar às fases</button>'+
     '</div></div>';
 }
@@ -5673,8 +6257,10 @@ function beginCampaignPhase(i,cls,random,deckKind){
   closeInfoModal();
   gameMode="campanha"; campaignPhase=i; modeScreen=null; classPick=null;
   campaignClassPick=null; campaignDeckPick=null;
-  /* so classe desbloqueada entra (defesa: id invalido/trancado vira sem classe) */
-  playerClass=cls&&isClassUnlocked(cls)?cls:null;
+  /* so classe desbloqueada entra — no Veterano/Lenda todas estao
+     liberadas pra escolher (defesa: id invalido/trancado vira sem classe) */
+  playerClass=cls&&(isClassUnlocked(cls)||
+    campaignSequentialDiff(campaignDifficulty))?cls:null;
   playerClassRandom=!!random&&!!playerClass;
   aiClassMode="manual"; aiClassChoice=fase.cls; /* inimigo: classe da fase, sempre */
   campaignRunDiff=campaignDifficulty;
@@ -5735,8 +6321,14 @@ function showAuthInfo(){
    na nuvem; convidado/aparelho: localStorage). Abrir o log marca como
    vista e o pontinho some ate a proxima versao.
    ====================================================================== */
-var GAME_VERSION="1.9";
+var GAME_VERSION="2.0";
 var CHANGELOG=[
+ {v:"2.0",date:"2 de janeiro de 2027",title:"🛠 Painel admin, perfil no ranking e Beta Tester",items:[
+   "Novo emblema exclusivo 🧪 Beta Tester pra quem testou o jogo no começo (Vitor e Mateus): selo ao lado do nome no ranking, no perfil e no menu, selecionável no Perfil igual ao Fundador 2026.",
+   "No 🏆 Ranking, tocar num nome abre o perfil do jogador: posição, patente, pontos, estatísticas de gameplay (partidas, vitórias, aproveitamento, campanha por dificuldade, classes desbloqueadas e mais usadas, histórico recente) e todos os emblemas dele.",
+   "O cartão do perfil no menu foi reorganizado: avatar, nome, selos e título numa leitura limpa, com o atalho Perfil à direita.",
+   "🔥 Veterano e 💀 Lenda agora são campanha contínua em sequência, igual ao Casual: a próxima luta só abre vencendo a anterior naquela dificuldade (progresso separado por dificuldade) — e, em compensação, todas as classes ficam liberadas pra escolher antes de cada luta, pra todo mundo que zerou o Casual.",
+   "Conta de desenvolvedor admin (login e senha admin) com tudo liberado pra testar — Campanha inteira em todas as dificuldades, classes, emblemas, títulos e multiplayer — e painel administrativo dentro do jogo: lista de todos os usuários, dar/remover emblema, dar título e ajustar pontos, mais botões de teste."]},
  {v:"1.9",date:"2 de janeiro de 2027",title:"🛡🏹 Repelir: +2 depois de revelado e flecha que revela",items:[
    "Repelir já revelado agora aceita +2 vermelho direto: +2 ♥ permanente, no máximo 1 por corpo, sem ocupar espaço extra.",
    "A flecha do Arqueiro — a normal e a garantida — pode mirar o Repelir virado: ela revela a carta e tira 1 ♥, sem repelir nada. É a estratégia pra ver o valor antes de atacar; revelado pela flecha, ele não repele mais.",
@@ -5896,14 +6488,20 @@ function renderMenu(view){
       '<h2>👤 Perfil do jogador</h2>'+
       '<div class="profile-head">'+myAvatarHTML("lg")+
       '<span class="p-name">'+whoLabel()+'</span>'+
-      (isFounder()?founderTagHTML():"")+
+      '<span class="player-tags">'+
+      (isFounder()?founderTagHTML():"")+(isBeta()?betaTagHTML():"")+
+      (isAdmin()?'<span class="beta-tag">🛠 Admin · tudo liberado</span>':"")+'</span>'+
       (myTitle()?'<span class="p-title">'+esc(myTitle())+'</span>':"")+
       '<span class="p-sub">'+(account
         ?(isFounder()
           ?"Você começou em 2026: o emblema 🃏✦ Fundador 2026 é seu pra sempre. "
+          :"")+(isBeta()
+          ?"Você testou o jogo no começo: o emblema 🧪 Beta Tester é seu. "
           :"")+"Emblema, aura, título, decks, ranking e histórico salvos na sua conta (nuvem)."
         :"🎭 Convidado: emblemas da Campanha e classes liberados nesta sessão — nada é salvo e não pontua no Ranqueado.")+
       '</span></div>'+editCard+
+      (isAdmin()?'<button type="button" class="btn dark mp-ranking-btn" '+
+        'data-menu="admin-open">🛠 Painel administrativo</button>':"")+
       '<div class="user-sec">🏆 Meu ranking'+
       '<span class="sub">🏰 Campanha (Veterano +5/fase · Lenda +10/fase) + 🏆 Ranqueado (vitória +25 · derrota −15)</span></div>'+
       '<div class="profile-rank">'+
@@ -5913,7 +6511,9 @@ function renderMenu(view){
       '<div class="pr"><b>'+rankedProgress.wins+'V–'+rankedProgress.losses+'D</b><span>vitórias–derrotas</span></div>'+
       '</div>'+
       (account?'<p class="rank-note">🏰 '+campPts+' pts da Campanha · 🏆 '+
-          rankedProgress.points+' pts do Ranqueado.</p>':"")+
+          rankedProgress.points+' pts do Ranqueado'+
+          (myBonusPoints()?' · 🎁 '+(myBonusPoints()>0?"+":"")+
+            myBonusPoints()+' pts de bônus':'')+'.</p>':"")+
       (account?(next?'<p class="rank-note">Faltam '+(next.min-totalPts)+
           ' pts pra '+next.icon+' '+next.name+'.</p>'
         :'<p class="rank-note">👑 Patente máxima.</p>')
@@ -5988,6 +6588,136 @@ function renderMenu(view){
       '</div></div>';
     return;
   }
+  if(view==="admin"||view==="admin-user"){
+    if(!isAdmin()){ renderMenu("main"); return; }
+    var syncNote=cloudConflict
+      ?'<div class="admin-warn">⚠️ Já existe um usuário <b>admin</b> na nuvem '+
+       'com outra senha — as concessões ficam só neste aparelho até isso '+
+       'se resolver.</div>'
+      :cloudState==="ok"
+      ?'<p class="rank-note">☁️ Sincronizado: concessões valem pra todos os '+
+       'jogadores quando eles abrem o jogo/ranking.</p>'
+      :'<p class="rank-note">📴 Sem conexão com a nuvem agora — concessões '+
+       'salvam neste aparelho e sincronizam quando voltar a internet.</p>';
+    if(view==="admin"){
+      var totalUsers=rankingRows().length;
+      ov.innerHTML='<div class="menu-overlay"><div class="menu-panel admin" '+
+        'role="dialog" aria-label="Painel administrativo">'+
+        '<h2>🛠 Painel administrativo</h2>'+
+        '<p class="pick-sub">Conta <b>admin</b> com tudo liberado: Campanha '+
+        'inteira em todas as dificuldades, classes, emblemas, títulos e '+
+        'multiplayer — pra testar e recompensar jogadores sem voltar no chat.</p>'+
+        (adminMsg?'<div class="admin-msg" role="status">'+esc(adminMsg)+'</div>':"")+
+        syncNote+
+        '<div class="user-sec">👥 Usuários do jogo ('+totalUsers+')'+
+        '<span class="sub">Toca num usuário pra dar/remover emblema, dar '+
+        'título e ajustar pontos.</span></div>'+
+        '<input class="mp-input" id="admin-search" placeholder="🔎 Buscar usuário…" '+
+        'value="'+esc(adminSearch)+'" autocomplete="off" '+
+        'aria-label="Buscar usuário pelo nome">'+
+        '<div id="admin-user-list">'+adminUserListHTML(adminSearch)+'</div>'+
+        '<div class="user-sec">🧪 Desenvolvedor / teste'+
+        '<span class="sub">Atalhos e botões da conta admin. Progresso e '+
+        'pontos mexem só nesta conta.</span></div>'+
+        '<div class="admin-actions">'+
+        '<button type="button" class="btn dark" data-menu="goto-campaign">🏰 Testar Campanha</button>'+
+        '<button type="button" class="btn outline" data-menu="mp">👥 Multiplayer</button>'+
+        '<button type="button" class="btn outline" data-menu="profile">👤 Meu perfil</button>'+
+        '<button type="button" class="btn outline" data-menu="ranking-open" data-v="admin">🏆 Ranking</button>'+
+        '<button type="button" class="btn outline" data-menu="admin-refresh">↻ Atualizar usuários</button>'+
+        '<button type="button" class="btn outline" data-menu="admin-sync">☁️ Sincronizar agora</button>'+
+        '<button type="button" class="btn outline" data-menu="admin-dev-points">🎁 +25 pts (teste)</button>'+
+        '<button type="button" class="btn outline" data-menu="admin-dev-zero-ranked">'+
+          (adminConfirm==="zero-ranked"?"Zerar pontos e V–D mesmo?":"Zerar pontos/V–D")+'</button>'+
+        '<button type="button" class="btn outline" data-menu="admin-dev-unlock">'+
+          (adminConfirm==="unlock"?"Marcar tudo vencido mesmo?":"✅ Liberar progresso (tudo vencido)")+'</button>'+
+        '<button type="button" class="btn outline" data-menu="admin-dev-reset">'+
+          (adminConfirm==="reset"?"Zerar meu progresso mesmo?":"🗑 Zerar meu progresso")+'</button>'+
+        '</div>'+
+        '<button class="btn outline menu-back" data-menu="back">← Voltar ao menu</button>'+
+        '</div></div>';
+      return;
+    }
+    var target=adminRowFor(adminTargetKey);
+    if(!target){ renderMenu("admin"); return; }
+    var grant=target.grant||{emblems:[],title:null,points:0};
+    var natural=ownedEmblemIds({key:target.key,founder:target.founder,
+      beta:target.beta,campaign:target.campaign,grant:null,emblem:null});
+    var emblemBtns=[FOUNDER_EMBLEM,BETA_EMBLEM].concat(CLASS_IDS).map(function(id){
+      var granted=grant.emblems.indexOf(id)>=0,has=natural.indexOf(id)>=0;
+      var disabled=has&&!granted;
+      return '<button type="button" class="grant-pick'+(granted?" on":"")+'" '+
+        (disabled?'disabled aria-disabled="true"'
+          :'data-menu="admin-emblem" data-v="'+id+'"')+
+        ' aria-pressed="'+granted+'" aria-label="'+
+        (granted?"Remover o emblema ":"Dar o emblema ")+emblemName(id)+
+        ' de '+esc(target.name)+'">'+
+        profileAvatarHTML(id,target.aura,emblemName(id),"md")+
+        '<span class="e-name">'+emblemIcon(id)+' '+emblemName(id)+'</span>'+
+        '<span class="e-sub">'+(granted?"✓ concedido · tocar remove"
+          :has?"já tem":"tocar pra dar")+'</span></button>';
+    }).join("");
+    var titleBtns=CAMPAIGN_DIFFS.map(function(d){
+      var on=grant.title===d.title;
+      return '<button type="button" class="btn '+(on?"dark":"outline")+
+        '" data-menu="admin-title" data-v="'+esc(d.title)+
+        '" aria-pressed="'+on+'">'+d.icon+' '+d.title+(on?" ✓":"")+'</button>';
+    }).join("")+
+      '<button type="button" class="btn outline" data-menu="admin-title" '+
+      'data-v="">∅ Sem título concedido</button>';
+    ov.innerHTML='<div class="menu-overlay"><div class="menu-panel admin" '+
+      'role="dialog" aria-label="Gerenciar '+esc(target.name)+'">'+
+      '<h2>🛠 Gerenciar jogador</h2>'+
+      (adminMsg?'<div class="admin-msg" role="status">'+esc(adminMsg)+'</div>':"")+
+      '<div class="player-pop-head">'+
+      profileAvatarHTML(target.emblem,target.aura,target.name,"lg")+
+      '<span class="p-name">'+esc(target.name)+'</span>'+
+      '<span class="player-tags">'+
+      (target.founder?founderTagHTML():"")+(target.beta?betaTagHTML():"")+
+      '</span>'+
+      (target.title?'<span class="p-title">'+esc(target.title)+'</span>':"")+
+      '<span class="p-sub" style="color:var(--muted);font-weight:800;font-size:13px">'+
+      target.points+' pts · 🏰 '+target.campaignPoints+' · 🏆 '+
+      target.rankedPoints+(target.bonusPoints?' · 🎁 '+
+        (target.bonusPoints>0?"+":"")+target.bonusPoints+' bônus':"")+
+      ' · '+target.wins+'V–'+target.losses+'D</span></div>'+
+      syncNote+
+      '<div class="user-sec">🎖 Emblemas'+
+      '<span class="sub">Toca pra dar ou remover. Emblema concedido libera '+
+      'no Perfil do jogador pra ele equipar.</span></div>'+
+      '<div class="grant-grid">'+emblemBtns+'</div>'+
+      '<div class="user-sec">🏅 Título'+
+      '<span class="sub">Título da Campanha ou um customizado — aparece '+
+      'embaixo do nome no ranking, no perfil e na partida.</span></div>'+
+      '<div class="admin-actions">'+titleBtns+'</div>'+
+      '<div class="admin-inline">'+
+      '<input class="mp-input" id="admin-title-input" maxlength="24" '+
+      'placeholder="Título customizado (ex.: Lenda do Vale)" '+
+      'aria-label="Título customizado pra '+esc(target.name)+'">'+
+      '<button type="button" class="btn dark" data-menu="admin-title-custom">Dar título</button></div>'+
+      '<div class="user-sec">🎁 Pontos bônus'+
+      '<span class="sub">Ajuste atual: <b>'+(grant.points>0?"+":"")+grant.points+
+      ' pts</b> (soma no total do ranking; pode ser negativo).</span></div>'+
+      '<div class="admin-actions">'+
+      [-25,-10,10,25].map(function(d){
+        return '<button type="button" class="btn outline" data-menu="admin-points" '+
+          'data-delta="'+d+'">'+(d>0?"+":"")+d+' pts</button>';
+      }).join("")+'</div>'+
+      '<div class="admin-inline">'+
+      '<input class="mp-input" id="admin-points-input" type="number" '+
+      'placeholder="Definir bônus (ex.: 100 ou -50)" '+
+      'aria-label="Definir os pontos bônus de '+esc(target.name)+'">'+
+      '<button type="button" class="btn dark" data-menu="admin-points-set">Definir</button></div>'+
+      '<div class="admin-actions">'+
+      '<button type="button" class="btn outline" data-menu="rank-profile" data-v="'+
+        esc(target.key)+'">👤 Ver perfil e estatísticas</button>'+
+      '<button type="button" class="btn outline" data-menu="admin-clear">'+
+        (adminConfirm==="clear"?"Remover tudo mesmo?":"🗑 Remover todas as concessões")+
+      '</button></div>'+
+      '<button class="btn outline menu-back" data-menu="admin-open">← Voltar aos usuários</button>'+
+      '</div></div>';
+    return;
+  }
   if(view==="ranking"){
     ov.innerHTML='<div class="menu-overlay"><div class="menu-panel ranking" '+
       'role="dialog" aria-label="Ranking do Ranqueado">'+
@@ -6026,6 +6756,7 @@ function renderMenu(view){
       '<p class="pick-sub"><span class="rank-player">'+myAvatarHTML("xs")+
       '<span class="rp-name"><b>'+whoLabel()+'</b>'+
       (isFounder()?'<span class="rp-founder">'+founderTagHTML()+'</span>':"")+
+      (isBeta()?'<span class="rp-beta">'+betaTagHTML()+'</span>':"")+
       (myTitle()?'<span class="rp-title">'+esc(myTitle())+'</span>':"")+
       '</span></span></p>'+
       '<p class="mp-sec">🏠 Criar sala</p>'+
@@ -6058,11 +6789,22 @@ function renderMenu(view){
     '<div class="menu-fan" aria-hidden="true"><span class="mf-red">♥</span>'+
     '<span class="mf-yellow">⚔</span><span class="mf-green">⛺</span></div>'+
     '<h1 class="menu-title">Arauto<span>de Cartas</span></h1>'+
-    '<button type="button" class="who-chip" data-menu="profile" aria-label="Abrir o perfil do jogador">'+
-    myAvatarHTML("sm")+'<span class="who-txt"><span>'+whoLabel()+'</span>'+
-    '<span class="who-sub">'+(isFounder()?"🃏✦ Fundador 2026 · ":"")+
-    (myTitle()?esc(myTitle())+' · ':"")+
-    '👤 Perfil do jogador ›</span></span></button>'+
+    '<button type="button" class="who-chip" data-menu="profile" '+
+    'aria-label="Abrir o perfil do jogador">'+
+    myAvatarHTML("md")+'<span class="who-txt">'+
+    '<span class="who-name">'+whoLabel()+'</span>'+
+    '<span class="who-sub">'+
+    (account
+      ?(isFounder()?founderTagHTML():"")+(isBeta()?betaTagHTML():"")+
+       (isAdmin()?'<span class="beta-tag">🛠 Admin</span>':"")+
+       (myTitle()?'<span>'+esc(myTitle())+'</span>'
+         :(isFounder()||isBeta()||isAdmin()?"":'<span>Sua conta</span>'))
+      :'<span>🎭 Tudo liberado · sem salvar</span>')+
+    '</span></span>'+
+    '<span class="who-go"><span class="chev" aria-hidden="true">›</span>Perfil</span>'+
+    '</button>'+
+    (isAdmin()?'<button class="menu-btn options" data-menu="admin-open">'+
+      '🛠 Painel administrativo</button>':"")+
     '<button class="menu-btn start" data-menu="start" '+(valid?"":"disabled")+'>▶ Iniciar jogo</button>'+
     '<button class="menu-btn mp" data-menu="mp">👥 Multiplayer online</button>'+
     '<button class="menu-btn options" data-menu="options">⚙ Opções</button>'+
@@ -6123,7 +6865,8 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
   }
   else if(act==="campaign-pick-random"){
     sfx("dice"); closeInfoModal();
-    openCampaignDeckPick(randomUnlockedClassId(),true);
+    openCampaignDeckPick(campaignSequentialDiff(campaignDifficulty)
+      ?randomClassId():randomUnlockedClassId(),true);
   }
   else if(act==="campaign-pick-deck"){
     if(!campaignDeckPick) return;
@@ -6313,9 +7056,120 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
     sfx("tick"); mpUnchooseClass();
   }
   else if(act==="mp"){ sfx("tick"); renderMenu("mp"); }
+  else if(act==="rank-profile"){ sfx("tick"); showPlayerProfile(b.dataset.v); }
+  else if(act==="admin-open"){
+    sfx("tick"); closeInfoModal(); adminMsg=""; adminConfirm=null;
+    refreshCloudRanking(true); renderMenu("admin");
+  }
+  else if(act==="admin-manage"){
+    if(!isAdmin()){ sfx("error"); return; }
+    sfx("tick"); closeInfoModal();
+    adminTargetKey=b.dataset.v; adminMsg=""; adminConfirm=null;
+    renderMenu("admin-user");
+  }
+  else if(act==="admin-emblem"){
+    var tRow=adminRowFor(adminTargetKey); if(!tRow) return;
+    var embId=b.dataset.v,had=tRow.grant&&tRow.grant.emblems.indexOf(embId)>=0;
+    adminMutate(adminTargetKey,function(g){
+      g.emblems=had?g.emblems.filter(function(x){ return x!==embId; })
+        :g.emblems.concat([embId]);
+    },had?"🎖 Emblema "+emblemName(embId)+" removido de "+tRow.name+"."
+          :"🎖 Emblema "+emblemIcon(embId)+" "+emblemName(embId)+
+           " dado pra "+tRow.name+" — já libera no Perfil dele.");
+  }
+  else if(act==="admin-title"){
+    var tRow2=adminRowFor(adminTargetKey); if(!tRow2) return;
+    var newTitle=b.dataset.v||null;
+    adminMutate(adminTargetKey,function(g){ g.title=newTitle; },
+      newTitle?"🏅 Título "+newTitle+" dado pra "+tRow2.name+"."
+              :"🏅 Título concedido removido de "+tRow2.name+".");
+  }
+  else if(act==="admin-title-custom"){
+    var tRow3=adminRowFor(adminTargetKey); if(!tRow3) return;
+    var custom=((document.getElementById("admin-title-input")||{}).value||"")
+      .trim().slice(0,24);
+    if(!custom){ sfx("error"); adminMsg="✏️ Escreve o título customizado primeiro.";
+      renderMenu("admin-user"); return; }
+    adminMutate(adminTargetKey,function(g){ g.title=custom; },
+      "🏅 Título \""+custom+"\" dado pra "+tRow3.name+".");
+  }
+  else if(act==="admin-points"){
+    var tRow4=adminRowFor(adminTargetKey); if(!tRow4) return;
+    var delta=parseInt(b.dataset.delta,10)||0;
+    adminMutate(adminTargetKey,function(g){ g.points=(g.points||0)+delta; },
+      "🎁 "+(delta>0?"+":"")+delta+" pts de bônus pra "+tRow4.name+
+      " — total dele agora "+(tRow4.points+delta)+" pts.");
+  }
+  else if(act==="admin-points-set"){
+    var tRow5=adminRowFor(adminTargetKey); if(!tRow5) return;
+    var val=parseInt((document.getElementById("admin-points-input")||{}).value,10);
+    if(isNaN(val)){ sfx("error"); adminMsg="🎁 Escreve um número de pontos primeiro.";
+      renderMenu("admin-user"); return; }
+    val=Math.max(-100000,Math.min(100000,val));
+    adminMutate(adminTargetKey,function(g){ g.points=val; },
+      "🎁 Bônus de "+tRow5.name+" definido em "+(val>0?"+":"")+val+" pts.");
+  }
+  else if(act==="admin-clear"){
+    var tRow6=adminRowFor(adminTargetKey); if(!tRow6) return;
+    if(adminConfirm!=="clear"){ adminConfirm="clear"; sfx("tick");
+      renderMenu("admin-user"); return; }
+    adminMutate(adminTargetKey,function(g){
+      g.emblems=[]; g.title=null; g.points=0;
+    },"🗑 Todas as concessões de "+tRow6.name+" foram removidas.");
+  }
+  else if(act==="admin-refresh"){
+    sfx("tick"); adminMsg="↻ Buscando usuários na nuvem…";
+    refreshCloudRanking(true); renderMenu("admin");
+  }
+  else if(act==="admin-sync"){
+    sfx("tick"); scheduleCloudSync(0);
+    adminMsg="☁️ Sincronizando a conta admin (e as concessões)…";
+    renderMenu("admin");
+  }
+  else if(act==="admin-dev-points"){
+    if(!isAdmin()) return;
+    rankedProgress.points+=25; persistProgress(); sfx("select");
+    adminMsg="🎁 +25 pts de teste na conta admin — total "+myTotalRankPoints()+" pts.";
+    renderMenu("admin");
+  }
+  else if(act==="admin-dev-zero-ranked"){
+    if(!isAdmin()) return;
+    if(adminConfirm!=="zero-ranked"){ adminConfirm="zero-ranked"; sfx("tick");
+      renderMenu("admin"); return; }
+    rankedProgress={points:0,wins:0,losses:0}; persistProgress();
+    adminConfirm=null; adminMsg="🧪 Pontos e V–D do ranqueado zerados na conta admin.";
+    sfx("select"); renderMenu("admin");
+  }
+  else if(act==="admin-dev-unlock"){
+    if(!isAdmin()) return;
+    if(adminConfirm!=="unlock"){ adminConfirm="unlock"; sfx("tick");
+      renderMenu("admin"); return; }
+    campaignProgress.beaten=CAMPAIGN.map(function(){ return true; });
+    CAMPAIGN_DIFFS.forEach(function(d){
+      campaignProgress.diffBeaten[d.id]=CAMPAIGN.map(function(){ return true; });
+    });
+    persistProgress(); adminConfirm=null;
+    adminMsg="✅ Progresso da conta admin marcado como tudo vencido "+
+      "(todas as fases, todas as dificuldades).";
+    sfx("select"); renderMenu("admin");
+  }
+  else if(act==="admin-dev-reset"){
+    if(!isAdmin()) return;
+    if(adminConfirm!=="reset"){ adminConfirm="reset"; sfx("tick");
+      renderMenu("admin"); return; }
+    campaignProgress=normalizeCampaign(null);
+    rankedProgress={points:0,wins:0,losses:0};
+    if(account) account.history=[];
+    playerProfile.stats=null;
+    persistProgress(); adminConfirm=null;
+    adminMsg="🗑 Progresso da conta admin zerado (campanha, pontos, "+
+      "histórico e estatísticas) — concessões pros jogadores ficam.";
+    sfx("select"); renderMenu("admin");
+  }
   else if(act==="ranking-open"){
     sfx("tick"); mpReadLobby(); /* nao perde o codigo digitado */
-    rankingReturn=b.dataset.v==="profile"?"profile":"mp";
+    rankingReturn=b.dataset.v==="profile"?"profile"
+      :b.dataset.v==="admin"?"admin":"mp";
     renderMenu("ranking");
   }
   else if(act==="ranking-back"){ sfx("tick"); renderMenu(rankingReturn); }
@@ -6352,6 +7206,13 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
        voltar pra aba Jogo mostra o menu de novo */
     document.getElementById("menu-overlay").innerHTML="";
     showTab(act);
+  }
+});
+document.getElementById("menu-overlay").addEventListener("input",function(e){
+  if(e.target&&e.target.id==="admin-search"){
+    adminSearch=e.target.value;
+    var list=document.getElementById("admin-user-list");
+    if(list) list.innerHTML=adminUserListHTML(adminSearch);
   }
 });
 document.getElementById("menu-overlay").addEventListener("keydown",function(e){
@@ -6843,6 +7704,7 @@ function checkWin(){
   if(!G||G.winShown) return true;
   if(G.ai.hp<=0||G.me.hp<=0){
     G.over=true; G.winShown=true; var win=G.ai.hp<=0;
+    if(!G.statsCounted){ G.statsCounted=true; recordStats(win); }
     syncMusicMode(); /* partida acabou: para a perseguição, volta a taverna */
     sfx(win?"win":"lose");
     log(win?"<b>Vitória!</b>":"<b>Derrota.</b>","turn","");
@@ -9710,9 +10572,10 @@ function sideHead(side,isMe){
       (boss&&side.cls?CLASSES[side.cls.id].icon:"IA")+'</span>';
   var title=isMe?myTitle():(MP.active?MP.foeTitle:(boss?boss.epithet:null));
   var founder=isMe?isFounder():(MP.active&&MP.foeFounder);
+  var beta=isMe?isBeta():(MP.active&&MP.foeBeta);
   return '<div class="side-head">'+face+'<span class="who"><span class="name-row">'+
     '<span class="name">'+esc(side.name)+'</span>'+
-    (founder?founderTagHTML(true):"")+'</span>'+
+    (founder?founderTagHTML(true):"")+(beta?betaTagHTML(true):"")+'</span>'+
     (title?'<span class="p-title-sm">'+esc(title)+'</span>':"")+'</span>'+
     classIconHTML(side,isMe)+
     '<span class="hp'+(hp<=2?" low":"")+'">'+
@@ -11182,8 +12045,10 @@ function mpApplyFoeProfile(prof){
   if(!prof) return; /* versao antiga do outro lado: fica a inicial */
   var p=sanitizeProfile(prof);
   MP.foeEmblem=p.emblem; MP.foeAura=p.aura;
-  MP.foeTitle=sanitizeTitle(prof.title);
+  MP.foeTitle=typeof prof.title==="string"&&prof.title.trim()
+    ?prof.title.trim().slice(0,24):null; /* inclui titulo concedido */
   MP.foeFounder=!!prof.founder||p.emblem===FOUNDER_EMBLEM;
+  MP.foeBeta=!!prof.beta||p.emblem===BETA_EMBLEM;
 }
 function mpCleanName(s,fallback){
   s=String(s||"").replace(/[<>&"']/g,"").trim().slice(0,16);
@@ -11724,7 +12589,7 @@ function mpTeardownPeer(){
 }
 function leaveMp(toMenu){
   mpTeardownPeer();
-  MP.active=false; MP.role=null; MP.code=null; MP.started=false; MP.foeName=""; MP.foeEmblem=null; MP.foeAura="dourado"; MP.foeTitle=null; MP.foeFounder=false;
+  MP.active=false; MP.role=null; MP.code=null; MP.started=false; MP.foeName=""; MP.foeEmblem=null; MP.foeAura="dourado"; MP.foeTitle=null; MP.foeFounder=false; MP.foeBeta=false;
   MP.classPhase=false; MP.helloReceived=false; mpResetClassPhase(); mpResetModeSync();
   MP.joinAttempt=0; MP.brokerTries=0; MP.hostOpened=false; MP.hostNote=null;
   renderMpBar();
@@ -11826,7 +12691,7 @@ function mpCreateRoomWithMode(mode){
   mpTeardownPeer();
   MP.active=true; MP.role="host"; MP.code=mpGenCode();
   MP.connected=false; MP.started=false; MP.retries=0; MP.idTries=0;
-  MP.brokerTries=0; MP.hostOpened=false; MP.hostNote=null; MP.foeName=""; MP.foeEmblem=null; MP.foeAura="dourado"; MP.foeTitle=null; MP.foeFounder=false;
+  MP.brokerTries=0; MP.hostOpened=false; MP.hostNote=null; MP.foeName=""; MP.foeEmblem=null; MP.foeAura="dourado"; MP.foeTitle=null; MP.foeFounder=false; MP.foeBeta=false;
   MP.classPhase=false; MP.helloReceived=false;
   mpResetModeSync(); MP.mode=mode; gameMode=mode;
   playerClass=null; playerClasses=[];
@@ -11888,7 +12753,7 @@ function mpJoinRoom(){
   }
   mpTeardownPeer();
   MP.active=true; MP.role="guest"; MP.code=MP.joinCode;
-  MP.connected=false; MP.started=false; MP.foeName=""; MP.foeEmblem=null; MP.foeAura="dourado"; MP.foeTitle=null; MP.foeFounder=false;
+  MP.connected=false; MP.started=false; MP.foeName=""; MP.foeEmblem=null; MP.foeAura="dourado"; MP.foeTitle=null; MP.foeFounder=false; MP.foeBeta=false;
   MP.classPhase=false; MP.helloReceived=false; mpResetClassPhase(); mpResetModeSync();
   MP.joinAttempt=0; MP.joinFailedAttempt=0; MP.joinFailKind=null; MP.brokerTries=0;
   mpJoinAttempt();
@@ -12090,7 +12955,7 @@ function mpOnDisconnect(conn){
   if(MP.role==="host"&&!MP.started){
     /* mantem a classe ja escolhida pelo anfitriao; o proximo que
        entrar escolhe a dele e ai a partida comeca */
-    MP.foeName=""; MP.foeEmblem=null; MP.foeAura="dourado"; MP.foeTitle=null; MP.foeFounder=false; MP.foeClassReady=false; MP.foeClass=null; MP.foeClasses=[];
+    MP.foeName=""; MP.foeEmblem=null; MP.foeAura="dourado"; MP.foeTitle=null; MP.foeFounder=false; MP.foeBeta=false; MP.foeClassReady=false; MP.foeClass=null; MP.foeClasses=[];
     MP.helloReceived=false;
     MP.modeAckedId=0; mpSendMode(false); /* reenvia pro proximo que entrar */
     mpHostWaitingStatus("O outro jogador caiu antes de começar. Sala aberta de novo — aguardando…");
