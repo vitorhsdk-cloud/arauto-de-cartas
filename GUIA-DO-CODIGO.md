@@ -15,6 +15,14 @@ No topo do `index.html` há o mesmo mapa resumido.
 > do topo do `index.html` e a tabela abaixo — na mesma edição.
 > Este guia vive em dois lugares iguais (raiz do projeto e `assets/`);
 > ao atualizar, atualize os dois.
+>
+> **Regra do log de atualizações (pedido do Vitor, 2027-01-02):** toda
+> atualização publicada entra no sininho 🔔 do menu — entrada nova no topo
+> do `CHANGELOG` (§19 do `index.html`, mais recente primeiro, linguagem
+> simples), `GAME_VERSION` sobe um número (é o que acende o pontinho
+> vermelho de quem não viu) e a mesma entrada é espelhada em
+> `ATUALIZACOES.md` (raiz + `assets/`, iguais). Sem entrada no log, a
+> atualização não está pronta.
 
 ---
 
@@ -52,7 +60,7 @@ No topo do `index.html` há o mesmo mapa resumido.
 | 16 | **Trilhas** | Taverna, fases, trilhas intensas, perseguição da fadiga | `TRACKS`, `CAMPAIGN_TRACKS`, `CAMPAIGN_TRACKS_HARD`, `syncMusicMode` |
 | 17 | Montagem de deck | Curvas de valores, pool de habilidades, embaralhar | `CURVES`, `SPECIAL_POOL`, `buildDeck`, `buildRecipeDeck` |
 | 18 | Partida (início) | Nascer partida, compra, fadiga, mão inicial, dado de abertura | `newSide`, `draw`, `applyFatigue`, `startMatch` |
-| 19 | Menus e telas | Abertura (convidado/conta), modos, escolha de classe, tela da Campanha, dado 3D de abertura, `(?)` de ajuda | `renderMenu`, `MODES`, `renderCampaign`, `runDiceStage` |
+| 19 | Menus e telas | Abertura (convidado/conta), modos, escolha de classe, tela da Campanha, dado 3D de abertura, `(?)` de ajuda, sininho 🔔 de atualizações (log + pontinho de novidade) | `renderMenu`, `MODES`, `renderCampaign`, `runDiceStage`, `CHANGELOG`, `GAME_VERSION`, `bellBtnHTML` |
 | 20 | **Registro e regras núcleo** | `log()` da partida; cálculo dos valores reais em campo; fim de jogo | `log(`, `effAtk`, `effLife`, `capacity`, `isLegendaryMonster`, `checkWin` |
 | 21 | Repelir, armadilha e passiva | Defesa virada, Bloqueio/Volta, slot passivo (+2/bola preta), campo voltando pra mão | `setRepel`, `setTrap`, `setPassive`, `activateTrap`, `returnAllToHand` |
 | 22 | **Animações e destaques** | Carta grande no centro, setas, ícones de evento — sem texto de ação (ver IDENTIDADE.md) | `bigReveal`, `eventBanner`, `enqueueEventFx`, `markFx` |
@@ -91,6 +99,7 @@ Não há §09 de propósito: §01–§08 é a parte "que se vê" (visual/telas) 
 | Pontos, tiers, ranking, login, nuvem | §14 |
 | Sala online, código, desconexão, sincronização | §29 |
 | Texto do registro da partida | onde o fato acontece: busque o trecho e ajuste o `log(...)` junto (§20 explica o formato) |
+| Publicar atualização (log do sininho 🔔) | §19 `CHANGELOG`/`GAME_VERSION` + `ATUALIZACOES.md` (raiz e `assets/`) — entrada no topo, versão sobe |
 
 ## 4. Como o jogo funciona por dentro (resumo para ler o código)
 

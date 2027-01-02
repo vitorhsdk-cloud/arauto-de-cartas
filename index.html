@@ -942,6 +942,29 @@
   .menu-links .btn{flex:1;padding:12px 10px;font-size:16px}
   .menu-back{width:100%;margin-top:10px;padding:13px;font-size:17px}
 
+  /* ---------- sininho de atualizacoes (canto superior direito) ---------- */
+  .bell-btn{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;
+    width:50px;height:50px;border-radius:50%;cursor:pointer;z-index:2;
+    background:rgba(10,32,19,.78);border:2px solid rgba(255,255,255,.75);
+    font-size:24px;line-height:1;display:grid;place-items:center;
+    box-shadow:0 8px 22px rgba(0,0,0,.45);transition:transform .15s ease}
+  .bell-btn:active{transform:scale(.93)}
+  .bell-btn:focus-visible{outline:4px solid #fff;outline-offset:3px}
+  .bell-dot{position:absolute;top:2px;right:2px;width:15px;height:15px;border-radius:50%;
+    background:#ff3b57;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+  .menu-panel.updates{width:min(520px,96vw)}
+  .updates-sub{color:var(--muted);font-weight:700;margin:-6px 0 6px}
+  .upd-entry{border-top:1px dashed var(--line);padding:13px 0 4px}
+  .upd-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .upd-ver{background:linear-gradient(180deg,#ffd34d,var(--gold));color:#3a2a00;
+    font-family:Fredoka,sans-serif;font-weight:700;font-size:14px;
+    border-radius:999px;padding:2px 11px}
+  .upd-date{color:var(--muted);font-weight:800;font-size:13px}
+  .upd-title{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px;margin:7px 0 4px}
+  .upd-list{margin:0 0 8px;padding-left:19px;line-height:1.5;font-weight:600;color:var(--muted)}
+  .upd-list li{margin-bottom:4px}
+  .menu-panel.updates .menu-back{position:sticky;bottom:0;background:var(--panel)}
+
   /* ---------- dado de abertura no centro da tela ---------- */
   .dice-overlay{z-index:70;cursor:pointer;
     background:radial-gradient(ellipse at 50% 42%,rgba(23,102,58,.3),rgba(3,18,10,.78) 80%);
@@ -2293,7 +2316,7 @@ var AURA_COLORS=[
   {id:"rosa",name:"Rosa neon",hex:"#ff5fd2"},
   {id:"ciano",name:"Ciano",hex:"#00f5ff"},
   {id:"branco",name:"Branco",hex:"#ffffff"}];
-var playerProfile={emblem:null,aura:"dourado",title:null,decks:{},customDecks:[]};
+var playerProfile={emblem:null,aura:"dourado",title:null,decks:{},customDecks:[],seenVersion:null};
 var FOUNDER_EMBLEM="fundador2026";
 var FOUNDER_KNOWN={vitor:1,jheny:1,mateus:1}; /* ja jogavam em 2026, sem data salva */
 var FOUNDER_CUTOFF=new Date(2027,0,1).getTime(); /* criada ate 31/12/2026 */
@@ -2352,7 +2375,8 @@ function sanitizeProfile(p){
       :customDecks.some(function(d){ return "custom:"+d.id===choice; })
         ?choice:"class";
   });
-  return {emblem:(p&&validEmblemId(p.emblem))||null,
+  return {seenVersion:(p&&typeof p.seenVersion==="string")?p.seenVersion:null,
+    emblem:(p&&validEmblemId(p.emblem))||null,
     aura:auraColor(p&&p.aura).id,
     title:p&&p.title==="none"?"none":sanitizeTitle(p&&p.title),
     decks:decks,customDecks:customDecks};
@@ -5574,12 +5598,65 @@ function showAuthInfo(){
     '<button class="btn primary" data-menu="info-close">Entendi</button>'+
     '</div></div></div>');
 }
+/* ======================================================================
+   ATUALIZACOES (sininho 🔔 do menu) — log que o jogador ve ao abrir.
+   REGRA (pedido do Vitor, 2027-01-02): TODA atualizacao do jogo entra
+   aqui: nova entrada NO TOPO da lista (mais recente primeiro), sobe o
+   GAME_VERSION e espelha em ATUALIZACOES.md (raiz + assets/). Texto em
+   linguagem simples, do ponto de vista do jogador — sem jargao de
+   codigo. O pontinho vermelho aparece quando a versao atual e
+   diferente da ultima vista (conta: playerProfile.seenVersion, viaja
+   na nuvem; convidado/aparelho: localStorage). Abrir o log marca como
+   vista e o pontinho some ate a proxima versao.
+   ====================================================================== */
+var GAME_VERSION="1.7";
+var CHANGELOG=[
+ {v:"1.7",date:"2 de janeiro de 2027",title:"🔔 Sininho de atualizações",items:[
+   "Novo botão 🔔 no canto superior direito do menu: toque pra ver tudo que mudou no jogo, da atualização mais recente pra mais antiga.",
+   "Quando sair uma versão nova que você ainda não viu, o sininho ganha um pontinho vermelho."]},
+ {v:"1.6",date:"2 de janeiro de 2027",title:"🪓 Berserker mais forte",items:[
+   "Fúria ao atacar: se o guerreiro do Berserker bate e o alvo sobrevive, ele ganha +1 ⚔.",
+   "Contra-ataque igual ao dano: quem bate num guerreiro armado do Berserker e não mata leva de volta o mesmo dano que causou (antes era só 1)."]},
+ {v:"1.5",date:"2 de janeiro de 2027",title:"🎓 Tutorial, Veterano mais duro e nomes na mesa",items:[
+   "Aprendiz com tutorial dentro da partida: nas 2 primeiras partidas, dicas de como cada carta funciona; da 3ª em diante, só dicas das classes.",
+   "Veterano: os chefes agora usam decks com cartas +1 em tudo — pra vencer, vale montar seu próprio deck em vez de usar o padrão.",
+   "Na partida aparece o nome do chefe (ex.: Sira, a Flecha Certeira) e o seu nome de usuário, no lugar de \u201cIA média\u201d e \u201cVocê\u201d."]},
+ {v:"1.4",date:"2 de janeiro de 2027",title:"🏹 Deck do Arqueiro ajustado",items:[
+   "Os três guerreiros mais altos do Arqueiro baixaram (♥6 viraram ♥5, ♥5 e ♥4): a parede dela ficou mais fácil de quebrar, sem mexer na flecha."]},
+ {v:"1.3",date:"2 de janeiro de 2027",title:"🧠 IA média corrigida",items:[
+   "A IA média só baixava guerreiro sem arma (barreira de vida), nunca armava ninguém e ainda descartava as armas. Corrigido pra todas as classes: agora ela arma, ataca e pressiona — a Campanha Casual ficou mais difícil de verdade."]},
+ {v:"1.2",date:"1º de janeiro de 2027",title:"🏹 Flecha do Arqueiro reajustada",items:[
+   "A flecha direta agora só ativa tirando 6 no dado, com espera de 3 turnos entre um tiro e outro.",
+   "Errou o dado 3 vezes seguidas? A próxima flecha é garantida — mas só acerta tropa, nunca direto nos seus pontos de vida."]},
+ {v:"1.1",date:"1º de janeiro de 2027",title:"🟢 Bloqueio verde pega lendário",items:[
+   "Minion lendário (⚔9+ ou ♥9+) continua imune a Bloqueio amarelo/vermelho e Volta, mas o Bloqueio verde agora ativa contra ele: ele mira o acampamento, e se o campo não sustentar o espaço, o dono escolhe quem volta pra mão — inclusive o lendário."]},
+ {v:"1.0",date:"31 de dezembro de 2026",title:"🃏✦ Emblema Fundador 2026",items:[
+   "Quem criou conta até 31/12/2026 ganhou o emblema exclusivo Fundador 2026, pra sempre: selo dourado ao lado do nome no ranking e na partida, selecionável no Perfil."]}
+];
+var updatesReturn="main";
+function seenGameVersion(){
+  if(account&&playerProfile.seenVersion) return playerProfile.seenVersion;
+  try{ return localStorage.getItem("arauto-ultima-versao-vista"); }catch(e){ return null; }
+}
+function hasUnseenUpdate(){ return seenGameVersion()!==GAME_VERSION; }
+function markUpdateSeen(){
+  playerProfile.seenVersion=GAME_VERSION;
+  try{ localStorage.setItem("arauto-ultima-versao-vista",GAME_VERSION); }catch(e){}
+  if(account) persistProgress(); /* conta: viaja pra nuvem junto do perfil */
+}
+function bellBtnHTML(){
+  var novo=hasUnseenUpdate();
+  return '<button type="button" class="bell-btn" data-menu="updates" '+
+    'aria-label="Ver atualizações do jogo'+(novo?" — tem novidade que você ainda não viu":"")+
+    '" title="Atualizações">🔔'+(novo?'<span class="bell-dot" aria-hidden="true"></span>':"")+
+    '</button>';
+}
 function renderMenu(view){
-  if(!account&&!guestMode) view="auth";
+  if(!account&&!guestMode&&view!=="updates") view="auth";
   menuView=view;
   var ov=document.getElementById("menu-overlay");
   if(view==="auth"){
-    ov.innerHTML='<div class="menu-overlay"><div class="menu-main" role="dialog" aria-label="Arauto de Cartas — entrar">'+
+    ov.innerHTML='<div class="menu-overlay">'+bellBtnHTML()+'<div class="menu-main" role="dialog" aria-label="Arauto de Cartas — entrar">'+
       '<div class="menu-fan" aria-hidden="true"><span class="mf-red">♥</span>'+
       '<span class="mf-yellow">⚔</span><span class="mf-green">⛺</span></div>'+
       '<h1 class="menu-title">Arauto<span>de Cartas</span></h1>'+
@@ -5789,6 +5866,24 @@ function renderMenu(view){
       '</div></div>';
     return;
   }
+  if(view==="updates"){
+    ov.innerHTML='<div class="menu-overlay"><div class="menu-panel updates" '+
+      'role="dialog" aria-label="Atualizações do jogo">'+
+      '<h2>🔔 Atualizações</h2>'+
+      '<p class="updates-sub">Você está na versão <b>'+GAME_VERSION+'</b> — '+
+      'a mais recente. O que mudou, da mais nova pra mais antiga:</p>'+
+      CHANGELOG.map(function(e){
+        return '<div class="upd-entry"><div class="upd-head">'+
+          '<span class="upd-ver">v'+esc(e.v)+'</span>'+
+          '<span class="upd-date">'+esc(e.date)+'</span></div>'+
+          '<p class="upd-title">'+esc(e.title)+'</p>'+
+          '<ul class="upd-list">'+e.items.map(function(i){
+            return '<li>'+esc(i)+'</li>'; }).join("")+'</ul></div>';
+      }).join("")+
+      '<button class="btn outline menu-back" data-menu="updates-back">← Voltar</button>'+
+      '</div></div>';
+    return;
+  }
   if(view==="mp"||view==="mp-arcade"){
     modePickContext="mp"; modeScreen=null;
     var arcadeView=view==="mp-arcade";
@@ -5825,7 +5920,7 @@ function renderMenu(view){
     return;
   }
   var total=totalCounts(),valid=total>=20&&total<=40;
-  ov.innerHTML='<div class="menu-overlay"><div class="menu-main" role="dialog" aria-label="Menu — Arauto de Cartas">'+
+  ov.innerHTML='<div class="menu-overlay">'+bellBtnHTML()+'<div class="menu-main" role="dialog" aria-label="Menu — Arauto de Cartas">'+
     '<div class="menu-fan" aria-hidden="true"><span class="mf-red">♥</span>'+
     '<span class="mf-yellow">⚔</span><span class="mf-green">⛺</span></div>'+
     '<h1 class="menu-title">Arauto<span>de Cartas</span></h1>'+
@@ -6044,6 +6139,12 @@ document.getElementById("menu-overlay").addEventListener("click",function(e){
     saveCustomDeck(deckToSave,ctx);
   }
   else if(act==="deck-editor-back"){ sfx("tick"); deckEditorBack(); }
+  else if(act==="updates"){
+    sfx("tick"); updatesReturn=menuView==="auth"?"auth":"main";
+    markUpdateSeen(); /* abriu o log: pontinho some ate a proxima versao */
+    renderMenu("updates");
+  }
+  else if(act==="updates-back"){ sfx("tick"); renderMenu(updatesReturn); }
   else if(act==="options"){ sfx("tick"); renderMenu("options"); }
   else if(act==="back"){ sfx("tick"); renderMenu("main"); }
   else if(act==="pick-class"){

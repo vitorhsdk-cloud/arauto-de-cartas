@@ -1,0 +1,72 @@
+# Arauto de Cartas — Atualizações
+
+Log de atualizações que o jogador vê no sininho 🔔 do menu (canto superior
+direito). Este arquivo é o espelho em texto do `CHANGELOG` que mora no
+`index.html` (§19, junto do `renderMenu`) — os dois dizem a mesma coisa.
+
+> **Regra (pedido do Vitor, 2027-01-02): toda atualização do jogo entra
+> aqui.** Ao publicar qualquer mudança:
+>
+> 1. Adicione uma entrada nova **no topo** da lista (mais recente primeiro),
+>    com data e mudanças em linguagem simples, do ponto de vista do jogador.
+> 2. Suba a versão (`GAME_VERSION` no `index.html`) — é isso que faz o
+>    pontinho vermelho aparecer no sininho de quem ainda não viu.
+> 3. Espelhe a entrada nos dois lugares: `CHANGELOG` no `index.html` e este
+>    arquivo (raiz do projeto **e** `assets/`, iguais).
+
+---
+
+## v1.7 — 2 de janeiro de 2027 · 🔔 Sininho de atualizações
+
+- Novo botão 🔔 no canto superior direito do menu: toque pra ver tudo que
+  mudou no jogo, da atualização mais recente pra mais antiga.
+- Quando sair uma versão nova que você ainda não viu, o sininho ganha um
+  pontinho vermelho.
+
+## v1.6 — 2 de janeiro de 2027 · 🪓 Berserker mais forte
+
+- Fúria ao atacar: se o guerreiro do Berserker bate e o alvo sobrevive, ele
+  ganha +1 ⚔.
+- Contra-ataque igual ao dano: quem bate num guerreiro armado do Berserker e
+  não mata leva de volta o mesmo dano que causou (antes era só 1).
+
+## v1.5 — 2 de janeiro de 2027 · 🎓 Tutorial, Veterano mais duro e nomes na mesa
+
+- Aprendiz com tutorial dentro da partida: nas 2 primeiras partidas, dicas
+  de como cada carta funciona; da 3ª em diante, só dicas das classes.
+- Veterano: os chefes agora usam decks com cartas +1 em tudo — pra vencer,
+  vale montar seu próprio deck em vez de usar o padrão.
+- Na partida aparece o nome do chefe (ex.: Sira, a Flecha Certeira) e o seu
+  nome de usuário, no lugar de "IA média" e "Você".
+
+## v1.4 — 2 de janeiro de 2027 · 🏹 Deck do Arqueiro ajustado
+
+- Os três guerreiros mais altos do Arqueiro baixaram (♥6 viraram ♥5, ♥5 e
+  ♥4): a parede dela ficou mais fácil de quebrar, sem mexer na flecha.
+
+## v1.3 — 2 de janeiro de 2027 · 🧠 IA média corrigida
+
+- A IA média só baixava guerreiro sem arma (barreira de vida), nunca armava
+  ninguém e ainda descartava as armas. Corrigido pra todas as classes: agora
+  ela arma, ataca e pressiona — a Campanha Casual ficou mais difícil de
+  verdade.
+
+## v1.2 — 1º de janeiro de 2027 · 🏹 Flecha do Arqueiro reajustada
+
+- A flecha direta agora só ativa tirando 6 no dado, com espera de 3 turnos
+  entre um tiro e outro.
+- Errou o dado 3 vezes seguidas? A próxima flecha é garantida — mas só
+  acerta tropa, nunca direto nos seus pontos de vida.
+
+## v1.1 — 1º de janeiro de 2027 · 🟢 Bloqueio verde pega lendário
+
+- Minion lendário (⚔9+ ou ♥9+) continua imune a Bloqueio amarelo/vermelho e
+  Volta, mas o Bloqueio verde agora ativa contra ele: ele mira o
+  acampamento, e se o campo não sustentar o espaço, o dono escolhe quem
+  volta pra mão — inclusive o lendário.
+
+## v1.0 — 31 de dezembro de 2026 · 🃏✦ Emblema Fundador 2026
+
+- Quem criou conta até 31/12/2026 ganhou o emblema exclusivo Fundador 2026,
+  pra sempre: selo dourado ao lado do nome no ranking e na partida,
+  selecionável no Perfil.

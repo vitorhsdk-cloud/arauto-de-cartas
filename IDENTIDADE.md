@@ -27,6 +27,7 @@ Consultar junto com o `GUIA-DO-CODIGO.md` (mapa dos setores do código).
 - **Tutorial do Aprendiz:** dica discreta no topo da mesa, uma de cada vez, com botão "Entendi" e sumindo sozinha — nunca bloqueia toque nem trava a partida. 2 primeiras partidas: cartas; depois, só classes.
 - Falas em balões discretos durante a luta, sem travar a partida e sem repetir toda hora.
 - Registro da partida cronológico e copiável no fim.
+- **Sininho de atualizações (2027-01-02):** botão 🔔 no canto superior direito do menu (abertura e menu principal), com pontinho vermelho quando há versão que o jogador ainda não viu. Ao tocar, abre o log: data + mudanças em linguagem simples, mais recente primeiro, e o pontinho apaga (última versão vista guardada na conta/perfil e no aparelho). Toda atualização futura entra no log e sobe a versão — ver `ATUALIZACOES.md`.
 
 ## Som
 - Efeitos temáticos só em quatro classes: Médico sino de cura; Arqueiro swoosh grave bem rápido (~0,18s) + "pah" no fim (aprovado por Vitor em 2026-12-31); Recrutador corneta; Engenheiro martelo de forja e estalo na perfuração. **Espadachim e Berserker não têm efeito temático** (decidido por Vitor em 2026-12-31, após testar "xwim", correntes e rugido e não aprovar): os dois golpes do Espadachim e o ataque/contra-ataque do Berserker usam o som de ataque padrão, e a fúria não ruge — não recolocar.
