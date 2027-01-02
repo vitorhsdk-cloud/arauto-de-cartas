@@ -170,7 +170,10 @@ encerrado (fadiga, sem reembaralhar — exceção: Loucura). Regeneração de
   1 no PV, direto tira 2, contra Repelir não perfura) · 🪓 Berserker
   (passivo: guerreiro **com arma** que sobrevive ao dano ganha o valor como
   fúria permanente e devolve só 1; sem arma, nada) · 🏹 Arqueiro (só 6, cd 2,
-  1 de dano direto) · 📯 Recrutador (sem dado/cooldown, 1×/turno: soldado
+  1 de dano direto ou em tropa; anti-azar: 3 erros seguidos no dado →
+  flecha garantida sem dado, só em tropa, nunca direto no PV — contador
+  `st.misses` em `newClassState`/`archerGuaranteed`, badge no ícone,
+  sincroniza no MP via `mpSanitizeSide`) · 📯 Recrutador (sem dado/cooldown, 1×/turno: soldado
   ⚔1/♥1 temporário em prontidão que se retira no fim do turno, −1 num
   acampamento; só com acampamento e vaga no campo).
 - **Campanha:** 6 fases desbloqueando classes/emblemas; dificuldades

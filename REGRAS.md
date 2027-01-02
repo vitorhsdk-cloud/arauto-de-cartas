@@ -34,7 +34,7 @@ Consultar junto com `GUIA-DO-CODIGO.md` (setores do código) e `IDENTIDADE.md` (
 - 🩺 **Médico** — dado 5–6, cooldown 3: revive a última tropa que caiu, arma cheia, só ♥1, prontidão, sem ocupar acampamento, dura 3 turnos. Descarte da mão não conta.
 - 🔧 **Engenheiro** — sem dado, cooldown 2: funde dois minions somando ⚔/♥ com buffs, fusão cura (vida cheia da soma). Fundido perfura: excedente bate na vizinha, sem vizinha vaza 1 ponto no PV, contra Repelir não perfura. Direto do fundido tira 2.
 - 🪓 **Berserker** — passivo: guerreiro completo (com arma) que toma dano e sobrevive ganha ⚔ igual ao dano e devolve 1 de dano em quem bateu. Sem arma não ganha fúria nem devolve. Golpe letal não gera fúria.
-- 🏹 **Arqueiro** — dado só 6, cooldown 2: 1 de dano direto no jogador ou numa tropa inimiga. (Nerf 2027-01-01: era 5–6.)
+- 🏹 **Arqueiro** — dado só 6, cooldown 2: 1 de dano direto no jogador ou numa tropa inimiga. (Nerf 2027-01-01: era 5–6.) **Anti-azar (2027-01-01):** 3 tentativas seguidas erradas no dado → próxima flecha **garantida, sem dado**, mas **só em tropa inimiga, nunca direto no PV** (sem tropa inimiga, espera guardada). Contador no cantinho do ícone (1/3, 2/3, 🎯), zera ao acertar (dado ou garantida); vale jogador, IA e multiplayer (contador sincroniza). Garantida entra no cooldown 2 como acerto normal.
 - 📯 **Recrutador** — sem dado, 1×/turno, só com acampamento e vaga: drena 1 ponto de um acampamento e recruta soldado ⚔1/♥1 temporário em prontidão, que sai de campo no fim do turno.
 
 ## Modos
